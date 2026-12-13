@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bayesian framing vs black box LLMs - purpose and meaning of files and things found on the Internet - Richard Collins</title>
+  <meta name="description" content="Bayesian framing vs black box LLMs - purpose and meaning of files and things found on the Internet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Bayesian framing vs black box LLMs - purpose and meaning of files and things found on the Internet">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/HBIyLQfakAA_8Dv.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-02-14T12:08:00Z">Feb 14, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">7 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2022734610539454477" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">Bayesian framing vs black box LLMs - purpose and meaning of files and things found on the Internet</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/HBIyLQfakAA_8Dv.jpg" alt="Bayesian framing vs black box LLMs - purpose and meaning of files and things found on the Internet" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2022734610539454477">X</a> on 2026-02-14</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/HBIyLQfakAA_8Dv.jpg" /></p>
+<h1 id="bayesian-framing-vs-black-box-llms-purpose-and-meaning-of-files-and-things-found-on-the-internet">Bayesian framing vs black box LLMs - purpose and meaning of files and things found on the Internet</h1>
+<p>7 min read</p>
+<p>For 28 years every day I have been analyzing things I find on the Internet.  I have a wide and deep background and decades of work on systemic issues. But file formats, data uses, and sets o files (repositories, archives, collections, datasets, resources, calculators, spreadsheets, apps, operating systems, tools, SDK (software development tool Kits), models, websites, wikis, APIs, and other such areas ) are always there. And, they are often obsurce - to me and 6 billion human using the Internet.</p>
+<p>Richard wrote:  It seems unnecessary to have 1Char,2Char,3Char for ascii files.  Or Unique_lf_sp for binary files. We started this session with  repoCounter to categorize and help manage and understand ALL files in a repo.  Now there might be many binary files that need tools specific to their extension and mime classifications and character profiles. And where they are used or mentioned.</p>
+<p>A c files in isolation is only text, but run through a c compiler,  it is a host of outputs and parse trees and meaning.  Same with all the other extensions, mime-types and category combinations or sets of clues and properties of the file. Including the properties, owners and purpose of the directory and context where it is found. Probably every c file also has authors, github and community context and records and provenance.  Not just text. But we started with what we had.  Now we can add to "things we can do with a c file" and maybe next "things we can do with an o file" or "things we can do with compiled programs with no extension at all now".</p>
+<p><strong>OpenAI GPT 5.2 Thinking wrote:</strong></p>
+<p>Agreed. Those tables are features, not obligations, and the right “default set” depends on file class (text source vs structured text vs binary). The mistake is treating ContentCounter as “one universal view” instead of a profiled analyzer that is driven by RepoCounter’s classification.</p>
+<p>Here’s a clean architecture that preserves what we already built and makes it extensible without turning every run into noise.</p>
+<p>1) Two-layer pipeline (what we should do next)</p>
+<p>Layer A — RepoCounter: “what files exist, what are they”</p>
+<p>RepoCounter stays responsible for:</p>
+<p>extension</p>
+<p>size</p>
+<p>path context (dir tags)</p>
+<p>heuristic type guess (magic / signatures / UTF-8 test / text    vs binary)</p>
+<p>libmagic mime (optional)</p>
+<p>category mapping tables (your curated mappings)</p>
+<p>Output: one TSV that can be used as an index.</p>
+<p>Layer B — ContentCounter: “given a file, do the right analysis”</p>
+<p>ContentCounter should not be run “blind over everything”. It should be run on a selected subset of files, with a profile chosen from RepoCounter’s classification.</p>
+<p>So ContentCounter becomes:</p>
+<p>ContentCounter --InputFileList repo_index.tsv --Profile auto --Where ...</p>
+<p>2) Profiles (stop producing irrelevant tables)</p>
+<p>Think of tables as capabilities grouped by profile:</p>
+<p>Profile: text_source(C/H/CPP/RS/JS/py…)</p>
+<p>Goal: lexical-ish cues, complexity indicators.</p>
+<p>Tables:</p>
+<p>Provenance</p>
+<p>Summary</p>
+<p>FileSummary</p>
+<p>Unique_lf_sp ✅  (tokens)</p>
+<p>Optional (off by default):</p>
+<p>1Char/2Char/3Char ❌ usually     noise here</p>
+<p>Profile: text_structured(xml/html/json/yaml/toml…)</p>
+<p>Goal: delimiter-aware tokenization.</p>
+<p>Tables:</p>
+<p>Unique_lf_sp but with   profile-specific split rules</p>
+<p>xml/html: split on &lt; &gt; / = "        ' whitespace etc</p>
+<p>json: split on { } [ ] : , "        whitespace etc</p>
+<p>Plus optional:</p>
+<p>TagNameCounts (html/xml)</p>
+<p>AttrNameCounts (html/xml)</p>
+<p>Profile: binary_generic(o/a/so/exe/png/hdf5/zip…)</p>
+<p>Goal: byte signatures and entropy-ish cues.</p>
+<p>Tables:</p>
+<p>1Char ✅ (byte histogram)</p>
+<p>2Char ✅ (bigrams) — useful  for file fingerprints</p>
+<p>3Char optional (can explode;    only if requested)</p>
+<p>Unique_lf_sp ❌ not meaningful,  default off</p>
+<p>Profile: binary_container</p>
+<p>(zip, tar, ar, wasm, elf, Mach-O, PE, hdf5…)</p>
+<p>Goal: structure, members, referenced strings.</p>
+<p>Tables vary, but examples:</p>
+<p>ContainerMembers</p>
+<p>EmbeddedStrings (printable runs     + offsets)</p>
+<p>ElfSections, ElfSymbols (for ELF)</p>
+<p>Hdf5Objects (for HDF5) —    later, via library if desired</p>
+<p>Key: profile selects default tables + parsing rules.</p>
+<p>3) How this plugs back into your “owners / uses / purpose” requirement</p>
+<p>Your bigger objective isn’t “counting”; it’s mapping:</p>
+<p>Where is this type found?</p>
+<p>Who uses it? (build files, scripts, docs,   references)</p>
+<p>Who maintains it? (git history, LICENSE     files, AUTHORS, package metadata)</p>
+<p>Why is it here? (directory role:    third_party, vendor, tools, docs, tests)</p>
+<p>That means we need a third layer:</p>
+<p>Layer C — Context Mapper (repo semantics)</p>
+<p>Given a file path:</p>
+<p>associate with nearest OWNERS,  AUTHORS, MAINTAINERS,   LICENSE, README,    BUILD*, CMakeLists.txt,     Cargo.toml, package.json,   etc.</p>
+<p>build “mentions” index: which files mention this    file/module/library</p>
+<p>This is not ContentCounter’s job; it’s a RepoGraph/RepoContexttool.</p>
+<p>4) Concrete next step (no debate, implementable)</p>
+<p>Add to ContentCounter:</p>
+<p>--Profile   text_source|text_structured|binary_generic|auto</p>
+<p>--Tables Default meaning    “profile defaults”</p>
+<p>--Enable <feature> /    --Disable <feature> overrides</p>
+<p>--TokenDelims "<chars>" (for structured text)</p>
+<p>--MaxTablesPerRun guardrail (to     prevent accidental million-table outputs)</p>
+<p>Add to RepoCounter TSV output:</p>
+<p>is_text (0/1)</p>
+<p>encoding_hint   (ascii/utf8/binary/unknown)</p>
+<p>mime_magic (libmagic)</p>
+<p>category (from your mapping)</p>
+<p>analyze_profile (recommended    profile)</p>
+<p>Then we can do:</p>
+<p>Run RepoCounter once.</p>
+<p>Generate a file list “all text_source files under …”</p>
+<p>Run ContentCounter only on that list with correct profile   defaults.</p>
+<p>5) Your specific statement: “C in isolation is only text”</p>
+<p>Yes. So the right default for <em>.c/</em>.his:</p>
+<p>Unique_lf_sp (tokens) ✅</p>
+<p>per-file token counts/unique ✅</p>
+<p>maybe a small set of structural tokens counts ( {   } ( ) ; # ) ✅</p>
+<p>n-grams off by default ✅</p>
+<p>And for *.o or extensionless executables:</p>
+<p>n-grams ✅</p>
+<p>strings-with-offsets ✅</p>
+<p>entropy-ish summary ✅</p>
+<p>whitespace tokenization off ✅</p>
+<p>If you want, I will implement one minimal change firstthat immediately improves usability:</p>
+<p>ContentCounter_V4:</p>
+<p>--Profile auto</p>
+<p>profile chooses defaults:</p>
+<p>if file is detected “text” → tokens on, ngrams off</p>
+<p>if “binary” → ngrams on, tokens off</p>
+<p>allow --Tables Default (so you  stop spelling everything)</p>
+<p>But to do “auto” correctly, I need one of these inputs:</p>
+<p>a file list TSV from RepoCounter containing     at least path, is_text (ideal), or</p>
+<p>ContentCounter does its own quick detection (ASCII/UTF-8 scan   + NUL byte test).</p>
+<p>Either works; (1) is better because it aligns with your “RepoCounter is the index” design.</p>
+<p>Say which you want: (1) drive from RepoCounter TSVor (2) self-detect in ContentCounter.</p>
+<p>Richard wrote: I am getting tired and think we have made progress. Can you make a png image with  2.5:1 landscape proportions to summarize the content and impact of what we have just done?</p>
+<p>OpenAI GPT 5.2 Thinking created:</p>
+<p>Earlier Richard wrote: It is actually an incremental and interactive way to build and test every stage of a Bayesian tree with counting more fundamental than probabilities.   All the optimization algorithms for Bayesian networks apply.  Counting and co-counting can also likely replace LLM where counting exact probabilities is more fundamental than a linear regression or covariance summary used in LLM.</p>
+<p><strong>OpenAI GPT 5.2 Thinking wrote:</strong></p>
+<p>Good. If the goal is “everything running” so you can build intuition across views, the right next step is:</p>
+<p>keep the global aggregate tables (what V1   already does)</p>
+<p>add a FileSummary table (one row per file)  so you can sort/filter/drill-down without generating    per-file unique token dumps (which explode)</p>
+<p>That gives you immediate leverage for “language / artifact identification by profile”.</p>
+<p>Why these counts work for language / artifact ID</p>
+<p>What you’re measuring (unique tokens, 1/2/3-byte ngrams, etc.) is essentially a multi-resolution fingerprint:</p>
+<p>1Char captures “alphabet”   and encoding-ish structure quickly</p>
+<p>2Char captures digrams like /*,     //, -&gt;,     ::, &lt;/,     0x, ==,     !=, \n etc.</p>
+<p>3Char starts to lock in grammar     fragments and idioms: #in, int,     std, pub,   fn , &lt;/d,   = ", ); …</p>
+<p>Unique_lf_sp captures the   “lexicon” (identifiers + keywords + conventions)</p>
+<p>Even without probabilities, these counts form a discriminative feature space.</p>
+<p>Bayesian tree framing (incremental, interactive)</p>
+<p>Think of a staged classifier where each stage uses the cheapest/most fundamental counts first:</p>
+<p>Stage 0: file class</p>
+<p>bytes, NUL presence, high-bit rate, line ending patterns →  text vs binary, maybe UTF-16 suspicion</p>
+<p>Stage 1: coarse family</p>
+<p>1Char + 2Char → C-like vs XML-like vs JSON-like vs  shell-like vs compressed-like</p>
+<p>Stage 2: language / subtype</p>
+<p>3Char + token uniques → C vs C++ vs Rust vs Go; XML vs HTML     vs SVG; etc.</p>
+<p>Stage 3: specific generator / toolchain</p>
+<p>signature fragments and directory context → “clang-format   output”, “protobuf”, “autogen”, “minified JS”, etc.</p>
+<p>That is a Bayesian decision tree in practice: you’re just using evidence accumulation by counts before you ever convert them into normalized probabilities.</p>
+<p>Co-counting beats “single-feature” summaries</p>
+<p>Once you add co-counting (even sparse), you get the “network” effect:</p>
+<p>token–token co-occurrence (within line, within file, within     window)</p>
+<p>ngram–token co-occurrence (e.g., #include   co-count with &lt;…&gt; patterns)</p>
+<p>filetype–path-context co-count (directory names are     strongly predictive)</p>
+<p>This is where classic Bayesian network optimization ideas apply:</p>
+<p>feature selection / pruning</p>
+<p>mutual information (from counts)</p>
+<p>smoothing/backoff (Laplace/Dirichlet) when you do   want probabilities</p>
+<p>incremental updates and online learning</p>
+<p>Practical next “everything running” target</p>
+<p>To support your workflow immediately, the minimal table set that unlocks the whole approach is:</p>
+<p>Provenance</p>
+<p>Summary</p>
+<p>FileSummary (per file:  bytes_read, tokens_total, tokens_unique, 1/2/3-gram unique counts,  maybe top-1/2 ngram counts)</p>
+<p>global: Unique_lf_sp, 1Char,    2Char, 3Char    (aggregates)</p>
+<p>With that, you can:</p>
+<p>sort files by “weirdness” (e.g., high unique 3-grams, low   token uniqueness, etc.)</p>
+<p>pick candidates for deeper parsing rules (C-ish vs XML-ish)</p>
+<p>iteratively add new tables without breaking the core scan</p>
+<p>If you want, I’ll specify the exact FileSummarycolumns so they’re stable and machine-joinable with RepoCounter outputs (path normalization, ext, size, unreadable flags, etc.), and we’ll keep the TSV contract strict for long-term automation.</p>
+<p>Richard wrote:  Can you make another image for the "Bayesian tree framing (incremental, interactive)" we talked about earlier and how that complement and can replace parts of the LLM (no index of  the raw data, no provenance for any raw sources, no real tokens tied to real entities) ---&gt; with low cost counting methods and direct use of raw data - without churning everything though an expensive big iron style, black box, linear regression machine?</p>
+<p>OpenAI GPT 5.2 Thinking created:</p>
+<hr />
+<p><em>Images from the original article (inline position not available via the API):</em></p>
+<p><img alt="" src="/assets/images/articles/HBIt8vPXUAANuOI.jpg" /></p>
+<p><img alt="" src="/assets/images/articles/HBIx97FWkAAiAAw.jpg" /></p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/auditing-systemic-hardware-and-memory/" class="btn-link">← Auditing systemic hardware and memory...</a>
+          <a href="/articles/measurement-becomes-cheap-rms-variation-for-5000-frames-of-a/" class="btn-link">Measurement becomes cheap - RMS variatio... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

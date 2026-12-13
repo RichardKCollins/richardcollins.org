@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hours to make a simple plot of  gravitational spectrum - Richard Collins</title>
+  <meta name="description" content="Hours to make a simple plot of  gravitational spectrum">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Hours to make a simple plot of  gravitational spectrum">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/G-9ff5lWMAEnFrj.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-01-18T11:02:00Z">Jan 18, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">2 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2012933706659303518" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">Hours to make a simple plot of  gravitational spectrum</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/G-9ff5lWMAEnFrj.jpg" alt="Hours to make a simple plot of  gravitational spectrum" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2012933706659303518">X</a> on 2026-01-18</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/G-9ff5lWMAEnFrj.jpg" /></p>
+<h1 id="hours-to-make-a-simple-plot-of-gravitational-spectrum">Hours to make a simple plot of  gravitational spectrum</h1>
+<p>2 min read</p>
+<p>Full conversastion iwth OpenAI GPT 5.2 at <a href="https://chatgpt.com/share/696cc93f-e53c-800b-a628-60f3b420de95">https://chatgpt.com/share/696cc93f-e53c-800b-a628-60f3b420de95</a></p>
+<p>Richard's initial prompt:  Here is a list of the 4096 second HDF5 files from GWOSC in my working directory this morning.  Each 4096 second files contains 16384 samples per second strain data from a gravitational wave sensor.    16384 = 2^14 and 4096 = 2^12, so there are 2^26 = 67,108,864 samples per file.  Can you write a c program to read one of these HDF5 files, get the strain data, then calculate the Fourier transform  (FFT) for exactly 2^26 = 67,108,864 points?  For instance, for the most recent one,</p>
+<p>In that directory,   /media/richard/Models/_GravityWave/O3b/</p>
+<p>'1257275392 V-V1_GWOSC_O3b_16KHZ_R1-1257275392-4096.hdf5'</p>
+<p>There are supposed to be some narrow line  spectra in these files because the strain data contains many operational and physical resonances and signals from the facility.  Once I can inventory the line frequencies.  In the paper,  Tracking Spectral Noise Lines in Advanced LIGO Data by Gillian Dora Beltz-Mohrmann from 3 Aug 2015,  they used GWpy, numpy, and scipy for the Fourier transform (FFT) and power spectral density (PSD). Particularly, they use "heterodyning" to follow the individual line frequencies' amplitude, phase and power over time.  This allows them to extract the phase over time for individual frequencies.</p>
+<p>I attached Figure 4 and Figure 5.  Can you make a c program that reproduces their results and allows working with any specific frequencies in these individual files.  And, later, for contiguous sets of these files?    These files have a unique GPS time  that identifies them.  So that example can be referred to uniquely as "1257275392"</p>
+<p>"/media/richard/Models/_GravityWave/O3b/1257275392 V-V1_GWOSC_O3b_16KHZ_R1-1257275392-4096.hdf5"</p>
+<p>Two separate programs would keep this modular.  GW4096_16384FFT.c can read an HDF5 file and create the FFT file such as   ./GW4096_16384FFT 1257275392 -0 "1257275392 GW4096_16384FFT.bin"  Another program, GW4096_16384Frequencies.c, could read the bin file and track particular frequencies.</p>
+<p>Since this is aimed at making dynamic gravitation field measurements more accessible on the Internet, as part of the Internet Foundation goals, it should be clearly written and documented,</p>
+<p>Particularly, the tools and methods should be lossless, complete and readily accessible to any AI for helping humans learn and use gravitational field tools, data and systems.   For all these strain data, the strain must be translated to displacements in zeptoMeters, by multiplying by the total Length in the two arms.  L = Lx + Ly.</p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/multi-spectral-imaging-as-a-global-and-systemic-problem/" class="btn-link">← Multi-spectral imaging as a global and s...</a>
+          <a href="/articles/stdevimage-yuyv-and-mjpg-mappings/" class="btn-link">StdevImage YUYV and MJPG mappings... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

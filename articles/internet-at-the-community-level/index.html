@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internet at the community level - Richard Collins</title>
+  <meta name="description" content="Internet at the community level">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Internet at the community level">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/G8i_kr7W0AArZll.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2025-12-19T11:00:00Z">Dec 19, 2025</time>
+          <span class="meta-dot">·</span><span class="read-time">6 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2002061517395820555" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">Internet at the community level</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/G8i_kr7W0AArZll.jpg" alt="Internet at the community level" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2002061517395820555">X</a> on 2025-12-19</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/G8i_kr7W0AArZll.jpg" /></p>
+<h1 id="internet-at-the-community-level">Internet at the community level</h1>
+<p>6 min read</p>
+<p>Richard: There are about 2 billion humans who have no internet .  And many places like senior apartments, senior communities, nursing homes, hospitals, schools -- where people are isolated and not able to talk to each other -- which is not hard or too costly, just very tedious.</p>
+<p>Even in apartment complexes it is one thing that people individually subscribe to online services and individual internet -- but they also have need for local peer network to share and talk.</p>
+<p>Same for cities and neighborhoods. Same for countries.</p>
+<p>CharGPT 5.2:</p>
+<p>You are describing a real systems problem: networking is technically solved, but operationally fragile for ordinary people because the “last mile” is a long sequence of small, failure-prone steps (credentials, keys, IP changes, UI differences, updates, permissions). The result is avoidable social isolation in exactly the places where local communication would help most.</p>
+<p>What matters is separating two functions that are often (unhelpfully) bundled:</p>
+<p>Local connectivity (LAN/Wi-Fi as a commons)</p>
+<p>Internet transit (WAN)</p>
+<p>Once you decouple them, the problem becomes tractable.</p>
+<p>The simplest, lowest-cost pattern: “Local Wi-Fi, optional Internet”</p>
+<p>Run any commodity Wi-Fi router/access point (like your TP-Link) as the local LAN.</p>
+<p>If you do not want Internet, leave the WAN port unplugged (or disable WAN). The router still provides Wi-Fi + local addressing. Nothing about the Wi-Fi requires the Internet.</p>
+<p>If you sometimes want Internet, you can connect WAN later—or keep WAN disabled and provide Internet only through a controlled gateway when needed.</p>
+<p>This eliminates the idea that “Wi-Fi equals Internet.” It does not.</p>
+<p>What makes “local peer network” actually useful</p>
+<p>Local Wi-Fi alone is not enough; people need a default set of services that “just work” on the LAN:</p>
+<p>Local chat (rooms per floor/building, staff channel, help channel)</p>
+<p>Local voice/video (optional)</p>
+<p>Local bulletin board (announcements, events, requests)</p>
+<p>Local file sharing (forms, menus, schedules, shared documents)</p>
+<p>Local discovery (one short URL / QR code that always works)</p>
+<p>The key is: a single local entry point (captive portal or “local homepage”) so users do not need to understand IPs, hostnames, or apps.</p>
+<p>Two proven architectures</p>
+<p>A) Router/AP + a small local server (“Intranet-in-a-box”)</p>
+<p>Keep the AP always on for local connectivity.</p>
+<p>Add one small always-on box (could be a mini PC, a Pi, or the Mint machine) that hosts:</p>
+<p>a web homepage (portal)</p>
+<p>a chat server/client front-end</p>
+<p>a bulletin board / wiki</p>
+<p>optional VoIP</p>
+<p>Provide a QR code on the wall: “Connect to Wi-Fi → open this page.”</p>
+<p>This is the pattern used in many “community network” deployments because it reduces user effort to near-zero.</p>
+<p>B) Mesh/community network when you need neighborhood-scale resiliency</p>
+<p>When you want the network to extend across buildings/blocks without relying on a single AP, you move to mesh. There are mature community-network approaches and tooling:</p>
+<p>LibreMesh builds OpenWrt-based firmware for mesh nodes and is used by multiple communities. libremesh.org</p>
+<p>Large community networks such as guifi.net demonstrate scale and self-organization principles (tens of thousands of nodes historically reported). Wikipedia+1</p>
+<p>NYC Mesh is an example of a community-owned network organization and operational model. NYC Mesh+1</p>
+<p>Mesh is powerful, but it adds complexity; for apartments/senior communities, the “AP + local server” model usually wins first.</p>
+<p>Offline-first person-to-person communication (no server required)</p>
+<p>For situations where even local infrastructure is intermittent (power outages, censorship, emergencies), there are peer-to-peer tools that operate over Bluetooth/Wi-Fi without centralized servers:</p>
+<p>Briar explicitly supports direct connections over Bluetooth and Wi-Fi (and Tor when available). briarproject.org+1</p>
+<p>That’s not a replacement for a community intranet, but it is an important resilience layer.</p>
+<p>Why this remains “tedious”</p>
+<p>The tedium is mostly governance and product design failures, not physics:</p>
+<p>No standard “local community mode” shipped by default.</p>
+<p>Too many UI pathways, privilege boundaries (polkit), and IP churn.</p>
+<p>No single, obvious “local homepage” convention across devices.</p>
+<p>The fix is to treat local networking like a public utility: a standardized, boring, repeatable stack with predictable defaults.</p>
+<p>A practical next step for your environment</p>
+<p>You already did the hardest piece: you proved Mint can join Wi-Fi and run SSH reliably. From there, the lowest-friction evolution is:</p>
+<p>Keep using your existing router for local Wi-Fi (Internet optional).</p>
+<p>Add a single “local portal” service on one always-on machine, so everyone can discover and communicate locally without remembering anything.</p>
+<p>When you resume, if you tell me what you’d prefer for the local portal (web bulletin board + chat vs chat-only), I can propose a minimal stack that is:</p>
+<p>LAN-only by default</p>
+<p>reachable via a single local name</p>
+<p>manageable without relearning distro-specific details every time</p>
+<p>No additional purchases required unless you want a dedicated low-power always-on box.</p>
+<p>Richard :  I lived in a senior apartment for a couple of years where there were about 100 apts and many could not get out. To walk was hard (I could not walk for a while because of back problems) and people lived isolated. They could have used the local network to connect and share and talk face to face, and have for emergencies. Not paying for subscriptions for tv which is what "Internet" still means for sellers.</p>
+<p>GPT 5.2:</p>
+<p>You are describing the gap between “networking exists” and “networking is operationally humane.” In a senior building, the value proposition is not “the Internet” (streaming/subscriptions). It is local presence at a distance: neighbor-to-neighbor contact, help requests, announcements, and a low-friction way to do face-to-face calls when walking is hard.</p>
+<p>A workable model is to treat local networking as a building utility, separate from any ISP.</p>
+<p>What a senior building actually needs</p>
+<p>A minimal “local peer network” that reduces isolation has four functions:</p>
+<p>A local Wi-Fi LAN (always on; no Internet required)</p>
+<p>A single “front door” page that everyone can find (QR code on the wall; “connect → page opens”)</p>
+<p>Local chat + local video rooms (no subscriptions; works on phones/tablets/laptops)</p>
+<p>Emergency/assistance paths (e.g., “Need help now” channel, staff channel, building-wide alerts)</p>
+<p>The simplest architecture (lowest tedium)</p>
+<p>1) Keep a normal Wi-Fi router/AP, but treat WAN as optional</p>
+<p>The Wi-Fi router provides local Wi-Fi + DHCP.</p>
+<p>If you want “no Internet,” you leave WAN unplugged (or disable WAN). Wi-Fi still works as a local network.</p>
+<p>This alone solves “people can connect locally without Ethernet across floors.”</p>
+<p>2) Add one local “community server” (can be a small box)</p>
+<p>Host one of these (LAN-only):</p>
+<p>Nextcloud Talk: self-hosted chat + audio/video calls with web and mobile clients. Nextcloud+1</p>
+<p>Jitsi Meet: self-hosted video meeting rooms (works well, but sizing/real-time requirements matter). Jitsi+1</p>
+<p>Matrix (Synapse) + Element: self-hosted messaging; Element explicitly supports “air-gapped networks” use cases. GitHub+1</p>
+<p>For seniors, the main usability win is: “click one link, you’re in.” Nextcloud Talk often fits that well because it bundles “portal + chat + calls” in one place. Nextcloud+1</p>
+<p>3) Make joining effortless with a captive portal (optional, but powerful)</p>
+<p>A captive portal means: when someone connects to “BuildingWiFi,” their phone automatically opens the local homepage.</p>
+<p>On OpenWrt-class routers, captive portal stacks exist (e.g., NoDogSplash, and openNDS as a more capable fork). OpenWrt+1</p>
+<p>This is precisely how you eliminate “remember the IP / remember the app / remember the steps.”</p>
+<p>Why this matters (and why it is not expensive)</p>
+<p>The hardware is commodity; the real cost is integration and support.</p>
+<p>The biggest failure mode is letting it become “everyone is on their own device plan” instead of a shared local commons.</p>
+<p>A building can provide local connectivity as an amenity without becoming an ISP.</p>
+<p>A concrete “building pilot” that would have helped your scenario</p>
+<p>If you had done only this, isolation drops immediately:</p>
+<p>One SSID: SeniorCommons</p>
+<p>One QR code posted in elevator/lobby: “Join Wi-Fi → your phone opens the Community Page”</p>
+<p>On the page:</p>
+<p>“Call a neighbor” rooms (by floor)</p>
+<p>“Help needed” and “Staff” channels</p>
+<p>Announcements and schedules</p>
+<p>Optional: “I’m OK” daily check-in (purely local)</p>
+<p>No streaming. No subscriptions. Just local human access.</p>
+<p>Where you are right now</p>
+<p>You already demonstrated the key pieces in miniature:</p>
+<p>local Wi-Fi works</p>
+<p>SSH + Linux services can be made reliable</p>
+<p>the tedious part is the human-facing join/entry process</p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/ai-assisted-access-to-global-data-on-the-internet-draft/" class="btn-link">← AI assisted access to global data on the...</a>
+          <a href="/articles/with-google-gemini-a-walk-down-memory-error-lane/" class="btn-link">With Google Gemini a walk down memory er... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Four USB Microphones: Separate Room Noise, Calibrate Responses,  Weight by Variance - Richard Collins</title>
+  <meta name="description" content="Four USB Microphones: Separate Room Noise, Calibrate Responses,  Weight by Variance">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Four USB Microphones: Separate Room Noise, Calibrate Responses,  Weight by Variance">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/HTaP0E_XUAAa1K_.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-09-29T15:40:00Z">Sep 29, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">14 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2105035104150036489" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">Four USB Microphones: Separate Room Noise, Calibrate Responses,  Weight by Variance</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/HTaP0E_XUAAa1K_.jpg" alt="Four USB Microphones: Separate Room Noise, Calibrate Responses,  Weight by Variance" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2105035104150036489">X</a> on 2026-09-29</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/HTaP0E_XUAAa1K_.jpg" /></p>
+<h1 id="four-usb-microphones-separate-room-noise-calibrate-responses-weight-by-variance">Four USB Microphones: Separate Room Noise, Calibrate Responses,  Weight by Variance</h1>
+<p>14 min read</p>
+<p>Full conversation with OpenAI GPT at</p>
+<p><a href="https://chatgpt.com/share/6abc2055-56f0-83e9-9329-86ef36d87142">https://chatgpt.com/share/6abc2055-56f0-83e9-9329-86ef36d87142</a></p>
+<p>when I got to the end, OpenAI GPT crashed and lost my conversation. I will try later, but I am not hopeful. It was when I clicked "share" that it failed. Then refreshed the page and the conversation was gone completely.</p>
+<p>Four USB Microphones: Separating Room Noise, Calibrating Response, and Weighting by Variance</p>
+<p>RichardKCollin2 said:</p>
+<p>I have four identical (I actually have many more but thinking of using four) usb microphones capable of 16 bit 48000 sps. For normal background noise in a quiet room, is there any way to tell which noise is from the microphones and which is from the room? The correlation of the microphones to each other would have similarities because of the common source from the room. But also similar noise from electronics and heat in the microphone, and from a common encoding and decoding path in the computer. If I can add a reference noise source (an encoded sound stream of known intensity or FFT) that might help prove the source is outside the microphones. But it is not perfect.</p>
+<p>RichardKCollin2' Open AI ChatGPT Plus said:</p>
+<p>Yes. With four microphones you can separate a surprisingly large fraction of “acoustic field in the room” from “noise generated inside each microphone,” but the experiment has to exploit both cross-correlation and spatial geometry, not correlation alone.</p>
+<p>I would model microphone i as:</p>
+<p>X_i(f) = H_i(f)*P(r_i,f) + N_i(f) + C_i(f);</p>
+<p>where P(r_i,f) is the acoustic pressure field at the microphone position, H_i(f) is its acoustic/electrical transfer function, N_i(f) is independent microphone noise, and C_i(f) is correlated electrical/computer/common-path contamination.</p>
+<p>Then calculate the complex cross-power spectra:</p>
+<p>S_ij(f) = <X_i(f)*conj(X_j(f))>;</p>
+<p>For independent microphone noise:</p>
+<p><N_i(f)*conj(N_j(f))> -&gt; 0 for i != j as averaging time increases;</p>
+<p>So the six independent cross-spectra from four microphones—12, 13, 14, 23, 24, 34—are extremely useful. The autospectra contain room noise plus microphone noise; the cross-spectra preferentially retain signals common to multiple microphones.</p>
+<p>There is an important qualification: correlation by itself does not prove the signal is acoustic. A common USB power disturbance, clock artifact, computer resampler, electromagnetic pickup, or mechanical vibration can also be correlated. Geometry gives you another discriminator.</p>
+<p>For an acoustic plane-wave component:</p>
+<p>phase_ij(f) = -2<em>pi</em>f*tau_ij;</p>
+<p>and approximately:</p>
+<p>tau_ij = dot(r_i-r_j,u)/c_sound;</p>
+<p>At 48000 samples/second:</p>
+<p>T_sample = 1/48000 = 20.833333 microseconds;</p>
+<p>c_sound*T_sample ~= 0.00715 meter;</p>
+<p>so one sample corresponds to about 7.15 millimeters of acoustic propagation. A microphone separation of 0.1 meter can therefore produce about 14 samples of relative delay, while 0.5 meter gives as much as about 70 samples depending on source direction. That is a very strong signature of a physical sound field.</p>
+<p>A computer-generated common artifact generally does not obey those geometrical delays when you move the microphones.</p>
+<p>I would use several deliberately different experiments</p>
+<p>First put the four microphones fairly close together and record a long quiet-room sequence simultaneously. Compute autospectra, all six complex cross-spectra, coherence, and time-domain cross-correlations.</p>
+<p>Then spread them apart—for example separations of roughly 0.1, 0.25 and 0.5 meter. Real room acoustics should change in a physically sensible way with separation and frequency. At short wavelengths, diffuse room noise becomes less coherent as separation increases.</p>
+<p>For an approximately isotropic diffuse acoustic field and omnidirectional microphones, the idealized spatial coherence behaves roughly as:</p>
+<p>gamma(f,d) ~= sin(2<em>pi</em>f<em>d/c_sound)/(2</em>pi<em>f</em>d/c_sound);</p>
+<p>A real room will be more complicated because of discrete sources and reflections, but that dependence on distance and wavelength is valuable evidence. Electronic common-mode noise has no reason to follow it.</p>
+<p>Then exchange the microphones without changing the positions:</p>
+<p>microphone A position 1 -&gt; position 2;</p>
+<p>microphone B position 2 -&gt; position 1;</p>
+<p>and so forth.</p>
+<p>Anything that follows the position is evidence for the acoustic environment. Anything that follows the physical microphone suggests microphone-specific behavior. Anything that follows a particular USB port, cable or hub suggests an electrical/computer contribution.</p>
+<p>A particularly revealing experiment is to acoustically isolate one microphone while leaving its power, USB connection and recording software unchanged. Then repeat for the others. A dense, well-damped enclosure is preferable to merely putting tape over the microphone port, because blocking the port changes the microphone's acoustic impedance. Signals remaining correlated when acoustic coupling has been strongly suppressed deserve suspicion as electronic, mechanical, USB-power or software artifacts.</p>
+<p>Your idea of injecting a known signal is very useful, but I would change its purpose slightly. Instead of just calibrated noise with a known FFT, use a known coded broadband waveform—a pseudo-random sequence, maximum-length sequence, Golay sequence, chirp, or other deterministic broadband sequence. Then you know not merely its spectrum but its exact waveform.</p>
+<p>You can calculate:</p>
+<p>R_i,ref(tau) = <x_i(t)*reference(t-tau)>;</p>
+<p>That immediately gives the acoustic impulse response from the loudspeaker through the room to each microphone. You should see the direct arrival followed by reflections. More importantly, the difference between direct-arrival times at microphones 1–4 should agree with their geometry.</p>
+<p>That gives you a calibration of what an external acoustic signal looks like in the complete four-channel system.</p>
+<p>I would actually alternate:</p>
+<p>reference source OFF -&gt; measure natural background;</p>
+<p>reference source ON -&gt; measure transfer functions, delay, gain and phase;</p>
+<p>reference source OFF -&gt; measure background again;</p>
+<p>rather than leaving the reference continuously operating.</p>
+<p>There is another major issue with four separate USB microphones: their ADC clocks may not actually be synchronized. Four devices all reporting 48000 samples/second can have four slightly different crystal frequencies. For example, one might effectively sample at 47999.3 samples/second and another at 48000.8 samples/second. That produces steadily changing phase and eventually destroys long-duration cross-correlation.</p>
+<p>Your coded acoustic reference can solve this too. It lets you estimate both instantaneous offset and clock-rate drift for each microphone and resample all four onto a common time basis.</p>
+<p>Once synchronization and individual transfer functions are corrected, I would form the full 4 x 4 cross-spectral matrix:</p>
+<p>S_X(f) = <X(f)*X(f)^H>;</p>
+<p>The diagonal elements are total power in each microphone. The off-diagonal elements describe shared components. Eigenvalue/eigenvector analysis of that matrix is especially interesting: strong acoustic sources or common interference tend to appear as coherent spatial modes, while independent microphone self-noise primarily increases the diagonal.</p>
+<p>In the simplest nearly-coincident-microphone approximation:</p>
+<p>S_ii(f) ~= S_room(f) + S_self_i(f);</p>
+<p>S_ij(f) ~= S_room(f) for i != j;</p>
+<p>and therefore approximately:</p>
+<p>S_self_i(f) ~= S_ii(f) - S_room(f);</p>
+<p>with S_room(f) estimated from the six cross-spectra.</p>
+<p>That is essentially a correlation noise measurement, a technique used precisely because independent instrument noise averages away while the common physical signal remains.</p>
+<p>There is one fundamental limit: a lack of correlation does not prove that something is microphone noise. A real acoustic field can become spatially incoherent, particularly at high frequency or in a reverberant room. Conversely, correlation does not automatically prove acoustics because electrical common-mode interference can correlate. That is why the combination of correlation + phase + time of flight + changing microphone spacing + swapping microphones + acoustic isolation + USB-path changes is much stronger than any single test.</p>
+<p>With four microphones, I think you can go considerably further than simply saying “some of this is room noise.” You can start estimating a frequency-dependent decomposition such as:</p>
+<p>measured noise = spatial acoustic modes + microphone-specific noise + common electronic modes + mechanical modes;</p>
+<p>and attach quantitative confidence to each component.</p>
+<p>The most powerful discriminator in your particular setup is probably whether the correlated component propagates through the four-microphone geometry at approximately the speed of sound. Internal microphone noise cannot plausibly reproduce that behavior.</p>
+<p>RichardKCollin2 said:</p>
+<p>Is there a way to weight the room acoustics for each microphone stream so that it normalizes the response? "the microphone is not responsive at low frequencies or high frequencies and is truest from 100 Hz to 12000 Hz". But quantitative and reproducible and recorded data, not just vague words.</p>
+<p>A known test source with a time series as you suggested, would give each microphone a standardization pathway.</p>
+<p>RichardKCollin2' Open AI ChatGPT Plus said:</p>
+<p>Yes. What you are describing can be turned into a measured calibration function for every microphone, rather than a statement such as “usable from 100 Hz to 12000 Hz.”</p>
+<p>The important distinction is between three transfer functions:</p>
+<p>Recorded_i(f) = Source(f) * Loudspeaker(f) * Room_i(f) * Microphone_i(f) * Electronics_i(f);</p>
+<p>If you play a precisely known digital waveform, you know Source(f) exactly, but initially you only measure the product of everything downstream. That is already useful for standardizing the four complete measurement channels, but additional measurements can progressively separate microphone response from room response and loudspeaker response.</p>
+<ol>
+<li>Measure a complex calibration function, not just an FFT magnitude</li>
+</ol>
+<p>Use a known deterministic broadband waveform—logarithmic chirp, pseudo-random sequence, MLS, or similar—and record the original digital reference simultaneously with the four microphones.</p>
+<p>For microphone i:</p>
+<p>H_i(f) = S_yx_i(f) / S_xx(f);</p>
+<p>where x is the known reference signal and y_i is microphone i.</p>
+<p>H_i(f) is complex, so it contains both:</p>
+<p>H_i(f) = A_i(f) * exp(j*phi_i(f));</p>
+<p>That gives you:</p>
+<p>amplitude response versus frequency;</p>
+<p>phase response versus frequency;</p>
+<p>propagation delay;</p>
+<p>speaker/room reflections;</p>
+<p>microphone/electronic response;</p>
+<p>a statistical estimate of reliability through coherence.</p>
+<p>The coherence is particularly important:</p>
+<p>gamma_i^2(f) = |S_yx_i(f)|^2 / (S_xx(f)*S_yy_i(f));</p>
+<p>If coherence is 0.999 at 1000 Hz, the calibration measurement there is extremely convincing. If it is 0.15 at 30 Hz, you should not construct a giant correction at 30 Hz merely because the measured response is low.</p>
+<ol start="2">
+<li>Choose a reference response and calculate the normalization</li>
+</ol>
+<p>Suppose the four measured responses are H_1(f) through H_4(f).</p>
+<p>You could define an array reference response, preferably with a robust geometric mean for amplitude:</p>
+<p>A_ref(f) = exp(mean_i(log(A_i(f))));</p>
+<p>Then the amplitude normalization for microphone i is:</p>
+<p>W_i(f) = A_ref(f) / A_i(f);</p>
+<p>For complex equalization you could instead use:</p>
+<p>W_i(f) = H_ref(f) / H_i(f);</p>
+<p>and:</p>
+<p>Y_normalized_i(f) = W_i(f) * Y_i(f);</p>
+<p>Afterward the four microphones should give almost the same result when exposed to the same acoustic field.</p>
+<p>That is exactly the quantitative version of saying:</p>
+<p>This microphone loses sensitivity below 100 Hz and above 12000 Hz.</p>
+<p>Instead you could record something like:</p>
+<p>Mic03 relative sensitivity at 50 Hz = 0.316 relative to reference;</p>
+<p>Mic03 correction at 50 Hz = 3.165;</p>
+<p>Mic03 coherence at 50 Hz = 0.91;</p>
+<p>Mic03 relative sensitivity at 1000 Hz = 1.003;</p>
+<p>Mic03 correction at 1000 Hz = 0.997;</p>
+<p>and preserve those numbers for every FFT frequency bin.</p>
+<p>But there is an important trap</p>
+<p>You do not want blindly to invert the microphone response.</p>
+<p>Suppose the microphone has almost no sensitivity at 20 Hz:</p>
+<p>A_i(20 Hz) = 0.001;</p>
+<p>A direct inverse says:</p>
+<p>W_i(20 Hz) = 1000;</p>
+<p>That mostly amplifies microphone noise by 1000.</p>
+<p>So I would make the calibration explicitly reliability-weighted:</p>
+<p>W_effective_i(f) = Confidence_i(f) * W_i(f) + (1-Confidence_i(f))*1;</p>
+<p>or simply declare frequency regions outside the trustworthy calibration band as invalid rather than “correcting” them.</p>
+<p>Even better is a regularized inverse:</p>
+<p>W_i(f) = H_ref(f)*conj(H_i(f)) / (|H_i(f)|^2 + lambda(f));</p>
+<p>Here lambda(f) is tied to measured noise variance. Where the microphone has good signal-to-noise ratio, this approaches the true inverse. Where the microphone response disappears into self-noise, the correction remains finite.</p>
+<p>That is much more defensible experimentally.</p>
+<p>Separating microphone response from the room</p>
+<p>This is where your four microphones become particularly valuable.</p>
+<p>If all four microphones are at different places, then:</p>
+<p>H_measured_i(f) = H_speaker(f) * H_room_position_i(f) * H_microphone_i(f);</p>
+<p>You cannot uniquely determine the last two factors from a single experiment.</p>
+<p>But you can make them separable experimentally.</p>
+<p>Put all four microphone capsules as close together as physically practical. At frequencies whose wavelengths are much larger than their spacing, they see essentially the same room pressure field.</p>
+<p>Then:</p>
+<p>H_i(f) / H_j(f) ~= H_microphone_i(f) / H_microphone_j(f);</p>
+<p>The loudspeaker and most of the room response divide out.</p>
+<p>That is an extraordinarily useful relative microphone calibration and requires no calibrated loudspeaker at all.</p>
+<p>Then swap microphone positions and repeat. If a spectral feature moves with the microphone, it belongs to the microphone/system. If it remains at the spatial position, it belongs predominantly to the room.</p>
+<p>I would go even further and repeat the calibration from several source positions and orientations. The room transfer functions will change strongly, while persistent ratios between microphones reveal the individual microphone transfer functions.</p>
+<p>Conceptually:</p>
+<p>Measurement(i,p,s,f) = Microphone(i,f) * Room(position_p,source_s,f) * Source_s(f);</p>
+<p>With many microphones, positions, and source locations, this becomes an overdetermined estimation problem. You can solve simultaneously for microphone characteristics and spatial acoustic characteristics.</p>
+<p>Absolute versus relative calibration</p>
+<p>Your known digital waveform provides an excellent relative standard, but it does not by itself tell you acoustic pressure in Pascals.</p>
+<p>For that you need one link to an acoustic standard.</p>
+<p>For example, if a calibrated reference microphone tells you:</p>
+<p>P_rms(1000 Hz) = 1.000000 Pascal;</p>
+<p>and your microphone produces:</p>
+<p>ADC_rms = 4182.3 counts;</p>
+<p>then:</p>
+<p>Sensitivity_i(1000 Hz) = 4182.3 counts/Pascal;</p>
+<p>Now your entire calibration can ultimately be expressed in physical units:</p>
+<p>Pressure_i(f) = Recorded_i(f) / Sensitivity_i(f);</p>
+<p>A 94 decibel sound-pressure-level calibrator is commonly useful because 94 decibels relative to 20 microPascals corresponds almost exactly to 1 Pascal RMS at its calibration frequency.</p>
+<p>But you could also use one trusted calibrated reference microphone alongside your USB microphones. Then the reference microphone transfers an absolute Pascal calibration to the others.</p>
+<p>I think your standardization pathway should therefore have three levels</p>
+<p>Digital reference — preserve the exact source time series used for every calibration.</p>
+<p>Relative acoustic calibration — colocated microphones determine H_i(f)/H_ref(f).</p>
+<p>Absolute acoustic calibration — one calibrated pressure reference establishes Pascals per ADC count.</p>
+<p>Once you have those, every recording can carry its own calibration record.</p>
+<p>I would preserve, alongside every calibration, at minimum: raw 48000 samples/second 16-bit streams; exact source waveform; microphone identity; USB device/path identity; microphone coordinates in meters; loudspeaker coordinates and orientation; temperature; sampling-clock corrections; FFT length and window; complex transfer function; coherence; noise power spectral density; correction function; valid frequency range; and calibration date/time.</p>
+<p>Then instead of metadata saying:</p>
+<p>Frequency response = 100 Hz to 12000 Hz;</p>
+<p>you have a machine-usable object such as:</p>
+<p>frequency, sensitivity, phase, correction, coherence, self_noise, uncertainty;</p>
+<p>at every measured frequency.</p>
+<p>And there is one particularly powerful consequence for the experiment you originally described. Once all four microphone streams have been normalized into the same acoustic-pressure scale, the 4 x 4 cross-spectral matrix becomes physically meaningful. A common component of 0.000020 Pascal/sqrt(Hertz) really means the same thing in microphone 1 as in microphone 4. You can then start separating room acoustic pressure, microphone self-noise, correlated electronics, spatial modes, and propagating signals quantitatively, rather than merely comparing four nominally similar USB data streams.</p>
+<p>RichardKCollin2 said:</p>
+<p>In VLBI networks the various sources are weighted this way. By the variance of the source. So many different sensors can be used together, and the "quality" of each sensor for the final estimate, is stored in the statistics.</p>
+<p>RichardKCollin2' Open AI ChatGPT Plus said:</p>
+<p>Exactly. That is the better framework for these microphones: do not force every sensor to become equally “good” by aggressive equalization; calibrate each one, estimate its uncertainty, and let its statistical weight determine how much it contributes.</p>
+<p>That is closely analogous to interferometric radio astronomy. NRAO documentation describes visibility weighting proportional to inverse variance, W proportional to 1/sigma^2, because that minimizes thermal-noise contribution when combining measurements. It also notes that weights can be derived from measured variances rather than assuming identical sensors.</p>
+<p>Reference: NRAO AIPS Cookbook</p>
+<p>For the microphones, I would make the weight frequency-dependent:</p>
+<p>w_i(f) = 1 / variance_i(f);</p>
+<p>or, if you want normalized weights:</p>
+<p>W_i(f) = [1/variance_i(f)] / sum_j[1/variance_j(f)];</p>
+<p>Then a combined estimate of acoustic pressure could be:</p>
+<p>P_est(f) = sum_i[W_i(f)*P_i(f)];</p>
+<p>and for statistically independent microphone errors:</p>
+<p>variance_est(f) = 1 / sum_i[1/variance_i(f)];</p>
+<p>So microphone 3 might be excellent around 2000 Hz but poor at 80 Hz. It does not get a single label such as “good microphone” or “bad microphone.” Its quality is a function of frequency, time, operating condition, and perhaps direction.</p>
+<p>That is an important improvement over the inverse-response idea in my previous answer. Suppose one microphone loses 30 times its sensitivity at 40 Hz. Equalizing it by multiplying by 30 does not manufacture information. Its calibrated pressure estimate might still be valid, but the associated variance becomes large. Consequently its statistical weight at 40 Hz becomes small automatically.</p>
+<p>The calibration record could therefore contain, for every FFT bin and microphone:</p>
+<p>frequency_Hz;</p>
+<p>sensitivity_ADC_counts_per_Pascal;</p>
+<p>phase_radian;</p>
+<p>noise_variance_Pascal_squared_per_Hz;</p>
+<p>coherence_to_calibration_source_ratio;</p>
+<p>weight_inverse_variance_1_over_Pascal_squared;</p>
+<p>number_of_averages;</p>
+<p>calibration_uncertainty_Pascal;</p>
+<p>Now you have something much closer to a scientific sensor network than four audio devices.</p>
+<p>There is an even more important extension. With microphones in the same room, their errors are not necessarily independent. Air-conditioning noise, computer fans, building vibration, electrical pickup, and common USB interference can produce covariance. So eventually the scalar 1/variance weights should become a full covariance treatment.</p>
+<p>For four microphones at frequency f:</p>
+<p>C(f) = covariance matrix of microphone errors;</p>
+<p>Then the statistically optimal common-signal estimator, for microphones measuring the same calibrated pressure, is:</p>
+<p>P_est(f) = [1^T * C(f)^-1 * P(f)] / [1^T * C(f)^-1 * 1];</p>
+<p>and:</p>
+<p>variance_est(f) = 1 / [1^T * C(f)^-1 * 1];</p>
+<p>That formulation is much more powerful than treating each microphone independently. The diagonal of C(f) contains each microphone's variance. The off-diagonal elements tell you which noise components are shared.</p>
+<p>For example:</p>
+<p>C_11(f) = variance seen by microphone 1;</p>
+<p>C_12(f) = covariance between microphones 1 and 2;</p>
+<p>C_34(f) = covariance between microphones 3 and 4;</p>
+<p>and so forth.</p>
+<p>Now a signal that appears identically in all four channels is not automatically counted four times. The covariance tells the estimator, in effect, “these four measurements contain some of the same information.”</p>
+<p>This also suggests a very clean way to preserve “quality.” I would not store one quality score. Store the measurements from which quality is derived:</p>
+<p>transfer function H_i(f);</p>
+<p>noise variance sigma_i^2(f);</p>
+<p>cross-covariance C_ij(f);</p>
+<p>coherence gamma_ij^2(f);</p>
+<p>clock uncertainty;</p>
+<p>calibration-source uncertainty;</p>
+<p>number of independent averages;</p>
+<p>time interval over which those statistics were measured;</p>
+<p>environmental conditions;</p>
+<p>Then the weighting can always be recomputed for a different purpose.</p>
+<p>For example, the optimal weighting for estimating a common diffuse room-noise spectrum is not necessarily the same as the weighting for locating a narrowband sound source. Nor is it the same as the weighting for detecting a transient. The sensor statistics are primary; the weight is derived for the particular estimator.</p>
+<p>That, I think, is the principle you are getting at from VLBI: heterogeneous instruments can participate in one quantitative network because they do not have to pretend to be identical. Each contributes according to its measured sensitivity and uncertainty. NRAO's VLBA documentation makes the same point from the radio side: sensitivity depends on system noise, bandwidth, integration interval and individual antenna characteristics, and heterogeneous arrays require weighting appropriate to those differences.</p>
+<p>Reference: NRAO VLBA Observational Status Summary / Reference Manual</p>
+<p>For your microphone system I would therefore think in terms of:</p>
+<p>raw time series -&gt; calibration -&gt; physical units -&gt; variance/covariance estimation -&gt; application-specific weighting -&gt; combined estimate;</p>
+<p>rather than:</p>
+<p>raw time series -&gt; equalize all microphones -&gt; average them;</p>
+<p>The first is much closer to how I would build a reusable distributed acoustic measurement network. And it scales naturally from four microphones to forty, four hundred, or microphones mixed with quite different sensors.</p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/yang-mills-and-mass-gap-example-making-internet-knowledge-co/" class="btn-link">← Yang-Mills and Mass Gap example, Making ...</a>
+          <a href="/articles/higgs-field-universal-gravitational-potential-sources-coupli/" class="btn-link">Higgs Field, Universal Gravitational Pot... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
