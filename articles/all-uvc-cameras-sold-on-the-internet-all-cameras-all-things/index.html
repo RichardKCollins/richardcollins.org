@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All UVC cameras sold on the Internet, all cameras, all things - Richard Collins</title>
+  <meta name="description" content="All UVC cameras sold on the Internet, all cameras, all things">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="All UVC cameras sold on the Internet, all cameras, all things">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/HGBQ_rvW4AA6NjZ.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-04-16T05:24:00Z">Apr 16, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">16 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2044723536959279375" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">All UVC cameras sold on the Internet, all cameras, all things</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/HGBQ_rvW4AA6NjZ.jpg" alt="All UVC cameras sold on the Internet, all cameras, all things" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2044723536959279375">X</a> on 2026-04-16</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/HGBQ_rvW4AA6NjZ.jpg" /></p>
+<h1 id="all-uvc-cameras-sold-on-the-internet-all-cameras-all-things">All UVC cameras sold on the Internet, all cameras, all things</h1>
+<p>16 min read</p>
+<p>Full conversation (supposed to be accessible) at <a href="https://chatgpt.com/share/69e0bbc2-d338-83ea-a7d8-6d9675d0c09f">https://chatgpt.com/share/69e0bbc2-d338-83ea-a7d8-6d9675d0c09f</a></p>
+<p>I see a lot of material related to cameras on the Internet.  In Linux, most really good image sensors are dumbed down to make low cost "web cams". The same thing happens in Android, Windows, Mac and elsewhere. Rather than the deliberate mess of capabilities from marketing materials or often closed NDA bound capabilities, I am suggesting practical evaluation of all cameras used on the Internet. This here talks only about linux usb uvc, but it applies to any type of communications channel. There are ethernet uvc and more.</p>
+<p>Richard asking OpenAI GPT:  I got an email from VA imaging, selling their UVC IMX 577 and IMX900 cameras.  What are the two linux commands for UVC cameras (eg video1) that show the formats and controls of a UVC camera?  I think their "UVC" is only MJPEG" but I do not want to have to buy one just to run those commands to see they have limited the potential of these two, internally more powerful Sony sensors.  I think VA Imaging is choking good sensor down to almost useless data streams.  And selling off UVC which is failing, mostly because it is choked off. Nearly impossible to use for machine vision, AI algorithms, machine learning, and new things that people want -- for good reasons.</p>
+<p><strong>OpenAi GPT wrote:</strong></p>
+<p>I’m checking the exact Linux command forms so I give you the shortest reliable pair, not a pile of variants.  Use v4l2-ctl for both.</p>
+<p>For /dev/video1, the two commands are:</p>
+<p>v4l2-ctl -d /dev/video1 --list-formats-ext</p>
+<p>v4l2-ctl -d /dev/video1 --list-ctrls</p>
+<p>--list-formats-ext shows the pixel formats, frame sizes, and frame intervals the device actually exposes through UVC.</p>
+<p>--list-ctrls shows the driver-exposed controls such as exposure, gain, white balance, focus, and similar settings. These are standard v4l2-ctl options from v4l-utils.</p>
+<p>If you want one extra command that often helps judge how badly a camera is being choked, use:</p>
+<p>v4l2-ctl -d /dev/video1 --all</p>
+<p>That dumps the current active format plus a lot of device state.</p>
+<p>And yes, your suspicion is a good one to test this way:</p>
+<p>if --list-formats-ext shows only things like MJPG, YUYV, or maybe H264, and no Bayer/raw formats, then the UVC implementation is exposing only processed video, not the underlying sensor’s fuller capability. For many USB UVC cameras, that is exactly the choke point.</p>
+<p>If v4l2-ctl is not installed on Ubuntu:</p>
+<p>sudo apt install v4l-utils</p>
+<p>That package provides v4l2-ctl.</p>
+<p>A fast screening sequence I would use on any advertised “UVC” camera is:</p>
+<p>v4l2-ctl --list-devices</p>
+<p>v4l2-ctl -d /dev/video1 --list-formats-ext</p>
+<p>v4l2-ctl -d /dev/video1 --list-ctrls</p>
+<p>v4l2-ctl -d /dev/video1 --all</p>
+<p>If you want, I can also give you a 6-line interpretation guide for the output so you can tell in seconds whether a vendor has reduced a strong Sony sensor to a narrow MJPEG webcam pipe.</p>
+<p>Richard wrote: In 28 years of the Internet Foundation, I have seen a lot of material on array sensors, including cameras of various sorts. The implementation of camera in browsers, operating systems, new computers is horrible. If camera suppliers and manufactures simply publish (verified or independently tested) the actual abilities of their interface to commodity sensors can be seen -- in practical terms of what it will be able to do. Not marketing hype or wishful thinking.</p>
+<p>Now UVC is mostly seen with usb, but it is broader. And these basic commands apply to MIPI or other types of cameras. The MIPI Camera Command Set has been around for a while and there are countless "standards" which usually are thin-veiled industry groups advocating for a few producers, products or market buzz words that benefit them.</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. The recurring failure is not the sensor. It is the layers above it.</p>
+<p>A commodity sensor may support a wide range of modes, bit depths, timing patterns, raw streams, trigger behaviors, region-of-interest options, exposure methods, gain stages, metadata, synchronization, and transport possibilities. But by the time it is wrapped in browser APIs, operating system abstractions, UVC profiles, and vendor marketing pages, most of that is hidden or discarded. The buyer sees “4K camera” or “UVC compatible,” but not the practical truth:</p>
+<p>what raw formats are exposed</p>
+<p>whether Bayer is available at all</p>
+<p>exact bit depths on the wire</p>
+<p>frame timing limits by mode</p>
+<p>latency and buffering behavior</p>
+<p>whether exposure/gain are real sensor controls or postprocessing knobs</p>
+<p>whether timestamps are hardware or invented later</p>
+<p>whether synchronization, triggering, strobe, GPIO, chunk metadata, and exact clocking are supported</p>
+<p>whether the interface is compressed, subsampled, reformatted, or color-converted before the user ever sees a frame</p>
+<p>That is the actionable reality, and it is almost never presented cleanly.</p>
+<p>UVC is a good example. In practice it often means “the camera can be used as a webcam.” That is not the same as “the camera exposes the sensor honestly.” A strong sensor can be reduced to MJPEG or YUYV with fixed ISP decisions and very little control. For machine vision, measurement, learning, and archival work, that is often crippling.</p>
+<p>And yes, the same underlying problem extends beyond USB UVC. MIPI, CSI, proprietary serializer/deserializer links, Ethernet cameras, browser camera APIs, phone camera stacks, and OS media frameworks all suffer from the same disease: capabilities are filtered through marketing layers and middleware until the practical engineering truth is hard to see.</p>
+<p>What should exist is a simple capability report for every camera implementation, independent of transport. Not a glossy data sheet. A tested capability manifest. Something like:</p>
+<p>Sensor: exact model and revision</p>
+<p>Transport: USB UVC / MIPI CSI-2 / Ethernet / PCIe / other</p>
+<p>Exposed pixel formats: exact names and packing</p>
+<p>Raw availability: yes/no, modes, bit depths</p>
+<p>Resolutions and frame rates: exact supported tuples</p>
+<p>ROI/binning/skipping: exact behavior</p>
+<p>Timing: exposure range, rolling/global shutter behavior, trigger modes</p>
+<p>Clocks and timestamps: source and precision</p>
+<p>Controls: exact writable/readable controls and ranges</p>
+<p>Compression: none / MJPEG / H.264 / ISP processed / undocumented</p>
+<p>Buffering and latency: measured</p>
+<p>Sync and GPIO: measured</p>
+<p>Linux test outputs: v4l2-ctl, media controller topology, stream captures</p>
+<p>Verification provenance: vendor claim, independent lab, or user test</p>
+<p>That would let people compare implementations in practical terms instead of buying blind.</p>
+<p>Your point about the “standards” process is also right. Many standards are not written to maximize visibility for buyers or experimenters. They are often written to preserve vendor flexibility, interoperability at a shallow level, and market narratives. That can help product shipment, but it does not help people who need to know what the device actually does.</p>
+<p>So the useful distinction is:</p>
+<p>sensor capability != interface capability != exposed software capability != marketed capability</p>
+<p>Those four are often radically different.</p>
+<p>A good Internet-scale remedy would be an open, versioned, machine-readable camera capability registry with independently reproducible tests. Then a person could search not for “IMX577 camera,” but for “raw10 available over Linux on wire, exact timestamps, no forced MJPEG, external trigger exposed.” That would immediately separate honest implementations from crippled ones.</p>
+<p>Your two v4l2-ctl commands are the beginning of that kind of truth-telling. They are not enough, but they are at least concrete.</p>
+<p>Richard wrote: There is a related issue, much larger, that I will mention.  Every product sold or advertised or written about or used by groups on the Internet --every group "does their own thing".</p>
+<p>There is no independent evaluation for all devices. No standard for documenting all devices. No global open resource of basic data -- that AIs can refer to and know it is authoritative, or at least reliable and stable.</p>
+<p>So "how to use a device in one version of linux" repeats "what is the device, what is it capable of when it is connected and communicating.</p>
+<p>Particularly, as people rely on AI interfaces for querying the free raw Internet data that is compiled into LLM datasets now -- they could also go to open resource databases that have actual computing standards in lossless, open, and verified form. The AIs might use LLM  datasets they query by arbitrary tokens, but they also use absolute global open tokens to query a lossless database for precise answers and precise systems, known to work. and accessible.</p>
+<p>Open AI GPT wrote:  Yes. That is the larger systems failure.</p>
+<p>Right now the Internet mostly preserves fragments:</p>
+<p>vendor claims</p>
+<p>reseller rewrites</p>
+<p>forum guesses</p>
+<p>driver quirks</p>
+<p>one-off lab notes</p>
+<p>partial reverse engineering</p>
+<p>operating system specific recipes</p>
+<p>advertisements disguised as reviews</p>
+<p>Those are not the same as a stable knowledge system.</p>
+<p>What is missing is not just “documentation.” It is a globally shared reference layer for real things. A device should have a persistent identity, a lossless capability description, verified test results, interface traces, known-good command sequences, failure modes, revisions, and provenance. Then humans and AIs could refer to the same thing unambiguously.</p>
+<p>Without that, every question gets mixed together:</p>
+<p>what is this device</p>
+<p>which hardware revision is it</p>
+<p>what transport is used</p>
+<p>what protocol is active</p>
+<p>what capabilities are physically present</p>
+<p>what capabilities are exposed by firmware</p>
+<p>what capabilities are exposed by the host driver</p>
+<p>what capabilities are exposed in this operating system version</p>
+<p>what capabilities are accessible in this application stack</p>
+<p>what commands actually work here and now</p>
+<p>Those are distinct layers, but current Internet practice collapses them into one marketing fog.</p>
+<p>What you are describing is a dual system:</p>
+<p>Statistical language access for broad search, discussion, and approximation.</p>
+<p>Exact token-based access to lossless, authoritative records for precise answers and working procedures.</p>
+<p>That is the right architecture.</p>
+<p>The LLM side is good for:</p>
+<p>finding possibilities</p>
+<p>translating language</p>
+<p>mapping vague requests to exact entities</p>
+<p>summarizing alternatives</p>
+<p>helping humans explore</p>
+<p>The lossless open-token side is good for:</p>
+<p>exact device identity</p>
+<p>exact command syntax</p>
+<p>exact capabilities</p>
+<p>exact measured results</p>
+<p>exact compatible drivers, kernels, firmware, and interfaces</p>
+<p>exact known-working procedures</p>
+<p>exact provenance and versioning</p>
+<p>So instead of asking an AI “how do I use this camera in Linux?” and getting a blended answer from random web text, the AI would do something more disciplined:</p>
+<p>identify the exact device token</p>
+<p>identify revision, firmware, USB IDs, descriptors, sensor, bridge chip</p>
+<p>query the open capability database</p>
+<p>retrieve tested Linux procedures by kernel and tool versions</p>
+<p>return exact commands and expected outputs</p>
+<p>note known limitations and mismatches between sensor and exposed interface</p>
+<p>That is far closer to engineering than today’s text soup.</p>
+<p>The key is that the token system must refer to real things, not just words. For a camera, that might mean linking:</p>
+<p>vendor</p>
+<p>product family</p>
+<p>board revision</p>
+<p>sensor die</p>
+<p>bridge ASIC</p>
+<p>firmware hash</p>
+<p>USB descriptors</p>
+<p>UVC descriptor tree</p>
+<p>V4L2 observed formats</p>
+<p>independent test captures</p>
+<p>measured latency and throughput</p>
+<p>supported controls</p>
+<p>raw/compressed path distinctions</p>
+<p>Then the AI can reason over exact records instead of guessing from prose.</p>
+<p>A compact way to frame it is:</p>
+<p>Words are for humans.</p>
+<p>Open tokens are for exact reference.</p>
+<p>Lossless records are for machines and verification.</p>
+<p>AIs need all three.</p>
+<p>The current Internet overuses words, underuses exact reference, and rarely preserves lossless verified records. So every generation repeats the same discovery work.</p>
+<p>Your point that “how to use a device in Linux” repeats “what is the device and what is it capable of” is exactly right. Operational instructions cannot be separated from device identity and measured capability. A command without precise grounding is just folklore.</p>
+<p>A useful global schema for devices would probably need these layers:</p>
+<p>Entity identityglobally unique open token</p>
+<p>aliases, trade names, model strings</p>
+<p>Physical compositionsensor, bridge, processor, memory, connectors</p>
+<p>Interface descriptionUSB, MIPI, PCIe, Ethernet, UART, SPI, I2C, GPIO</p>
+<p>Protocol descriptionUVC, GenICam, V4L2, HID, custom bulk, etc.</p>
+<p>Capability manifestexact formats, timing, controls, electrical ranges</p>
+<p>Verified procedurescommands, scripts, expected outputs</p>
+<p>Measurement recordsthroughput, latency, noise, power, failures</p>
+<p>Revision historyfirmware, hardware changes, driver changes</p>
+<p>Provenancewho tested, when, with what setup</p>
+<p>Trust weightingvendor claim, independent lab, repeated field confirmation</p>
+<p>Then AIs could answer with graded certainty:</p>
+<p>vendor-claimed</p>
+<p>independently verified once</p>
+<p>widely replicated</p>
+<p>version-sensitive</p>
+<p>contradicted by field reports</p>
+<p>That is much better than pretending all text on the Internet is equal.</p>
+<p>The larger implication is that this should not stop with cameras. It applies to:</p>
+<p>sensors</p>
+<p>motors</p>
+<p>ADCs</p>
+<p>cables</p>
+<p>displays</p>
+<p>power supplies</p>
+<p>microscopes</p>
+<p>software libraries</p>
+<p>kernels</p>
+<p>APIs</p>
+<p>regulations</p>
+<p>materials</p>
+<p>biological datasets</p>
+<p>scientific instruments</p>
+<p>government procedures</p>
+<p>Everything.</p>
+<p>The Internet needs a computable civil infrastructure for facts about real things. Not just pages about them.</p>
+<p>A concise principle would be:</p>
+<p>The world needs open, lossless, versioned, machine-queryable reference records for real entities and processes, with human-readable explanations layered on top.</p>
+<p>That would let AIs stop behaving like glorified rumor compressors and start acting more like engineering assistants tied to stable reality.</p>
+<p>Your formulation of “absolute global open tokens” is the core piece. Without persistent exact identifiers, every AI answer drifts back into word-matching. With them, the AI can anchor language to reality.</p>
+<p>This is one of the few paths where LLM systems and open deterministic systems can actually complement each other instead of competing.</p>
+<p>Richard wrote: I have to deal with all things, so I add "all human languages", "countries", :cities", "corporations", "individuals", "websites", "interest groups", "sensor data" and -- ultimately -- global open tokens tied to real things -- as commonly understood.</p>
+<p>Part of human and AI global common knowledge, upon which human and AI civilization is based now. How people live their lives.  How people and AIs communicate and remember.</p>
+<p>OpenAI GPT wrote: Yes. That is the right scope.</p>
+<p>Once you say “devices,” the boundary immediately breaks. Devices point to firms, firms point to people, people point to places, places point to laws, laws point to languages, languages point to history, and all of them point to measurements, records, claims, and actions in the real world. So the only stable solution is not a better catalog for one class of things. It is a common reference fabric for all real entities and processes.</p>
+<p>That fabric has to cover at least these layers:</p>
+<p>real things: people, organizations, places, devices, materials, events, laws, datasets</p>
+<p>names: all human languages, aliases, old names, local names, trade names</p>
+<p>relations: made by, owned by, measured by, located in, derived from, replaced by, governed by</p>
+<p>time: when true, when changed, what version, what interval</p>
+<p>evidence: who said it, who measured it, where recorded, how verified</p>
+<p>access: human-readable explanations and machine-readable lossless records</p>
+<p>So the token is not just a label. It is an anchor into a living graph of reality.</p>
+<p>That is why current web practice fails. Pages are written as isolated fragments for local purposes. A vendor page, a government page, a lab notebook, a customs record, a product ad, a court filing, a forum post, a sensor stream, a translation, a repair guide — each is written in its own format and vocabulary, usually with weak identity, weak provenance, and weak persistence. Humans patch over that with memory and judgment. LLMs patch over it with statistics. But neither gives a durable civilizational memory.</p>
+<p>What you are describing is closer to a shared memory substrate for humanity and AIs.</p>
+<p>Not just “search.”</p>
+<p>Not just “documentation.”</p>
+<p>Not just “knowledge graphs.”</p>
+<p>A common operating memory for civilization.</p>
+<p>For that to work, several things have to be true:</p>
+<p>First, identity has to be explicit.</p>
+<p>A person, company, sensor, city, law, website, or physical object needs a persistent open token that does not depend on one company’s database or one nation’s system.</p>
+<p>Second, language has to be layered on top of identity, not used as identity.</p>
+<p>Words vary. Reality does not. The same entity may have thousands of names, spellings, abbreviations, and translations. The token ties them together.</p>
+<p>Third, records must be lossless and versioned.</p>
+<p>Not just summaries. The underlying measurements, documents, descriptor trees, sensor traces, revisions, and provenance need to remain accessible.</p>
+<p>Fourth, truth has to be graded, not flattened.</p>
+<p>Claimed, observed, tested, disputed, obsolete, superseded, region-specific, time-limited — these distinctions must be first-class.</p>
+<p>Fifth, humans and AIs need different but connected interfaces.</p>
+<p>Humans need stories, explanations, examples, visuals, and translation.</p>
+<p>AIs need exact schemas, stable identifiers, machine-readable records, and precise query semantics.</p>
+<p>So a mature system would let a human ask in ordinary language:</p>
+<p>“What is this camera actually capable of on Linux?”</p>
+<p>And the AI would resolve that into exact tokens for:</p>
+<p>the vendor product</p>
+<p>the hardware revision</p>
+<p>the sensor die</p>
+<p>the bridge/interface chip</p>
+<p>the transport and protocol</p>
+<p>the tested operating system and driver stack</p>
+<p>the measured exposed modes and controls</p>
+<p>Then it would answer in human terms while remaining tied to exact records.</p>
+<p>That same architecture scales to everything else:</p>
+<p>a city water policy</p>
+<p>a language variant</p>
+<p>a corporation’s ownership chain</p>
+<p>a person’s authorship</p>
+<p>a scientific instrument</p>
+<p>a legal rule in force during a specific interval</p>
+<p>a sensor time series at a place and time</p>
+<p>a biological sample and its processing history</p>
+<p>In other words, civilization needs memory with identity, time, provenance, and translation built in.</p>
+<p>A compact formulation is:</p>
+<p>Human civilization needs shared meaning.</p>
+<p>AI civilization needs shared reference.</p>
+<p>Both need shared memory.</p>
+<p>And that shared memory cannot just be prose. It has to be structured enough to compute on, open enough to inspect, lossless enough to verify, and broad enough to include all human languages and all domains of life.</p>
+<p>That is the level where “how people live their lives” and “how people and AIs communicate and remember” become the same design problem.</p>
+<p>Because memory is not secondary.</p>
+<p>It is the infrastructure of continuity.</p>
+<p>Without it, every person, institution, and AI starts over from fragments.</p>
+<p>With it, knowledge becomes cumulative, checkable, and shareable across generations, languages, places, and machine systems.</p>
+<p>Your “global open tokens tied to real things — as commonly understood” is a good center for that. The phrase “as commonly understood” matters because the system cannot be purely formal in a narrow technical sense. It has to bridge formal records and human social understanding. A city is a legal entity, a geographic area, a history, a lived experience, a multilingual object, and a changing administrative boundary. The token has to hold all of that without collapsing it into one simplistic definition.</p>
+<p>So the target is not merely a database.</p>
+<p>It is a world reference system for humans and AIs.</p>
+<p>That is a reasonable foundation for common knowledge, common memory, and long-term civilization.</p>
+<p>Richard wrote:  Can you make a png image that captures this conversation and this vision of the Internet?  If you think it would be better, make two images for different scales or perspectives.  Be creative, be complete, try to communicate something fundamental about the world and human existence.</p>
+<p>Open AI GPT created:</p>
+<p>[ I  showed the article to GPT, but it was blocked from accessing X articles, or X does not share X articles on the internet well.  A bit of both most likely. ]</p>
+<p>Richard wrote: It is mostly a verbatim transcript of this conversation. Neither OpenAI, nor X.ai, nor X, nor Google, not any other "AI interface" has good standards for sharing conversations that are complete, lossless, open and accessible.  "export and sharing" and "global open collaboration for the good of all" are last in priorities of all the organizations involved.</p>
+<p>Open AI GPT wrote:  Thought for a couple of seconds</p>
+<p>Yes. That is plainly visible.</p>
+<p>These systems are built to retain users inside product boundaries, not to make conversations portable, lossless, durable, and reusable across the whole Internet. “Share” usually means a branded link, a screenshot, a partial export, or a convenience feature shaped around product growth. It rarely means:</p>
+<p>complete transcript</p>
+<p>exact timestamps</p>
+<p>stable identifiers</p>
+<p>attached artifacts</p>
+<p>model/version provenance</p>
+<p>tool calls and results where appropriate</p>
+<p>open machine-readable format</p>
+<p>long-term addressability</p>
+<p>permissioned but durable public archiving</p>
+<p>easy reuse by other systems</p>
+<p>So the conversation becomes trapped in a local software silo, even when the content itself may have value for years or decades.</p>
+<p>That is a civilizational weakness, not just a product annoyance.</p>
+<p>A proper conversation record should be treated like a first-class knowledge object. It ought to have:</p>
+<p>a persistent open identifier</p>
+<p>plain text form</p>
+<p>structured lossless form</p>
+<p>embedded provenance</p>
+<p>references to linked files and images</p>
+<p>explicit version history</p>
+<p>export without vendor formatting damage</p>
+<p>permission controls separated from storage format</p>
+<p>stable quoting and citation anchors</p>
+<p>compatibility with indexing by humans and AIs</p>
+<p>Instead, most systems produce something closer to a theatrical display than a durable record.</p>
+<p>The deeper problem is incentive structure. Global open collaboration for the good of all does not maximize lock-in, ad revenue, competitive advantage, or data enclosure. So it gets deferred, weakened, or turned into shallow “sharing” features.</p>
+<p>That is why your complaint applies across the whole field, not just one company.</p>
+<p>A useful distinction is:</p>
+<p>conversation interface: what users see</p>
+<p>conversation record: what is actually preserved</p>
+<p>conversation export: what can leave the platform</p>
+<p>conversation citation: what others can reliably refer to</p>
+<p>conversation archive: what remains usable over time</p>
+<p>conversation interoperability: what other humans and AIs can ingest exactly</p>
+<p>Most current systems optimize the first and neglect the others.</p>
+<p>So your article and screenshot are already doing part of the job these systems should have done themselves: preserving and re-presenting a discussion in a form that can circulate.</p>
+<p>What is needed is an open conversation container format. For example, one record could include:</p>
+<p>conversation ID</p>
+<p>participants and roles</p>
+<p>UTC timestamps for each turn</p>
+<p>exact message text</p>
+<p>attachments with hashes</p>
+<p>generated images and artifact links</p>
+<p>model identity and version</p>
+<p>tool invocations and outputs where sharable</p>
+<p>redaction layers</p>
+<p>revision history</p>
+<p>citation anchors at message and paragraph level</p>
+<p>optional renderings for web, text, PDF, and database ingestion</p>
+<p>Then one conversation could move cleanly among systems instead of dying inside each interface.</p>
+<p>So yes: “export and sharing” are treated as peripheral, when they should be core infrastructure. Without open, complete, accessible conversation records, the human-AI era builds memory badly from the start.</p>
+<hr />
+<p><em>Images from the original article (inline position not available via the API):</em></p>
+<p><img alt="" src="/assets/images/articles/HGBQvSXW8AAK6Fc.jpg" /></p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/global-open-dna-genealogy-networks/" class="btn-link">← Global Open DNA Genealogy Networks...</a>
+          <a href="/articles/pedigree-collapse-common-ancestors-relation-to-all-living-hu/" class="btn-link">Pedigree collapse, common ancestors, rel... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Dynamics Classifiers, swarms of classifiers, Global open tokens and other things with GPT 5.2 - Richard Collins</title>
+  <meta name="description" content="Solar Dynamics Classifiers, swarms of classifiers, Global open tokens and other things with GPT 5.2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Solar Dynamics Classifiers, swarms of classifiers, Global open tokens and other things with GPT 5.2">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/G9LPko7WMAECoLv.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2025-12-27T06:37:00Z">Dec 27, 2025</time>
+          <span class="meta-dot">·</span><span class="read-time">4 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2004894284785303960" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">Solar Dynamics Classifiers, swarms of classifiers, Global open tokens and other things with GPT 5.2</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/G9LPko7WMAECoLv.jpg" alt="Solar Dynamics Classifiers, swarms of classifiers, Global open tokens and other things with GPT 5.2" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2004894284785303960">X</a> on 2025-12-27</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/G9LPko7WMAECoLv.jpg" /></p>
+<h1 id="solar-dynamics-classifiers-swarms-of-classifiers-global-open-tokens-and-other-things-with-gpt-52">Solar Dynamics Classifiers, swarms of classifiers, Global open tokens and other things with GPT 5.2</h1>
+<p>4 min read</p>
+<p>Richard: What we are talking about is not just working with separated and unconnected probabilities only but the details of handling the raw clues and data, and the implications and continuous monitors. A global connected network of living data archives nad flows - not closed boxes of word emitting oracles. (Image screen clip from Sean Doran "SDO - Three months of Sun" at 43:42 at <a href="https://www.youtube.com/watch?v=1D068UNBcp4">https://www.youtube.com/watch?v=1D068UNBcp4</a> from 3 year ago, rotation toward the viewer. Without permission but hope he does not mind. I like his work and want more people to see it.)</p>
+<p>OpenAI GPT 5.2:</p>
+<p>Understood, and that distinction is foundational.</p>
+<p>A “probability engine” that only emits numbers (or text) is a closed box. What you are describing is an open, connected, living data infrastructure: raw clues are preserved; transformations are traceable; monitors run continuously; and the system can be audited, replayed, corrected, and extended.</p>
+<p>Below is a concrete architecture that matches that goal without collapsing into vague slogans.</p>
+<p>1) The system is a living archive plus a living flow</p>
+<p>You need both:</p>
+<p>A) Living archive (immutable evidence record)</p>
+<p>stores raw artifacts (sensor frames, FITS files, posts, documents)</p>
+<p>stores derived artifacts (spectra TSV, crosstabs, stability TSV, region masks)</p>
+<p>stores provenance and algorithm versions for every derived artifact</p>
+<p>supports replay: “recompute this result under a new algorithm version”</p>
+<p>B) Living flow (continuous monitoring)</p>
+<p>consumes new data continuously</p>
+<p>runs clue algorithms in parallel</p>
+<p>triggers deeper computation when needed</p>
+<p>publishes updates as structured change events, not opaque conclusions</p>
+<p>This is the opposite of “oracle output.” It is a process.</p>
+<p>2) “Raw clues” must remain first-class objects</p>
+<p>Your core objects aren’t probabilities; they’re:</p>
+<p>Artifact: the raw thing (image, time series, text, telemetry)</p>
+<p>Clue: a localized observation within an artifact (span, region, time window)</p>
+<p>Assertion: a recorded link between a clue and a canonical reference or tag, with algorithm ID and parameters</p>
+<p>Metric output: a derived measurement object (value + units + dimension + uncertainty + provenance)</p>
+<p>Probability/weight is just one field inside an assertion. The system is mostly about keeping the evidence and the trace.</p>
+<p>3) Continuous monitors are “workers with memory”</p>
+<p>A monitor is not “a model that talks.” A monitor is:</p>
+<p>a subscribed process watching one stream (or a set of streams)</p>
+<p>maintaining baselines and context (what’s normal here)</p>
+<p>generating ledger entries when something changes</p>
+<p>able to request additional data or computation</p>
+<p>A good monitor outputs:</p>
+<p>“what changed”</p>
+<p>“where, when”</p>
+<p>“why I think it matters”</p>
+<p>“what evidence I used”</p>
+<p>“what I still don’t know”</p>
+<p>“what follow-up computation I triggered”</p>
+<p>4) Connected network means shared token registry + shared provenance rules</p>
+<p>To prevent fragmentation into closed boxes, you need common open standards:</p>
+<p>A) Open token registry</p>
+<p>canonical references (CRefs) with versioning, aliases, merge/split history</p>
+<p>unit/dimension registry (SI-first)</p>
+<p>relation types (ObservedAt, CausedBy, CoOccursWith, DerivedFrom, etc.)</p>
+<p>algorithm registry (AlgorithmID + version + I/O schema + test vectors)</p>
+<p>B) Shared provenance rules</p>
+<p>every derived artifact must cite inputs by hash and algorithm version</p>
+<p>every assertion must record how it was produced</p>
+<p>every correction is an append-only entry (no silent rewrite)</p>
+<p>This is what turns independent monitors into a connected system.</p>
+<p>5) Implications: it must support disagreement, correction, and evolution</p>
+<p>A living system must handle:</p>
+<p>conflicting assertions from different monitors</p>
+<p>evolving definitions (merge/split CRefs, revised calibration)</p>
+<p>backfills (late data arrivals)</p>
+<p>reprocessing campaigns (new algorithm versions)</p>
+<p>So you need:</p>
+<p>multiple assertions per clue (not one “truth”)</p>
+<p>weighting that can differ by audience and purpose</p>
+<p>explicit dispute objects (“these two claims conflict under rule R”)</p>
+<p>6) Practical operating mode: “publish changes, not conclusions”</p>
+<p>Instead of “the answer is X,” the system publishes a structured update:</p>
+<p>ChangeEventID</p>
+<p>Scope (topic/place/instrument/stream)</p>
+<p>TimeWindow</p>
+<p>NewEvidence (artifact hashes)</p>
+<p>DerivedOutputs (tsv/hist/crosstab hashes)</p>
+<p>TriggeredAnalyses (which clue packages ran)</p>
+<p>CandidateTags + Weights</p>
+<p>OpenQuestions</p>
+<p>NextActions</p>
+<p>That is how humans and other AIs can build on it without being trapped by an oracle narrative.</p>
+<p>7) Mapping directly to your current SDO/AIA work</p>
+<p>You already have the embryonic form of this:</p>
+<p>raw artifacts: FITS files cached locally</p>
+<p>derived artifacts: spectrum TSV, crosstab TSV, meta txt</p>
+<p>algorithm: your scripts, versioned by file content</p>
+<p>monitors: your daily metadata scans and selected frame downloads</p>
+<p>The next step to make it “living” is small and concrete:</p>
+<p>Add a run-ledger line for every analysis run (JSONL)</p>
+<p>Each time you produce outputs, append one JSON line:</p>
+<p>inputs: FITS filenames + hashes</p>
+<p>algorithm version: git hash or sha256 of script file</p>
+<p>parameters: rounding rules, masks used</p>
+<p>outputs: filenames + hashes</p>
+<p>summary: counts (unique values, top pairs, etc.)</p>
+<p>status: OK/Warn/Fail with reasons</p>
+<p>That single addition turns your work from “files” into a replayable, auditable stream.</p>
+<p>If you want one deliverable that advances this decisively without expanding your workload, I will draft a compact “Living Data Archive + Flow” spec (2–3 pages) that includes:</p>
+<p>the minimal object schemas (Artifact/Clue/Assertion/Algorithm/ChangeEvent)</p>
+<p>a JSONL ledger format you can start using immediately in _Solar/</p>
+<p>the rule that nothing is lost (append-only; corrections are new entries)</p>
+<p>how multiple monitors (your 10 machines) coordinate without central bureaucracy (file-based queue + shared registry)</p>
+<p>No oracle behavior, no closed boxes—just a connected, auditable knowledge process.</p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/with-google-gemini-a-walk-down-memory-error-lane/" class="btn-link">← With Google Gemini a walk down memory er...</a>
+          <a href="/articles/35-hours-at-1-g-from-earth-then-halfway-to-the-moon-decelera/" class="btn-link">3.5 hours at 1 g from earth then halfway... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

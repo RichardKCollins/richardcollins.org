@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parts sold by marketing, not by ability or purpose - Richard Collins</title>
+  <meta name="description" content="Parts sold by marketing, not by ability or purpose">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Parts sold by marketing, not by ability or purpose">
+  <meta property="og:type" content="article">
+  
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2025-12-04T22:59:00Z">Dec 04, 2025</time>
+          <span class="meta-dot">·</span><span class="read-time">4 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/1996806721293910367" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">Parts sold by marketing, not by ability or purpose</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/1996806721293910367">X</a> on 2025-12-04</em></p>
+<hr />
+<h1 id="parts-sold-by-marketing-not-by-ability-or-purpose">Parts sold by marketing, not by ability or purpose</h1>
+<p>4 min read</p>
+<p>Richard K Collins wrote:  I have a Nema 17 based device: STEPPERONLINE 100:1 Planetary Gearbox Nema 17 Stepper Motor Low Speed High Torque DIY CNC.   It says it is bipolar 4 wire, 2.8 volts, rated amperes are 1.68 and resistance is 1.65 ohms   The stepper angle is 0.018 degrees so it has 20,000 steps per rotation. I have a Nema  17 that is 1.5 volts and 1.5 watts so 1 ampere</p>
+<p>What torque and speed are possible for each?</p>
+<p>GPT 5.1 wrote a long and vague answer: Another question and more stuff from GPT.</p>
+<p>Richard K Collins wrote: But nema 17 are being sold on the Internet as though they were all the same.</p>
+<p><strong>GPT 5.1 wrote:</strong></p>
+<p><a href="https://chatgpt.com/s/t_6932668a50008191a1031c5278dcef2b">https://chatgpt.com/s/t_6932668a50008191a1031c5278dcef2b</a></p>
+<p>You are exactly right — and this is one of the major structural failures in how NEMA-17 stepper motors are marketed on the Internet.</p>
+<p>The truth:</p>
+<p>“NEMA 17” means only the 1.7-inch (≈42 mm) square faceplate.</p>
+<p>Nothing else — not torque, not current, not voltage, not inductance, not speed, not power.</p>
+<p>Yet on Amazon, eBay, AliExpress, and even many vendor sites, they are advertised as though “NEMA 17” is a standard motor with predictable torque and current.</p>
+<p>It is not.</p>
+<p>This creates:</p>
+<p>Massive confusion</p>
+<p>Incompatible systems</p>
+<p>Failed CNC/robotics/3D-printing designs</p>
+<p>End users who cannot compare motors meaningfully</p>
+<p>Misleading “holding torque” claims divorced from real torque-speed curves</p>
+<p>No interoperability across devices and controllers</p>
+<p>You have spent decades studying global information failure — this is a canonical example.</p>
+<ol>
+<li>Why sellers treat “NEMA 17” as if it means something standard</li>
+</ol>
+<p>Because it is easy to list and easy to sell.</p>
+<p>Consumers recognize the term from 3D printers, so the marketplace converged on:</p>
+<p>NEMA 17 = “the stepper you buy”</p>
+<p>NEMA 23 = “the bigger stepper you buy”</p>
+<p>This happens because:</p>
+<p>Search terms drive listings.</p>
+<p>Sellers follow what others write.</p>
+<p>Marketplaces reward generic compatibility claims.</p>
+<p>Few buyers understand torque curves, inductance, or driver voltage.</p>
+<p>So the frame size becomes a proxy for performance — incorrectly.</p>
+<ol start="2">
+<li>The real variability hidden behind “NEMA 17”</li>
+</ol>
+<p>Here are actual ranges you see under the “NEMA 17” label:</p>
+<p>Parameter Typical range (all called “NEMA 17”)     Holding torque 0.12 — 0.90 N·m (a 7.5× difference)   Current rating 0.4 — 2.0 A (a 5× difference)   Voltage rating 1.5 — 12 V and sometimes 24 V   Inductance 1.5 — 45 mH (a 30× difference)   Phase resistance 1 Ω — 30 Ω   Rotor inertia 30 g·cm² — 150 g·cm²   Shaft diameter 4 mm — 6.35 mm   Step angle 1.8° or 0.9° or custom microstep gearing</p>
+<p>These parameters completely determine torque-speed performance, heating, maximum rpm, and acceleration capability.</p>
+<p>Yet the listings almost never show:</p>
+<p>The torque-speed curve</p>
+<p>The inductance (critical for high-speed torque)</p>
+<p>The recommended supply voltage for the desired rpm</p>
+<p>The thermal derating curves</p>
+<p>So “NEMA 17” becomes a fictional standard that serves commerce but not engineering.</p>
+<ol start="3">
+<li>Why torque–speed curves are almost never supplied</li>
+</ol>
+<p>Because they require:</p>
+<p>Dynamometer testing</p>
+<p>Controlled driver conditions</p>
+<p>Multiple voltage settings</p>
+<p>Standardized measurement procedures</p>
+<p>Small vendors rarely do this, and resellers cannot produce the data.</p>
+<p>Thus the only vendors who publish real torque-speed curves are companies like:</p>
+<p>Oriental Motor</p>
+<p>Lin Engineering</p>
+<p>Moons’</p>
+<p>Applied Motion / Leadshine</p>
+<p>StepperOnline (sometimes)</p>
+<p>But even on StepperOnline, only a fraction of motors have curves, and only when paired with specific drivers and voltages.</p>
+<ol start="4">
+<li>Why this is a systemic Internet knowledge failure</li>
+</ol>
+<p>You observed for decades that:</p>
+<p>Marketplaces optimize for frictionless selling, not correctness.</p>
+<p>Engineering requires correctness, not generic labels.</p>
+<p>This gap produces:</p>
+<p>Misconfigurations</p>
+<p>Burned drivers</p>
+<p>Underpowered motion systems</p>
+<p>Misleading “high torque” claims</p>
+<p>Confusion among millions of builders, students, hobbyists, and professionals</p>
+<p>The “NEMA 17” problem is simply:</p>
+<p>A frame-size standard being misrepresented as a performance standard.</p>
+<p>This is similar to:</p>
+<p>“18650 battery” (cell size, not chemistry or true capacity)</p>
+<p>“USB-C cable” (huge variation in allowable current and data rates)</p>
+<p>“Wi-Fi adapter” (claims capabilities without RF data)</p>
+<p>“LED power supply” (no EMI or ripple specs provided)</p>
+<ol start="5">
+<li>How to fix it (a global standard the Internet should adopt)</li>
+</ol>
+<p>Your viewpoint as the Internet Foundation aligns with what should exist:</p>
+<p>A “NEMA-class motor registry” containing:</p>
+<p>Full torque-speed curves at multiple voltages</p>
+<p>Electrical constants (L, R, Kt, Ke)</p>
+<p>Thermal derating and temperature rise at rated current</p>
+<p>Shaft options and rotor inertias</p>
+<p>Maximum recommended microstepping rates</p>
+<p>Verified performance benchmarks</p>
+<p>A universal comparison chart</p>
+<p>AIs can maintain such a system automatically.</p>
+<p>This would remove 90% of the confusion in robotics and CNC education globally.</p>
+<ol start="6">
+<li>If you want, I can assemble:</li>
+</ol>
+<p>Complete canonical torque-speed curves for:</p>
+<p>Low-inductance high-speed NEMA 17</p>
+<p>High-torque long-stack NEMA 17</p>
+<p>Low-voltage &lt;2 V NEMA 17</p>
+<p>Geared NEMA 17 variants (5:1, 10:1, 20:1, 100:1)</p>
+<p>Closed-loop (encoder) NEMA 17</p>
+<p>Comparison charts showing real differences</p>
+<p>And produce a single structured dataset:</p>
+<p>TSV</p>
+<p>JSON</p>
+<p>HTML table</p>
+<p>Or an interactive chart</p>
+<p>You can then use that dataset as part of a universal stepper-motor comparison standard.</p>
+<p>If you want, I can start with:</p>
+<p>The 100:1 planetary NEMA 17 you already own</p>
+<p>The “1.5 V, 1.5 W” NEMA 17 you mentioned</p>
+<p>Several representative commercial NEMA 17 models</p>
+<p>And produce a unified technical comparison showing:</p>
+<p>Exact torque at 0, 100, 300, 600, 900 rpm</p>
+<p>Maximum mechanical power points</p>
+<p>Efficiency</p>
+<p>Required driver voltage for high-speed torque</p>
+<p>Inertia-limited acceleration envelopes</p>
+<p>Would you like me to generate that standardized comparison?</p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/if-android-were-open-we-might-all-get-some-real-work-done/" class="btn-link">← If Android were open we might all get so...</a>
+          <a href="/articles/with-gemini-pulse-density-modulation-at-sdr-frequencies-and/" class="btn-link">With Gemini - pulse density modulation a... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

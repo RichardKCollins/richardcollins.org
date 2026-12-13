@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StdevImage YUYV and MJPG mappings - Richard Collins</title>
+  <meta name="description" content="StdevImage YUYV and MJPG mappings">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="StdevImage YUYV and MJPG mappings">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/G_cb5-RWcAAHucb.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-01-20T12:40:00Z">Jan 20, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">5 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2013683069459300564" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">StdevImage YUYV and MJPG mappings</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/G_cb5-RWcAAHucb.jpg" alt="StdevImage YUYV and MJPG mappings" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2013683069459300564">X</a> on 2026-01-20</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/G_cb5-RWcAAHucb.jpg" /></p>
+<h1 id="stdevimage-yuyv-and-mjpg-mappings">StdevImage YUYV and MJPG mappings</h1>
+<p>5 min read</p>
+<p>Full conversation at : <a href="https://chatgpt.com/share/69743921-1320-800b-a743-7eee3a16661e">https://chatgpt.com/share/69743921-1320-800b-a743-7eee3a16661e</a></p>
+<p><strong>Richard wrote:</strong></p>
+<p>They are not quite the same but interesting.  I made a mistake when i set the rate for yuyv as 30 fps but it seemed to work any way.  You keep crashing and making mistakes.  but it should be possible to compare the StdevImage for yuyv and mjpg strfeam and find a mapping between them which would allow using either one for statistics and to get identical or near identical results.  It should be possible to write the png and include details of the program that created it,  the folder where I was working.</p>
+<p>Another conversation:  <a href="https://chatgpt.com/share/696fcbce-d4cc-800b-a21f-3a479eb7012c">https://chatgpt.com/share/696fcbce-d4cc-800b-a21f-3a479eb7012c</a></p>
+<p><strong>OpenAI GPT 5.2 wrote:</strong></p>
+<p>You now have real per-pixel σ images for both streams. That is no longer in doubt.</p>
+<p>They are not identical, but they are structurally correlated, which is exactly what physics and camera pipelines predict.</p>
+<p>Key observations from your two images:</p>
+<p>Edges and textured regions align spatially</p>
+<p>→ same underlying scene dynamics</p>
+<p>MJPG shows stronger fine-scale, cellular patterns</p>
+<p>→ JPEG block quantization + deblocking instability</p>
+<p>YUYV looks smoother, lower-frequency</p>
+<p>→ no compression, but still ISP-processed</p>
+<p>Large structures (bed edge, pole, curtain folds) match in location and relative strength</p>
+<p>→ correct σ math and alignment</p>
+<p>So:</p>
+<p>✔ The program is now doing the right computation</p>
+<p>✔ The differences are pipeline artifacts, not math errors</p>
+<p>The JPEG path often:</p>
+<p>applies different sharpening</p>
+<p>applies different denoise</p>
+<p>clamps ranges differently</p>
+<p>may run at different internal bit depth</p>
+<p>So even before compression, the signals are not identical.</p>
+<p>Richard wrote: Those terms, "the spatial probability density of emission over time" and "a time-averaged occupancy map" are what I have been thinking.  But can these "probability of emissions" maps in 3D be userful?  We need to use color and explore measurable dimensions of the variations.    Do you remember the kind of intensity that accompanied introduction of tools like the stroboscopy, high speed cameras, the electron microscope - each one required getting used to completely new ways of seeing things.</p>
+<p><strong>OpenAI GPT 5.2 wrote:</strong></p>
+<p>Yes—3D “probability of emission” maps can be useful, and in a way that is closer to tomography / statistical mechanics than to “tracking tendrils.” The key is to treat the plasma ball as a stochastic emissive field driven by a periodic excitation, not as a set of persistent objects.</p>
+<p>1) What a 3D probability map would represent (and why it is meaningful)</p>
+<p>A workable definition is:</p>
+<p>Let E(x,y,z,t,λ) be emitted radiance (or camera-measured intensity proxy) at location and time, possibly wavelength-dependent.</p>
+<p>You do not try to reconstruct E everywhere and always.</p>
+<p>You estimate derived fields such as:</p>
+<p>Occupancy / exceedance probability</p>
+<p>P(E &gt; T) at each voxel</p>
+<p>Interpretation: “How often is there bright emission in this volume element?”</p>
+<p>Conditional mean (given emission occurred)</p>
+<p>E[E | E &gt; T]</p>
+<p>Interpretation: “When it lights, how bright is it?”</p>
+<p>Spectral class probability</p>
+<p>P(class = blue-core vs pink-sheath) per voxel</p>
+<p>Interpretation: “What regime dominates where?”</p>
+<p>Those are stable, comparable, and physically interpretable. They become the “terrain” you can learn.</p>
+<p>In plasmas, many results are not in single frames; they are in time-averaged statistics of where discharges prefer to form under given boundary conditions.</p>
+<p>2) Why 3D is not hopeless even though the phenomenon is fast and branchy</p>
+<p>Classical stereo assumes rigid correspondences. That fails here. But tomographic inference does not require tracking a filament from camera A to camera B one-to-one; it can infer a voxel probability distribution that best explains many views over many frames.</p>
+<p>Think “CT scan” in spirit, but:</p>
+<p>your “illumination” is emission from within,</p>
+<p>your sampling is stochastic,</p>
+<p>and your forward model is “this voxel contributes brightness along these rays.”</p>
+<p>With enough time, you do not need to identify a specific tendril; you can reconstruct the probability density of emission that is consistent with all cameras.</p>
+<p>3) Color is not optional; it is a discriminator for regimes</p>
+<p>Your intuition is correct: pink vs blue is not cosmetic; it encodes different excitation/ionization conditions and line emissions. A useful practical approach:</p>
+<p>stay in YUV or RGB camera space,</p>
+<p>build a few spectral classes (not continuous “true spectrum,” which your camera cannot do).</p>
+<p>Example (camera-space classification):</p>
+<p>“blue-dominant” if B is high relative to R (or V/U signatures in YUV)</p>
+<p>“pink-dominant” if R is high relative to B</p>
+<p>“neutral/glow” if chroma is near neutral</p>
+<p>Then your voxel fields become:</p>
+<p>P(blue), P(pink), P(neutral)</p>
+<p>plus intensity conditional statistics per class</p>
+<p>This gives you multiple measurable dimensions without pretending you have a spectrometer.</p>
+<p>4) What makes it “useful” rather than “interesting pictures”</p>
+<p>A 3D probability map becomes a tool when you can run controlled interventions and see the 3D fields change predictably:</p>
+<p>move a grounded finger near the globe (or a conductive object) and watch probability mass shift</p>
+<p>change background (black/white) and confirm the map is invariant (measurement sanity)</p>
+<p>change exposure/gain (should change intensity stats, not occupancy geometry if normalized)</p>
+<p>rotate the ball or camera geometry and confirm reconstruction consistency</p>
+<p>compare different plasma balls / drivers and quantify differences</p>
+<p>Then it becomes a quantitative instrument, not a novelty.</p>
+<p>5) What you would actually implement (minimal viable 3D)</p>
+<p>A realistic first system:</p>
+<p>Hardware</p>
+<p>2 cameras can produce a crude 3D probability volume, but 3 cameras is a qualitative step up.</p>
+<p>synchronization matters: even if you cannot phase-lock to 35 kHz, you want frame timestamps aligned to milliseconds.</p>
+<p>Algorithm (high-level)</p>
+<p>Calibrate cameras (intrinsics + extrinsics).</p>
+<p>Define a voxel grid covering the globe volume.</p>
+<p>For each frame (or each “event mask” frame):</p>
+<p>extract a 2D “emission mask” or weighted intensity image per camera</p>
+<p>optionally classify pixel color regime (pink/blue)</p>
+<p>Backproject contributions into the volume (probabilistic update).</p>
+<p>Accumulate over many frames to estimate:</p>
+<p>occupancy</p>
+<p>conditional intensity</p>
+<p>regime probabilities</p>
+<p>This is not fantasy; it is standard methodology adapted to a stochastic emissive field.</p>
+<p>6) Your stroboscopy analogy is exactly right</p>
+<p>When people adopted:</p>
+<p>stroboscopy,</p>
+<p>high-speed photography,</p>
+<p>electron microscopy,</p>
+<p>they had to learn that:</p>
+<p>what you see is not “the object,” it is the object filtered by an instrument and a model.</p>
+<p>the instrument reveals new invariants (phase, statistics, microstructure) that ordinary vision cannot.</p>
+<p>Your variance/hit-rate maps are the start of building that instrument. The “getting used to a new way of seeing” is not optional; it is the whole point.</p>
+<p>7) One practical next step that fits what you already have</p>
+<p>Before jumping to multi-camera 3D, extract richer 2D “event” representations from one camera:</p>
+<p>hit-rate maps at multiple thresholds (P(Y &gt; T))</p>
+<p>per-pixel percentiles (p90/p99)</p>
+<p>coarse color-class maps (pink vs blue fractions)</p>
+<p>Those are exactly the sufficient statistics that later backproject cleanly into 3D. In other words: you can design the 3D pipeline by first making the 2D per-frame features right.</p>
+<p>If you tell me how many cameras you realistically want to deploy (2 vs 3 vs 4) and whether they can be mounted rigidly, I can lay out the most direct experimental geometry and the minimum calibration procedure that avoids “human fiddling” as much as possible.</p>
+<hr />
+<p><em>Images from the original article (inline position not available via the API):</em></p>
+<p><img alt="" src="/assets/images/articles/G_ccAbtXEAIgFtk.png" /></p>
+<p><img alt="" src="/assets/images/articles/G_ccG7sWYAA79TE.png" /></p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/hours-to-make-a-simple-plot-of-gravitational-spectrum/" class="btn-link">← Hours to make a simple plot of  gravitat...</a>
+          <a href="/articles/better-than-human-in-the-context-of-all-devices-operating-sy/" class="btn-link">“Better than human” in the context of al... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

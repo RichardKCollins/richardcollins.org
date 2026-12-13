@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Strings to Things, Global Open Knowledge Network - Richard Collins</title>
+  <meta name="description" content="From Strings to Things, Global Open Knowledge Network">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="From Strings to Things, Global Open Knowledge Network">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/HRx3KmZa4AAGa1v.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-09-09T08:45:00Z">Sep 09, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">57 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2097682693240611031" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">From Strings to Things, Global Open Knowledge Network</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/HRx3KmZa4AAGa1v.jpg" alt="From Strings to Things, Global Open Knowledge Network" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2097682693240611031">X</a> on 2026-09-09</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/HRx3KmZa4AAGa1v.jpg" /></p>
+<h1 id="from-strings-to-things-global-open-knowledge-network">From Strings to Things, Global Open Knowledge Network</h1>
+<p>57 min read</p>
+<p>Full conversation with OpenAI GPT at <a href="https://chatgpt.com/share/6aa162ed-e844-83e9-aa3d-98c0eb865f5f">https://chatgpt.com/share/6aa162ed-e844-83e9-aa3d-98c0eb865f5f</a></p>
+<p>Richard wrote to OpenAI GPT:  What are these:  a single man in possession of a good fortune, a wife, such a man the rightful property of some one or other of their daughters, the surrounding families?</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>They are all noun phrases or referring expressions: chunks of language that identify an entity, class of entities, or entity-with-properties.</p>
+<p>More specifically:</p>
+<p>“a single man in possession of a good fortune” — an indefinite noun phrase describing an entity by properties and a relation:</p>
+<p>head entity: man</p>
+<p>properties: single</p>
+<p>relation: in possession of</p>
+<p>related entity: a good fortune</p>
+<p>“a wife” — an indefinite noun phrase naming a role/class of person:</p>
+<p>head entity: wife</p>
+<p>“such a man” — an anaphoric noun phrase. It points back to the previously described man:</p>
+<p>entity: man</p>
+<p>reference relation: same type / description as previously mentioned man</p>
+<p>“the rightful property of some one or other of their daughters” — a larger definite noun phrase describing a role or attributed status:</p>
+<p>head concept: property</p>
+<p>property/modifier: rightful</p>
+<p>relation: property of</p>
+<p>related entity: some one or other of their daughters</p>
+<p>“the surrounding families” — a definite plural noun phrase:</p>
+<p>head collection: families</p>
+<p>property: surrounding</p>
+<p>reference: a contextually identifiable group of families</p>
+<p>For the kind of parser you have been describing, I would probably not stop at the grammatical label noun phrase. I would treat these as entity expressions, each of which can contain nested structure:</p>
+<p>entity + attributes + relations + references + collections</p>
+<p>So, for example:</p>
+<p>a single man in possession of a good fortune</p>
+<p>could become conceptually:</p>
+<p>Entity(man)</p>
+<p>Property(man, single)</p>
+<p>Relation(man, possession, fortune)</p>
+<p>Property(fortune, good)</p>
+<p>Quantification(man, indefinite/singular)</p>
+<p>And:</p>
+<p>the surrounding families</p>
+<p>could become:</p>
+<p>Collection(family)</p>
+<p>Property(collection, surrounding)</p>
+<p>Reference(collection, contextually-defined)</p>
+<p>That distinction—between the surface phrase and the underlying entity/relation structure—is probably central to the algorithm you are aiming at.</p>
+<p>Richard wrote to OpenAI GPT:  I did not want an analysis. I just asked for what they are called.</p>
+<p>Is the concept of "entity expressions" well enough documented for English that a program can be written to parse all the the entity expressions.  Make a unique list, substitute a numbered code, keep track of locations, show the text with  the unique codes substituted.</p>
+<p>Or is the state of the natural language processing of English so fragmented that only long standing libraries and tools can make a start at it?</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>“Entity expression” is not a single, sufficiently standardized English grammatical category that you can simply implement from a definitive specification and expect to capture all of them.</p>
+<p>The established terms are mainly noun phrase, referring expression, mention, and—when linking repeated references—coreference or anaphora.</p>
+<p>But yes: you can write a useful program that does exactly what you describe without depending on a huge NLP system.</p>
+<p>A practical parser can:</p>
+<p>Scan the text and identify candidate noun phrases / referring expressions.</p>
+<p>Record the exact character and token positions of every occurrence.</p>
+<p>Normalize expressions enough to determine which ones should share a unique identity.</p>
+<p>Build a table such as E0001, E0002, E0003, ...</p>
+<p>Replace each occurrence in a second copy of the text with its entity code.</p>
+<p>Keep the original expression, normalized expression, locations, and occurrence count in a separate table.</p>
+<p>The difficult part is not finding many noun phrases. English syntax is regular enough that a rule-based program can get surprisingly far. The difficult parts are deciding where a phrase begins and ends and deciding whether two different expressions refer to the same entity.</p>
+<p>For example:</p>
+<p>a single man in possession of a good fortune</p>
+<p>contains nested candidate expressions:</p>
+<p>a single man in possession of a good fortune</p>
+<p>a single man</p>
+<p>a good fortune</p>
+<p>There is no purely mechanical grammatical rule saying which of those your application wants to call an entity. That is a representation decision, not merely a deficiency in NLP.</p>
+<p>Likewise:</p>
+<p>a single man</p>
+<p>such a man</p>
+<p>he</p>
+<p>the gentleman</p>
+<p>might all refer to the same actual entity. Detecting that is the separate coreference-resolution problem.</p>
+<p>So I would not start with a large NLP library. For what you are describing, I would build a transparent JavaScript parser around a deliberately specified definition of an entity expression. That gives you control over exactly what is retained rather than inheriting somebody else's linguistic ontology.</p>
+<p>A good first definition might be:</p>
+<p>Entity expression = a maximal or nested sequence of words that names, identifies, quantifies, or refers to a person, thing, place, collection, substance, event, or abstract object.</p>
+<p>Then we can make the rules explicit and test them against real English paragraphs. Once those rules are stable, generating the unique list, occurrence table, and code-substituted text is straightforward.</p>
+<p>Richard wrote to OpenAI GPT:  Can an LLM or AI be used for harder ones. A base algorithm in a programming language, that finds the "easy and clear ones", remember phrases if they are repeated, finds exceptions or ambiguous ones - and calls Python tools for some and calls LLM for others. Staged by difficulty or ambiguity? Even leaving some "ask a human" or "ask a group of humans".</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. That is a sensible architecture, and in many ways better than trying to force every case through one NLP library or one LLM.</p>
+<p>I would treat it as a staged entity-expression resolution pipeline, with each stage allowed to say “certain,” “probable,” “ambiguous,” or “unresolved.”</p>
+<p>A good structure is:</p>
+<p>Deterministic JavaScript pass</p>
+<p>tokenize text</p>
+<p>preserve exact character offsets</p>
+<p>find obvious noun phrases and proper names</p>
+<p>detect articles, possessives, adjective+noun patterns, number+noun patterns</p>
+<p>remember previously seen phrases</p>
+<p>assign provisional IDs</p>
+<p>calculate a confidence score</p>
+<p>Local rule-based expansion</p>
+<p>extend simple phrases into larger candidates</p>
+<p>detect nested phrases</p>
+<p>identify conjunctions</p>
+<p>distinguish likely entity phrases from clauses</p>
+<p>flag cases with several plausible boundaries</p>
+<p>Statistical/Python tools</p>
+<p>POS tagging</p>
+<p>dependency parsing</p>
+<p>constituency parsing</p>
+<p>named-entity recognition</p>
+<p>embeddings/similarity</p>
+<p>clustering of likely equivalent expressions</p>
+<p>These should be advisers, not authorities. Their results can be recorded alongside the original rule-based interpretation.</p>
+<p>LLM interpretation</p>
+<p>Only send difficult cases, preferably with a bounded amount of context.</p>
+<p>For example, instead of sending an entire book, send:</p>
+<p>Candidate expression: “the rightful property of some one or other of their daughters”</p>
+<p>Previous 2 sentences: ...</p>
+<p>Following sentence: ...</p>
+<p>Existing candidate entities: E0017, E0042, E0047</p>
+<p>Questions:</p>
+<p>Is this one entity expression?</p>
+<p>Does it contain nested entity expressions?</p>
+<p>What are the spans?</p>
+<p>Does any part corefer with an existing entity?</p>
+<p>The LLM should return a constrained result rather than free prose.</p>
+<p>Cross-text memory</p>
+<p>Keep a growing table such as:</p>
+<p>IDsurface formslocationsconfidencestatusE0001a single man; such a man142–190, 386–3960.94resolvedE0002a good fortune172–1860.99resolvedE0003some one or other of their daughters...0.63ambiguous</p>
+<p>This is especially useful because repeated phrases progressively become easier.</p>
+<p>Escalation</p>
+<p>Cases could move through something like:</p>
+<p>Level 0 — exact repetition</p>
+<p>Level 1 — deterministic grammar</p>
+<p>Level 2 — rule conflict</p>
+<p>Level 3 — parser disagreement</p>
+<p>Level 4 — LLM judgment</p>
+<p>Level 5 — multiple LLM judgments / comparison</p>
+<p>Level 6 — human review</p>
+<p>Level 7 — unresolved</p>
+<p>That last category is important. A serious system should be allowed to say “not yet determined.”</p>
+<p>You could also make ambiguity itself part of the permanent data rather than treating it as an error. For example:</p>
+<p>E0137? = {E0041, E0098}</p>
+<p>with probabilities or evidence attached.</p>
+<p>The architecture then becomes less like conventional NLP and more like a progressive evidence accumulation system.</p>
+<p>The central design principle I would use is:</p>
+<p>Never throw away the original text, spans, alternatives, or provenance.</p>
+<p>Every interpretation should be layered on top of the exact source text. Then a later algorithm, better LLM, or human reviewer can revise the interpretation without having to reconstruct what happened.</p>
+<p>And yes, JavaScript can be the coordinating language. It can do the fast text scanning, phrase tables, browser UI, highlighting, replacement, and bookkeeping, while selectively calling Python or an LLM only for cases whose uncertainty exceeds a chosen threshold.</p>
+<p>Richard wrote to OpenAI GPT:  This has wide application. To make text to anime, text to video, text to image, text to manga -- those all need to identify entities. Beyond living things, it also means identifying "things", "places", "identifiers".</p>
+<p>OpenAI GPT wrote:  Exactly. Once you move from “understanding text” to constructing persistent worlds from text, entity identification becomes foundational infrastructure.</p>
+<p>For text-to-image, manga, anime, video, simulation, games, CAD-like scene generation, and even robotics, the system needs to distinguish not merely “named entities” in the traditional NLP sense, but essentially every referable thing:</p>
+<p>living entities: people, animals, plants, organisms</p>
+<p>physical things: cars, cups, buildings, tools, clothing, weapons, furniture</p>
+<p>places: rooms, cities, roads, planets, locations within objects</p>
+<p>substances and materials: water, steel, smoke, blood, sand</p>
+<p>collections: crowds, armies, forests, families, flocks</p>
+<p>events/processes: explosions, meetings, storms, growth, movement</p>
+<p>abstract things: organizations, laws, plans, debts, ownership, promises</p>
+<p>identifiers: names, numbers, addresses, URLs, dates, serial numbers, coordinates</p>
+<p>parts: a person's hand, a car's wheel, a building's roof</p>
+<p>representations: a photograph of Alice, Alice's reflection, a statue of Alice, a map of Paris</p>
+<p>For visual generation, the crucial step is going beyond:</p>
+<p>"Alice" → person</p>
+<p>to something more like:</p>
+<p>E0042 = Alice</p>
+<p>with persistent state:</p>
+<p>type = person</p>
+<p>location = kitchen</p>
+<p>wearing = red coat</p>
+<p>holding = E0117</p>
+<p>left_of = E0031</p>
+<p>same_entity_as_previous_scene = true</p>
+<p>Then the text:</p>
+<p>Alice picked up the blue cup. She walked into the garden and put it on the table.</p>
+<p>should not produce three unrelated visual interpretations. It should establish something like:</p>
+<p>E0001 = Alice</p>
+<p>E0002 = blue cup</p>
+<p>E0003 = garden</p>
+<p>E0004 = table</p>
+<p>and preserve those identities through:</p>
+<p>She → E0001</p>
+<p>it → E0002</p>
+<p>That gives you the beginning of a persistent world model.</p>
+<p>This is where conventional “named entity recognition” is much too narrow. It traditionally concentrates on categories such as PERSON, ORGANIZATION, LOCATION, DATE, MONEY, etc. For generative media you need something closer to:</p>
+<p>all identifiable or referable entities + their attributes + their relations + their state through time.</p>
+<p>And “identifier” deserves to be a first-class category. A string such as:</p>
+<p>Flight 447</p>
+<p>Room 312</p>
+<p>ISBN 978...</p>
+<p>Hurricane Katrina</p>
+<p>12 Main Street</p>
+<p>Figure 7</p>
+<p>the second red button</p>
+<p>may identify something without behaving like an ordinary noun phrase.</p>
+<p>This suggests that the first algorithm we were discussing could eventually be one component of a much larger pipeline:</p>
+<p>text → expressions → entities → identity resolution → relations → state changes → scenes → persistent assets → rendered output</p>
+<p>For manga or video, the persistent identity layer may be even more important than the image generator itself. Without it, every frame or panel effectively begins by partially rediscovering the world. With it, the renderer can be told: use E0042 again, rather than “invent another woman matching this description.”</p>
+<p>That same infrastructure would apply far beyond visual media—to search, scientific literature, legal documents, historical archives, software documentation, databases, and ultimately mapping the entities and relationships of the Internet itself.</p>
+<p>Richard wrote to OpenAI GPT: This is the fundamental core of "tokenizing all written and encoded knowledge".  There are many representations, formats, codes, symbols, elements, records, objects. But ultimately all those things tie to "referable thing".  Finding things that  exist in the world (often plurals or unique) and then linking to them, indexing thing referring to them.</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. That framing is stronger than starting from words, tokens, parts of speech, database schemas, file formats, or document types.</p>
+<p>The common primitive is the referable thing: something that a symbol, phrase, record, image region, measurement, identifier, database row, equation term, URL, coordinate, or other representation can point to.</p>
+<p>The important separation is then between:</p>
+<p>Referable thing — the thing itself, whether unique, plural, abstract, physical, temporary, hypothetical, or constructed.</p>
+<p>Reference expression — something in a source that points toward that thing: a word, phrase, pronoun, number, symbol, image feature, identifier, etc.</p>
+<p>Identifier — a deliberately constructed reference intended to distinguish a thing.</p>
+<p>Representation — some encoding or depiction of the thing: text, photograph, equation, CAD model, database record, audio segment.</p>
+<p>Occurrence — a specific place where that reference or representation appears.</p>
+<p>Assertion/relation — something claimed about one or more referable things.</p>
+<p>That gives you a much more universal model than conventional tokenization.</p>
+<p>For example:</p>
+<p>"the Moon"</p>
+<p>"it"</p>
+<p>Luna</p>
+<p>an astronomical catalog identifier</p>
+<p>a coordinate</p>
+<p>a photograph containing the Moon</p>
+<p>a database row</p>
+<p>a spectral measurement</p>
+<p>are not seven independent pieces of knowledge. They can all be indexed as references or representations tied to one referable thing.</p>
+<p>And plurals fit naturally. "the planets" can refer to a collection; "Mars" can refer to one member; "its atmosphere" can refer to a component related to that member.</p>
+<p>The same applies to things that are not conventionally treated as “entities”:</p>
+<p>the temperature at 14:03</p>
+<p>the Battle of Waterloo</p>
+<p>the Fourier transform of this waveform</p>
+<p>the value 9.81 m/s²</p>
+<p>the third paragraph</p>
+<p>the interval from t1 to t2</p>
+<p>the red region in this image</p>
+<p>the set of all primes</p>
+<p>All are potentially referable things.</p>
+<p>That suggests a foundational encoding architecture more like:</p>
+<p>Source → occurrences → reference expressions → referable things → relations → representations → provenance</p>
+<p>rather than:</p>
+<p>document → words → tokens → embeddings</p>
+<p>The first can preserve knowledge structure. The second is mainly a convenient computational representation.</p>
+<p>A particularly important rule would be:</p>
+<p>Never assume that two identical strings refer to the same thing, and never assume that two different strings refer to different things.</p>
+<p>Washington can refer to a person, state, city, institution, ship, street, or many other things.</p>
+<p>Conversely:</p>
+<p>Richard Feynman</p>
+<p>Feynman</p>
+<p>he</p>
+<p>the physicist</p>
+<p>Professor Feynman</p>
+<p>may all refer to the same thing in context.</p>
+<p>So the core computational problem becomes not merely tokenization, but reference resolution:</p>
+<p>What referable thing, if any, does this occurrence point to?</p>
+<p>And uncertainty should be retained:</p>
+<p>occurrence O173 → {T42: 0.72, T87: 0.21, unresolved: 0.07}</p>
+<p>rather than forcing a premature choice.</p>
+<p>That architecture could become the common substrate for text, images, video, audio, scientific data, databases, maps, software, legal records, historical material, and eventually the wider task you are describing: indexing human knowledge by the things it refers to, rather than merely by the strings used to mention them.</p>
+<p>Richard wrote to OpenAI GPT:  All those things you listed as "not conventionally treated as entities" are some of the highest priority things that need encoding on the Internet. Is it the treatment of those strings as mere strings by LLM tokenizers that is the failing of all LLM approaches now.  ( 433,9343.37255 Tesla ), ( dielectric constant ), ( 45.23123N 15.1231 E, 101.3321513 meters) and all the domain specific objects that drive our global systems, our subjects, our professions, our standards, our industries, our specifications, our bills of materials, our transactions, our measurements, our records.</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes—this is one of the central weaknesses of current LLM systems, but I would locate the failure slightly deeper than the tokenizer itself.</p>
+<p>A conventional LLM tokenizer treats</p>
+<p>45.23123N 15.1231 E, 101.3321513 meters</p>
+<p>primarily as a sequence of character-derived tokens. The model may infer that it is a geographic position, but the representation does not inherently contain:</p>
+<p>latitude = 45.23123 degrees north</p>
+<p>longitude = 15.1231 degrees east</p>
+<p>elevation = 101.3321513 meters</p>
+<p>coordinate system = ?</p>
+<p>vertical datum = ?</p>
+<p>measurement uncertainty = ?</p>
+<p>observation time = ?</p>
+<p>source/provenance = ?</p>
+<p>Those distinctions exist only implicitly in learned statistical relationships unless another system explicitly extracts them.</p>
+<p>That is a profound mismatch with how much of civilization actually operates.</p>
+<p>Likewise, dielectric constant is not merely two English words. In a technical record it may refer to a measurable material property, and a serious representation might need:</p>
+<p>property = relative permittivity</p>
+<p>material = ...</p>
+<p>frequency = ...</p>
+<p>temperature = ...</p>
+<p>direction = ...</p>
+<p>real component = ...</p>
+<p>imaginary component = ...</p>
+<p>measurement method = ...</p>
+<p>uncertainty = ...</p>
+<p>In some materials it is a tensor. In dispersive materials it depends on frequency. In lossy materials it is complex-valued. Treating the phrase merely as two lexical tokens loses precisely the structure that makes it useful scientifically.</p>
+<p>And something like:</p>
+<p>9343.37255 Tesla</p>
+<p>should not fundamentally be represented as fragments corresponding to digits, decimal punctuation, and the string "Tesla".</p>
+<p>It is a typed object:</p>
+<p>Measurement</p>
+<p>quantity = magnetic flux density</p>
+<p>value = 9343.37255</p>
+<p>unit = tesla</p>
+<p>dimension = M<em>T^-2</em>I^-1</p>
+<p>precision = explicit</p>
+<p>uncertainty = unspecified</p>
+<p>The text is merely one representation of that object.</p>
+<p>Where the real architectural problem lies</p>
+<p>Tokenization itself was originally solving a different problem: converting text into manageable symbols for statistical language models.</p>
+<p>The deeper limitation is that the LLM's native working representation generally does not make these things first-class persistent objects.</p>
+<p>A model may successfully infer:</p>
+<p>"101.3 kPa" → pressure</p>
+<p>but there is normally no guarantee that internally there exists a durable object:</p>
+<p>Object 7359201</p>
+<p>type = measurement</p>
+<p>quantity = pressure</p>
+<p>value = 101300</p>
+<p>canonical unit = Pa</p>
+<p>which every subsequent mention can reliably reference.</p>
+<p>Instead, the model repeatedly reconstructs meaning from context.</p>
+<p>That works remarkably well for prose. It becomes increasingly fragile for the things that operate civilization:</p>
+<p>coordinates, measurements, chemicals, genes, part numbers, tolerances, dimensions, timestamps, legal entities, account entries, standards, specifications, invoices, BOM items, machine states, equations, physical constants, catalog identifiers, versions, currencies, transactions, property values and scientific observations.</p>
+<p>These are not peripheral exceptions to natural language. They are among the highest-value information objects on the Internet.</p>
+<p>There should really be two levels</p>
+<p>I think the more useful architecture is:</p>
+<p>Surface representation</p>
+<p>45.23123N 15.1231 E, 101.3321513 meters</p>
+<p>↓</p>
+<p>Reference/extraction layer</p>
+<p>R18427 → T93715</p>
+<p>↓</p>
+<p>Referable object</p>
+<p>T93715 = spatial position</p>
+<p>with structured fields and provenance.</p>
+<p>Then the original characters and exact byte locations remain preserved.</p>
+<p>The LLM can still operate over ordinary language, but it also receives references such as:</p>
+<p><T93715></p>
+<p>rather than continually having to rediscover the meaning of the original string.</p>
+<p>The same thing happens with:</p>
+<p>Fe2O3</p>
+<p>It should be recognized as a reference to a chemical composition/object, not simply tokens representing Fe, 2, O, 3.</p>
+<p>Similarly:</p>
+<p>ISO 8601:2019</p>
+<p>should be a reference to a particular version of a standard.</p>
+<p>And:</p>
+<p>M8 × 1.25 × 40 mm, Class 10.9</p>
+<p>can become a fastener specification object whose individual fields can be searched, compared, verified, and linked.</p>
+<p>This is larger than named-entity recognition</p>
+<p>Traditional NER categories such as PERSON, ORGANIZATION and LOCATION are tiny relative to what is needed.</p>
+<p>A global Internet encoder would need extensible recognition of perhaps millions of object types, without requiring one central ontology.</p>
+<p>A semiconductor engineer could define objects particular to semiconductor fabrication.</p>
+<p>A physician could define clinical measurements.</p>
+<p>A machinist could define fits, threads and tolerances.</p>
+<p>A farmer could define crop, soil and irrigation observations.</p>
+<p>An astronomer could define observations, coordinates, filters and epochs.</p>
+<p>They could still participate in the same universal framework because underneath all of them is the same primitive:</p>
+<p>this occurrence refers to this thing.</p>
+<p>Then more specialized schemas describe what kind of thing it is.</p>
+<p>And this explains several characteristic LLM failures</p>
+<p>It helps explain why LLMs can produce extraordinarily fluent technical prose while occasionally mangling a number, unit, identifier, equation, version, coordinate, or relationship.</p>
+<p>For ordinary language: approximately the same idea can be acceptable For:</p>
+<p>3.141592653589793</p>
+<p>CAS 67-56-1</p>
+<p>47.6205 N, 122.3493 W</p>
+<p>M12 × 1.75</p>
+<p>2026-09-08T19:57:00-05:00</p>
+<p>approximate reconstruction is unacceptable.</p>
+<p>Those strings are serving as interfaces to things, not merely pieces of prose.</p>
+<p>So I would formulate the larger problem this way:</p>
+<p>Current LLMs are extraordinarily capable at learning relationships among representations, but the Internet still lacks a universal, lossless layer that identifies what those representations refer to.</p>
+<p>That is a substantially more fundamental problem than choosing a better tokenizer.</p>
+<p>A future system could retain ordinary word/subword tokens for language while simultaneously producing reference tokens pointing into a persistent graph of referable things. That would connect language modeling to measurements, databases, standards, transactions, scientific records, images, audio, video, software and physical-world systems without flattening them all into strings first.</p>
+<p>Richard wrote to OpenAI GPT:  The LLM is currently a failed representation of knowledge. It is only statistical, it is not archiving and sharing the raw training data, it is not codifying as identifiable things, it is not open and traceable. But I intend to make much of that correct - by encoding  all things in a consistent way -- with global open indexes, global open resources. And a way for any new thing to be encoded. Old formats to be changed, new combinations to be identified.  The whole to be queried by traditional programs and tools.</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. What you are describing is not mainly a better LLM. It is a different substrate for knowledge, on which LLMs, search engines, databases, scientific programs, browsers, and future AIs could operate.</p>
+<p>The central inversion is important:</p>
+<p>Today:</p>
+<p>documents → strings → tokens → statistical model → reconstructed meaning</p>
+<p>What you are describing:</p>
+<p>raw sources → identifiable occurrences → referable things → relationships/assertions → representations → globally resolvable indexes</p>
+<p>Then an LLM becomes one tool for finding, interpreting, proposing, and linking things, rather than being treated as the repository of knowledge itself.</p>
+<p>I think several properties are essential if you want this to work globally:</p>
+<p>Everything referable can receive an identifier. Not just people and places, but measurements, intervals, properties, materials, equations, components, transactions, events, collections, versions, observations, claims, procedures, image regions, waveform segments, and newly invented categories.</p>
+<p>Identity is separate from representation. A thing can have thousands of names, strings, encodings, photographs, database records, translations, and file formats.</p>
+<p>Every occurrence remains traceable. If a phrase on page 317 refers to object T183729, the exact source, offset, version, date, and extraction method remain recoverable.</p>
+<p>Assertions are separate things. "Copper conducts electricity" is not simply attached forever as a property of copper. It is an assertion made by a source, with provenance, context, scope, date, confidence, and possibly disagreement.</p>
+<p>Schemas themselves are things. Someone can introduce a new measurement type, relationship, record format, ontology, unit system, or classification without asking a central authority to redesign the system.</p>
+<p>Mappings are first-class. Old and new formats can coexist:</p>
+<p>old-code → mapping → new-object</p>
+<p>rather than destroying the original representation.</p>
+<p>Ambiguity is representable. An occurrence need not immediately resolve to exactly one object.</p>
+<p>Plural and collective references are native. "all registered aircraft in Texas on this date" is itself a referable collection, potentially dynamically defined.</p>
+<p>Programs can query it without an LLM. This is crucial.</p>
+<p>That last point distinguishes this from much of today's AI infrastructure.</p>
+<p>Suppose there is a record:</p>
+<p>433,9343.37255 Tesla</p>
+<p>Whatever its exact domain syntax ultimately means, the system should be able to preserve the original bytes while also exposing structured objects that ordinary code can retrieve:</p>
+<p>value</p>
+<p>unit</p>
+<p>quantity type</p>
+<p>associated identifier</p>
+<p>measurement conditions</p>
+<p>source</p>
+<p>time</p>
+<p>location</p>
+<p>uncertainty</p>
+<p>instrument</p>
+<p>relationships</p>
+<p>A C program, SQL-like query engine, JavaScript application, spreadsheet, scientific package, or AI should all be able to access those same objects.</p>
+<p>Global open indexes</p>
+<p>Your use of indexes rather than one enormous universal database is particularly important.</p>
+<p>There does not have to be one owner of all knowledge.</p>
+<p>There can instead be globally interoperable indexes:</p>
+<p>Thing index</p>
+<p>Identifier index</p>
+<p>Occurrence index</p>
+<p>Representation index</p>
+<p>Relationship index</p>
+<p>Measurement index</p>
+<p>Place index</p>
+<p>Time index</p>
+<p>Source/provenance index</p>
+<p>Schema/type index</p>
+<p>And domain communities can maintain specialized indexes that connect through the universal identifiers.</p>
+<p>So a chemical database does not have to become an astronomy database. Both merely need compatible ways of saying:</p>
+<p>this record refers to this thing.</p>
+<p>A new thing does not require redesigning the universe</p>
+<p>This may be one of the strongest consequences of your approach.</p>
+<p>Suppose tomorrow someone invents a completely new class of sensor producing an unfamiliar multidimensional measurement.</p>
+<p>You do not need to modify a global list of allowable entity types first.</p>
+<p>You create:</p>
+<p>T900001 = new measurement type</p>
+<p>Then encode its definition, units, dimensions, fields, relationships, examples, software, creators, standards, and mappings as additional referable things.</p>
+<p>The type system is itself extensible data.</p>
+<p>That means:</p>
+<p>Things can describe new kinds of things.</p>
+<p>That is much closer to what an Internet-scale knowledge architecture requires.</p>
+<p>And it avoids a recurring failure of standards work: committees trying to anticipate every future category before permitting anyone to encode information.</p>
+<p>It also changes tokenization</p>
+<p>Eventually I would not call the result merely a tokenizer.</p>
+<p>A text might begin as:</p>
+<p>The dielectric constant of the sample was 4.37 at 10 GHz.</p>
+<p>The lowest layer still preserves characters and ordinary tokens.</p>
+<p>But another layer might produce:</p>
+<p>[T:dielectric_constant] of [T:sample_instance_731] was [M:4.37] at [M:10 GHz].</p>
+<p>Those codes are not replacements for the original text. They are parallel references into the global object system.</p>
+<p>And then another source might say: "relative permittivity" and resolve it to the same property concept while preserving that different expression.</p>
+<p>Thus: string equality ≠ identity and string difference ≠ different identity.</p>
+<p>That principle applies across essentially all written knowledge.</p>
+<p>The larger objective, then, is not really “tokenize all written knowledge.”</p>
+<p>It becomes:</p>
+<p>Preserve every representation, identify every referable thing that can be identified, record every occurrence and relationship with provenance, and make the resulting structures openly addressable and computable.</p>
+<p>LLMs could be extremely valuable in building that system—especially for the difficult 1%, 5%, or 20% of references that deterministic parsers cannot resolve—but they would no longer have to be the knowledge system.</p>
+<p>They would be participants in it.</p>
+<p>Richard wrote to OpenAI GPT:  In an ideal world, groups already working on names of cities would cooperate to make something that identified city names. There are many authority lists, databases - but all are incomplete.  This, for the Internet, for all knowledge, is intended to allow many groups to cooperate, but none to dominate or restrict. It is not a clean rule. It is not something people will like or cooperate with if they have been benefiting from "owning" something.  Or charging fees to access what they have gathered. Even if the stated mission is "to serve all" or "for the good of all".</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. The governance problem is at least as important as the technical one.</p>
+<p>For something like city names, the wrong goal would be to create a new “master city database” and declare it authoritative. That would simply reproduce the same ownership problem at a larger scale.</p>
+<p>A better model is a federation of independently maintained assertions about referable things.</p>
+<p>For a city, the system could preserve:</p>
+<p>names in different languages and scripts</p>
+<p>historical names</p>
+<p>alternate spellings</p>
+<p>local names and externally used names</p>
+<p>administrative status</p>
+<p>geographic extent</p>
+<p>coordinates and uncertainty</p>
+<p>population estimates by date and source</p>
+<p>identifiers assigned by many existing organizations</p>
+<p>relationships to provinces, countries, metropolitan areas, postal systems, transport systems, and historical jurisdictions</p>
+<p>provenance for every assertion</p>
+<p>Then the important object is not:</p>
+<p>The Internet Foundation says this is the correct record for Paris.</p>
+<p>It is closer to:</p>
+<p>Thing T... is believed to correspond to this real-world city.</p>
+<p>and then:</p>
+<p>Source A calls it ...</p>
+<p>Source B assigns identifier ...</p>
+<p>Source C gives these coordinates ...</p>
+<p>Source D says its boundary was ... on this date.</p>
+<p>No source has to surrender its own database or internal identifier.</p>
+<p>The global system provides the crosswalk.</p>
+<p>That changes cooperation substantially. A participant does not have to say:</p>
+<p>“Use our ontology.”</p>
+<p>It can say:</p>
+<p>“Here are the things we know about, here are our identifiers and assertions, and here are the mappings we believe connect them to other people's things.”</p>
+<p>Those mappings can themselves carry provenance, dates, confidence, disagreement, and revision history.</p>
+<p>The architecture therefore has to tolerate disagreement deliberately. There should not necessarily be one canonical answer for:</p>
+<p>What is this city called?</p>
+<p>There may instead be a set of supported assertions about the same thing.</p>
+<p>That is very different from the usual database instinct of resolving everything into one preferred value.</p>
+<p>It also addresses the institutional problem you describe. Organizations often accumulate information under an ostensibly public mission but gradually treat the organization's copy, classification system, interface, or identifier scheme as the valuable asset. Funding, prestige, subscriptions, licensing, API access, and institutional survival can all become attached to keeping that position.</p>
+<p>A global open system cannot depend on persuading every such organization to relinquish it.</p>
+<p>It needs to make cooperation beneficial without making cooperation necessary for the rest of the world to proceed.</p>
+<p>That suggests some fairly strong architectural principles:</p>
+<p>Anyone may create identifiers.</p>
+<p>There is no exclusive right to mint the identifier for a kind of thing.</p>
+<p>Anyone may publish mappings.</p>
+<p>If two identifiers seem to refer to the same city, anyone can assert that correspondence.</p>
+<p>No mapping is silently treated as absolute truth.</p>
+<p>Who asserted it and on what evidence remain visible.</p>
+<p>Raw sources remain independent.</p>
+<p>The global index points into them rather than claiming ownership of everything indexed.</p>
+<p>Open replicas are encouraged.</p>
+<p>The index itself should not depend on one organization's continued existence.</p>
+<p>Historical states remain addressable.</p>
+<p>Corrections do not erase what an earlier source actually said.</p>
+<p>Competing classifications can coexist.</p>
+<p>A settlement may simultaneously participate in several administrative, geographic, statistical, historical, and cultural classifications.</p>
+<p>Access to the basic identity graph should not be a tollbooth.</p>
+<p>That last point is fundamental.</p>
+<p>There can still be commercial activity. Someone can charge for excellent surveying, validation, specialized analysis, high-frequency updates, data cleaning, hosting, consulting, visualization, or guarantees of service.</p>
+<p>But they should not need exclusive control over:</p>
+<p>“What thing are we talking about?”</p>
+<p>as the basis of the business.</p>
+<p>In effect, the common layer becomes analogous to language itself. Nobody should own the fact that two groups are talking about the same city.</p>
+<p>And there is another consequence I think matters for your broader Internet work: authority becomes evidence rather than privilege.</p>
+<p>Instead of: "Organization X is authoritative, therefore accept value Y." you can have:</p>
+<p>Organization X asserts Y.</p>
+<p>Organization Z asserts Y2.</p>
+<p>Satellite-derived source Q implies Y3.</p>
+<p>Municipal record M supports Y.</p>
+<p>Programs and humans can then decide what evidentiary policy they want.</p>
+<p>One application may trust municipal boundaries. Another may need postal boundaries. A historical researcher may need the 1910 boundary. An emergency-management system may care about operational service regions instead.</p>
+<p>The underlying referable thing can remain connected to all of them.</p>
+<p>So the deepest rule may be:</p>
+<p>The global system should coordinate identity without centralizing authority.</p>
+<p>That is not politically clean, as you say. It deliberately leaves room for overlapping claims, competing definitions, commercial providers, governments, universities, volunteers, companies, AIs, and individual researchers.</p>
+<p>But the shared infrastructure makes their work interoperable without making any one of them sovereign over everyone else's knowledge.</p>
+<p>Richard wrote to OpenAI GPT:  A distributed system that one could send something and "codify this".  The big AI centers could process what would seem to be small things (classification and identification". But I see that much of the world's research has much "what is this", "how do we work with this", "are these the same" and other such. Ultimately this ties back to "what does this mean"?</p>
+<p>That is why I first asked about bible verses, because I know those have been translated, annotated and discussed in many languages. And if the bible were encoded it would conceivably encourage people who are already working with many languages, meanings and nuances.</p>
+<p>This encoding of things helps with TTS particularly, and text to speech, from any language text to in any language speech. Because timing, referents, emphasis and intent are to help entities relate in the text. And how the reader or writer relates to the entities in the text.</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. The Bible is actually a very good proving ground for this idea—not because it is uniquely simple, but because it is unusually cross-linked across languages, centuries, interpretations, translations, annotations, names, places, events, quotations, pronouns, metaphors, and disputed meanings.</p>
+<p>A distributed “codify this” service could take any passage and progressively turn it into a structured, traceable representation:</p>
+<p>source text</p>
+<p>→ exact spans</p>
+<p>→ candidate referable things</p>
+<p>→ identifiers</p>
+<p>→ relations</p>
+<p>→ coreference</p>
+<p>→ time/place</p>
+<p>→ speaker/writer</p>
+<p>→ intent / stance / emphasis</p>
+<p>→ alternative interpretations</p>
+<p>→ cross-language equivalents</p>
+<p>→ provenance</p>
+<p>For a Bible passage, that would allow several layers to coexist rather than forcing one interpretation. One group could identify people and places; another could resolve pronouns; another could map Greek or Hebrew terms; another could annotate rhetorical structure; another could add pronunciation and prosody; another could record doctrinally different interpretations. None would have to erase the others.</p>
+<p>That is exactly the kind of distributed cooperation you have been describing.</p>
+<p>The deceptively “small” questions become central:</p>
+<p>What is this?</p>
+<p>Does this phrase refer to that thing?</p>
+<p>Are these two names the same person?</p>
+<p>Does this pronoun refer to one individual or a group?</p>
+<p>Is this place the same historical place as that modern place?</p>
+<p>Does this translated phrase preserve the same relation?</p>
+<p>Is this literal, metaphorical, quoted, hypothetical, or asserted?</p>
+<p>Much scientific and scholarly work really does reduce to resolving those questions carefully.</p>
+<p>And your connection to speech is important. Ordinary TTS generally receives something close to a string plus punctuation. But a good reader is using substantially more structure.</p>
+<p>Consider: "John told Peter that his brother had arrived."</p>
+<p>Pronouncing this naturally may depend on knowing—or at least considering—whose brother is meant, what information is new, which person is being contrasted, and what the surrounding discourse is doing.</p>
+<p>A richer encoding could provide something like:</p>
+<p>speaker = narrator</p>
+<p>John = E17</p>
+<p>Peter = E24</p>
+<p>his = {E17? E24?}</p>
+<p>brother = E51</p>
+<p>arrived = event E73</p>
+<p>information_status(E73) = new</p>
+<p>Then a speech system can make explicit choices about phrasing, pauses, stress, pitch movement, and timing instead of deriving everything from punctuation.</p>
+<p>The same applies across languages because translation is not fundamentally:</p>
+<p>string A → string B</p>
+<p>It is more accurately:</p>
+<p>representation A → referable things/relations/intent → representation B</p>
+<p>That intermediate layer could support:</p>
+<p>Chinese text → Swahili speech</p>
+<p>Arabic text → Japanese speech</p>
+<p>Greek manuscript → English speech</p>
+<p>technical specification → spoken explanation</p>
+<p>without requiring every pair of languages to reconstruct the semantics independently.</p>
+<p>It also helps pronunciation. If the string has already been identified as:</p>
+<p>( Paris, France ) rather than ( Paris, Texas ).</p>
+<p>or as: ( lead = chemical element) rather than ( lead = verb )</p>
+<p>then the speech system receives much stronger information.</p>
+<p>The same architecture helps emphasis:</p>
+<p>NOT E17, but E24</p>
+<p>is more useful than merely noticing the word “but.”</p>
+<p>And it helps multilingual names because the referable thing stays stable while its spoken and written representations vary:</p>
+<p>Thing E39217</p>
+<p>→ English name</p>
+<p>→ Arabic name</p>
+<p>→ Mandarin name</p>
+<p>→ historical name</p>
+<p>→ IPA pronunciation</p>
+<p>→ local pronunciation</p>
+<p>→ preferred pronunciation by speaker/community</p>
+<p>So I think your Bible idea has two distinct advantages.</p>
+<p>First, it gives a bounded but extremely difficult corpus on which to develop the machinery.</p>
+<p>Second, it connects immediately to communities that have already spent centuries doing precisely the work the system needs: translation, concordances, textual comparison, lexical analysis, annotation, naming, geography, chronology, pronunciation, and interpretation.</p>
+<p>You could therefore start with something much smaller than “encode all knowledge” while preserving exactly the same architecture.</p>
+<p>A useful initial target might be:</p>
+<p>Take one public-domain Bible translation, encode every referable expression and occurrence, preserve uncertainty, and then link corresponding referents across two or three other translations/languages.</p>
+<p>Once that works, the underlying machinery is no longer Bible-specific. It is already the beginning of the generalized codify-this infrastructure for the Internet.</p>
+<p>Richard wrote to OpenAI GPT: My intention is that all things old would be encoded. And all new things would be encoded as they are added to the whole.  New cities can be added, new products, new people, new colors, new anything. So things are not named, though that can be included, but they are indexed and identified.</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. The distinction is important: a name is only one possible representation of a thing; identity must not depend on naming.</p>
+<p>The core object should therefore be something like a globally unique thing identifier. A city, person, color, product, chemical, event, measurement, document, organization, component, species, equation, or newly invented object type gets an identity first. Names, descriptions, codes, translations, images, coordinates, properties, and relationships are then attached to that identity.</p>
+<p>So the structure is closer to:</p>
+<p>Thing ID → representations + properties + relations + provenance + history</p>
+<p>rather than:</p>
+<p>name → thing</p>
+<p>For example, a newly created city might immediately receive an identifier such as:</p>
+<p>T-...</p>
+<p>Then later it can accumulate many representations:</p>
+<p>local official name</p>
+<p>names in other languages</p>
+<p>geographic boundary</p>
+<p>coordinates</p>
+<p>founding date</p>
+<p>administrative classifications</p>
+<p>postal codes</p>
+<p>photographs</p>
+<p>maps</p>
+<p>population records</p>
+<p>historical predecessor settlements</p>
+<p>database IDs from governments or commercial systems</p>
+<p>references in documents and news articles</p>
+<p>None of those creates the identity. They refer to the identity.</p>
+<p>The same is true for a product. A manufacturer can introduce a product that has no widely recognized name yet. It can still be indexed immediately. Later it may acquire a model name, SKU, UPC, part numbers, revisions, variants, photographs, specifications, owners, transactions, failures, repairs, and replacement products.</p>
+<p>And a new color need not first be accepted into some official vocabulary. Someone can define a color object by measured spectral properties or another reproducible specification, assign it an identifier, and then attach names afterward.</p>
+<p>This suggests several strong requirements for the system:</p>
+<p>Identity must be independent of language.</p>
+<p>Identity must be independent of current names.</p>
+<p>Identifiers must remain stable when names or descriptions change.</p>
+<p>New things must be creatable without waiting for a central taxonomy committee.</p>
+<p>Old things can be added retrospectively.</p>
+<p>Multiple parties can assert that two identifiers represent the same thing, without silently merging them.</p>
+<p>Splitting must also be possible when what was thought to be one thing later proves to be several things.</p>
+<p>Every assertion should carry provenance.</p>
+<p>The history of the thing and of its descriptions should remain accessible.</p>
+<p>That last point matters greatly. Identity systems often assume that classification is final. In reality, knowledge changes.</p>
+<p>A historical record might initially produce: ( T39284 = unknown settlement)</p>
+<p>Later archaeology may show: ( T39284 same-as ancient settlement T8172 )</p>
+<p>or perhaps: ( T39284 actually represents two successive settlements )</p>
+<p>The system should be able to record that evolution without destroying the earlier evidence.</p>
+<p>The same architecture works for things that exist only briefly. A lightning discharge, a particular blood sample, a shipment, a machine state at 13:02:17, an image region, or one utterance can all receive identifiers even though they are temporary.</p>
+<p>And I think this gives a cleaner formulation of the global objective:</p>
+<p>Everything that can meaningfully be referred to can be assigned an identity, and every representation or statement referring to it can be indexed against that identity.</p>
+<p>Then the Internet stops being merely an enormous collection of files and strings. It begins to become a distributed index of things, references to things, and relationships among things.</p>
+<p>Names remain useful—but they become metadata rather than the foundation.</p>
+<p>Richard wrote to OpenAI GPT:  A video can be entered as a reference identifier, or it can be added to an archive and a universal identifier assigned. It can be parsed and classified, provenance recorded, and any issues or ambiguities noted and referred to AI nodes for work. Or to global research and interest networks according to some systems of preferences, interests, association, choices.</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. A video is a good example because it shows that the system should distinguish the thing, its representations, and the knowledge extracted from it.</p>
+<p>A video could enter the system in at least two ways: as an external reference to something that remains elsewhere, or as an archived object whose bytes are preserved and assigned a persistent identifier. Those two cases should still be linkable if they are later determined to refer to the same underlying work or recording.</p>
+<p>For a preserved video, I would separate several identifiers:</p>
+<p>a persistent identifier for the conceptual video or recording;</p>
+<p>a content identifier/hash for the exact byte sequence;</p>
+<p>identifiers for versions, encodings, resolutions, subtitles, audio tracks, thumbnails, and derivatives;</p>
+<p>identifiers for time intervals, frames, regions, speakers, objects, events, sounds, text appearing onscreen, and other referable parts.</p>
+<p>That means a researcher could refer not merely to “this video,” but to something like:</p>
+<p>video V10384</p>
+<p>time interval 812.400–817.950 seconds</p>
+<p>person E7294</p>
+<p>spoken utterance U1832</p>
+<p>object E9931</p>
+<p>claim C5581</p>
+<p>without copying or ambiguously describing the material.</p>
+<p>The processing pipeline could then be roughly:</p>
+<p>ingest/reference → identify → preserve → parse → classify → link → evaluate → route unresolved work</p>
+<p>The parsing stage might extract video frames, speech, music, environmental sounds, visible text, faces or other people, objects, locations, movements, diagrams, measurements, timestamps, subtitles, language changes, scene boundaries, and relationships among all of those.</p>
+<p>But extracted information should not silently become fact. It should be recorded as an assertion:</p>
+<p>AI node A17 asserts that segment S381 contains person E92</p>
+<p>confidence = 0.81</p>
+<p>model/version = ...</p>
+<p>processing date = ...</p>
+<p>Another AI, a human, or a specialist group could disagree.</p>
+<p>That makes ambiguity and unresolved work part of the knowledge system itself.</p>
+<p>For example:</p>
+<p>Issue I92731</p>
+<p>source = video V10384</p>
+<p>segment = 812.4–817.95 s</p>
+<p>question = "Which bridge is visible?"</p>
+<p>candidates = E1827, E7742</p>
+<p>evidence = ...</p>
+<p>status = unresolved</p>
+<p>That issue could then be routed to suitable participants.</p>
+<p>And I think your idea of global research and interest networks is particularly important. Instead of having one central AI attempt everything, unresolved objects could be distributed according to capability and interest.</p>
+<p>A geography network might receive unidentified places.</p>
+<p>A language network might receive uncertain speech.</p>
+<p>A bird-identification network might receive an unknown call.</p>
+<p>A mechanical-engineering network might receive an unidentified component.</p>
+<p>A historical network might receive an old photograph or film.</p>
+<p>An AI specializing in coordinate extraction might receive geographic strings.</p>
+<p>A person who has explicitly expressed an interest in bridges in Croatia might receive a particularly difficult bridge-identification case.</p>
+<p>The routing itself could use indexed information:</p>
+<p>problem type</p>
+<p>domain</p>
+<p>languages</p>
+<p>location</p>
+<p>period</p>
+<p>required expertise</p>
+<p>confidence required</p>
+<p>privacy/access rules</p>
+<p>urgency</p>
+<p>participant interests</p>
+<p>past successful resolutions</p>
+<p>So instead of today's arrangement—</p>
+<p>upload something to one company and ask its model what it means</p>
+<p>—you would have something much more distributed:</p>
+<p>submit a thing to the global knowledge system; deterministic software, specialized AIs, archives, databases, interested humans, and research communities progressively add knowledge about it.</p>
+<p>And everything they add remains attributable.</p>
+<p>That produces something quite different from conventional crowdsourcing as well. People would not merely be filling fields in somebody else's proprietary database. Their classifications, identifications, corrections, mappings, and evidence could become reusable global knowledge objects.</p>
+<p>The same mechanism works for essentially anything:</p>
+<p>a video</p>
+<p>a photograph</p>
+<p>a book</p>
+<p>a molecule</p>
+<p>a machine part</p>
+<p>a city</p>
+<p>an insect</p>
+<p>a sound</p>
+<p>a measurement series</p>
+<p>a satellite observation</p>
+<p>a historical document</p>
+<p>a new manufactured product</p>
+<p>a newly discovered astronomical object</p>
+<p>Each enters as a referable thing, acquires representations and observations, accumulates assertions and relationships, and exposes unresolved questions for further work.</p>
+<p>The unresolved-question mechanism may actually be one of the most powerful parts of the whole architecture: the system would not merely contain what humanity knows. It could also maintain a continuously updated, machine-readable index of what humanity and its AIs do not yet know about the things already encountered.</p>
+<p>Richard wrote to OpenAI GPT:  See it as a complete network of all knowledge, every object in open lossless format. Or open identified format where the pipelines is known and shared. And many things "still not completed, but accessible at least as well as they are now through the internet."</p>
+<p>The Internet itself as html, javascript, css tools, data, services, files, structures, owners, protocols, connections, places, components. - can be encoded and all dependencies resolved. Archiving is much more straightforward if there is a complete unique indexing system.  Not "dump strings and files on the Internet" as our global "publish on the Internet standard".</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. In that framing, the Internet stops being primarily a publication medium for files and becomes a globally indexed knowledge fabric.</p>
+<p>The key change is from:</p>
+<p>publish bytes at a URL</p>
+<p>to something closer to:</p>
+<p>publish identifiable things + representations + dependencies + provenance + transformation history</p>
+<p>A webpage would no longer be treated merely as one HTML file plus whatever happens to load when a browser executes it. It could be encoded as a structured object with explicit references to:</p>
+<p>HTML source</p>
+<p>CSS</p>
+<p>JavaScript</p>
+<p>images</p>
+<p>fonts</p>
+<p>data files</p>
+<p>APIs</p>
+<p>embedded media</p>
+<p>libraries and versions</p>
+<p>certificates</p>
+<p>domains</p>
+<p>servers</p>
+<p>organizations</p>
+<p>authors or maintainers</p>
+<p>protocols</p>
+<p>external dependencies</p>
+<p>generated content</p>
+<p>execution environment</p>
+<p>timestamps</p>
+<p>licenses</p>
+<p>provenance</p>
+<p>known missing dependencies</p>
+<p>archived copies</p>
+<p>Each of those is itself independently identifiable.</p>
+<p>Then archiving becomes much less ambiguous because the archive system can ask:</p>
+<p>What does this object depend on? Which of those dependencies are already preserved? Which are external? Which are dynamic? Which versions were actually used? Which cannot yet be recovered?</p>
+<p>That is very different from today's common archival model of attempting to capture enough files that the page might work later.</p>
+<p>A complete encoding also allows losslessness at different levels. The exact original bytes can remain preserved, while a parsed representation is attached alongside them. If conversion occurs, the transformation itself becomes identifiable:</p>
+<p>original object</p>
+<p>→ pipeline P173, version 4</p>
+<p>→ normalized object</p>
+<p>→ derived representation</p>
+<p>The pipeline should itself be open and inspectable where possible. Then someone can reproduce the conversion instead of merely trusting the resulting file.</p>
+<p>And where lossless open conversion is not yet possible, the system does not need to reject the material. It can record:</p>
+<p>Object exists</p>
+<p>Original representation = proprietary format X</p>
+<p>Accessible here</p>
+<p>Decoder known/not known</p>
+<p>Open conversion incomplete</p>
+<p>Issue I738... remains unresolved</p>
+<p>That matches your point about “still not completed, but accessible at least as well as it is now.”</p>
+<p>Completeness should not be a prerequisite for participation.</p>
+<p>The dependency graph becomes enormously valuable</p>
+<p>Consider a JavaScript library.</p>
+<p>Today there might be:</p>
+<p>library.js</p>
+<p>But globally indexed, it could resolve to:</p>
+<p>Software object S37</p>
+<p>version S37.V12</p>
+<p>source repository R8</p>
+<p>package P91</p>
+<p>license L4</p>
+<p>author entities ...</p>
+<p>dependencies S48.V3, S294.V17</p>
+<p>build system B14</p>
+<p>documentation D82</p>
+<p>known vulnerabilities ...</p>
+<p>applications depending on it ...</p>
+<p>Now when something disappears, changes ownership, becomes malicious, or stops working, the rest of the graph tells us what is affected.</p>
+<p>The same idea applies outside software.</p>
+<p>A scientific paper depends upon:</p>
+<p>datasets</p>
+<p>instruments</p>
+<p>calibrations</p>
+<p>software</p>
+<p>equations</p>
+<p>previous papers</p>
+<p>materials</p>
+<p>people</p>
+<p>institutions</p>
+<p>funding</p>
+<p>locations</p>
+<p>standards</p>
+<p>A manufactured object depends upon:</p>
+<p>materials</p>
+<p>parts</p>
+<p>suppliers</p>
+<p>drawings</p>
+<p>processes</p>
+<p>standards</p>
+<p>measurements</p>
+<p>software</p>
+<p>machines</p>
+<p>people</p>
+<p>An historical claim depends upon:</p>
+<p>documents</p>
+<p>translations</p>
+<p>people</p>
+<p>places</p>
+<p>dates</p>
+<p>earlier assertions</p>
+<p>The same underlying indexing architecture can represent all three.</p>
+<p>URLs then become references, not identities</p>
+<p>This is another important change.</p>
+<p>A URL answers something like:</p>
+<p>“Where might I obtain a representation?”</p>
+<p>It is poor as a permanent answer to:</p>
+<p>“What thing is this?”</p>
+<p>Locations change. Domains disappear. Organizations reorganize. Query strings vary. CDN copies multiply.</p>
+<p>So an object might have:</p>
+<p>Global thing identifier</p>
+<p>content hashes</p>
+<p>current locations</p>
+<p>historical locations</p>
+<p>archives</p>
+<p>representations</p>
+<p>mirrors</p>
+<p>A URL becomes one property among several rather than the object's fundamental identity.</p>
+<p>Publishing itself could change</p>
+<p>Instead of a website effectively saying:</p>
+<p>Here are some files. Interpret them if you can.</p>
+<p>it could publish a manifest saying:</p>
+<p>These are the objects I am publishing.</p>
+<p>These are their identifiers.</p>
+<p>These are their representations.</p>
+<p>These objects depend upon these other objects.</p>
+<p>These assertions were produced by these sources.</p>
+<p>These are the transformations used.</p>
+<p>These are the things still unresolved.</p>
+<p>Ordinary HTML could continue working. Nothing requires replacing today's Internet abruptly.</p>
+<p>The additional encoding could accumulate alongside it.</p>
+<p>That is important because a global system needs to absorb old material as well as new material.</p>
+<p>Ultimately even the Internet becomes part of its own knowledge graph</p>
+<p>That recursive property is powerful.</p>
+<p>The system can encode: protocol, router, domain, IP allocation, website. organization, server, software, certificate, fiber route, data center, document, API, dataset, archive, standard -- and the relationships among them.</p>
+<p>So eventually the Internet can increasingly describe its own structure and dependencies in machine-readable form.</p>
+<p>That would make preservation, migration, validation, security analysis, compatibility analysis, discovery, research and reconstruction substantially easier.</p>
+<p>The underlying principle I see in what you are describing is:</p>
+<p>Publication should mean adding identifiable, traceable knowledge to a shared structure—not merely placing uninterpreted bytes somewhere reachable by a network.</p>
+<p>Files and strings remain indispensable representations. But they cease to be the endpoint.</p>
+<p>The endpoint is an openly resolvable network of things, representations, relationships, transformations, dependencies and provenance, including explicit records for everything that has not yet been resolved.</p>
+<p>Richard wrote to OpenAI GPT:  I would go further. And make all sites such that they are "made from data" and all use "global open display". Move the rendering to the screen to the edge and make CSS display only, not a core of the storage format.  The meaning is stored, then there is a wider range of tools for interacting and displaying, exploring, editing and sharing the knowledge.  I would have to talk through a few hundred examples to show the kinds of things.</p>
+<p>For instance, all mathematics would be "real mathematics objects" not fonts and images, text and strings and renderers.</p>
+<p><strong>OpenAI GPT wrote:</strong></p>
+<p>Yes. That is substantially beyond “semantic HTML.” It is closer to replacing the document-centric Internet with an object-centric Internet, where pages are temporary views of persistent knowledge.</p>
+<p>The underlying principle would be:</p>
+<p>Store meaning and structure first. Render later, at the edge.</p>
+<p>HTML, CSS, JavaScript, PDF, SVG, PNG, LaTeX, EPUB, and similar formats then become presentation or interchange mechanisms rather than the primary containers of knowledge.</p>
+<p>A site might fundamentally contain objects such as:</p>
+<p>person</p>
+<p>organization</p>
+<p>place</p>
+<p>measurement</p>
+<p>equation</p>
+<p>claim</p>
+<p>table</p>
+<p>image</p>
+<p>dataset</p>
+<p>procedure</p>
+<p>product</p>
+<p>transaction</p>
+<p>event</p>
+<p>relationship</p>
+<p>plus their identifiers, provenance, permissions, dependencies, and relationships.</p>
+<p>The browser—or some successor to the browser—would ask for those objects and decide how to present them. CSS could remain important, but primarily as display policy:</p>
+<p>this object should appear as a table</p>
+<p>this relation should appear as a graph</p>
+<p>this quantity should show six significant digits</p>
+<p>this mathematical object should render conventionally</p>
+<p>The same underlying knowledge could instead be displayed as speech, large print, animation, interactive diagrams, another human language, a spreadsheet-like view, a scientific plotting interface, or an AI exploration interface without scraping meaning back out of rendered pages.</p>
+<p>Mathematics is an especially clear example</p>
+<p>Today we routinely reduce an actual mathematical object to:</p>
+<p>"x^2 + y^2 = r^2"</p>
+<p>or LaTeX:</p>
+<p>[x^2+y^2=r^2]</p>
+<p>or MathML, SVG, PNG, PDF drawing commands, font glyphs, or pixels.</p>
+<p>Those are representations of mathematics.</p>
+<p>They are not the mathematical object itself.</p>
+<p>The stored object could instead express something like:</p>
+<p>Equation E371</p>
+<p>relation: equality</p>
+<p>left operand: addition</p>
+<p>operand: power(variable x, integer 2)</p>
+<p>operand: power(variable y, integer 2)</p>
+<p>right operand: power(variable r, integer 2)</p>
+<p>But even that is only the structural layer. The variables themselves need identities and context:</p>
+<p>x → quantity X17</p>
+<p>y → quantity X18</p>
+<p>r → radius R4</p>
+<p>and perhaps:</p>
+<p>domain(x) = real numbers</p>
+<p>domain(y) = real numbers</p>
+<p>constraint(r &gt;= 0)</p>
+<p>units(x) = meters</p>
+<p>units(y) = meters</p>
+<p>units(r) = meters</p>
+<p>Now software can actually use the equation.</p>
+<p>A renderer can display it as conventional mathematics.</p>
+<p>A symbolic algebra program can manipulate it.</p>
+<p>A dimensional-analysis program can check it.</p>
+<p>A plotting program can draw it.</p>
+<p>A speech system can say it naturally.</p>
+<p>A teaching system can expand it.</p>
+<p>A proof system can reference it.</p>
+<p>A search system can find mathematically equivalent expressions.</p>
+<p>An AI can reason about the structure without first having to reverse-engineer it from a string.</p>
+<p>And a different culture or mathematical notation system can render the same underlying object differently.</p>
+<p>That is radically different from merely improving mathematical fonts on webpages.</p>
+<p>Expressions should also have identity</p>
+<p>Suppose these occur in different sources:</p>
+<p>a² + b² = c²</p>
+<p>c² = a² + b²</p>
+<p>a<em>a + b</em>b - c*c = 0</p>
+<p>They are different expressions and therefore deserve different representation identities, but under suitable assumptions they may represent equivalent mathematical relations.</p>
+<p>The system could record:</p>
+<p>Expression M17</p>
+<p>Expression M92</p>
+<p>Expression M301</p>
+<p>and then assertions:</p>
+<p>M17 mathematically-equivalent-to M92</p>
+<p>M17 algebraically-transformable-to M301</p>
+<p>with the transformation itself identified.</p>
+<p>That allows the Internet to store not just equations, but mathematical operations on equations.</p>
+<p>For example:</p>
+<p>M17</p>
+<p>→ [subtract c² from both sides]</p>
+<p>→ M301</p>
+<p>The transformation is itself a referable object.</p>
+<p>This would make derivations, proofs, calculations, units, approximations, assumptions, numerical methods, and errors directly inspectable.</p>
+<p>Numbers should stop being strings too</p>
+<p>The same applies to:</p>
+<p>6.67430E-11 m^3<em>kg^-1</em>s^-2</p>
+<p>That should not fundamentally be twenty-odd characters.</p>
+<p>There can be a quantity object containing:</p>
+<p>numeric value</p>
+<p>exact/approximate status</p>
+<p>significant digits</p>
+<p>uncertainty</p>
+<p>units</p>
+<p>dimensions</p>
+<p>measurement or definition status</p>
+<p>applicable conditions</p>
+<p>provenance</p>
+<p>date/version</p>
+<p>A displayed string is produced from that object according to someone's chosen conventions.</p>
+<p>Then somebody can select:</p>
+<p>SI</p>
+<p>CGS</p>
+<p>imperial</p>
+<p>scientific notation</p>
+<p>fixed decimal</p>
+<p>spoken English</p>
+<p>spoken Japanese</p>
+<p>without changing the underlying quantity.</p>
+<p>Tables become data views</p>
+<p>Likewise, a table should not fundamentally be:</p>
+<table><tr><td>...</td>...
+
+The underlying objects and relationships exist independently.
+
+A table is simply one requested projection:
+
+rows = countries
+
+columns = population, area, GDP
+
+date = 2025
+
+sorting = population descending
+
+Another user could ask for exactly the same objects as a map or graph.
+
+This eliminates an enormous amount of today's pattern:
+
+data → HTML table → pixels → scrape table → reconstruct data
+
+which is almost absurd when looked at as an information architecture.
+
+And websites themselves change meaning
+
+A “site” then becomes less like a collection of pages and more like a collection or service over objects.
+
+What today is:
+
+example.com/product/1234.html
+
+might fundamentally expose:
+
+Product P1234
+
+The conventional webpage is one view.
+
+The user might instead request:
+
+P1234 → specifications
+
+or:
+
+P1234 → repair history
+
+or:
+
+P1234 → compatible parts
+
+or:
+
+P1234 → compare with P9322
+
+or:
+
+P1234 → spoken description
+
+or simply fetch the underlying object representation into a traditional program.
+
+That is what I think you mean by “made from data.”
+
+The page is generated from knowledge. The page is not the knowledge.
+
+One thing I would preserve very strongly: I would not make “meaning” a single canonical layer. There will often be several legitimate interpretations. So I would retain:
+
+raw source → parsed structure → proposed meaning → competing interpretations
+
+rather than allowing the semantic representation to overwrite the original.
+
+For mathematics this may be straightforward much of the time. For human language it can be fundamentally ambiguous.
+
+The architecture can accommodate both because interpretations themselves are identifiable objects with provenance.
+
+That would allow the system to become progressively richer without pretending that everything had already been completely understood.
+
+And I agree that a few hundred concrete examples would probably be extremely useful. The architecture is broad enough that the real specification should emerge from cases—mathematics, recipes, maps, contracts, scientific papers, product catalogs, medical records, music, conversations, software, historical documents, videos, financial transactions, and so on.
+
+Across those examples, the recurring primitives should start becoming visible. That could be a much more reliable way to define the eventual universal representation than beginning by inventing a giant ontology in the abstract.
+
+Richard wrote to OpenAI GPT:  I would NOT use html for sharing. It is a sort of (approximate, incomplete, fragmented) display format. It is not a knowledge format. Same with those others. They can be modified. But some might be wrapped or handled as exceptions, according to individual knowledge viewing tools.
+
+**OpenAI GPT wrote:**
+
+Right. In the system you are describing, HTML would not be a sharing format at all. It would be one possible rendering target produced at the edge.
+
+The shared object should be the knowledge structure itself: identified things, properties, relations, values, units, provenance, dependencies, versions, uncertainties, permissions, and links to other identified things.
+
+So the direction is more like:
+
+knowledge objects → open exchange encoding → local viewer/tool → HTML/CSS/SVG/audio/3D/etc.
+
+not:
+
+knowledge → HTML → scrape/reconstruct knowledge
+
+That distinction matters because HTML, PDF, SVG, LaTeX, images, and most current document formats intermingle content with presentation decisions. Even when they carry structure, they generally do not make the underlying referable things the primary unit of exchange.
+
+Existing formats would then fall into several classes.
+
+Native knowledge objects would be encoded directly in the new system.
+
+Convertible legacy objects could be parsed into native objects while preserving the exact original and the conversion pipeline.
+
+Partially understood objects could contain some native encoding plus unresolved portions.
+
+Opaque objects could simply be wrapped initially:
+
+Object X
+
+media/type = application/pdf
+
+exact bytes = ...
+
+hash = ...
+
+source = ...
+
+known metadata = ...
+
+unresolved content = true
+
+Nothing is lost merely because it has not yet been decoded.
+
+Later, a parser might add:
+
+X contains equation E72
+
+X contains table T91
+
+X refers to person P18
+
+X contains image I54
+
+X contains unresolved region U37
+
+without changing X.
+
+That also suggests something important about the Global Open Display layer you mentioned. It should probably not be one renderer or one mandated visual language. It should be an interface contract by which a viewer can ask an object things like:
+
+What are you?
+
+What representations can you provide?
+
+What properties can be displayed?
+
+What children/components do you contain?
+
+What actions are valid?
+
+What related objects exist?
+
+What display methods are available?
+
+A mathematics viewer, map viewer, chemistry viewer, video viewer, engineering viewer, accounting viewer, or ordinary reading interface could then interpret the same open objects differently.
+
+For mathematics, for example, the exchange object should not contain “display this glyph sequence.” It should contain the actual expression tree, identifiers for operators and operands, assumptions, units, domains, transformations, provenance, and perhaps proof relations. A renderer can then produce conventional notation, spoken mathematics, a graph, a symbolic manipulation interface, or something not yet invented.
+
+So the architectural boundary becomes quite clean:
+
+Knowledge format: what exists, what it means, how it relates, where it came from.
+
+Exchange protocol: how identified knowledge objects are requested, transmitted, updated, and referenced.
+
+Display system: how a particular person, program, machine, or AI chooses to experience or manipulate those objects.
+
+HTML belongs almost entirely in that third layer. It should not define the first.
+
+Richard wrote to OpenAI GPT:  One issue I have with "chemistry viewer" is that it is too broad.  "molecular viewer" or "protein viewer that can solve for minimal energy and folding". I know most all the subject domains -- subjects taught in universities, colleges, online courses, certification networks, jobs, occupational networks, libraries, research centers, museums, archives and more.
+
+**OpenAI GPT wrote:**
+
+Yes. “Chemistry viewer” is exactly the kind of category that is too coarse. It inherits the organization of universities and professions rather than the structure of the objects and operations themselves.
+
+A more useful architecture would identify what kind of object is being handled and what operations the tool can perform.
+
+For example, rather than a chemistry viewer:
+
+molecule display
+
+molecular structure editor
+
+conformer generator
+
+molecular energy minimizer
+
+reaction network explorer
+
+spectral data viewer
+
+crystal structure viewer
+
+electron-density viewer
+
+molecular-dynamics simulator
+
+And for proteins:
+
+protein sequence viewer/editor
+
+protein structure viewer
+
+folding predictor
+
+energy minimizer
+
+binding-site explorer
+
+protein-protein interaction tool
+
+sequence/structure alignment tool
+
+These can overlap and compose. A protein is also a molecule, a sequence, a spatial structure, a material object, a participant in reactions, and potentially an experimentally observed object. There is no reason one enormous category called “biology” or “chemistry” should control how it is handled.
+
+In fact, I think there are three different classifications worth keeping separate.
+
+Things: molecule, protein, city, equation, sound interval, photograph, telescope observation, legal agreement, machine component.
+
+Operations: display, compare, edit, transform, solve, simulate, minimize, optimize, measure, classify, search, translate, validate.
+
+Human domains: chemistry, biochemistry, molecular biology, medicine, materials science, pharmacology, and so forth.
+
+The third is useful for finding people, courses, literature, organizations, and expertise, but it should not constrain the first two.
+
+So a tool could advertise something much more precise than “chemistry application”:
+
+accepts: molecular-structure-object
+
+produces: molecular-structure-object
+
+operations: geometry optimization, energy calculation
+
+methods: ...
+
+accuracy/limitations: ...
+
+software/version: ...
+
+Then a global system can discover that tool automatically whenever an appropriate object and requested operation meet.
+
+That also connects strongly to your knowledge of subject domains. The enormous existing ecosystem of:
+
+universities
+
+courses
+
+occupations
+
+certifications
+
+professional associations
+
+journals
+
+libraries
+
+museums
+
+archives
+
+research institutes
+
+laboratories
+
+standards organizations
+
+industries
+
+already provides millions of imperfect classifications of things people know about and operations people perform.
+
+Those classifications should themselves be encoded and cross-indexed, rather than choosing one as the universal ontology.
+
+For example: "protein folding" can simultaneously connect to:
+
+research topic, university course topic, laboratory capability, software capability, occupation skill, research funding category, journal subject, database subject, computational problem, physical process, collection of algorithms
+
+All of those are real relationships. None needs to become the classification. (emphasis added)
+
+And there is an interesting consequence for the “codify this” network. Once an unfamiliar object or unresolved question enters the system, those same indexes provide the routing network:
+
+What is this?
+
+→ identify probable object kinds
+
+→ identify relevant operations
+
+→ locate software capable of those operations
+
+→ locate datasets and reference collections
+
+→ locate AIs with demonstrated capabilities
+
+→ locate research groups
+
+→ locate occupational expertise
+
+→ locate interested individuals or communities
+
+So the global knowledge index and the global capability index become closely related.
+
+I would therefore change some of my earlier terminology. It should not be a collection of broad “viewers.” It is better thought of as a very large, open, extensible collection of object-specific operations and interfaces.
+
+Display is simply one operation among many.
+
+For a protein, “show it” may be much less interesting than:
+
+fold it, minimize it, rotate it, compare it, mutate it, calculate properties from it, find related structures, identify binding regions, attach measurements to it, and trace every result back to the methods and data that produced it.
+
+That is much closer to the kind of edge tooling your proposed knowledge system would enable.
+
+Richard wrote to OpenAI GPT:  Yes, and AIs can have access to tools that query the whole, so they can advise and guide human students or workers who are learning something for the first time or need reminders and assistance. So the size and span and world user networks for things like  "electron density" or "heterocycles" or "plasma etching" could give the human (and AIs) context better than mature humans immersed in topics for many decades - knowing every one, able to refer and connect to everything.
+
+**OpenAI GPT wrote:**
+
+Yes. At that point the knowledge network is doing something that neither an ordinary search engine nor an LLM can do well today: giving every thing a computable context in the whole of human activity around it.
+
+Take electron density. It would not just resolve to a definition or a collection of documents. The identifier for the concept could connect outward to the actual mathematical objects, measurement methods, instruments, datasets, software, molecular and solid-state calculations, spectroscopy, crystallography, density-functional methods, courses, laboratories, researchers, companies, occupations, standards, papers, unresolved research questions, and other related things.
+
+Likewise, heterocycles could lead into particular molecular structures and families, synthesis methods, reactions, pharmaceutical products, biological activities, patents, suppliers, spectral records, toxicology, researchers, courses, and computational tools.
+
+And plasma etching could connect simultaneously to plasma physics, reactors, gases and reactions, semiconductor process steps, wafer materials, feature geometries, recipes, sensors, equipment models, manufacturers, process-control variables, failure modes, facilities, occupational skills, research groups, papers, patents, and the actual products whose manufacture depends upon it.
+
+The important difference is that these would not simply be documents containing the words. They would be relationships between identifiable things.
+
+That gives an AI a qualitatively different capability. Someone might ask:
+
+“I have just started working with plasma etching. What do I need to understand?”
+
+Instead of generating a plausible syllabus statistically, the AI could query the actual network and determine the neighborhood of that object: what concepts precede it, what instruments are involved, what measurements matter, which processes are related, what current tools exist, what people actually work on it, where it is taught, what standards apply, and what uncertainties remain.
+
+The answer can also be adjusted to the person's immediate task. Someone repairing an etcher, designing one, operating one, modeling the plasma, developing photoresists, analyzing contamination, or learning semiconductor fabrication needs very different paths through the same knowledge network.
+
+That suggests that the global system needs more than an object index. It also needs a continuously evolving context and participation graph:
+
+thing ↔ thing
+
+thing ↔ operation
+
+thing ↔ tool
+
+thing ↔ dataset
+
+thing ↔ course
+
+thing ↔ occupation
+
+thing ↔ person
+
+thing ↔ organization
+
+thing ↔ facility
+
+thing ↔ problem
+
+thing ↔ unresolved question
+
+And those connections should carry their own evidence, provenance, dates, strength, scope and history.
+
+Then it becomes possible to answer questions that are currently surprisingly difficult:
+
+How large is the world community working with electron density?
+
+Which disciplines use it, and in what different senses?
+
+Which instruments actually measure quantities related to it?
+
+Which software computes it?
+
+Which occupations need it?
+
+Which universities teach it?
+
+What are the most heavily used methods?
+
+What problems remain unresolved?
+
+Which people or AI systems have demonstrated experience with a very particular subproblem?
+
+Those are global knowledge questions rather than document-search questions.
+
+There is another implication I think is particularly important for what you are proposing. A learner would no longer necessarily need a rigid sequence called a course.
+
+The system could know:
+
+Human H currently understands A, B, C
+
+Task requires A, B, C, D, E, F
+
+D depends upon B
+
+E requires tool T
+
+F can be demonstrated with dataset X
+
+and assemble the missing material from the global network.
+
+An experienced worker who merely forgot one procedure gets a 90-second reminder. A new student might get three weeks of connected material. An AI attempting the same task might directly retrieve the formal definitions, algorithms, datasets and executable tools.
+
+So the knowledge itself remains common while the path through it is individualized.
+
+And this makes your observation about decades-long human expertise important. Someone who has spent forty years in a field possesses something today's systems represent poorly: not merely facts, but a vast internal map of:
+
+who does what, what connects to what, what usually works, what is disputed, where the useful data are, which instruments matter, which approximations are safe, and where to go when something unusual happens.
+
+A sufficiently developed global object network could preserve much of that context explicitly instead of allowing it to disappear when that person retires or dies.
+
+Eventually an AI could have something no individual human can have: the equivalent contextual map across millions of subjects simultaneously, continuously connected to the people, tools, measurements and evidence behind them.
+
+That is much more interesting than merely making an LLM larger. It is giving both humans and AIs access to a shared, continuously maintained map of what exists, what is known about it, who works with it, how it can be manipulated, and what remains to be discovered.
+
+Richard wrote to OpenAI GPT:  All the equipment can be coded - so purchasing, specifications, trade, manufacturing -- are tied to precise identifiers, not arbitrary and momentary names. There are huge gaps even in things like "pascal (computing language)" because it has myriad fractured pieces. It is not a whole. Even something fairly new like "Lean" is not completely open and clear. Translating to mathematics formats is not stable or open.  Many things that are "taught" in world education, are still made up by the teachers, but not shared widely.
+
+Not trying to touch on everything, just mention a few.
+
+**OpenAI GPT wrote:**
+
+Yes. Those examples all point to the same structural failure: important knowledge exists, but it is fragmented across names, documents, implementations, organizations, local conventions, and incompatible representations.
+
+Equipment is a particularly strong case. A motor, valve, sensor, microscope objective, connector, bearing, transistor, pump, reagent, or machine tool should not be identified primarily by whatever product-name string happens to appear in a catalog. It should have stable identities for the model, revision, manufacturer, physical instances, specifications, compatible components, substitutes, drawings, manuals, measurements, certifications, manufacturing processes, suppliers, transactions, and failures. Then purchasing, maintenance, manufacturing, trade, inventories, engineering, and research all refer to the same underlying things.
+
+That would eliminate an enormous amount of repeated work now spent answering questions such as:
+
+“Is this actually the same part?”
+
+“Did the manufacturer rename it?”
+
+“Is this revision compatible?”
+
+“Does supplier B sell the identical component?”
+
+“Which specification is authoritative?”
+
+“What machine was this measurement made with?”
+
+The Pascal example illustrates the same problem in software knowledge. “Pascal” is not really one clean thing. There are language specifications, dialects, compiler implementations, runtime systems, libraries, extensions, historical versions, teaching subsets, source files, conventions, and incompatible assumptions. A knowledge system should not collapse all of that into the string Pascal. It should identify each object and explicitly encode the relationships among them.
+
+Lean shows another distinction that matters: open source is not the same as openly encoded knowledge. A project can publish its source code while its mathematical objects, libraries, notation, theorem dependencies, transformations, version relationships, interoperability mappings, and translation paths remain difficult to discover or reuse outside the particular ecosystem. “Open” has to include semantic accessibility and reproducibility, not merely permission to inspect files.
+
+Mathematics exposes this especially sharply. Converting between LaTeX, MathML, theorem-prover expressions, symbolic algebra formats, programming-language expressions, and visual notation is often unstable because each representation has encoded a somewhat different subset of the intended mathematical object. A universal mathematical layer should preserve the object and its semantics; each of those formats should be a reversible representation when possible, with any losses explicitly recorded when not.
+
+And education may be one of the largest hidden reservoirs of uncodified knowledge. A teacher may spend decades developing:
+
+a particularly effective explanation;
+
+examples that expose a misconception;
+
+diagrams;
+
+laboratory procedures;
+
+ordering of concepts;
+
+exercises;
+
+diagnostic questions;
+
+local terminology;
+
+shortcuts used in practice;
+
+connections to neighboring subjects.
+
+Much of that disappears into lectures, course-management systems, handwritten notes, PDFs, or simply the teacher's memory.
+
+In the system you are describing, those would be identifiable contributions to the global knowledge network rather than ephemeral “course materials.”
+
+This also changes the meaning of publishing. A teacher who discovers a useful explanation of heterocycles could add it to the relevant objects and relationships. A machinist who discovers that two supposedly compatible parts differ in an important tolerance could add that evidence. A programmer who documents a Pascal dialect difference could attach it to the exact implementations and language constructs involved.
+
+The network accumulates improvements at the level where they belong.
+
+I think a useful distinction emerging from all of these examples is:
+
+identification → description → specification → implementation → instance → use → observation
+
+Those are often collapsed today.
+
+For equipment: ( pump type → specification → particular model → revision → manufactured unit → installation → measurements )
+
+For software: ( language concept → specification → implementation → version → executable instance → execution )
+
+For mathematics: ( mathematical object → notation → formal encoding → implementation → computation )
+
+For education: ( concept → explanation → exercise → course use → learner interaction )
+
+Keeping those layers distinct but linked would prevent a great deal of the confusion caused by current file- and name-centered systems.
+
+And none of this requires everything to be completed before it becomes useful. Even identifying that these seventeen fractured objects all relate to what people casually call “Pascal” is already valuable knowledge. The missing connections themselves become visible work rather than remaining invisible fragmentation.
+
+Richard wrote to OpenAI GPT:  I cannot afford to do it all myself.  But can you estimate some scale?  I bet the Google Search is only a small part of Google now. Common Crawl is fairly small in funding and tiny in staff.  I know most all the things that could change global education. That is actually fairly small compared to parts and products, and raw data from sensors.
+
+**OpenAI GPT wrote:**
+
+Yes. The scale is enormous in total, but I think the central machinery is much smaller than the total knowledge it can index. That distinction makes the project conceivable.
+
+A few existing systems give useful reference points. GeoNames already exposes more than 11 million place names. Wikidata has about 123 million items. OpenAlex has roughly 317 million core scholarly works and, counting its expansion corpus, more than 510 million works; it also tracks about 119 million authors and billions of citation relationships. GS1 says its system identifies more than 1 billion products, and GS1 barcodes are scanned more than 6 billion times per day. (GeoNames)
+
+Those are already pieces of what you are talking about. The problem is that they are separate systems, with different identifiers, schemas, access arrangements, coverage, definitions and institutional purposes.
+
+My rough scale estimate
+
+These are engineering estimates, not measured census numbers:
+
+LayerPlausible eventual scaleCommentFundamental concepts, quantities, operations, methods, relationships1E6–1E7Surprisingly smallMaterial taught in global education, including specialized technical concepts1E6–1E8Depends strongly on granularityPlaces, organizations, species, chemicals, standards, software concepts, historical entities, etc.1E8–1E9Much already exists in fragmented databasesResearch works, books, standards, courses, datasets, media works1E9–1E10Including historical materialProduct models, industrial parts, materials, commercial variants1E9–1E11This becomes much largerParticular physical instances—machines, components, shipments, manufactured units1E12–1E15+Potentially enormousAssertions and relationships among all of these1E12–1E15+Likely much larger than object countSensor observations / transactional events1E18 upwardEffectively unbounded over time
+
+Your intuition about education is therefore probably right. The conceptual core required to transform global education is relatively small. Products, parts, individual physical objects, transactions and raw sensor observations rapidly dwarf it.
+
+And those huge numbers don't require a central database row for every object.
+
+Suppose sensor stream S437 contains 10 trillion samples. The system does not need 10 trillion globally registered identifiers. A sample can be deterministically addressable:
+
+S437 / sample 8,317,492,118
+
+or by time interval.
+
+Likewise:
+
+Video V71 / frame 481729 / region R4
+
+can be a globally referable thing without somebody registering that image region beforehand.
+
+This is one of the architectural choices that could keep the system tractable:
+
+Globally identifiable does not have to mean globally pre-registered.
+
+Identifiers can be hierarchical, content-derived, namespace-derived, or algorithmically generated.
+
+The metadata itself is not frighteningly large
+
+Suppose there eventually were 10 billion primary indexed things.
+
+If the compact core record averaged 1 kilobyte, that is only about 10 terabytes before indexes, replication and history. Even multiplying that by ten or twenty for indexes, relationships, provenance and replication leaves it well within contemporary distributed-computing capabilities.
+
+At 1 trillion objects, it becomes serious infrastructure, but still technically feasible.
+
+The真正 storage explosion comes from:
+
+video
+
+high-resolution imagery
+
+scientific instruments
+
+industrial telemetry
+
+satellite observations
+
+medical imaging
+
+audio
+
+continuous sensors
+
+Those should generally remain distributed. The global system identifies them, knows where representations exist, knows their hashes and formats, records their provenance and transformations, and optionally points to open archival replicas.
+
+It does not have to own every byte.
+
+Common Crawl is evidence that a small organization can operate at surprising scale
+
+A January 2025 Common Crawl alone contained about 3 billion webpages and 460 TiB of uncompressed content. (Common Crawl)
+
+Yet Common Crawl reports only about 18 staff in 2026. Its 2024 financial filing shows approximately $1.33 million in annual expenses. AWS sponsorship handles important storage/distribution infrastructure. (Common Crawl)
+
+That does not mean your proposed system could run for $1 million per year. Its semantic processing is substantially harder than crawling.
+
+But it demonstrates something important: petabyte/global scale does not inherently require a Google-sized institution.
+
+And one correction to your Google comparison: Search is still financially enormous. Alphabet reported $224.5 billion of 2025 revenue as “Google Search & other,” versus $402.8 billion total revenue. Alphabet doesn't disclose a Search headcount, and that revenue category includes some other Google properties, so it does not tell us organizational size. (SEC)
+
+What I think the project would actually cost
+
+I would separate inventing and proving the infrastructure from encoding the world.
+
+A credible first open system could perhaps be built with roughly 10–30 very capable people and $3M–$10M/year, especially if existing open datasets are imported rather than recreated. That team could establish the identifier architecture, provenance model, mappings, distributed publication protocol, object resolver, query system, “codify this” pipeline, issue/ambiguity system and reference implementations.
+
+A genuinely useful international infrastructure might be 50–200 core people and perhaps $15M–$75M/year, while universities, governments, companies, archives, individuals and AIs contribute the actual domain knowledge.
+
+Something approaching mature worldwide infrastructure could plausibly cost $100M–$500M/year centrally while coordinating vastly more work performed by other organizations. That excludes trying to centrally store every raw video and sensor stream.
+
+For comparison, Alphabet alone spent $91.4 billion on capital expenditures in 2025. (SEC)
+
+So this is not fundamentally beyond humanity's financial capacity. It is primarily an organization, standards, openness, identity and cooperation problem.
+
+The first useful version could be much smaller
+
+You wouldn't need to encode everything yourself.
+
+I think the first decisive demonstration could contain perhaps:
+
+1 million well-identified concepts/things + 100 million imported existing identifiers + mappings among several major open collections + a working “codify this” service.
+
+Take something submitted by a person:
+
+9343.37255 Tesla
+
+a Bible verse,
+
+a Pascal program,
+
+a protein,
+
+a manufacturer's PDF,
+
+a city record,
+
+a photograph,
+
+a mathematical expression,
+
+and show that the same infrastructure can turn each into identifiable objects, references, relations, provenance and unresolved questions.
+
+Then expose all of it through a simple open query protocol usable from C, JavaScript, Python, browsers and AIs.
+
+If that worked convincingly across perhaps 100–500 carefully chosen examples from very different domains, I think the important thing would already have been demonstrated.
+
+The billions of objects could come afterward.
+
+And that is why I don't think you personally need resources remotely comparable to Google. The part that has to be invented first is comparatively small: the rules by which everybody else's existing and future knowledge can become one interoperable, open network without requiring everybody to surrender control to one institution.
+
+Richard wrote to OpenAI GPT: Can you make an SVG that captures visually what we have talked about here? Give me a link to download it. It can be 4000x1600 for viewing.
+
+Then create a 4000x1600 png from the SVG. We did that process at the end of our conversation "Sounds of All Languages, Issues Translating to All Languages". And there we discussed why.
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/sounds-of-all-languages-issues-translating-to-all-languages/" class="btn-link">← Sounds of All Languages, Issues Translat...</a>
+          <a href="/articles/life-with-dignity-a-human-centered-adaptive-society/" class="btn-link">Life with Dignity, A Human Centered Adap... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

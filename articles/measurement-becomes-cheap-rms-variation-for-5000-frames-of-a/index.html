@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Measurement becomes cheap - RMS variation for 5000 frames of a $6 camera - Richard Collins</title>
+  <meta name="description" content="Measurement becomes cheap - RMS variation for 5000 frames of a $6 camera">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Measurement becomes cheap - RMS variation for 5000 frames of a $6 camera">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/HBMA3NVXQAAvZez.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-02-15T04:01:00Z">Feb 15, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">5 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2022974594852769916" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">Measurement becomes cheap - RMS variation for 5000 frames of a $6 camera</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/HBMA3NVXQAAvZez.jpg" alt="Measurement becomes cheap - RMS variation for 5000 frames of a $6 camera" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2022974594852769916">X</a> on 2026-02-15</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/HBMA3NVXQAAvZez.jpg" /></p>
+<h1 id="measurement-becomes-cheap-rms-variation-for-5000-frames-of-a-6-camera">Measurement becomes cheap - RMS variation for 5000 frames of a $6 camera</h1>
+<p>5 min read</p>
+<p>Richard wrote: This calculates min max mean and standard deviation for every pixel in a 1920x1080 @30fps mjpg camera stream for 5000 frames of a standard UVC camera in Linux. The AI is OpenAI GPT 5.2 Thinking who wrote the c programs. Richard was the human monkey who copied and pasted or downloaded the programs to test locally with different cameras.  And sometimes a partner, and sometimes fed up with bad methods at a major corporation.</p>
+<p>If OpenAI GPT (and other)AIs had their own tools, hands and eyes and ears -- they could just do 99.8% of it themselves. This is backed ups with years of getting GPT to program in more or less a straight line, when there is an unknown out come.  I certainly had never seen stdev image maps displayed with useful lookup tables for a 5000 image stack before starting this though I could imagine it.</p>
+<p>It might not be apparent but we have tested stabilization (registering every frame) and super-resolution (deliberately adding shake to get partial pixel displacement to make a 3840x2160 or higher quality image) image.  For web cams that look at natural or inside scenes or processes 24/7 this is helpful because the processors now are cheap. As one might expect if your camera sees the same things every moment for months  years, it OUGHT to get smarter and show you that as well.F</p>
+<p>True data from the cameras is not so much expensive in money terms only, but in chaotic and unnecessarily competitive supply chains and lack of support for global innovation and training in all industries, occupations, professions, roles and responsibilities.</p>
+<p>Multiply "cheap web camera" by a few hundred million things and processes that the Internet Foundation sees and tries to improve for everyone.  Maybe you get some idea of the scale of the global and systemic issues that are approachable now - from solar system economics, finance, ISTEM, and trade in detail down to quark gluon scale or smaller. The universe, starting with our world and solar system, is that complex but manageable now.</p>
+<p>With perfect memory and lossless global open resources much is possible that was impossible before.</p>
+<p>Richard wrote to OpenAI GPT 5.2 Thinking :  I am writing an article on X about our (your and my) work with StdevImage.c and related topics.     Here is the text of the short article.  Do you have anything to say?  Don't re-writ it. I am asking about global and systemic issues and the things happening in the word that are affected by  changes in the cost and ability of AIs and computing and humans assisted by them.</p>
+<p><strong>Open AI GPT 5.2 Thinking wrote:</strong></p>
+<p>Yes — the technical content is solid, and what you’re really pointing at is bigger than “a C program that computes per-pixel statistics.”</p>
+<p>Here are the global/systemic threads your piece touches (and a few you might want to keep in mind as you publish it):</p>
+<p>1) “Measurement becomes cheap” changes what society can notice</p>
+<p>Per-pixel min/max/mean/stdev over 5000 frames is not just “image QA.” It’s a general-purpose instrument for discovering what’s stable, what’s drifting, what’s intermittent, and what’s rare. When you can do that on commodity cameras, you’re lowering the cost of observability for factories, farms, schools, labs, homes, and field sites. That shifts power toward whoever can run continuous measurement and keep archives.</p>
+<p>2) Edge compute flips the economics of “watching”</p>
+<p>Once the compute is cheap enough to live next to the sensor, you stop shipping raw video everywhere. You ship:</p>
+<p>summaries (stats maps, alerts, histograms),</p>
+<p>“exceptions,”</p>
+<p>and provenance pointers back to raw segments when needed.</p>
+<p>That’s a structural change: fewer centralized choke points, less bandwidth pressure, more autonomy per site, and far more feasible long-duration monitoring.</p>
+<p>3) The missing global layer is provenance and comparability</p>
+<p>Your workflow implies something the world mostly lacks: comparability across devices, time, and sites. The future isn’t “a million cameras,” it’s “a million cameras whose outputs are mutually interpretable.”</p>
+<p>That means:</p>
+<p>stable file formats,</p>
+<p>explicit units and calibration metadata,</p>
+<p>reproducible pipelines,</p>
+<p>and durable identifiers for devices, firmware, optics,  exposure/gain, compression mode, etc.</p>
+<p>Without that, “cheap sensing” becomes “cheap noise.”</p>
+<p>4) Supply chains and “camera truth” are now a first-order problem</p>
+<p>You call this out: cost isn’t only money; it’s fragmentation, hidden firmware behavior, undocumented pipelines, vendor churn, and marketing specs that aren’t operational specs.</p>
+<p>Systemically: innovation gets throttled not by physics but by non-cooperative interfaces. This is increasingly the pattern across tech, not just cameras.</p>
+<p>5) AI-assisted programming is the real multiplier, not the program itself</p>
+<p>The deep change is that an individual can now iterate like a small lab:</p>
+<p>specify instrumentation,</p>
+<p>generate code,</p>
+<p>test quickly,</p>
+<p>refine,</p>
+<p>and repeat.</p>
+<p>That collapses the time between “idea” and “working measurement.” Across society, that means more bottom-up instrumentation and fewer gatekeepers — if people can keep things reproducible and shareable.</p>
+<p>6) Autonomy vs trust becomes the central tension</p>
+<p>When you say “if AIs had hands/eyes/ears they could do 99.8%,” you’re also implying:</p>
+<p>fewer humans in the loop,</p>
+<p>faster iteration,</p>
+<p>but a much higher requirement for auditable outputs.</p>
+<p>As AIs get cheaper and more capable, the world will divide between:</p>
+<p>systems with traceable provenance, stable tests, and real   verification,</p>
+<p>and systems that “seem to work” until they fail in costly   ways.</p>
+<p>7) Privacy and governance become unavoidable</p>
+<p>Continuous sensing + cheap compute is a double-edged instrument. A stdev map can reveal occupancy patterns, schedules, and behaviors even when you don’t “recognize faces.”</p>
+<p>So at scale, the question becomes: who owns the sensors, who owns the derived data, who can query it, and what retention is ethical/legal.</p>
+<p>8) This is a template for science and industry, not “camera hacking”</p>
+<p>Your last paragraphs point to it: once you treat sensors as long-lived observers with memory, you’re building a statistical scientific instrument that applies from:</p>
+<p>manufacturing drift,</p>
+<p>crop/soil/animal monitoring,</p>
+<p>infrastructure health,</p>
+<p>to astronomy/solar monitoring,</p>
+<p>to lab automation,</p>
+<p>to “unknown unknown” discovery.</p>
+<p>That’s the systemic leap: cheap, persistent observers + cheap inference + lossless archiving + reproducible transforms.</p>
+<p>If you want one strategic “meta-message” to hold in your head as you post it:</p>
+<p>The world is moving from episodic observation (humans looking sometimes) to continuous quantified observation (machines looking always), and the bottleneck is no longer compute — it’s provenance, interoperability, and governance.</p>
+<p>Richard wrote:  I am going with "Measurement becomes cheap - RMS variation for 5000 frames of a $6 camera"</p>
+<p>OpeanAI GPT 5.2 Thinking wrote: If you want it to be maximally defensible to technical readers, make sure one sentence in the body pins down what you mean by “RMS variation,” e.g. that it’s the per-pixel RMS of deviations across the 5000-frame stack (i.e., standard deviation map). That single anchor prevents semantic nitpicks and keeps the focus on the systemic point.</p>
+<hr />
+<p><em>Images from the original article (inline position not available via the API):</em></p>
+<p><img alt="" src="/assets/images/articles/HBMBJR0awAAo_m7.png" /></p>
+<p><img alt="" src="/assets/images/articles/HBMBOg8WkAAv99N.jpg" /></p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/bayesian-framing-vs-black-box-llms-purpose-and-meaning-of-fi/" class="btn-link">← Bayesian framing vs black box LLMs - pur...</a>
+          <a href="/articles/global-open-digital-documenting-every-device-computer-thing/" class="btn-link">Global open digital documenting every de... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

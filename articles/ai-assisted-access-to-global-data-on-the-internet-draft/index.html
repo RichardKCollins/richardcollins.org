@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI assisted access to global data on the Internet - draft - Richard Collins</title>
+  <meta name="description" content="AI assisted access to global data on the Internet - draft">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="AI assisted access to global data on the Internet - draft">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/G8bVfIzWgAAKidf.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2025-12-17T23:16:00Z">Dec 17, 2025</time>
+          <span class="meta-dot">·</span><span class="read-time">2 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2001521956894515404" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">AI assisted access to global data on the Internet - draft</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/G8bVfIzWgAAKidf.jpg" alt="AI assisted access to global data on the Internet - draft" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2001521956894515404">X</a> on 2025-12-17</em></p>
+<hr />
+<p><img alt="Article cover image" src="/assets/images/articles/G8bVfIzWgAAKidf.jpg" /></p>
+<h1 id="ai-assisted-access-to-global-data-on-the-internet-draft">AI assisted access to global data on the Internet - draft</h1>
+<p>2 min read</p>
+<p>With GPT 5.2 looking at JSOC (Joint Science Operations Center) at Stanford University for NASA.</p>
+<p>RichardKCollin2 wrote:  Can you give me the query to get the count of all AIA 193 images taken by Solar Dynamic Observatory for Dec 1, 2024?</p>
+<p>GPT 5.2 Answers:  [ Most of the OpenAI interactive content is not accessible in its content specific form because OpenAI does not have a decent content management system on their interface. None of the AIs do.  And copy and paste does not keep track of what the original data means after it get interpreted and places on their site in those limited hand crafted htlm panels of the AI conversation sessions online ].</p>
+<p>Here are two practical “queries” you can use to get the record count of SDO/AIA 193 Å images for 2024-12-01 (Dec 1, 2024).</p>
+<p>1) JSOC RecordSet string (paste into JSOC “RecordSet” box, then click Recount)</p>
+<p>Use the AIA Level 1 EUV 12-second series (aia.lev1_euv_12s) and select the 193 Å channel with [193]: (JSOC)</p>
+<p>aia.lev1_euv_12s[2024.12.01_00:00:00/1d][193]</p>
+<p>This is the same recordset selection pattern JSOC uses (time-range then wavelength selector), and “Recount” returns the number of records. (Peter Young)</p>
+<p>2) Direct HTTP query to JSOC that returns the count (JSON)</p>
+<p>JSOC exposes jsoc_info over HTTP; you can request a recordset summary with op=rs_summary. (Google Groups)</p>
+<p>curl example (robust URL-encoding):</p>
+<p>curl -sG "http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info" \</p>
+<p>--data-urlencode "op=rs_summary" \</p>
+<p>--data-urlencode "ds=aia.lev1_euv_12s[2024.12.01_00:00:00/1d][193]" \</p>
+<p>--data-urlencode "seg=<strong>NONE</strong>" \</p>
+<p>--data-urlencode "link=<strong>NONE</strong>"</p>
+<p>That JSON response includes the record count (field name varies by op/version; if you don’t immediately see it, print the whole JSON and search for n or count). (JSOC)</p>
+<p>[ Here is what it shows on the screen:  And the actual files you need are shown in colored html insets that have to be manually copied or clocked.]</p>
+<hr />
+<p><em>Images from the original article (inline position not available via the API):</em></p>
+<p><img alt="" src="/assets/images/articles/G8bUbc3WYAAI0cY.png" /></p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/with-gemini-pulse-density-modulation-at-sdr-frequencies-and/" class="btn-link">← With Gemini - pulse density modulation a...</a>
+          <a href="/articles/internet-at-the-community-level/" class="btn-link">Internet at the community level... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
