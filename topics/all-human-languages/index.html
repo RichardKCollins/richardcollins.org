@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Human Languages - Richard Collins</title>
+  <meta name="description" content="All Human Languages">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="All Human Languages">
+  <meta property="og:type" content="article">
+  
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles (topic page)</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-12-14T12:00:00Z">Dec 14, 2026</time>
+          
+          
+        </div>
+        <h1 class="article-title">All Human Languages</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+
+      <div class="article-content">
+        <blockquote>
+<p><strong>Topic page. A plan and a hope, not a commitment.</strong> This page gathers The Internet Foundation's work on all human languages and their sounds, and links to the open project where the data and programs are being built.</p>
+</blockquote>
+<h2 id="purpose">Purpose</h2>
+<p>There are about 8.3 billion people and roughly 6 billion Internet users, and most of them cannot read most of the world's scripts. A page of Bangla, Chinese, Arabic or Devanagari is closed to anyone who did not learn that script, even when the spoken words are simple.</p>
+<p>The goal of <strong>All Human Languages</strong> and <strong>Sounds of All Human Languages</strong> is to open every language to every person, starting with sound:</p>
+<ol>
+<li><strong>Convert each script to its own sounds.</strong> Each language's writing is converted to the closest encoding of how that language is actually spoken: not translated into English, but rendered as the sounds of the original language.</li>
+<li><strong>A small universal set of sound symbols.</strong> Move toward a core set of sound symbols that anyone, child or adult, can learn quickly, with equivalent sound reminders shown in the scripts of all languages.</li>
+<li><strong>Listen, transcribe and speak.</strong> Give people ways to practice hearing, writing down and producing the sounds of all human languages, beginning with a core small enough to learn quickly.</li>
+<li><strong>Lossless and open.</strong> Keep every layer side by side (the original script, an exact letter transliteration, the pronunciation and the universal symbols), so nothing is lost and anyone can check or improve the conversion. All data and code are open.</li>
+</ol>
+<h2 id="the-layers-with-a-bangla-example">The layers, with a Bangla example</h2>
+<p>The first case is Bangla, spoken by about 175 million people in Bangladesh, and more in India and around the world. The sample is the opening of the Bangla Wikipedia article on China:</p>
+<blockquote>
+<p>চীন (চীনা: 中国 ঝোংগুও), সাংবিধানিক নাম গণপ্রজাতন্ত্রী চীন বা সংক্ষেপে গণচীন, পূর্ব এশিয়ার একটি রাষ্ট্র। ১৪২ কোটি[১২] জনসংখ্যার দেশটি ভারতের পরে বিশ্বের দ্বিতীয় বৃহৎ জনবহুল রাষ্ট্র।</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Example</th>
+<th>What it keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original script</td>
+<td>সাংবিধানিক নাম … ১৪২ কোটি</td>
+<td>Everything, for readers of Bangla</td>
+</tr>
+<tr>
+<td>Exact letters (ICU transliteration)</td>
+<td>sāmbidhānika nāma … 142 kōṭi</td>
+<td>Every letter, reversible, but not how it sounds</td>
+</tr>
+<tr>
+<td>Pronunciation (espeak-ng, IPA)</td>
+<td>ʃˈaŋbidʰˌanik nˈam … ˈækʃˈo bˈiallˈiʃ kˈoʈi</td>
+<td>How it is spoken, including numbers read as Bangla words</td>
+</tr>
+<tr>
+<td>Google romanization</td>
+<td>sangbidhanik naam … 14dui koti</td>
+<td>Approximate sound, with errors such as "14dui" for ১৪২</td>
+</tr>
+<tr>
+<td>Universal core symbols</td>
+<td><em>to be designed</em></td>
+<td>Sounds anyone can learn to read and say</td>
+</tr>
+</tbody>
+</table>
+<p>Listen to the open-source espeak-ng synthesizer reading the first four sentences in Bangla: <a href="/assets/audio/bn-china-espeak-ng.wav">bn-china-espeak-ng.wav</a>. Free tools already get most of the way, and their mistakes (a silent letter pronounced, a vowel dropped, Chinese characters read in English) show exactly where careful data and human review are needed.</p>
+<h2 id="open-project">Open project</h2>
+<p>The data, programs and archives are being built openly on GitHub:</p>
+<ul>
+<li><strong>Repository:</strong> <a href="https://github.com/RichardKCollins/all-human-languages">github.com/RichardKCollins/all-human-languages</a></li>
+<li><strong>Plans:</strong> see the repository's Issues, starting with the Bangla pilot.</li>
+</ul>
+<p>The approach is to use AI to understand each problem, then automate the routine work as ordinary, efficient programs that log uncertain cases and ask a human, rather than spending AI effort on every word.</p>
+<h2 id="articles">Articles</h2>
+<p>Conversations with Google, OpenAI and other AIs, published on X and copied here:</p>
+<ul>
+<li><a href="/articles/ngram-frequencies-words-sounds-breathing-ai-answers-and-imag/">Ngram Frequencies Words Sounds Breathing</a> (Feb 22, 2026). Whether word and sound frequencies relate to how hard sounds are to form and breathe, across all human languages.</li>
+<li><a href="/articles/all-human-languages-global-open-tokens-internet-foundation/">All human languages, global open tokens, Internet Foundation</a> (May 12, 2026). All human languages and the idea of global open tokens.</li>
+<li><a href="/articles/language-access-and-the-digital-divide/">Language, access, and the digital divide</a> (Jun 16, 2026). Hangul as a writing system anyone could learn quickly, moving from sound to writing and back.</li>
+<li><a href="/articles/serving-all-human-languages-on-the-internet-and-in-human-soc/">Serving all human languages on the Internet and in human society</a> (Jun 21, 2026). Showing a speaker's face, lips and expression to enrich and preserve spoken language.</li>
+<li><a href="/articles/sounds-of-all-human-languages/">Sounds of All Human Languages</a> (Jun 28, 2026). Timing and ranges of speech sounds, starting from consonant durations.</li>
+<li><a href="/articles/tower-of-babel-trade-power-language-social-dynamics/">Tower of Babel: Trade, Power, Language, Social Dynamics</a> (Jul 22, 2026). The social and historical dynamics behind language division.</li>
+<li><a href="/articles/internet-foundation-global-open-indexing-of-all-knowledge/">Internet Foundation: Global Open Indexing of All Knowledge</a> (Aug 6, 2026). Open indexing of all knowledge, the wider setting for open language data.</li>
+<li><a href="/articles/sounds-of-all-languages-issues-translating-to-all-languages/">Sounds of All Languages, Issues Translating to All Languages</a> (Sep 9, 2026). Open standards for translation and the gaps in ancient and modern vocabularies.</li>
+<li><a href="/articles/speech-patterns-and-computable-culture-tools-for-working-wit/">Speech Patterns and Computable Culture</a> (Oct 1, 2026). Patterns of tempo, emphasis and prosody in speech on the Internet, human and AI.</li>
+</ul>
+<h2 id="hopes-for-this-page">Hopes for this page</h2>
+<p>Topic pages like this one are meant to summarize and link everything on a subject. A later hope is an AI chat box here, so visitors can ask questions or make suggestions, filtered and with its costs tracked.</p>
+<hr />
+<p><em>Prepared on December 14, 2026 with AI assistance (Grok Bot), from a conversation with Richard Collins.</em></p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <span></span>
+          <span></span>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
