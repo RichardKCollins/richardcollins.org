@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draft - Plans for Deterministic Layout for the Internet - Richard Collins</title>
+  <meta name="description" content="Draft - Plans for Deterministic Layout for the Internet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Draft - Plans for Deterministic Layout for the Internet">
+  <meta property="og:type" content="article">
+  
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles (this page is a draft)</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-12-14T11:00:00Z">Dec 14, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">6 min read</span>
+          
+        </div>
+        <h1 class="article-title">Draft - Plans for Deterministic Layout for the Internet</h1>
+        <div class="article-author">
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+
+      <div class="article-content">
+        <blockquote>
+<p><strong>Draft. A plan and a hope, not a commitment.</strong> This is a working document from The Internet Foundation. It will change as the ideas are tested.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<p>The web was built so that a page <em>suggests</em> how it should look and each browser <em>decides</em>. Today that decision runs through cascading styles, floats, stacking contexts, layers, compositors, font fallbacks and GPU drivers, and the same page can look different on every device, in every browser, and from one month to the next.</p>
+<p>This plan proposes the opposite: <strong>deterministic layout</strong>. A page, its fonts and a stated screen size should produce exactly the same boxes, lines and pixels everywhere, every time. That one property makes pages cheaper to render, possible to test and archive exactly, and readable by AIs and assistive tools without guessing what a person sees.</p>
+<p>The plan has three parts:</p>
+<ol>
+<li><strong>A simpler page format</strong> with a small, explicit layout model and no hidden cascade.</li>
+<li><strong>A CPU-only reference renderer</strong>, small enough for one person to read, that defines the correct output bit for bit.</li>
+<li><strong>A gradual path</strong> that converts the new format to today's HTML, so it works in existing browsers from the first day.</li>
+</ol>
+<h2 id="the-problem-endless-layers-and-stacks">The problem: endless layers and stacks</h2>
+<p>A modern page is not laid out once. It is resolved through many interacting systems:</p>
+<ul>
+<li><strong>The cascade.</strong> Thousands of style rules from many sources compete, and the winning value for any property depends on selector specificity, source order, inheritance and media queries.</li>
+<li><strong>Many layout modes in one tree.</strong> Normal flow, floats, absolute and fixed positioning, flexbox, grid, tables, multi-column and inline formatting all interact.</li>
+<li><strong>Stacking and layers.</strong> <code>z-index</code>, stacking contexts, transforms, opacity and filters decide what is drawn on top, often in ways authors did not intend.</li>
+<li><strong>Late changes.</strong> Scripts, web fonts and images arriving later cause the page to reflow and jump.</li>
+<li><strong>The drawing stack.</strong> The final pixels depend on the browser's compositor, the operating system and the GPU driver.</li>
+</ul>
+<p>The cost is real. Browser engines have become some of the largest programs ever written. A count of the Firefox source on December 14, 2026 found <strong>496,279 files</strong>, 42% of them tests, written largely to check that layout and rendering agree across browsers. Every device pays for this complexity in memory, energy and time, and every page author pays for it in workarounds.</p>
+<p>The deeper cost is that <strong>nobody can say exactly what a page looks like</strong>. Not the author, not an archive, not a search engine, and not an AI asked to help a person use it.</p>
+<h2 id="what-deterministic-layout-means">What deterministic layout means</h2>
+<blockquote>
+<p>Given the same document, the same fonts and the same viewport class, every conforming renderer produces the same layout tree and the same pixels.</p>
+</blockquote>
+<p>This is not a new idea in computing. Donald Knuth designed TeX so that a document typesets identically on every machine, and it has done so for decades. The web chose flexibility instead. The goal here is to recover determinism without giving up what made the web succeed: links, reflow to different screens, and open, readable source.</p>
+<p>Determinism does <strong>not</strong> mean one fixed page size. A page can still adapt to a phone, a laptop or a wall display. It means the adaptation is <strong>defined</strong>: for each stated viewport class, there is exactly one correct result.</p>
+<h2 id="design-principles">Design principles</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Small explicit layout model</strong></td>
+<td>A few primitives (blocks, rows, columns, grids and flowing text), each with fully specified rules. No overlapping modes.</td>
+</tr>
+<tr>
+<td><strong>No hidden cascade</strong></td>
+<td>Every element's final style is visible in the document or in one named, versioned style sheet. Nothing is inherited by surprise.</td>
+</tr>
+<tr>
+<td><strong>Bounded cost</strong></td>
+<td>Layout runs in one predictable pass, with time and memory proportional to the size of the page.</td>
+</tr>
+<tr>
+<td><strong>Specified fonts and text shaping</strong></td>
+<td>Fonts are embedded or referenced by content hash, and shaping rules are fixed, so a line breaks at the same place everywhere.</td>
+</tr>
+<tr>
+<td><strong>Layout is part of the record</strong></td>
+<td>The computed layout (every box, line and coordinate) can be saved with the page, supporting lossless sharing and exact archives.</td>
+</tr>
+<tr>
+<td><strong>Made for AI and assistive tools</strong></td>
+<td>Every element has a stable identity, a meaning and exact coordinates, so a reader or an AI knows what is where without simulating a browser.</td>
+</tr>
+<tr>
+<td><strong>Every human language from the start</strong></td>
+<td>Bangla, Arabic, Chinese, Devanagari, vertical and right-to-left text are first-class, not afterthoughts.</td>
+</tr>
+<tr>
+<td><strong>CPU-only reference</strong></td>
+<td>The correct output is defined by a renderer that needs no GPU.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-cpu-only-rendering">Why CPU-only rendering</h2>
+<p>GPUs are fast, but they are a poor foundation for an open, permanent web:</p>
+<ul>
+<li><strong>Locked down.</strong> Drivers and firmware are mostly closed, vary by vendor, and change without notice.</li>
+<li><strong>Not reproducible.</strong> Floating-point behavior, anti-aliasing and blending differ between GPUs, so pixel-exact results across devices are not guaranteed.</li>
+<li><strong>Not universal.</strong> Many small computers, embedded systems and older machines have no usable GPU.</li>
+</ul>
+<p>A CPU renderer can be small, fully open, auditable and identical on every machine, from a server to a microcontroller with a display. With a simple, deterministic layout model, CPU drawing is fast enough. Most of today's rendering cost comes from what HTML and CSS allow pages to do, not from drawing pixels. GPUs can still be used later as an <em>optional accelerator</em>, checked against the CPU reference.</p>
+<h2 id="what-it-makes-possible">What it makes possible</h2>
+<ul>
+<li><strong>AI-integrated browsing.</strong> An AI assistant can read the exact layout tree, with every element's meaning and position, and point to, summarize or act on what the person actually sees.</li>
+<li><strong>Accessibility.</strong> Screen readers and other tools get a precise, stable structure instead of reverse-engineering a rendered page.</li>
+<li><strong>Exact archives and lossless sharing.</strong> A page saved today can be shown identically in fifty years, and a shared conversation or article keeps its exact form.</li>
+<li><strong>Testing by hash.</strong> A renderer is correct if its output matches the reference hash, which is far simpler than today's cross-browser test suites.</li>
+<li><strong>Global efficiency.</strong> Less computation per page across billions of devices means less energy, longer battery life and older devices staying useful.</li>
+<li><strong>Term counting and surveys.</strong> The same structured text makes it cheap to count and index topics as people browse (see <a href="https://github.com/RichardKCollins/richardcollins.org/issues/17">Issue #17</a>).</li>
+</ul>
+<h2 id="a-possible-path">A possible path</h2>
+<ol>
+<li><strong>Sketch the format.</strong> Write a short specification of the layout primitives, text rules and document structure, with worked examples.</li>
+<li><strong>Convert to today's HTML.</strong> A small converter turns the new format into plain HTML and CSS restricted to well-behaved features, so pages work in every existing browser immediately.</li>
+<li><strong>Build the reference renderer.</strong> A compact program in C draws the format on the CPU to an image file or a Linux framebuffer, and produces a layout tree with exact coordinates.</li>
+<li><strong>Publish a test suite.</strong> Documents paired with expected layout trees and image hashes, so anyone can check a renderer.</li>
+<li><strong>Convert existing pages.</strong> A converter from a subset of today's HTML into the new format, starting with simple documents such as articles and shared AI conversations.</li>
+<li><strong>Try it inside engines.</strong> Experiment with native support in an open engine such as <a href="https://servo.org">Servo</a>, <a href="https://ladybird.org">Ladybird</a> or Firefox, without depending on any one company.</li>
+</ol>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>How small can the set of layout primitives be while still covering real pages?</li>
+<li>How should fonts be distributed and identified so every renderer has exactly the same ones?</li>
+<li>How should interactive content and scripts be allowed without breaking determinism?</li>
+<li>What viewport classes are needed, and how does a page declare them?</li>
+<li>How should the layout record be stored so it is compact, verifiable and useful to AIs?</li>
+<li>Who would review and maintain an open specification, and how is it kept from being captured by any one company?</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="https://github.com/RichardKCollins/richardcollins.org/blob/main/TODO.md">Plans and hopes for richardcollins.org</a></li>
+<li><a href="https://github.com/RichardKCollins/richardcollins.org/issues/17">Issue #17: Count my topics and terms as I browse</a></li>
+</ul>
+<hr />
+<p><em>Draft prepared on December 14, 2026 with AI assistance (Grok Bot), from a conversation with Richard Collins. Comments are welcome from collaborators.</em></p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <span></span>
+          <span></span>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
