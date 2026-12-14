@@ -10,5 +10,6 @@ These are intentions, not commitments.
 - [ ] Sitemap, robots.txt and an open license statement — #13
 - [ ] Re-publish the 273 older plain-text articles in full lossless format — #14
 - [ ] Publish the AI conversations themselves, with source (which AI, date, share link) — #15
+- [ ] Count my topics and terms as I browse (browser extension + local C program), and survey the open web efficiently — #17
 
 Done items stay here, checked, with the date.
