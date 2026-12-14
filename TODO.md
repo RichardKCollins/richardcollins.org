@@ -12,5 +12,6 @@ These are intentions, not commitments.
 - [ ] Publish the AI conversations themselves, with source (which AI, date, share link) — #15
 - [ ] Count my topics and terms as I browse (browser extension + local C program), and survey the open web efficiently — #17
 - [ ] Deterministic layout for the Internet: simpler HTML, CPU-only reference renderer ([draft](/drafts/deterministic-layout-for-the-internet/)) — #20
+- [ ] All Human Languages: each script to its own sounds, a small universal set of sound symbols, practice tools ([topic page](/topics/all-human-languages/), [repo and plans](https://github.com/RichardKCollins/all-human-languages/issues))
 
 Done items stay here, checked, with the date.
