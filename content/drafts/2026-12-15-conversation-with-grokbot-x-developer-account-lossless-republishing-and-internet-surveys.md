@@ -27,7 +27,7 @@ Each item links to the message where it happened. Times are Central.
 - **Dec 15, 2026, 11:40 AM CT**: [Use the Tranco top-sites list first; Wikipedia random-page lists later; get one working before running more](#m046).
 - **Dec 15, 2026, 11:47 AM CT**: [Check one site at a time, as completely as possible, before running 100](#m049).
 - **Dec 15, 2026, 12:50 PM CT**: [Write the google.com analysis in the internet-surveys repo; later a broader piece on what sites ought to change](#m060).
-- **Dec 15, 2026, 1:04 PM CT**: [Create the internet-surveys repo (Richard's wording missing from the record)](#m065).
+- **Dec 15, 2026, 1:04 PM CT**: [Create the internet-surveys repo; do the same kind of analysis for the next few top sites; use a lossless database format for data (with bare-bones HTML for humans) in parallel with sortable, queryable tables](#m065).
 - **Dec 15, 2026, 1:12 PM CT**: [Company-intro rule: every analysis opens with a short economic, social and financial summary of the company behind the page](#m068).
 - **Dec 15, 2026, 1:17 PM CT**: [Richard's view of Cloudflare as gatekeeper (challenge screens) to be included in the Cloudflare analysis, marked as his view](#m072).
 - **Dec 15, 2026, 1:24 PM CT**: [Publish raw files as they are, so others can test and verify](#m077).
@@ -41,7 +41,7 @@ Each item links to the message where it happened. Times are Central.
 
 ## What this log contains
 
-- Richard Collins: 32 messages, of which 1 answered a card and 1 is a placeholder because its text is missing from the export
+- Richard Collins: 32 messages, of which 1 answered a card and 1 was recovered from Grok Bot's conversation summary because it is missing from the raw export
 - Grok Bot: 81 messages, of which 6 are question cards
 - Time range: Dec 14, 2026, 11:51 AM CT to Dec 15, 2026, 2:02 PM CT
 - Messages the record shows as failed (excluded, kept in the appendix): 1
@@ -648,7 +648,9 @@ If it reads right to you, the next step is creating `RichardKCollins/internet-su
 
 ### <a id="m065"></a>**Richard Collins** · Dec 15, 2026, 1:04 PM CT
 
-*[Richard Collins's reply at about 1:04 PM CT is missing from the exported chat record, so no wording is shown. Grok Bot's own task notes record only that Richard said to create the repo ("create it"). Grok Bot's next message, at 1:04 PM, starts creating it.]*
+> create it. Can you write the same kind of analysis for the next few top sites? While you made this one pretty, for operations, and routine AI reviews, and merging for systemic data studies, probably better to use a lossless database format. That can be ingested without loss or ambiguity in leading data systems. Maybe rich html but bare-bones for human readable analysis, and then in parallel a data object? A lot depends on who is looking. If they like looking at many sites for comparisons, then efficient, sort-able, query-able tables (arbitrary length) might be preferred.
+
+*This message is missing from the raw chat export. Its text was supplied afterwards from Grok Bot's own conversation summary (not from the raw record), so its exact punctuation may differ slightly from what Richard typed.*
 
 ---
 
@@ -1039,7 +1041,7 @@ The survey part, from 11:27 AM today, goes into the internet-surveys repo. The f
 
 1. **Timestamps.** Richard's messages carry the minute-resolution time the chat system attached when they arrived. Grok Bot's messages carry the time the send was recorded (known to the second, shown to the minute). The order of messages is the order in the chat record, not a re-sort by time. The chat record is in Central Time (UTC-6, CST). A tool-call time is not an exact moment of display on Richard's screen.
 2. **One message was aborted and re-sent.** At 1:46 PM CT on Dec 15 the record shows a Grok Bot message about the google.com re-run as "Failed to send the message to the user: Aborted". Eleven seconds later a shorter rewritten version of the same news ("On the survey itself: google.com has been re-run…") was sent and is in the log above. The aborted text is kept in the appendix at the bottom and was not counted. The record cannot say whether Richard saw the aborted one.
-3. **One of Richard's messages is missing.** About 1:04 PM CT on Dec 15, Richard replied to Grok Bot's question about creating the public repo. That message is not in the exported record, and the chat does not show its wording. Grok Bot's own task notes say only that Richard said to create it. It appears above as a placeholder, not as a quotation.
+3. **One of Richard's messages is not in the raw export.** His reply at about 1:04 PM CT to the question about creating the public repo is missing from the raw chat export. Its text was supplied afterwards from Grok Bot's own conversation summary, not from the raw record, so its exact punctuation may differ slightly from what Richard typed. It is shown above with a note saying so. The time (1:04 PM) comes from Grok Bot's task notes.
 4. **One Grok Bot message has no delivery receipt.** The 12:55 PM message that begins "If it reads right to you, the next step is creating…" has no "Message sent" result in the export, which is unusual and probably a recording gap at a context reset. It is included and flagged because the messages around it point to it having been delivered, but that is an inference.
 5. **Replayed messages were kept once.** After context resets the chat record replays recent messages. One of Richard's messages (Dec 14, 12:28 PM, "Thanks for explaining…") and two Grok Bot messages appear twice in the export with identical text and time, and each is shown once.
 6. **Question cards.** When Richard typed a reply instead of tapping a card option, the system noted that in a hidden prompt. This log says "replied in chat" and links his message, but whether he meant it as an answer to the card is Richard's own meaning, not recorded. One card (Dec 14, 11:54 AM, "Publish this conversation draft?") shows no answer, and a Richard message appears afterwards on a different subject.
