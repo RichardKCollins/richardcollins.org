@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Render content/drafts/*.md to drafts/<slug>/ and content/topics/*.md to topics/<slug>/
+"""Render content/drafts/*.md to drafts/<slug>/ content/topics/*.md to topics/<slug>/ and content/conversations/*.md to conversations/<slug>/
 using the article template. These pages are kept out of the /articles archive and homepage."""
 from pathlib import Path
 import build_site as bs
 
 ROOT = bs.ROOT_DIR
-SECTIONS = [("drafts", "this page is a draft"), ("topics", "topic page")]
+SECTIONS = [("drafts", "this page is a draft"), ("topics", "topic page"), ("conversations", "preserved conversation")]
 
 def main():
   for name, note in SECTIONS:
