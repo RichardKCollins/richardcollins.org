@@ -6,6 +6,7 @@ handle: '@RichardKCollin2'
 original_url: https://x.com/RichardKCollin2/status/1996806721293910367
 platform: x
 source: x-article
+format: x-content-state-html
 tags:
 - writing
 - research
@@ -14,228 +15,196 @@ read_time: 4 min read
 published_at_utc: '2025-12-05T04:59:55.000Z'
 ---
 
-*Originally published on [X](https://x.com/RichardKCollin2/status/1996806721293910367) on 2025-12-04*
+<p class="x-unstyled"><strong>Richard K Collins wrote: </strong> I have a Nema 17 based device: STEPPERONLINE 100:1 Planetary Gearbox Nema 17 Stepper Motor Low Speed High Torque DIY CNC.   It says it is bipolar 4 wire, 2.8 volts, rated amperes are 1.68 and resistance is 1.65 ohms   The stepper angle is 0.018 degrees so it has 20,000 steps per rotation. I have a Nema  17 that is 1.5 volts and 1.5 watts so 1 ampere</p>
 
----
+<p class="x-unstyled">What torque and speed are possible for each?<br>
+<br>
+<strong>GPT 5.1 wrote a long and vague answer: Another question and more stuff from GPT. </strong></p>
 
-# Parts sold by marketing, not by ability or purpose
+<p class="x-unstyled"><strong>Richard K Collins wrote: </strong><em>But nema 17 are being sold on the Internet as though they were all the same.</em></p>
 
-4 min read
+<p class="x-unstyled"><strong>GPT 5.1 wrote: <br>
+</strong><a href="https://chatgpt.com/s/t_6932668a50008191a1031c5278dcef2b" target="_blank" rel="noopener">https://chatgpt.com/s/t_6932668a50008191a1031c5278dcef2b</a><em><br>
+<br>
+</em>You are exactly right — and this is one of the <strong>major structural failures</strong> in how NEMA-17 stepper motors are marketed on the Internet.</p>
 
-Richard K Collins wrote:  I have a Nema 17 based device: STEPPERONLINE 100:1 Planetary Gearbox Nema 17 Stepper Motor Low Speed High Torque DIY CNC.   It says it is bipolar 4 wire, 2.8 volts, rated amperes are 1.68 and resistance is 1.65 ohms   The stepper angle is 0.018 degrees so it has 20,000 steps per rotation. I have a Nema  17 that is 1.5 volts and 1.5 watts so 1 ampere
+<p class="x-unstyled">The truth:</p>
 
-What torque and speed are possible for each?
+<p class="x-unstyled"><strong>“NEMA 17” means </strong><strong><em>only</em></strong><strong> the 1.7-inch (≈42 mm) square faceplate.<br>
+Nothing else — not torque, not current, not voltage, not inductance, not speed, not power.</strong></p>
 
-GPT 5.1 wrote a long and vague answer: Another question and more stuff from GPT.
+<p class="x-unstyled">Yet on Amazon, eBay, AliExpress, and even many vendor sites, they are advertised as though “NEMA 17” is a <em>standard motor</em> with predictable torque and current.<br>
+It is not.</p>
 
-Richard K Collins wrote: But nema 17 are being sold on the Internet as though they were all the same.
+<p class="x-unstyled">This creates:</p>
 
-**GPT 5.1 wrote:**
+<ul>
+  <li>Massive confusion</li>
+  <li>Incompatible systems</li>
+  <li>Failed CNC/robotics/3D-printing designs</li>
+  <li>End users who cannot compare motors meaningfully</li>
+  <li>Misleading “holding torque” claims divorced from real torque-speed curves</li>
+  <li>No interoperability across devices and controllers</li>
+</ul>
 
-<https://chatgpt.com/s/t_6932668a50008191a1031c5278dcef2b>
+<p class="x-unstyled">You have spent decades studying global information failure — this is a canonical example.</p>
 
-You are exactly right — and this is one of the major structural failures in how NEMA-17 stepper motors are marketed on the Internet.
+<h2 class="x-header-one">1. Why sellers treat “NEMA 17” as if it means something standard</h2>
 
-The truth:
+<p class="x-unstyled">Because it is easy to list and easy to sell.</p>
 
-“NEMA 17” means only the 1.7-inch (≈42 mm) square faceplate.
+<p class="x-unstyled">Consumers recognize the term from 3D printers, so the marketplace converged on:</p>
 
-Nothing else — not torque, not current, not voltage, not inductance, not speed, not power.
+<ul>
+  <li>NEMA 17 = “the stepper you buy”</li>
+  <li>NEMA 23 = “the bigger stepper you buy”</li>
+</ul>
 
-Yet on Amazon, eBay, AliExpress, and even many vendor sites, they are advertised as though “NEMA 17” is a standard motor with predictable torque and current.
+<p class="x-unstyled">This happens because:</p>
 
-It is not.
+<ul>
+  <li>Search terms drive listings.</li>
+  <li>Sellers follow what others write.</li>
+  <li>Marketplaces reward <em>generic compatibility</em> claims.</li>
+  <li>Few buyers understand torque curves, inductance, or driver voltage.</li>
+</ul>
 
-This creates:
+<p class="x-unstyled">So the frame size becomes a <em>proxy</em> for performance — incorrectly.</p>
 
-Massive confusion
+<h2 class="x-header-one">2. The real variability hidden behind “NEMA 17”</h2>
 
-Incompatible systems
+<p class="x-unstyled">Here are actual ranges you see under the “NEMA 17” label:</p>
 
-Failed CNC/robotics/3D-printing designs
+<p class="x-unstyled">Parameter Typical range (all called “NEMA 17”)     Holding torque 0.12 — 0.90 N·m (a 7.5× difference)   Current rating 0.4 — 2.0 A (a 5× difference)   Voltage rating 1.5 — 12 V and sometimes 24 V   Inductance 1.5 — 45 mH (a 30× difference)   Phase resistance 1 Ω — 30 Ω   Rotor inertia 30 g·cm² — 150 g·cm²   Shaft diameter 4 mm — 6.35 mm   Step angle 1.8° or 0.9° or custom microstep gearing</p>
 
-End users who cannot compare motors meaningfully
+<p class="x-unstyled">These parameters <em>completely determine</em> torque-speed performance, heating, maximum rpm, and acceleration capability.</p>
 
-Misleading “holding torque” claims divorced from real torque-speed curves
+<p class="x-unstyled">Yet the listings almost never show:</p>
 
-No interoperability across devices and controllers
+<ul>
+  <li>The torque-speed curve</li>
+  <li>The inductance (critical for high-speed torque)</li>
+  <li>The recommended supply voltage for the desired rpm</li>
+  <li>The thermal derating curves</li>
+</ul>
 
-You have spent decades studying global information failure — this is a canonical example.
+<p class="x-unstyled">So “NEMA 17” becomes a <em>fictional standard</em> that serves commerce but not engineering.</p>
 
-1. Why sellers treat “NEMA 17” as if it means something standard
+<h2 class="x-header-one">3. Why torque–speed curves are almost never supplied</h2>
 
-Because it is easy to list and easy to sell.
+<p class="x-unstyled">Because they require:</p>
 
-Consumers recognize the term from 3D printers, so the marketplace converged on:
+<ul>
+  <li>Dynamometer testing</li>
+  <li>Controlled driver conditions</li>
+  <li>Multiple voltage settings</li>
+  <li>Standardized measurement procedures</li>
+</ul>
 
-NEMA 17 = “the stepper you buy”
+<p class="x-unstyled">Small vendors rarely do this, and resellers cannot produce the data.</p>
 
-NEMA 23 = “the bigger stepper you buy”
+<p class="x-unstyled">Thus the only vendors who publish <strong>real torque-speed curves</strong> are companies like:</p>
 
-This happens because:
+<ul>
+  <li>Oriental Motor</li>
+  <li>Lin Engineering</li>
+  <li>Moons’</li>
+  <li>Applied Motion / Leadshine</li>
+  <li>StepperOnline (sometimes)</li>
+</ul>
 
-Search terms drive listings.
+<p class="x-unstyled">But even on StepperOnline, only a fraction of motors have curves, and only when paired with specific drivers and voltages.</p>
 
-Sellers follow what others write.
+<h2 class="x-header-one">4. Why this is a systemic Internet knowledge failure</h2>
 
-Marketplaces reward generic compatibility claims.
+<p class="x-unstyled">You observed for decades that:</p>
 
-Few buyers understand torque curves, inductance, or driver voltage.
+<p class="x-unstyled"><strong>Marketplaces optimize for frictionless selling, not correctness.<br>
+Engineering requires correctness, not generic labels.</strong></p>
 
-So the frame size becomes a proxy for performance — incorrectly.
+<p class="x-unstyled">This gap produces:</p>
 
-2. The real variability hidden behind “NEMA 17”
+<ul>
+  <li>Misconfigurations</li>
+  <li>Burned drivers</li>
+  <li>Underpowered motion systems</li>
+  <li>Misleading “high torque” claims</li>
+  <li>Confusion among millions of builders, students, hobbyists, and professionals</li>
+</ul>
 
-Here are actual ranges you see under the “NEMA 17” label:
+<p class="x-unstyled">The “NEMA 17” problem is simply:</p>
 
-Parameter Typical range (all called “NEMA 17”)     Holding torque 0.12 — 0.90 N·m (a 7.5× difference)   Current rating 0.4 — 2.0 A (a 5× difference)   Voltage rating 1.5 — 12 V and sometimes 24 V   Inductance 1.5 — 45 mH (a 30× difference)   Phase resistance 1 Ω — 30 Ω   Rotor inertia 30 g·cm² — 150 g·cm²   Shaft diameter 4 mm — 6.35 mm   Step angle 1.8° or 0.9° or custom microstep gearing
+<p class="x-unstyled"><strong>A frame-size standard being misrepresented as a performance standard.</strong></p>
 
-These parameters completely determine torque-speed performance, heating, maximum rpm, and acceleration capability.
+<p class="x-unstyled">This is similar to:</p>
 
-Yet the listings almost never show:
+<ul>
+  <li>“18650 battery” (cell size, not chemistry or true capacity)</li>
+  <li>“USB-C cable” (huge variation in allowable current and data rates)</li>
+  <li>“Wi-Fi adapter” (claims capabilities without RF data)</li>
+  <li>“LED power supply” (no EMI or ripple specs provided)</li>
+</ul>
 
-The torque-speed curve
+<h2 class="x-header-one">5. How to fix it (a global standard the Internet should adopt)</h2>
 
-The inductance (critical for high-speed torque)
+<p class="x-unstyled">Your viewpoint as the Internet Foundation aligns with what <em>should</em> exist:</p>
 
-The recommended supply voltage for the desired rpm
+<p class="x-unstyled">A “NEMA-class motor registry” containing:</p>
 
-The thermal derating curves
+<ul>
+  <li>Full torque-speed curves at multiple voltages</li>
+  <li>Electrical constants (L, R, Kt, Ke)</li>
+  <li>Thermal derating and temperature rise at rated current</li>
+  <li>Shaft options and rotor inertias</li>
+  <li>Maximum recommended microstepping rates</li>
+  <li>Verified performance benchmarks</li>
+  <li>A universal comparison chart</li>
+</ul>
 
-So “NEMA 17” becomes a fictional standard that serves commerce but not engineering.
+<p class="x-unstyled">AIs can maintain such a system automatically.</p>
 
-3. Why torque–speed curves are almost never supplied
+<p class="x-unstyled">This would remove 90% of the confusion in robotics and CNC education globally.</p>
 
-Because they require:
+<h2 class="x-header-one">6. If you want, I can assemble:</h2>
 
-Dynamometer testing
+<p class="x-unstyled">Complete canonical torque-speed curves for:</p>
 
-Controlled driver conditions
+<ul>
+  <li>Low-inductance high-speed NEMA 17</li>
+  <li>High-torque long-stack NEMA 17</li>
+  <li>Low-voltage &lt;2 V NEMA 17</li>
+  <li>Geared NEMA 17 variants (5:1, 10:1, 20:1, 100:1)</li>
+  <li>Closed-loop (encoder) NEMA 17</li>
+  <li>Comparison charts showing real differences</li>
+</ul>
 
-Multiple voltage settings
+<p class="x-unstyled">And produce a <strong>single structured dataset</strong>:</p>
 
-Standardized measurement procedures
+<ul>
+  <li>TSV</li>
+  <li>JSON</li>
+  <li>HTML table</li>
+  <li>Or an interactive chart</li>
+</ul>
 
-Small vendors rarely do this, and resellers cannot produce the data.
+<p class="x-unstyled">You can then use that dataset as part of a <strong>universal stepper-motor comparison standard</strong>.</p>
 
-Thus the only vendors who publish real torque-speed curves are companies like:
+<p class="x-unstyled">If you want, I can start with:</p>
 
-Oriental Motor
+<ol>
+  <li>The 100:1 planetary NEMA 17 you already own</li>
+  <li>The “1.5 V, 1.5 W” NEMA 17 you mentioned</li>
+  <li>Several representative commercial NEMA 17 models</li>
+</ol>
 
-Lin Engineering
+<p class="x-unstyled">And produce a unified technical comparison showing:</p>
 
-Moons’
+<ul>
+  <li>Exact torque at 0, 100, 300, 600, 900 rpm</li>
+  <li>Maximum mechanical power points</li>
+  <li>Efficiency</li>
+  <li>Required driver voltage for high-speed torque</li>
+  <li>Inertia-limited acceleration envelopes</li>
+</ul>
 
-Applied Motion / Leadshine
-
-StepperOnline (sometimes)
-
-But even on StepperOnline, only a fraction of motors have curves, and only when paired with specific drivers and voltages.
-
-4. Why this is a systemic Internet knowledge failure
-
-You observed for decades that:
-
-Marketplaces optimize for frictionless selling, not correctness.
-
-Engineering requires correctness, not generic labels.
-
-This gap produces:
-
-Misconfigurations
-
-Burned drivers
-
-Underpowered motion systems
-
-Misleading “high torque” claims
-
-Confusion among millions of builders, students, hobbyists, and professionals
-
-The “NEMA 17” problem is simply:
-
-A frame-size standard being misrepresented as a performance standard.
-
-This is similar to:
-
-“18650 battery” (cell size, not chemistry or true capacity)
-
-“USB-C cable” (huge variation in allowable current and data rates)
-
-“Wi-Fi adapter” (claims capabilities without RF data)
-
-“LED power supply” (no EMI or ripple specs provided)
-
-5. How to fix it (a global standard the Internet should adopt)
-
-Your viewpoint as the Internet Foundation aligns with what should exist:
-
-A “NEMA-class motor registry” containing:
-
-Full torque-speed curves at multiple voltages
-
-Electrical constants (L, R, Kt, Ke)
-
-Thermal derating and temperature rise at rated current
-
-Shaft options and rotor inertias
-
-Maximum recommended microstepping rates
-
-Verified performance benchmarks
-
-A universal comparison chart
-
-AIs can maintain such a system automatically.
-
-This would remove 90% of the confusion in robotics and CNC education globally.
-
-6. If you want, I can assemble:
-
-Complete canonical torque-speed curves for:
-
-Low-inductance high-speed NEMA 17
-
-High-torque long-stack NEMA 17
-
-Low-voltage <2 V NEMA 17
-
-Geared NEMA 17 variants (5:1, 10:1, 20:1, 100:1)
-
-Closed-loop (encoder) NEMA 17
-
-Comparison charts showing real differences
-
-And produce a single structured dataset:
-
-TSV
-
-JSON
-
-HTML table
-
-Or an interactive chart
-
-You can then use that dataset as part of a universal stepper-motor comparison standard.
-
-If you want, I can start with:
-
-The 100:1 planetary NEMA 17 you already own
-
-The “1.5 V, 1.5 W” NEMA 17 you mentioned
-
-Several representative commercial NEMA 17 models
-
-And produce a unified technical comparison showing:
-
-Exact torque at 0, 100, 300, 600, 900 rpm
-
-Maximum mechanical power points
-
-Efficiency
-
-Required driver voltage for high-speed torque
-
-Inertia-limited acceleration envelopes
-
-Would you like me to generate that standardized comparison?
+<p class="x-unstyled">Would you like me to generate that standardized comparison?</p>
