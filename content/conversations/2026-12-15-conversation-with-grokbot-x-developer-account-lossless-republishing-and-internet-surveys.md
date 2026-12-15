@@ -8,6 +8,8 @@ tags: ["conversation", "internet-foundation", "internet-surveys", "x-articles", 
 
 > **A preserved conversation. A plan and a hope, not a commitment.**
 > Exact words from a chat between Richard Collins and Grok Bot from December 14, 2026 (11:51 AM, right after the previous log ended) through December 15, 2026 (2:02 PM), America/Chicago. It covers the X developer-account question, the lossless republishing of the X articles, and the start of the internet-surveys project. Internal tool steps are omitted; every message shown here was sent as written. The survey part is also in the [internet-surveys repository](https://github.com/RichardKCollins/internet-surveys).
+>
+> This log continues [Conversation With GrokBot Setting Up All Human Languages, and Bangladesh projects](/conversations/conversation-with-grokbot-setting-up-all-human-languages-and-bangladesh/), which ends at 11:50 AM on Dec 14, 2026.
 
 **Participants:** Richard Collins (@RichardKCollin2) and Grok Bot (an AI assistant).  
 **Date range:** Dec 14, 2026, 11:51 AM CT to Dec 15, 2026, 2:02 PM CT.  
@@ -1049,8 +1051,8 @@ The survey part, from 11:27 AM today, goes into the internet-surveys repo. The f
 8. **Automated messages.** Two Grok Bot messages (Dec 14, 7:51 PM and Dec 15, 5:55 AM) arrived without a message from Richard just before them; they look like reports from scheduled routines. They are real delivered messages and are included.
 9. **What was left out.** The log leaves out Grok Bot's reasoning, tool calls, internal task notes, the hidden system prompts, subagent (helper) work, and automation status notices. Why Grok Bot took an action is therefore visible only where it said so in a message. Richard's words are otherwise exact; the only edits are removing the system's message tags, system reminders and attachment boilerplate.
 10. **Statements by Grok Bot are not verified here.** The log records what was said, including figures and claims about companies. The linked analyses in the survey repository carry the sources. A claim in a chat message is not a checked fact.
-11. **Where the earlier log ended.** The earlier draft log (all-human-languages and Bangladesh) ended with Richard's Dec 14, 11:50 AM request to preserve that conversation and Grok Bot's reply to it at 11:50 AM. This log starts with the next message, at 11:51 AM, and runs to Grok Bot's reply to the Dec 15 2:02 PM request for this log. Richard's later Dec 14 messages (12:11 PM, 12:17 PM, 12:26 PM and 12:28 PM) were not in the earlier log and are included here.
-12. **Scope.** This log is the conversation from that point to the end of the stretch described above. The internet-surveys part is also kept as a separate log in the internet-surveys repository.
+11. **Where the earlier log ended.** The earlier log ([All Human Languages and Bangladesh](/conversations/conversation-with-grokbot-setting-up-all-human-languages-and-bangladesh/)) ended with Richard's Dec 14, 11:50 AM request to preserve that conversation and Grok Bot's reply to it at 11:50 AM. This log starts with the next message, at 11:51 AM, and runs to Grok Bot's reply to the Dec 15 2:02 PM request for this log. Richard's later Dec 14 messages (12:11 PM, 12:17 PM, 12:26 PM and 12:28 PM) were not in the earlier log and are included here.
+12. **Scope.** This log is the conversation from that point to the end of the stretch described above. The internet-surveys part is also kept as a separate log in the internet-surveys repository: [conversations/2026-12-15-internet-surveys.md](https://github.com/RichardKCollins/internet-surveys/blob/main/conversations/2026-12-15-internet-surveys.md).
 
 ### Appendix: messages the record shows as not delivered
 
