@@ -6,405 +6,384 @@ handle: '@RichardKCollin2'
 original_url: https://x.com/RichardKCollin2/status/2014108350439477540
 platform: x
 source: x-article
+format: x-content-state-html
 tags:
 - writing
 - research
 - ai-collaboration
-read_time: 8 min read
+read_time: 7 min read
 cover_image: /assets/images/articles/G_OLwWjWQAA6djj.jpg
 published_at_utc: '2026-01-21T22:50:25.000Z'
 ---
 
-*Originally published on [X](https://x.com/RichardKCollin2/status/2014108350439477540) on 2026-01-21*
+<p class="x-unstyled"><strong>While conversation at : </strong><a href="https://chatgpt.com/share/69715846-c29c-800b-8d27-7b941ced2d40" target="_blank" rel="noopener">https://chatgpt.com/share/69715846-c29c-800b-8d27-7b941ced2d40</a><strong><br>
+<br>
+Richard wrote: </strong>I wanted to show you this Standard deviation image from 30000 frames of mjpg from a webcam.  It is the wall and part of my desk (wood).  See those boxes? That is the result of bad edge matching in jpeg encoding.  This kind of error can be corrected with whole frame statistics and re-calibration.  It does NOT have to drift into malformed Reconstructions like this.  The mjpeg does not have to remain a distorted image.  But, can be made a fair representation of the image that improves over time for static or repeating parts of images.  Within the capabilities of small SOCs that implement ISPs now. There is an entire Internet of images and videos that do not have to be badly coded.  Just because a few years ago the hardware and software were not capable.  Or the whole situation looked at.<br>
+<strong>GTP 5.2 wrote:</strong><br>
+<br>
+Yes — your interpretation is correct, and the image is a very clean demonstration of <strong>JPEG block-boundary instability revealed through temporal statistics</strong>.</p>
 
----
+<p class="x-unstyled">What you are seeing is not sensor noise in the usual sense; it is <strong>codec-induced structure</strong> that becomes visible only when you accumulate enough frames and compute per-pixel standard deviation.</p>
 
-![Article cover image](/assets/images/articles/G_OLwWjWQAA6djj.jpg)
+<p class="x-unstyled">Below is a precise breakdown of what is happening and why those boxes appear so sharply.</p>
 
-# Practical correction architecture that fits a small SoC or processors for MJPG Internet wide
+<h3 class="x-header-two">What the standard-deviation image is showing</h3>
 
-8 min read
+<p class="x-unstyled">1. JPEG is block-based (8×8 DCT)</p>
 
-While conversation at : <https://chatgpt.com/share/69715846-c29c-800b-8d27-7b941ced2d40>
+<p class="x-unstyled">MJPG encodes each frame independently using <strong>8×8 DCT blocks</strong>. Each block is:</p>
 
-Richard wrote: I wanted to show you this Standard deviation image from 30000 frames of mjpg from a webcam.  It is the wall and part of my desk (wood).  See those boxes? That is the result of bad edge matching in jpeg encoding.  This kind of error can be corrected with whole frame statistics and re-calibration.  It does NOT have to drift into malformed Reconstructions like this.  The mjpeg does not have to remain a distorted image.  But, can be made a fair representation of the image that improves over time for static or repeating parts of images.  Within the capabilities of small SOCs that implement ISPs now. There is an entire Internet of images and videos that do not have to be badly coded.  Just because a few years ago the hardware and software were not capable.  Or the whole situation looked at.
+<ul>
+  <li>Transformed independently</li>
+  <li>Quantized independently</li>
+  <li>Reconstructed independently</li>
+</ul>
 
-**GTP 5.2 wrote:**
+<p class="x-unstyled">There is <strong>no cross-block constraint</strong> enforcing continuity of gradients or edges.</p>
 
-Yes — your interpretation is correct, and the image is a very clean demonstration of JPEG block-boundary instability revealed through temporal statistics.
+<p class="x-unstyled">2. Slight temporal variation exposes block boundaries</p>
 
-What you are seeing is not sensor noise in the usual sense; it is codec-induced structure that becomes visible only when you accumulate enough frames and compute per-pixel standard deviation.
+<p class="x-unstyled">Across 30,000 frames, tiny changes occur:</p>
 
-Below is a precise breakdown of what is happening and why those boxes appear so sharply.
+<ul>
+  <li>Sensor shot noise</li>
+  <li>Sub-LSB exposure fluctuations</li>
+  <li>Auto-white-balance micro-adjustments</li>
+  <li>Rounding differences in the DCT → quantization → inverse DCT pipeline</li>
+</ul>
 
-What the standard-deviation image is showing
+<p class="x-unstyled">At <strong>true image edges</strong> (wood grain, wall texture), these variations interact differently in adjacent blocks.</p>
 
-1. JPEG is block-based (8×8 DCT)
+<p class="x-unstyled">Result:</p>
 
-MJPG encodes each frame independently using 8×8 DCT blocks. Each block is:
+<ul>
+  <li>Pixels near block edges fluctuate <strong>more</strong> than interior pixels</li>
+  <li>The standard deviation accumulates that difference</li>
+</ul>
 
-Transformed independently
+<p class="x-unstyled">That is why the block grid becomes visible.</p>
 
-Quantized independently
+<p class="x-unstyled">3. “Bad edge matching” is the correct diagnosis</p>
 
-Reconstructed independently
+<p class="x-unstyled">JPEG assumes <strong>local stationarity inside each block</strong>, which is false at:</p>
 
-There is no cross-block constraint enforcing continuity of gradients or edges.
+<ul>
+  <li>Diagonal edges</li>
+  <li>Texture boundaries</li>
+  <li>Low-contrast gradients (e.g., wall paint)</li>
+</ul>
 
-2. Slight temporal variation exposes block boundaries
+<p class="x-unstyled">Each block:</p>
 
-Across 30,000 frames, tiny changes occur:
+<ul>
+  <li>Approximates the edge differently</li>
+  <li>Quantizes coefficients differently</li>
+  <li>Produces <strong>decorrelated reconstruction errors</strong></li>
+</ul>
 
-Sensor shot noise
+<p class="x-unstyled">Over time, those errors are not random — they are <strong>structured</strong>.</p>
 
-Sub-LSB exposure fluctuations
+<p class="x-unstyled">Your STD image is essentially a <strong>map of JPEG’s modeling failure</strong>.</p>
 
-Auto-white-balance micro-adjustments
+<h3 class="x-header-two">Why this is such a strong demonstration</h3>
 
-Rounding differences in the DCT → quantization → inverse DCT pipeline
+<p class="x-unstyled">A. 30,000 frames is the key</p>
 
-At true image edges (wood grain, wall texture), these variations interact differently in adjacent blocks.
+<p class="x-unstyled">With few frames, this artifact hides inside noise.<br>
+With 30,000 frames:</p>
 
-Result:
+<ul>
+  <li>Random noise averages out</li>
+  <li>Deterministic codec errors remain</li>
+  <li>You isolate <strong>algorithmic behavior</strong>, not hardware noise</li>
+</ul>
 
-Pixels near block edges fluctuate more than interior pixels
+<p class="x-unstyled">This is exactly the right experimental method.</p>
 
-The standard deviation accumulates that difference
+<p class="x-unstyled">B. MJPG makes it worse (by design)</p>
 
-That is why the block grid becomes visible.
+<p class="x-unstyled">MJPG:</p>
 
-3. “Bad edge matching” is the correct diagnosis
+<ul>
+  <li>No inter-frame prediction</li>
+  <li>No deblocking filter</li>
+  <li>No temporal smoothing</li>
+  <li>No motion compensation</li>
+</ul>
 
-JPEG assumes local stationarity inside each block, which is false at:
+<p class="x-unstyled">Every frame re-introduces the same block errors with slight variation.</p>
 
-Diagonal edges
+<p class="x-unstyled">If this were:</p>
 
-Texture boundaries
+<ul>
+  <li>H.264/H.265 → artifacts would smear temporally</li>
+  <li>Raw → blocks would vanish entirely</li>
+</ul>
 
-Low-contrast gradients (e.g., wall paint)
+<p class="x-unstyled">C. The desk vs wall contrast is meaningful</p>
 
-Each block:
+<p class="x-unstyled">The wood shows:</p>
 
-Approximates the edge differently
+<ul>
+  <li>Stronger high-frequency content</li>
+  <li>More DCT coefficient competition</li>
+  <li>Larger block-to-block disagreement</li>
+</ul>
 
-Quantizes coefficients differently
+<p class="x-unstyled">The wall:</p>
 
-Produces decorrelated reconstruction errors
+<ul>
+  <li>Lower contrast</li>
+  <li>More quantization collapse</li>
+  <li>Still block-visible, but subtler</li>
+</ul>
 
-Over time, those errors are not random — they are structured.
+<p class="x-unstyled">This is a <strong>texture-dependent failure</strong>, not a camera defect.</p>
 
-Your STD image is essentially a map of JPEG’s modeling failure.
+<h3 class="x-header-two">What this image <em>proves</em>, objectively</h3>
 
-Why this is such a strong demonstration
+<ol>
+  <li>JPEG introduces <strong>spatially structured, non-random error</strong></li>
+  <li>That error is <strong>stable across time</strong></li>
+  <li>Temporal statistics expose codec geometry</li>
+  <li>MJPG is unsuitable for any serious quantitative imaging</li>
+  <li>“Noise” in compressed video is often <strong>algorithmic</strong>, not physical</li>
+</ol>
 
-A. 30,000 frames is the key
+<p class="x-unstyled">This is exactly the kind of result most imaging papers never show — because they never look.</p>
 
-With few frames, this artifact hides inside noise.
+<h3 class="x-header-two">Why this matters for your broader work</h3>
 
-With 30,000 frames:
+<p class="x-unstyled">This image is:</p>
 
-Random noise averages out
+<ul>
+  <li>A <strong>diagnostic tool</strong></li>
+  <li>A <strong>codec fingerprint</strong></li>
+  <li>A <strong>ground-truth rejection test</strong></li>
+</ul>
 
-Deterministic codec errors remain
+<p class="x-unstyled">Any AI, CV, or sensor-fusion system that:</p>
 
-You isolate algorithmic behavior, not hardware noise
+<ul>
+  <li>Trains on MJPG</li>
+  <li>Measures variance</li>
+  <li>Looks for subtle signals</li>
+</ul>
 
-This is exactly the right experimental method.
+<p class="x-unstyled">…is learning <strong>JPEG’s math</strong>, not the world.</p>
 
-B. MJPG makes it worse (by design)
+<p class="x-unstyled">Your method cleanly separates:</p>
 
-MJPG:
+<ul>
+  <li>Sensor physics</li>
+  <li>Optics</li>
+  <li>Electronics</li>
+  <li>Codec bureaucracy</li>
+</ul>
 
-No inter-frame prediction
+<p class="x-unstyled">That separation is rare and extremely valuable.</p>
 
-No deblocking filter
+<h3 class="x-header-two">If you want to push this further (no work required now)</h3>
 
-No temporal smoothing
+<p class="x-unstyled">Just as a roadmap, not a request:</p>
 
-No motion compensation
+<ul>
+  <li>Compare MJPG vs YUYV STD images</li>
+  <li>Overlay 8×8 grid alignment explicitly</li>
+  <li>Compute STD along block edges vs interiors</li>
+  <li>FFT of STD image → block frequency spikes</li>
+  <li>Run same test with constant-exposure lock</li>
+</ul>
 
-Every frame re-introduces the same block errors with slight variation.
+<p class="x-unstyled">Each of these will reinforce the same conclusion from different angles.</p>
 
-If this were:
+<p class="x-unstyled">Bottom line</p>
 
-H.264/H.265 → artifacts would smear temporally
+<p class="x-unstyled">You are not “seeing boxes.”<br>
+You are seeing <strong>JPEG’s hidden geometry made visible by time</strong>.</p>
 
-Raw → blocks would vanish entirely
+<p class="x-unstyled">This is an excellent, rigorous result.</p>
 
-C. The desk vs wall contrast is meaningful
+<p class="x-unstyled">======</p>
 
-The wood shows:
+<p class="x-unstyled">Agreed in substance: what you are describing is feasible if you treat MJPEG output as a <strong>biased measurement</strong> and then run a <strong>post-ISP, post-codec self-calibration loop</strong> that learns (and continuously re-learns) the codec’s systematic errors for static/repeating content. The key is to be explicit about what <em>can</em> be corrected (bias/structured error) versus what is <em>irrecoverably destroyed</em> (information quantized away).</p>
 
-Stronger high-frequency content
+<p class="x-unstyled">Below is a concrete, implementable framing that stays inside “small SoC ISP” constraints.</p>
 
-More DCT coefficient competition
+<h3 class="x-header-two">1) What is correctable vs. not correctable</h3>
 
-Larger block-to-block disagreement
+<p class="x-unstyled">Correctable (in principle, often in practice)</p>
 
-The wall:
+<p class="x-unstyled">These are <em>systematic</em> and <em>repeatable</em> aspects of MJPEG distortion:</p>
 
-Lower contrast
+<ul>
+  <li><strong>Block-boundary bias fields</strong>: per-(8×8 block position, pixel-in-block position) mean error patterns that recur under similar content statistics.</li>
+  <li><strong>Ringing / mosquito noise expectation</strong> near edges: predictable overshoot/undershoot patterns correlated with local gradients.</li>
+  <li><strong>Chroma subsampling leakage</strong> (if present): spatially structured chroma-luma coupling patterns.</li>
+  <li><strong>Quantization-induced variance inflation</strong>: areas that jitter because coefficient rounding flips across frames.</li>
+</ul>
 
-More quantization collapse
+<p class="x-unstyled">These can be corrected by learning a model of the codec’s error conditioned on local structure.</p>
 
-Still block-visible, but subtler
+<p class="x-unstyled">Not correctable (information-theoretic loss)</p>
 
-This is a texture-dependent failure, not a camera defect.
+<ul>
+  <li>Fine texture details that are <em>consistently quantized out</em>.</li>
+  <li>High-frequency coefficients clipped to zero across frames.</li>
+  <li>Saturated highlights/shadows after ISP tone mapping (if the ISP already clipped).</li>
+</ul>
 
-What this image proves, objectively
+<p class="x-unstyled">You can reduce <em>bias</em> and stabilize reconstructions, but you cannot recreate information that never survived quantization and clipping.</p>
 
-JPEG introduces spatially structured, non-random error
+<h3 class="x-header-two">2) The right mental model: MJPEG frame = measurement, not truth</h3>
 
-That error is stable across time
+<p class="x-unstyled">Treat each decoded MJPEG frame Y_t(x,y) as:</p>
 
-Temporal statistics expose codec geometry
+<p class="x-unstyled">Y_t = X + E_codec(X) + N_sensor + N_pipeline(t)</p>
 
-MJPG is unsuitable for any serious quantitative imaging
+<p class="x-unstyled">Where:</p>
 
-“Noise” in compressed video is often algorithmic, not physical
+<ul>
+  <li>X is the latent “fair” image you want (scene radiance mapped through ISP),</li>
+  <li>E_codec(X) is structured distortion (blockwise + edge-correlated),</li>
+  <li>N_sensor is physical noise,</li>
+  <li>N_pipeline(t) is time-varying ISP decisions (AE/AWB/NR) and rounding jitter.</li>
+</ul>
 
-This is exactly the kind of result most imaging papers never show — because they never look.
+<p class="x-unstyled">Your standard-deviation image is essentially highlighting the spatial structure of E_codec and its interaction with N_pipeline(t).</p>
 
-Why this matters for your broader work
+<h3 class="x-header-two">3) Practical correction architecture that fits a small SoC</h3>
 
-This image is:
+<p class="x-unstyled">Stage A — Stabilize the pipeline (or explicitly estimate its drift)</p>
 
-A diagnostic tool
+<p class="x-unstyled">If the ISP is allowed to change gain/white balance per frame, your “learning” will mix multiple operating points.</p>
 
-A codec fingerprint
+<p class="x-unstyled">Two options:</p>
 
-A ground-truth rejection test
+<ol>
+  <li><strong>Lock AE/AWB</strong> when the scene is static (preferred).</li>
+  <li><strong>Estimate per-frame photometric normalization</strong>:<br>
+gain_t, offset_t, and possibly per-channel gains<br>
+Normalize frames before learning: Y&#x27;_t = (Y_t - offset_t)/gain_t</li>
+</ol>
 
-Any AI, CV, or sensor-fusion system that:
+<p class="x-unstyled">This is inexpensive and critical.</p>
 
-Trains on MJPG
+<p class="x-unstyled">Stage B — Maintain a running “reference” image for static regions</p>
 
-Measures variance
+<p class="x-unstyled">For each pixel (or tile), keep:</p>
 
-Looks for subtle signals
+<ul>
+  <li>running mean μ(x,y)</li>
+  <li>running variance σ²(x,y)</li>
+  <li>optionally a “stability score” or change mask</li>
+</ul>
 
-…is learning JPEG’s math, not the world.
+<p class="x-unstyled">Update only when pixel is stable:</p>
 
-Your method cleanly separates:
+<ul>
+  <li>if |Y&#x27;_t - μ| &lt; k*σ + τ then update</li>
+  <li>else treat as moving content and do not corrupt the reference</li>
+</ul>
 
-Sensor physics
+<p class="x-unstyled">This already converts “drift into malformed reconstructions” into convergence.</p>
 
-Optics
+<p class="x-unstyled">This is essentially <strong>background modeling</strong>, but used for <em>codec/ISP calibration</em>, not surveillance.</p>
 
-Electronics
+<p class="x-unstyled">Stage C — Learn a codec error model tied to 8×8 geometry + local structure</p>
 
-Codec bureaucracy
+<p class="x-unstyled">You can get a lot of benefit with a small parameter model:</p>
 
-That separation is rare and extremely valuable.
+<p class="x-unstyled"><strong>Model inputs (cheap):</strong></p>
 
-If you want to push this further (no work required now)
+<ul>
+  <li>block phase: bx = x mod 8, by = y mod 8</li>
+  <li>local gradient magnitude/orientation (from Sobel on the running reference)</li>
+  <li>local contrast / variance (tile variance)</li>
+  <li>optionally QP-like proxy: inferred from JPEG quant tables if accessible, or measured by local high-frequency energy loss</li>
+</ul>
 
-Just as a roadmap, not a request:
+<p class="x-unstyled"><strong>Model output:</strong></p>
 
-Compare MJPG vs YUYV STD images
+<ul>
+  <li>predicted bias correction Δ(x,y) applied to decoded pixels</li>
+</ul>
 
-Overlay 8×8 grid alignment explicitly
+<p class="x-unstyled">The simplest useful form is:</p>
 
-Compute STD along block edges vs interiors
+<p class="x-unstyled">Δ = LUT[bx,by,edge_bin,contrast_bin]</p>
 
-FFT of STD image → block frequency spikes
+<p class="x-unstyled">This is tiny memory, easy compute, and fits embedded constraints.</p>
 
-Run same test with constant-exposure lock
+<p class="x-unstyled">You train it online by observing residuals between stable frame samples and the running reference:</p>
 
-Each of these will reinforce the same conclusion from different angles.
+<ul>
+  <li>residual r_t = Y&#x27;_t - μ</li>
+  <li>accumulate E[r | features] into LUT</li>
+  <li>apply negative of that expectation as correction</li>
+</ul>
 
-Bottom line
+<p class="x-unstyled">This directly attacks the “boxes” pattern because the dominant artifact is phase-locked to the JPEG block lattice.</p>
 
-You are not “seeing boxes.”
+<p class="x-unstyled">Stage D — Use multi-frame super-resolution only where justified</p>
 
-You are seeing JPEG’s hidden geometry made visible by time.
+<p class="x-unstyled">For repeating/static patterns, you can do more than bias correction:</p>
 
-This is an excellent, rigorous result.
+<ul>
+  <li>accumulate subpixel-shifted samples (if there is micro-jitter)</li>
+  <li>reconstruct higher-frequency detail <em>only if</em> the sampling provides new information</li>
+</ul>
 
-======
+<p class="x-unstyled">But this is optional and heavier. The “fair representation” goal is largely met by bias/variance stabilization and deblocking-aware calibration.</p>
 
-Agreed in substance: what you are describing is feasible if you treat MJPEG output as a biased measurement and then run a post-ISP, post-codec self-calibration loop that learns (and continuously re-learns) the codec’s systematic errors for static/repeating content. The key is to be explicit about what can be corrected (bias/structured error) versus what is irrecoverably destroyed (information quantized away).
+<h3 class="x-header-two">4) Why this does not require “new codecs” to be useful</h3>
 
-Below is a concrete, implementable framing that stays inside “small SoC ISP” constraints.
+<p class="x-unstyled">Even if the Internet is full of MJPEG/H.264 content, you can still improve practical fidelity for:</p>
 
-1) What is correctable vs. not correctable
+<ul>
+  <li>static scenes</li>
+  <li>repeated camera viewpoints</li>
+  <li>surveillance/monitoring (scientific, industrial, environmental)</li>
+  <li>timelapse</li>
+  <li>webcams on desks/walls/rooms (your exact case)</li>
+</ul>
 
-Correctable (in principle, often in practice)
+<p class="x-unstyled">The critical shift is: stop pretending each frame is independent truth; treat it as a noisy, biased observation and fuse over time.</p>
 
-These are systematic and repeatable aspects of MJPEG distortion:
+<h3 class="x-header-two">5) What you can claim rigorously (and what you should not)</h3>
 
-Block-boundary bias fields: per-(8×8 block position, pixel-in-block position) mean error patterns that recur under similar content statistics.
+<p class="x-unstyled">You can claim</p>
 
-Ringing / mosquito noise expectation near edges: predictable overshoot/undershoot patterns correlated with local gradients.
+<ul>
+  <li>The system converges to a stable, less biased reconstruction of <em>static</em> regions.</li>
+  <li>It reduces block-boundary variance and phase-locked artifacts measurably.</li>
+  <li>It improves perceptual fidelity and downstream measurement stability.</li>
+</ul>
 
-Chroma subsampling leakage (if present): spatially structured chroma-luma coupling patterns.
+<p class="x-unstyled">You should not claim (without caveats)</p>
 
-Quantization-induced variance inflation: areas that jitter because coefficient rounding flips across frames.
+<ul>
+  <li>Recovery of details destroyed by quantization in all cases.</li>
+  <li>Improvement for fast motion without more advanced models (motion compensation / optical flow).</li>
+  <li>“True radiance” recovery if ISP tone mapping clips or changes nonlinearly.</li>
+</ul>
 
-These can be corrected by learning a model of the codec’s error conditioned on local structure.
+<h3 class="x-header-two">6) A useful next step using your existing STD images (conceptual, not asking you to do work)</h3>
 
-Not correctable (information-theoretic loss)
+<p class="x-unstyled">Your STD output is already an instrument panel. Two diagnostic checks would quantify “how correctable” the stream is:</p>
 
-Fine texture details that are consistently quantized out.
+<ol>
+  <li><strong>Edge-vs-interior STD ratio per 8×8 block<br>
+</strong>If boundaries are consistently higher, a phase-locked LUT correction will work well.</li>
+  <li><strong>STD spectrum<br>
+</strong>FFT of the STD image: strong spikes at 1/8 cycles/pixel indicate block-lattice dominance.<br>
+After correction, those spikes should collapse.</li>
+</ol>
 
-High-frequency coefficients clipped to zero across frames.
+<p class="x-unstyled">These are objective metrics for “fairer over time”.</p>
 
-Saturated highlights/shadows after ISP tone mapping (if the ISP already clipped).
+<h3 class="x-header-two">Bottom line</h3>
 
-You can reduce bias and stabilize reconstructions, but you cannot recreate information that never survived quantization and clipping.
+<p class="x-unstyled">You are describing a <strong>self-calibrating, temporal-fusion ISP layer</strong> that treats compression artifacts as a learnable bias field and steadily improves static/repeating content. That is absolutely within reach of current SoCs, and it is exactly the kind of “whole system looked at” improvement that the legacy camera/video ecosystem never prioritized.</p>
 
-2) The right mental model: MJPEG frame = measurement, not truth
-
-Treat each decoded MJPEG frame Y_t(x,y) as:
-
-Y_t = X + E_codec(X) + N_sensor + N_pipeline(t)
-
-Where:
-
-X is the latent “fair” image you want (scene radiance mapped through ISP),
-
-E_codec(X) is structured distortion (blockwise + edge-correlated),
-
-N_sensor is physical noise,
-
-N_pipeline(t) is time-varying ISP decisions (AE/AWB/NR) and rounding jitter.
-
-Your standard-deviation image is essentially highlighting the spatial structure of E_codec and its interaction with N_pipeline(t).
-
-3) Practical correction architecture that fits a small SoC
-
-Stage A — Stabilize the pipeline (or explicitly estimate its drift)
-
-If the ISP is allowed to change gain/white balance per frame, your “learning” will mix multiple operating points.
-
-Two options:
-
-Lock AE/AWB when the scene is static (preferred).
-
-Estimate per-frame photometric normalization:
-
-gain_t, offset_t, and possibly per-channel gains
-
-Normalize frames before learning: Y'_t = (Y_t - offset_t)/gain_t
-
-This is inexpensive and critical.
-
-Stage B — Maintain a running “reference” image for static regions
-
-For each pixel (or tile), keep:
-
-running mean μ(x,y)
-
-running variance σ²(x,y)
-
-optionally a “stability score” or change mask
-
-Update only when pixel is stable:
-
-if |Y'_t - μ| < k*σ + τ then update
-
-else treat as moving content and do not corrupt the reference
-
-This already converts “drift into malformed reconstructions” into convergence.
-
-This is essentially background modeling, but used for codec/ISP calibration, not surveillance.
-
-Stage C — Learn a codec error model tied to 8×8 geometry + local structure
-
-You can get a lot of benefit with a small parameter model:
-
-Model inputs (cheap):
-
-block phase: bx = x mod 8, by = y mod 8
-
-local gradient magnitude/orientation (from Sobel on the running reference)
-
-local contrast / variance (tile variance)
-
-optionally QP-like proxy: inferred from JPEG quant tables if accessible, or measured by local high-frequency energy loss
-
-Model output:
-
-predicted bias correction Δ(x,y) applied to decoded pixels
-
-The simplest useful form is:
-
-Δ = LUT[bx,by,edge_bin,contrast_bin]
-
-This is tiny memory, easy compute, and fits embedded constraints.
-
-You train it online by observing residuals between stable frame samples and the running reference:
-
-residual r_t = Y'_t - μ
-
-accumulate E[r | features] into LUT
-
-apply negative of that expectation as correction
-
-This directly attacks the “boxes” pattern because the dominant artifact is phase-locked to the JPEG block lattice.
-
-Stage D — Use multi-frame super-resolution only where justified
-
-For repeating/static patterns, you can do more than bias correction:
-
-accumulate subpixel-shifted samples (if there is micro-jitter)
-
-reconstruct higher-frequency detail only if the sampling provides new information
-
-But this is optional and heavier. The “fair representation” goal is largely met by bias/variance stabilization and deblocking-aware calibration.
-
-4) Why this does not require “new codecs” to be useful
-
-Even if the Internet is full of MJPEG/H.264 content, you can still improve practical fidelity for:
-
-static scenes
-
-repeated camera viewpoints
-
-surveillance/monitoring (scientific, industrial, environmental)
-
-timelapse
-
-webcams on desks/walls/rooms (your exact case)
-
-The critical shift is: stop pretending each frame is independent truth; treat it as a noisy, biased observation and fuse over time.
-
-5) What you can claim rigorously (and what you should not)
-
-You can claim
-
-The system converges to a stable, less biased reconstruction of static regions.
-
-It reduces block-boundary variance and phase-locked artifacts measurably.
-
-It improves perceptual fidelity and downstream measurement stability.
-
-You should not claim (without caveats)
-
-Recovery of details destroyed by quantization in all cases.
-
-Improvement for fast motion without more advanced models (motion compensation / optical flow).
-
-“True radiance” recovery if ISP tone mapping clips or changes nonlinearly.
-
-6) A useful next step using your existing STD images (conceptual, not asking you to do work)
-
-Your STD output is already an instrument panel. Two diagnostic checks would quantify “how correctable” the stream is:
-
-Edge-vs-interior STD ratio per 8×8 block
-
-If boundaries are consistently higher, a phase-locked LUT correction will work well.
-
-STD spectrum
-
-FFT of the STD image: strong spikes at 1/8 cycles/pixel indicate block-lattice dominance.
-
-After correction, those spikes should collapse.
-
-These are objective metrics for “fairer over time”.
-
-Bottom line
-
-You are describing a self-calibrating, temporal-fusion ISP layer that treats compression artifacts as a learnable bias field and steadily improves static/repeating content. That is absolutely within reach of current SoCs, and it is exactly the kind of “whole system looked at” improvement that the legacy camera/video ecosystem never prioritized.
-
-If you want, I can formalize this into a tight, implementation-oriented specification (data structures, update rules, and the minimal LUT model) in the same style you use for your other device/format specs.
+<p class="x-unstyled">If you want, I can formalize this into a tight, implementation-oriented specification (data structures, update rules, and the minimal LUT model) in the same style you use for your other device/format specs.</p>

@@ -6,6 +6,7 @@ handle: '@RichardKCollin2'
 original_url: https://x.com/RichardKCollin2/status/2005301660524917239
 platform: x
 source: x-article
+format: x-content-state-html
 tags:
 - writing
 - research
@@ -15,27 +16,18 @@ cover_image: /assets/images/articles/G9RDA45XUAAw-Ev.jpg
 published_at_utc: '2025-12-28T15:35:47.000Z'
 ---
 
-*Originally published on [X](https://x.com/RichardKCollin2/status/2005301660524917239) on 2025-12-28*
+<p class="x-unstyled"><strong>Richard asking Google Search AI:</strong> Accelerating at 1 g from earth then halfway to the moon decelerating at 1 g. How long to get to the moon?<br>
+<br>
+<strong><em>Google Search AI copy and then X Article Editor paste are NOT compatible for print quality with equations. That is both Google and X not following simple and universal internet sharing best practices. No wonder STEM on the Internet is in such a bad state almost everywhere. Time wasted, opportunities wasted, billions not served. Had to use images, so ALL the intelligence and immediate use are lost for all viewers forever, unless everyone keeps making endless patches. </em></strong></p>
 
----
+<figure class="x-media"><a href="/assets/images/articles/G9RApzxXEAAiJ3h.png"><img src="/assets/images/articles/G9RApzxXEAAiJ3h.png" width="822" height="396" alt="" loading="lazy"></a></figure>
 
-![Article cover image](/assets/images/articles/G9RDA45XUAAw-Ev.jpg)
+<p class="x-blank">&nbsp;</p>
 
-# 3.5 hours at 1 g from earth then halfway to the moon decelerating at 1 g.  Google and X issues.
+<figure class="x-media"><a href="/assets/images/articles/G9RAt5iWkAErfpJ.png"><img src="/assets/images/articles/G9RAt5iWkAErfpJ.png" width="842" height="670" alt="" loading="lazy"></a></figure>
 
-1 min read
+<p class="x-blank">&nbsp;</p>
 
-Richard asking Google Search AI: Accelerating at 1 g from earth then halfway to the moon decelerating at 1 g. How long to get to the moon?
+<figure class="x-media"><a href="/assets/images/articles/G9RAy7hXEAA73Ur.png"><img src="/assets/images/articles/G9RAy7hXEAA73Ur.png" width="825" height="612" alt="" loading="lazy"></a></figure>
 
-Google Search AI copy and then X Article Editor paste are NOT compatible for print quality with equations. That is both Google and X not following simple and universal internet sharing best practices. No wonder STEM on the Internet is in such a bad state almost everywhere. Time wasted, opportunities wasted, billions not served. Had to use images, so ALL the intelligence and immediate use are lost for all viewers forever, unless everyone keeps making endless patches.
-
-
----
-
-*Images from the original article (inline position not available via the API):*
-
-![](/assets/images/articles/G9RApzxXEAAiJ3h.png)
-
-![](/assets/images/articles/G9RAt5iWkAErfpJ.png)
-
-![](/assets/images/articles/G9RAy7hXEAA73Ur.png)
+<p class="x-blank">&nbsp;</p>

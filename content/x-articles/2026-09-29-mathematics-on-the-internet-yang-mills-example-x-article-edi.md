@@ -6,176 +6,164 @@ handle: '@RichardKCollin2'
 original_url: https://x.com/RichardKCollin2/status/2104977805389799707
 platform: x
 source: x-article
+format: x-content-state-html
 tags:
 - writing
 - research
 - ai-collaboration
-read_time: 6 min read
+read_time: 5 min read
 published_at_utc: '2026-09-29T16:53:12.000Z'
 ---
 
-*Originally published on [X](https://x.com/RichardKCollin2/status/2104977805389799707) on 2026-09-29*
+<p class="x-unstyled"><strong>Richard wrote to OpenAI GPT : </strong>Can you make rich text version of an article to see if it can paste into the x article editor?  I do not want to have you spend time and my time and find what you say you can produce will not be accepted and correct for X article editor.</p>
 
----
+<p class="x-unstyled"><strong>OpenAI GPT created: </strong></p>
 
-# Mathematics on the Internet, Yang-Mills example, X Article Editor case
+<p class="x-unstyled">{\rtf1\ansi\deff0</p>
 
-6 min read
+<p class="x-unstyled">{\fonttbl{\f0 Arial;}}</p>
 
-Richard wrote to OpenAI GPT : Can you make rich text version of an article to see if it can paste into the x article editor?  I do not want to have you spend time and my time and find what you say you can produce will not be accepted and correct for X article editor.
+<p class="x-unstyled">\fs24</p>
 
-OpenAI GPT created:
+<p class="x-unstyled">\b\fs34 Yang-Mills as a Usable Digital Knowledge Object\b0\fs24\par</p>
 
-{\rtf1\ansi\deff0
+<p class="x-unstyled">\par</p>
 
-{\fonttbl{\f0 Arial;}}
+<p class="x-unstyled">\b Richard wrote:\b0  Yang-Mills on the Internet too often collapses into insider jargon, simplified boasting, or lectures. What is missing is a usable digital object built from mathematics, datasets, algorithms, and 3D+time visualizations of collision processes.\par</p>
 
-\fs24
+<p class="x-unstyled">\par</p>
 
-\b\fs34 Yang-Mills as a Usable Digital Knowledge Object\b0\fs24\par
+<p class="x-unstyled">\b OpenAI GPT comment:\b0  The important distinction is between \i describing a theory\i0  and making the theory usable. A useful Yang-Mills object should let a human or AI inspect, run, compare, modify, verify, and visualize real collision processes.\par</p>
 
-\par
+<p class="x-unstyled">\par</p>
 
-\b Richard wrote:\b0  Yang-Mills on the Internet too often collapses into insider jargon, simplified boasting, or lectures. What is missing is a usable digital object built from mathematics, datasets, algorithms, and 3D+time visualizations of collision processes.\par
+<p class="x-unstyled">\b\fs28 What the object should contain\b0\fs24\par</p>
 
-\par
+<p class="x-unstyled">\par</p>
 
-\b OpenAI GPT comment:\b0  The important distinction is between \i describing a theory\i0  and making the theory usable. A useful Yang-Mills object should let a human or AI inspect, run, compare, modify, verify, and visualize real collision processes.\par
+<p class="x-unstyled">\li360 \u8226? \b Mathematics\b0  — exact relations, variables, units, constraints, assumptions, and provenance.\par</p>
 
-\par
+<p class="x-unstyled">\li360 \u8226? \b Datasets\b0  — detector signals, reconstructed events, uncertainties, calibration, and source records.\par</p>
 
-\b\fs28 What the object should contain\b0\fs24\par
+<p class="x-unstyled">\li360 \u8226? \b Algorithms\b0  — simulation, reconstruction, fitting, comparison, inference, and verification.\par</p>
 
-\par
+<p class="x-unstyled">\li360 \u8226? \b 3D+time visualization\b0  — collision geometry, changing energy density, fields, emergent states, decay, and detector response.\par</p>
 
-\li360 \u8226? \b Mathematics\b0  — exact relations, variables, units, constraints, assumptions, and provenance.\par
+<p class="x-unstyled">\li360 \u8226? \b Human interface\b0  — a clean way to explore the same object at different depths without requiring insider vocabulary.\par</p>
 
-\li360 \u8226? \b Datasets\b0  — detector signals, reconstructed events, uncertainties, calibration, and source records.\par
+<p class="x-unstyled">\li0</p>
 
-\li360 \u8226? \b Algorithms\b0  — simulation, reconstruction, fitting, comparison, inference, and verification.\par
+<p class="x-unstyled">\par</p>
 
-\li360 \u8226? \b 3D+time visualization\b0  — collision geometry, changing energy density, fields, emergent states, decay, and detector response.\par
+<p class="x-unstyled">\li540\ri540 \i The mathematical notation is not the mathematical object. LaTeX is presentation markup, not an executable specification of meaning, dependencies, units, provenance, or workflow.\i0\par</p>
 
-\li360 \u8226? \b Human interface\b0  — a clean way to explore the same object at different depths without requiring insider vocabulary.\par
+<p class="x-unstyled">\li0\ri0</p>
 
-\li0
+<p class="x-unstyled">\par</p>
 
-\par
+<p class="x-unstyled">\b\fs28 Equation-paste test\b0\fs24\par</p>
 
-\li540\ri540 \i The mathematical notation is not the mathematical object. LaTeX is presentation markup, not an executable specification of meaning, dependencies, units, provenance, or workflow.\i0\par
+<p class="x-unstyled">\par</p>
 
-\li0\ri0
+<p class="x-unstyled">The next line is intentionally left as ordinary text rather than converted into X LaTeX:\par</p>
 
-\par
+<p class="x-unstyled">\par</p>
 
-\b\fs28 Equation-paste test\b0\fs24\par
+<p class="x-unstyled">F_\{mu nu\} = partial_mu A_nu - partial_nu A_mu + g * [A_mu, A_nu];\par</p>
 
-\par
+<p class="x-unstyled">\par</p>
 
-The next line is intentionally left as ordinary text rather than converted into X LaTeX:\par
+<p class="x-unstyled">\b\fs28 Why this matters\b0\fs24\par</p>
 
-\par
+<p class="x-unstyled">\par</p>
 
-F_\{mu nu\} = partial_mu A_nu - partial_nu A_mu + g * [A_mu, A_nu];\par
+<p class="x-unstyled">The working object should connect measured data, mathematical structure, algorithms, uncertainty, and visualization so that a person can move continuously between \b what happened\b0 , \b how it was measured\b0 , \b how it was modeled\b0 , and \b what can be tried next\b0 .\par</p>
 
-\par
+<p class="x-unstyled">\par</p>
 
-\b\fs28 Why this matters\b0\fs24\par
+<p class="x-unstyled">\i End of X Article rich-text paste test.\i0\par</p>
 
-\par
+<p class="x-unstyled">}</p>
 
-The working object should connect measured data, mathematical structure, algorithms, uncertainty, and visualization so that a person can move continuously between \b what happened\b0 , \b how it was measured\b0 , \b how it was modeled\b0 , and \b what can be tried next\b0 .\par
+<p class="x-unstyled"><strong>Richard wrote:  </strong>That rtf will not paste into the X article editor. It treats it only as text. They might use some variant of rtf underneath, but does not seem to accept (by copy and paste nor by &quot;load document&quot;) that rtf file you gave me.</p>
 
-\par
+<p class="x-unstyled"><strong>OpenAI GPT created: </strong>Good. Then we can rule out RTF completely.</p>
 
-\i End of X Article rich-text paste test.\i0\par
+<p class="x-unstyled">The most promising path now is <strong>browser-rendered HTML copied through the clipboard</strong>, because X’s editor is itself a browser rich-text editor. That is different from giving X an .rtf file: Chrome can place both text/html and text/plain versions of the selected content onto the clipboard, and X may choose the HTML representation.</p>
 
-}
+<p class="x-unstyled">If the HTML test I gave you preserves headings, bold, italics, bullets, and spacing when copied from Chrome into X, then we have a workable production path.</p>
 
-Richard wrote:  That rtf will not paste into the X article editor. It treats it only as text. They might use some variant of rtf underneath, but does not seem to accept (by copy and paste nor by "load document") that rtf file you gave me.
+<p class="x-unstyled">If it does <strong>not</strong>, the next test should be even more controlled: a tiny local HTML page with a <strong>Copy for X</strong> button that explicitly writes both a simple HTML fragment and a plain-text fallback to the clipboard. That would let us test exactly which HTML structures X accepts, without building the full Yang-Mills article first.</p>
 
-OpenAI GPT created: Good. Then we can rule out RTF completely.
+<p class="x-unstyled">So at this point:</p>
 
-The most promising path now is browser-rendered HTML copied through the clipboard, because X’s editor is itself a browser rich-text editor. That is different from giving X an .rtf file: Chrome can place both text/html and text/plain versions of the selected content onto the clipboard, and X may choose the HTML representation.
+<p class="x-unstyled"><strong>RTF: failed — discard it.</strong><br>
+<strong>HTML browser copy: the important test.</strong><br>
+<strong>Controlled HTML clipboard writer: next fallback if ordinary browser copy is unreliable.</strong></p>
 
-If the HTML test I gave you preserves headings, bold, italics, bullets, and spacing when copied from Chrome into X, then we have a workable production path.
+<p class="x-unstyled">That is enough experimentation to avoid wasting time on the full article before we know the actual clipboard path.</p>
 
-If it does not, the next test should be even more controlled: a tiny local HTML page with a Copy for X button that explicitly writes both a simple HTML fragment and a plain-text fallback to the clipboard. That would let us test exactly which HTML structures X accepts, without building the full Yang-Mills article first.
+<p class="x-unstyled"><strong>Richard pasted html copy and paste: </strong></p>
 
-So at this point:
+<h2 class="x-header-one">Yang-Mills as a Usable Digital Knowledge Object</h2>
 
-RTF: failed — discard it.
+<p class="x-unstyled"><strong>Richard wrote:</strong> Yang-Mills on the Internet too often collapses into insider jargon, simplified boasting, or lectures. What is missing is a usable digital object built from mathematics, datasets, algorithms, and 3D+time visualizations of collision processes.</p>
 
-HTML browser copy: the important test.
+<p class="x-unstyled"><strong>OpenAI GPT comment:</strong> The important distinction is between <em>describing a theory</em> and making the theory usable. A useful Yang-Mills object should let a human or AI inspect, run, compare, modify, verify, and visualize real collision processes.</p>
 
-Controlled HTML clipboard writer: next fallback if ordinary browser copy is unreliable.
+<h3 class="x-header-two">What the object should contain</h3>
 
-That is enough experimentation to avoid wasting time on the full article before we know the actual clipboard path.
+<ul>
+  <li><strong>Mathematics</strong> — exact relations, variables, units, constraints, assumptions, and provenance.</li>
+  <li><strong>Datasets</strong> — detector signals, reconstructed events, uncertainties, calibration, and source records.</li>
+  <li><strong>Algorithms</strong> — simulation, reconstruction, fitting, comparison, inference, and verification.</li>
+  <li><strong>3D+time visualization</strong> — collision geometry, changing energy density, fields, emergent states, decay, and detector response.</li>
+  <li><strong>Human interface</strong> — a clean way to explore the same object at different depths without requiring insider vocabulary.</li>
+</ul>
 
-Richard pasted html copy and paste:
+<blockquote><p>The mathematical notation is not the mathematical object. LaTeX is presentation markup, not an executable specification of meaning, dependencies, units, provenance, or workflow.</p></blockquote>
 
-Yang-Mills as a Usable Digital Knowledge Object
+<h3 class="x-header-two">Equation-paste test</h3>
 
-Richard wrote: Yang-Mills on the Internet too often collapses into insider jargon, simplified boasting, or lectures. What is missing is a usable digital object built from mathematics, datasets, algorithms, and 3D+time visualizations of collision processes.
+<p class="x-unstyled">The next line is intentionally left as ordinary text rather than converted into X LaTeX:</p>
 
-OpenAI GPT comment: The important distinction is between describing a theory and making the theory usable. A useful Yang-Mills object should let a human or AI inspect, run, compare, modify, verify, and visualize real collision processes.
+<p class="x-unstyled">F_{mu nu} = partial_mu A_nu - partial_nu A_mu + g * [A_mu, A_nu];</p>
 
-What the object should contain
+<h3 class="x-header-two">Why this matters</h3>
 
-Mathematics — exact relations, variables, units, constraints, assumptions, and provenance.
+<p class="x-unstyled">The working object should connect measured data, mathematical structure, algorithms, uncertainty, and visualization so that a person can move continuously between <strong>what happened</strong>, <strong>how it was measured</strong>, <strong>how it was modeled</strong>, and <strong>what can be tried next</strong>.</p>
 
-Datasets — detector signals, reconstructed events, uncertainties, calibration, and source records.
+<p class="x-unstyled"><em>End of X Article rich-text paste test.</em></p>
 
-Algorithms — simulation, reconstruction, fitting, comparison, inference, and verification.
+<p class="x-unstyled"><strong>Richard wrote: </strong>The HTML opened as a somewhat clumsy panel in this OpenAI session. I highlighted and copied and pasted to the X editor and it showed clearly. But the equation is not rendered in the editor as math symbols or &quot;equation&quot;.  Rendering of math on the Internet is &quot;every person, every different software, every different situation, invent a new way, or do without&quot;.</p>
 
-3D+time visualization — collision geometry, changing energy density, fields, emergent states, decay, and detector response.
+<p class="x-unstyled"><strong>OpenAI GPT created: </strong>Yes. That test tells us something useful: <strong>ordinary rich text is portable enough; mathematics is not.</strong></p>
 
-Human interface — a clean way to explore the same object at different depths without requiring insider vocabulary.
+<p class="x-unstyled">The failure is structural:</p>
 
-The mathematical notation is not the mathematical object. LaTeX is presentation markup, not an executable specification of meaning, dependencies, units, provenance, or workflow.
+<ul>
+  <li><strong>HTML text formatting</strong> has a reasonably shared interchange model: headings, bold, italics, lists, links, paragraphs.</li>
+  <li><strong>Mathematics does not.</strong> LaTeX, MathML, Unicode math, images, CAS expressions, notebook objects, symbolic trees, and application-specific equation editors are all separate islands.</li>
+  <li>Most systems exchange the <strong>appearance or source notation</strong>, not the actual mathematical object.</li>
+  <li>So copying an equation usually loses either its rendering, its semantics, its computability, or all three.</li>
+</ul>
 
-Equation-paste test
+<p class="x-unstyled">For the X articles, I think we should stop fighting that battle. We now know the practical rule:</p>
 
-The next line is intentionally left as ordinary text rather than converted into X LaTeX:
+<p class="x-unstyled"><strong>Use browser-rendered HTML for the article structure. Preserve equations as literal source text exactly as they occurred in the conversation.</strong></p>
 
-F_{mu nu} = partial_mu A_nu - partial_nu A_mu + g * [A_mu, A_nu];
+<p class="x-unstyled">For especially important equations, we could later insert an image containing the rendered equation plus a diagram or explanatory context—but that would be an illustration, not the canonical mathematical object.</p>
 
-Why this matters
+<p class="x-unstyled">The larger Internet problem is exactly what you said: there ought to be one transportable equation object containing:</p>
 
-The working object should connect measured data, mathematical structure, algorithms, uncertainty, and visualization so that a person can move continuously between what happened, how it was measured, how it was modeled, and what can be tried next.
+<p class="x-unstyled"><strong>meaning + structure + symbols + units + executable operations + provenance + multiple renderings.</strong></p>
 
-End of X Article rich-text paste test.
+<p class="x-unstyled">Then LaTeX, MathML, ASCII, spoken mathematics, program code, plots, and 3D visualizations would merely be <strong>views of the same underlying object</strong>.</p>
 
-Richard wrote: The HTML opened as a somewhat clumsy panel in this OpenAI session. I highlighted and copied and pasted to the X editor and it showed clearly. But the equation is not rendered in the editor as math symbols or "equation".  Rendering of math on the Internet is "every person, every different software, every different situation, invent a new way, or do without".
+<p class="x-unstyled">Instead, today we repeatedly translate between representations and hope nothing important gets lost.</p>
 
-OpenAI GPT created: Yes. That test tells us something useful: ordinary rich text is portable enough; mathematics is not.
+<p class="x-unstyled">For the Yang-Mills X article, though, the HTML experiment succeeded enough that I think we now have a viable route for the full text.</p>
 
-The failure is structural:
+<p class="x-unstyled"><strong>Richard wrote:  </strong>So can you make an html object that I can open here, then copy and paste into an empty x article editor session?</p>
 
-HTML text formatting has a reasonably shared interchange model: headings, bold, italics, lists, links, paragraphs.
-
-Mathematics does not. LaTeX, MathML, Unicode math, images, CAS expressions, notebook objects, symbolic trees, and application-specific equation editors are all separate islands.
-
-Most systems exchange the appearance or source notation, not the actual mathematical object.
-
-So copying an equation usually loses either its rendering, its semantics, its computability, or all three.
-
-For the X articles, I think we should stop fighting that battle. We now know the practical rule:
-
-Use browser-rendered HTML for the article structure. Preserve equations as literal source text exactly as they occurred in the conversation.
-
-For especially important equations, we could later insert an image containing the rendered equation plus a diagram or explanatory context—but that would be an illustration, not the canonical mathematical object.
-
-The larger Internet problem is exactly what you said: there ought to be one transportable equation object containing:
-
-meaning + structure + symbols + units + executable operations + provenance + multiple renderings.
-
-Then LaTeX, MathML, ASCII, spoken mathematics, program code, plots, and 3D visualizations would merely be views of the same underlying object.
-
-Instead, today we repeatedly translate between representations and hope nothing important gets lost.
-
-For the Yang-Mills X article, though, the HTML experiment succeeded enough that I think we now have a viable route for the full text.
-
-Richard wrote:  So can you make an html object that I can open here, then copy and paste into an empty x article editor session?
-
-OpenAI GPT created:
+<p class="x-unstyled"><strong>OpenAI GPT created: </strong></p>

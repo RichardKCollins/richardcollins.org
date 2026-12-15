@@ -54,172 +54,306 @@
         </div>
 
       <div class="article-content">
-        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2022734610539454477">X</a> on 2026-02-14</em></p>
-<hr />
-<p><img alt="Article cover image" src="/assets/images/articles/HBIyLQfakAA_8Dv.jpg" /></p>
-<h1 id="bayesian-framing-vs-black-box-llms-purpose-and-meaning-of-files-and-things-found-on-the-internet">Bayesian framing vs black box LLMs - purpose and meaning of files and things found on the Internet</h1>
-<p>7 min read</p>
-<p>For 28 years every day I have been analyzing things I find on the Internet.  I have a wide and deep background and decades of work on systemic issues. But file formats, data uses, and sets o files (repositories, archives, collections, datasets, resources, calculators, spreadsheets, apps, operating systems, tools, SDK (software development tool Kits), models, websites, wikis, APIs, and other such areas ) are always there. And, they are often obsurce - to me and 6 billion human using the Internet.</p>
-<p>Richard wrote:  It seems unnecessary to have 1Char,2Char,3Char for ascii files.  Or Unique_lf_sp for binary files. We started this session with  repoCounter to categorize and help manage and understand ALL files in a repo.  Now there might be many binary files that need tools specific to their extension and mime classifications and character profiles. And where they are used or mentioned.</p>
-<p>A c files in isolation is only text, but run through a c compiler,  it is a host of outputs and parse trees and meaning.  Same with all the other extensions, mime-types and category combinations or sets of clues and properties of the file. Including the properties, owners and purpose of the directory and context where it is found. Probably every c file also has authors, github and community context and records and provenance.  Not just text. But we started with what we had.  Now we can add to "things we can do with a c file" and maybe next "things we can do with an o file" or "things we can do with compiled programs with no extension at all now".</p>
-<p><strong>OpenAI GPT 5.2 Thinking wrote:</strong></p>
-<p>Agreed. Those tables are features, not obligations, and the right “default set” depends on file class (text source vs structured text vs binary). The mistake is treating ContentCounter as “one universal view” instead of a profiled analyzer that is driven by RepoCounter’s classification.</p>
-<p>Here’s a clean architecture that preserves what we already built and makes it extensible without turning every run into noise.</p>
-<p>1) Two-layer pipeline (what we should do next)</p>
-<p>Layer A — RepoCounter: “what files exist, what are they”</p>
-<p>RepoCounter stays responsible for:</p>
-<p>extension</p>
-<p>size</p>
-<p>path context (dir tags)</p>
-<p>heuristic type guess (magic / signatures / UTF-8 test / text    vs binary)</p>
-<p>libmagic mime (optional)</p>
-<p>category mapping tables (your curated mappings)</p>
-<p>Output: one TSV that can be used as an index.</p>
-<p>Layer B — ContentCounter: “given a file, do the right analysis”</p>
-<p>ContentCounter should not be run “blind over everything”. It should be run on a selected subset of files, with a profile chosen from RepoCounter’s classification.</p>
-<p>So ContentCounter becomes:</p>
-<p>ContentCounter --InputFileList repo_index.tsv --Profile auto --Where ...</p>
-<p>2) Profiles (stop producing irrelevant tables)</p>
-<p>Think of tables as capabilities grouped by profile:</p>
-<p>Profile: text_source(C/H/CPP/RS/JS/py…)</p>
-<p>Goal: lexical-ish cues, complexity indicators.</p>
-<p>Tables:</p>
-<p>Provenance</p>
-<p>Summary</p>
-<p>FileSummary</p>
-<p>Unique_lf_sp ✅  (tokens)</p>
-<p>Optional (off by default):</p>
-<p>1Char/2Char/3Char ❌ usually     noise here</p>
-<p>Profile: text_structured(xml/html/json/yaml/toml…)</p>
-<p>Goal: delimiter-aware tokenization.</p>
-<p>Tables:</p>
-<p>Unique_lf_sp but with   profile-specific split rules</p>
-<p>xml/html: split on &lt; &gt; / = "        ' whitespace etc</p>
-<p>json: split on { } [ ] : , "        whitespace etc</p>
-<p>Plus optional:</p>
-<p>TagNameCounts (html/xml)</p>
-<p>AttrNameCounts (html/xml)</p>
-<p>Profile: binary_generic(o/a/so/exe/png/hdf5/zip…)</p>
-<p>Goal: byte signatures and entropy-ish cues.</p>
-<p>Tables:</p>
-<p>1Char ✅ (byte histogram)</p>
-<p>2Char ✅ (bigrams) — useful  for file fingerprints</p>
-<p>3Char optional (can explode;    only if requested)</p>
-<p>Unique_lf_sp ❌ not meaningful,  default off</p>
-<p>Profile: binary_container</p>
-<p>(zip, tar, ar, wasm, elf, Mach-O, PE, hdf5…)</p>
-<p>Goal: structure, members, referenced strings.</p>
-<p>Tables vary, but examples:</p>
-<p>ContainerMembers</p>
-<p>EmbeddedStrings (printable runs     + offsets)</p>
-<p>ElfSections, ElfSymbols (for ELF)</p>
-<p>Hdf5Objects (for HDF5) —    later, via library if desired</p>
-<p>Key: profile selects default tables + parsing rules.</p>
-<p>3) How this plugs back into your “owners / uses / purpose” requirement</p>
-<p>Your bigger objective isn’t “counting”; it’s mapping:</p>
-<p>Where is this type found?</p>
-<p>Who uses it? (build files, scripts, docs,   references)</p>
-<p>Who maintains it? (git history, LICENSE     files, AUTHORS, package metadata)</p>
-<p>Why is it here? (directory role:    third_party, vendor, tools, docs, tests)</p>
-<p>That means we need a third layer:</p>
-<p>Layer C — Context Mapper (repo semantics)</p>
-<p>Given a file path:</p>
-<p>associate with nearest OWNERS,  AUTHORS, MAINTAINERS,   LICENSE, README,    BUILD*, CMakeLists.txt,     Cargo.toml, package.json,   etc.</p>
-<p>build “mentions” index: which files mention this    file/module/library</p>
-<p>This is not ContentCounter’s job; it’s a RepoGraph/RepoContexttool.</p>
-<p>4) Concrete next step (no debate, implementable)</p>
-<p>Add to ContentCounter:</p>
-<p>--Profile   text_source|text_structured|binary_generic|auto</p>
-<p>--Tables Default meaning    “profile defaults”</p>
-<p>--Enable <feature> /    --Disable <feature> overrides</p>
-<p>--TokenDelims "<chars>" (for structured text)</p>
-<p>--MaxTablesPerRun guardrail (to     prevent accidental million-table outputs)</p>
-<p>Add to RepoCounter TSV output:</p>
-<p>is_text (0/1)</p>
-<p>encoding_hint   (ascii/utf8/binary/unknown)</p>
-<p>mime_magic (libmagic)</p>
-<p>category (from your mapping)</p>
-<p>analyze_profile (recommended    profile)</p>
-<p>Then we can do:</p>
-<p>Run RepoCounter once.</p>
-<p>Generate a file list “all text_source files under …”</p>
-<p>Run ContentCounter only on that list with correct profile   defaults.</p>
-<p>5) Your specific statement: “C in isolation is only text”</p>
-<p>Yes. So the right default for <em>.c/</em>.his:</p>
-<p>Unique_lf_sp (tokens) ✅</p>
-<p>per-file token counts/unique ✅</p>
-<p>maybe a small set of structural tokens counts ( {   } ( ) ; # ) ✅</p>
-<p>n-grams off by default ✅</p>
-<p>And for *.o or extensionless executables:</p>
-<p>n-grams ✅</p>
-<p>strings-with-offsets ✅</p>
-<p>entropy-ish summary ✅</p>
-<p>whitespace tokenization off ✅</p>
-<p>If you want, I will implement one minimal change firstthat immediately improves usability:</p>
-<p>ContentCounter_V4:</p>
-<p>--Profile auto</p>
-<p>profile chooses defaults:</p>
-<p>if file is detected “text” → tokens on, ngrams off</p>
-<p>if “binary” → ngrams on, tokens off</p>
-<p>allow --Tables Default (so you  stop spelling everything)</p>
-<p>But to do “auto” correctly, I need one of these inputs:</p>
-<p>a file list TSV from RepoCounter containing     at least path, is_text (ideal), or</p>
-<p>ContentCounter does its own quick detection (ASCII/UTF-8 scan   + NUL byte test).</p>
-<p>Either works; (1) is better because it aligns with your “RepoCounter is the index” design.</p>
-<p>Say which you want: (1) drive from RepoCounter TSVor (2) self-detect in ContentCounter.</p>
-<p>Richard wrote: I am getting tired and think we have made progress. Can you make a png image with  2.5:1 landscape proportions to summarize the content and impact of what we have just done?</p>
-<p>OpenAI GPT 5.2 Thinking created:</p>
-<p>Earlier Richard wrote: It is actually an incremental and interactive way to build and test every stage of a Bayesian tree with counting more fundamental than probabilities.   All the optimization algorithms for Bayesian networks apply.  Counting and co-counting can also likely replace LLM where counting exact probabilities is more fundamental than a linear regression or covariance summary used in LLM.</p>
-<p><strong>OpenAI GPT 5.2 Thinking wrote:</strong></p>
-<p>Good. If the goal is “everything running” so you can build intuition across views, the right next step is:</p>
-<p>keep the global aggregate tables (what V1   already does)</p>
-<p>add a FileSummary table (one row per file)  so you can sort/filter/drill-down without generating    per-file unique token dumps (which explode)</p>
-<p>That gives you immediate leverage for “language / artifact identification by profile”.</p>
-<p>Why these counts work for language / artifact ID</p>
-<p>What you’re measuring (unique tokens, 1/2/3-byte ngrams, etc.) is essentially a multi-resolution fingerprint:</p>
-<p>1Char captures “alphabet”   and encoding-ish structure quickly</p>
-<p>2Char captures digrams like /*,     //, -&gt;,     ::, &lt;/,     0x, ==,     !=, \n etc.</p>
-<p>3Char starts to lock in grammar     fragments and idioms: #in, int,     std, pub,   fn , &lt;/d,   = ", ); …</p>
-<p>Unique_lf_sp captures the   “lexicon” (identifiers + keywords + conventions)</p>
-<p>Even without probabilities, these counts form a discriminative feature space.</p>
-<p>Bayesian tree framing (incremental, interactive)</p>
-<p>Think of a staged classifier where each stage uses the cheapest/most fundamental counts first:</p>
-<p>Stage 0: file class</p>
-<p>bytes, NUL presence, high-bit rate, line ending patterns →  text vs binary, maybe UTF-16 suspicion</p>
-<p>Stage 1: coarse family</p>
-<p>1Char + 2Char → C-like vs XML-like vs JSON-like vs  shell-like vs compressed-like</p>
-<p>Stage 2: language / subtype</p>
-<p>3Char + token uniques → C vs C++ vs Rust vs Go; XML vs HTML     vs SVG; etc.</p>
-<p>Stage 3: specific generator / toolchain</p>
-<p>signature fragments and directory context → “clang-format   output”, “protobuf”, “autogen”, “minified JS”, etc.</p>
-<p>That is a Bayesian decision tree in practice: you’re just using evidence accumulation by counts before you ever convert them into normalized probabilities.</p>
-<p>Co-counting beats “single-feature” summaries</p>
-<p>Once you add co-counting (even sparse), you get the “network” effect:</p>
-<p>token–token co-occurrence (within line, within file, within     window)</p>
-<p>ngram–token co-occurrence (e.g., #include   co-count with &lt;…&gt; patterns)</p>
-<p>filetype–path-context co-count (directory names are     strongly predictive)</p>
-<p>This is where classic Bayesian network optimization ideas apply:</p>
-<p>feature selection / pruning</p>
-<p>mutual information (from counts)</p>
-<p>smoothing/backoff (Laplace/Dirichlet) when you do   want probabilities</p>
-<p>incremental updates and online learning</p>
-<p>Practical next “everything running” target</p>
-<p>To support your workflow immediately, the minimal table set that unlocks the whole approach is:</p>
-<p>Provenance</p>
-<p>Summary</p>
-<p>FileSummary (per file:  bytes_read, tokens_total, tokens_unique, 1/2/3-gram unique counts,  maybe top-1/2 ngram counts)</p>
-<p>global: Unique_lf_sp, 1Char,    2Char, 3Char    (aggregates)</p>
-<p>With that, you can:</p>
-<p>sort files by “weirdness” (e.g., high unique 3-grams, low   token uniqueness, etc.)</p>
-<p>pick candidates for deeper parsing rules (C-ish vs XML-ish)</p>
-<p>iteratively add new tables without breaking the core scan</p>
-<p>If you want, I’ll specify the exact FileSummarycolumns so they’re stable and machine-joinable with RepoCounter outputs (path normalization, ext, size, unreadable flags, etc.), and we’ll keep the TSV contract strict for long-term automation.</p>
-<p>Richard wrote:  Can you make another image for the "Bayesian tree framing (incremental, interactive)" we talked about earlier and how that complement and can replace parts of the LLM (no index of  the raw data, no provenance for any raw sources, no real tokens tied to real entities) ---&gt; with low cost counting methods and direct use of raw data - without churning everything though an expensive big iron style, black box, linear regression machine?</p>
-<p>OpenAI GPT 5.2 Thinking created:</p>
-<hr />
-<p><em>Images from the original article (inline position not available via the API):</em></p>
-<p><img alt="" src="/assets/images/articles/HBIt8vPXUAANuOI.jpg" /></p>
-<p><img alt="" src="/assets/images/articles/HBIx97FWkAAiAAw.jpg" /></p>
+        <p class="x-unstyled">For 28 years every day I have been analyzing things I find on the Internet.  I have a wide and deep background and decades of work on systemic issues. But file formats, data uses, and sets o files (repositories, archives, collections, datasets, resources, calculators, spreadsheets, apps, operating systems, tools, SDK (software development tool Kits), models, websites, wikis, APIs, and other such areas ) are always there. And, they are often obsurce - to me and 6 billion human using the Internet.<br>
+<br>
+<strong>Richard wrote:</strong>  It seems unnecessary to have 1Char,2Char,3Char for ascii files.  Or Unique_lf_sp for binary files. We started this session with  repoCounter to categorize and help manage and understand ALL files in a repo.  Now there might be many binary files that need tools specific to their extension and mime classifications and character profiles. And where they are used or mentioned. <br>
+<br>
+A c files in isolation is only text, but run through a c compiler,  it is a host of outputs and parse trees and meaning.  Same with all the other extensions, mime-types and category combinations or sets of clues and properties of the file. Including the properties, owners and purpose of the directory and context where it is found. Probably every c file also has authors, github and community context and records and provenance.  Not just text. But we started with what we had.  Now we can add to &quot;things we can do with a c file&quot; and maybe next &quot;things we can do with an o file&quot; or &quot;things we can do with compiled programs with no extension at all now&quot;.<br>
+<strong>OpenAI GPT 5.2 Thinking wrote:</strong><br>
+<br>
+Agreed. Those tables are <strong>features</strong>, not obligations, and the right “default set” depends on <strong>file class</strong> (text source vs structured text vs binary). The mistake is treating ContentCounter as “one universal view” instead of a <strong>profiled analyzer</strong> that is driven by RepoCounter’s classification.</p>
+
+<p class="x-unstyled">Here’s a clean architecture that preserves what we already built and makes it extensible without turning every run into noise.</p>
+
+<h3 class="x-header-two">1) Two-layer pipeline (what we should do next)</h3>
+
+<p class="x-unstyled">Layer A — RepoCounter: “what files exist, what are they”</p>
+
+<p class="x-unstyled">RepoCounter stays responsible for:</p>
+
+<ul>
+  <li>extension</li>
+  <li>size</li>
+  <li>path context (dir tags)</li>
+  <li>heuristic type guess (magic / signatures / UTF-8 test / text  vs binary)</li>
+  <li>libmagic mime (optional)</li>
+  <li>category mapping tables (your curated mappings)</li>
+</ul>
+
+<p class="x-unstyled">Output: one TSV that can be used as an <strong>index</strong>.</p>
+
+<p class="x-unstyled">Layer B — ContentCounter: “given a file, do the right analysis”</p>
+
+<p class="x-unstyled">ContentCounter should not be run “blind over everything”. It should be run on a <strong>selected subset</strong> of files, with a <strong>profile</strong> chosen from RepoCounter’s classification.</p>
+
+<p class="x-unstyled">So ContentCounter becomes:<br>
+ ContentCounter --InputFileList repo_index.tsv --Profile auto --Where ...</p>
+
+<h3 class="x-header-two">2) Profiles (stop producing irrelevant tables)</h3>
+
+<p class="x-unstyled">Think of tables as capabilities grouped by profile:</p>
+
+<p class="x-unstyled">Profile: text_source(C/H/CPP/RS/JS/py…)</p>
+
+<p class="x-unstyled">Goal: lexical-ish cues, complexity indicators.<br>
+Tables:</p>
+
+<ul>
+  <li>Provenance</li>
+  <li>Summary</li>
+  <li>FileSummary</li>
+  <li>Unique_lf_sp ✅    (tokens)<br>
+Optional (off by default):</li>
+  <li>1Char/2Char/3Char ❌ usually   noise here</li>
+</ul>
+
+<p class="x-unstyled">Profile: text_structured(xml/html/json/yaml/toml…)</p>
+
+<p class="x-unstyled">Goal: delimiter-aware tokenization.<br>
+Tables:</p>
+
+<ul>
+  <li>Unique_lf_sp but with     <strong>profile-specific split rules<br>
+</strong>xml/html: split on &lt; &gt; / = &quot;        &#x27; whitespace etc<br>
+json: split on { } [ ] : , &quot;       whitespace etc<br>
+Plus optional:</li>
+  <li>TagNameCounts (html/xml)</li>
+  <li>AttrNameCounts (html/xml)</li>
+</ul>
+
+<p class="x-unstyled">Profile: binary_generic(o/a/so/exe/png/hdf5/zip…)</p>
+
+<p class="x-unstyled">Goal: byte signatures and entropy-ish cues.<br>
+Tables:</p>
+
+<ul>
+  <li>1Char ✅ (byte histogram)</li>
+  <li>2Char ✅ (bigrams) — useful    for file fingerprints</li>
+  <li>3Char optional (can explode;  only if requested)</li>
+  <li>Unique_lf_sp ❌ not meaningful,    default off</li>
+</ul>
+
+<p class="x-unstyled">Profile: binary_container</p>
+
+<p class="x-unstyled">(zip, tar, ar, wasm, elf, Mach-O, PE, hdf5…)<br>
+Goal: structure, members, referenced strings.<br>
+Tables vary, but examples:</p>
+
+<ul>
+  <li>ContainerMembers</li>
+  <li>EmbeddedStrings (printable runs   + offsets)</li>
+  <li>ElfSections, ElfSymbols   (for ELF)</li>
+  <li>Hdf5Objects (for HDF5) —  later, via library if desired</li>
+</ul>
+
+<p class="x-unstyled"><strong>Key:</strong> profile selects default tables + parsing rules.</p>
+
+<h3 class="x-header-two">3) How this plugs back into your “owners / uses / purpose” requirement</h3>
+
+<p class="x-unstyled">Your bigger objective isn’t “counting”; it’s <em>mapping</em>:</p>
+
+<ul>
+  <li><strong>Where is this type found?</strong></li>
+  <li><strong>Who uses it?</strong> (build files, scripts, docs,    references)</li>
+  <li><strong>Who maintains it?</strong> (git history, LICENSE  files, AUTHORS, package metadata)</li>
+  <li><strong>Why is it here?</strong> (directory role:     third_party, vendor, tools, docs, tests)</li>
+</ul>
+
+<p class="x-unstyled">That means we need a third layer:</p>
+
+<p class="x-unstyled">Layer C — Context Mapper (repo semantics)</p>
+
+<p class="x-unstyled">Given a file path:</p>
+
+<ul>
+  <li>associate with nearest OWNERS,    AUTHORS, MAINTAINERS,   LICENSE, README,    BUILD*, CMakeLists.txt,     Cargo.toml, package.json,   etc.</li>
+  <li>build “mentions” index: which files mention this  file/module/library</li>
+</ul>
+
+<p class="x-unstyled">This is not ContentCounter’s job; it’s a <strong>RepoGraph/RepoContext</strong>tool.</p>
+
+<h3 class="x-header-two">4) Concrete next step (no debate, implementable)</h3>
+
+<p class="x-unstyled">Add to ContentCounter:</p>
+
+<ul>
+  <li>--Profile     text_source|text_structured|binary_generic|auto</li>
+  <li>--Tables Default meaning  “profile defaults”</li>
+  <li>--Enable &lt;feature&gt; /    --Disable &lt;feature&gt; overrides</li>
+  <li>--TokenDelims &quot;&lt;chars&gt;&quot;   (for structured text)</li>
+  <li>--MaxTablesPerRun guardrail (to   prevent accidental million-table outputs)</li>
+</ul>
+
+<p class="x-unstyled">Add to RepoCounter TSV output:</p>
+
+<ul>
+  <li>is_text (0/1)</li>
+  <li>encoding_hint (ascii/utf8/binary/unknown)</li>
+  <li>mime_magic (libmagic)</li>
+  <li>category (from your mapping)</li>
+  <li>analyze_profile (recommended  profile)</li>
+</ul>
+
+<p class="x-unstyled">Then we can do:</p>
+
+<ul>
+  <li>Run RepoCounter once.</li>
+  <li>Generate a file list “all text_source files under …”</li>
+  <li>Run ContentCounter only on that list with correct profile     defaults.</li>
+</ul>
+
+<h3 class="x-header-two">5) Your specific statement: “C in isolation is only text”</h3>
+
+<p class="x-unstyled">Yes. So the right default for *.c/*.his:</p>
+
+<ul>
+  <li><strong>Unique_lf_sp</strong> (tokens) ✅</li>
+  <li>per-file token counts/unique ✅</li>
+  <li>maybe a small set of structural tokens counts ( {     } ( ) ; # ) ✅</li>
+  <li><strong>n-grams off by default</strong> ✅</li>
+</ul>
+
+<p class="x-unstyled">And for *.o or extensionless executables:</p>
+
+<ul>
+  <li>n-grams ✅</li>
+  <li>strings-with-offsets ✅</li>
+  <li>entropy-ish summary ✅</li>
+  <li>whitespace tokenization off ✅</li>
+</ul>
+
+<p class="x-unstyled">If you want, I will implement <strong>one minimal change first</strong>that immediately improves usability:</p>
+
+<p class="x-unstyled"><strong>ContentCounter_V4</strong>:</p>
+
+<ul>
+  <li>--Profile auto</li>
+  <li>profile chooses defaults:<br>
+if file is detected “text” → tokens on, ngrams off<br>
+if “binary” → ngrams on, tokens off</li>
+  <li>allow --Tables Default (so you    stop spelling everything)</li>
+</ul>
+
+<p class="x-unstyled">But to do “auto” correctly, I need one of these inputs:</p>
+
+<ol>
+  <li>a <strong>file list TSV</strong> from RepoCounter containing  at least path, is_text (ideal), or</li>
+  <li>ContentCounter does its own quick detection (ASCII/UTF-8 scan     + NUL byte test).</li>
+</ol>
+
+<p class="x-unstyled">Either works; (1) is better because it aligns with your “RepoCounter is the index” design.</p>
+
+<p class="x-unstyled">Say which you want: <strong>(1) drive from RepoCounter TSV</strong>or <strong>(2) self-detect in ContentCounter</strong>.<br>
+<br>
+<strong>Richard wrote:</strong> I am getting tired and think we have made progress. Can you make a png image with  2.5:1 landscape proportions to summarize the content and impact of what we have just done?</p>
+
+<p class="x-unstyled"><strong>OpenAI GPT 5.2 Thinking created:</strong></p>
+
+<figure class="x-media"><a href="/assets/images/articles/HBIt8vPXUAANuOI.jpg"><img src="/assets/images/articles/HBIt8vPXUAANuOI.jpg" width="1536" height="1024" alt="" loading="lazy"></a></figure>
+
+<p class="x-unstyled"><strong>Earlier Richard wrote: </strong>It is actually an incremental and interactive way to build and test every stage of a Bayesian tree with counting more fundamental than probabilities.   All the optimization algorithms for Bayesian networks apply.  Counting and co-counting can also likely replace LLM where counting exact probabilities is more fundamental than a linear regression or covariance summary used in LLM.</p>
+
+<p class="x-unstyled"><strong>OpenAI GPT 5.2 Thinking wrote:  </strong></p>
+
+<p class="x-unstyled">Good. If the goal is “everything running” so you can build intuition across views, the right next step is:</p>
+
+<ol>
+  <li>keep the <strong>global aggregate tables</strong> (what V1    already does)</li>
+  <li>add a <strong>FileSummary</strong> table (one row per file)   so you can <em>sort/filter/drill-down</em> without generating   per-file unique token dumps (which explode)</li>
+</ol>
+
+<p class="x-unstyled">That gives you immediate leverage for “language / artifact identification by profile”.</p>
+
+<h3 class="x-header-two">Why these counts work for language / artifact ID</h3>
+
+<p class="x-unstyled">What you’re measuring (unique tokens, 1/2/3-byte ngrams, etc.) is essentially a <strong>multi-resolution fingerprint</strong>:</p>
+
+<ul>
+  <li>1Char captures “alphabet”     and encoding-ish structure quickly</li>
+  <li>2Char captures digrams like /*,   //, -&gt;,  ::, &lt;/,  0x, ==,     !=, \n etc.</li>
+  <li>3Char starts to lock in grammar   fragments and idioms: #in, int,     std, pub,   fn , &lt;/d,    = &quot;, ); …</li>
+  <li>Unique_lf_sp captures the     “lexicon” (identifiers + keywords + conventions)</li>
+</ul>
+
+<p class="x-unstyled">Even without probabilities, these <em>counts</em> form a discriminative feature space.</p>
+
+<h3 class="x-header-two">Bayesian tree framing (incremental, interactive)</h3>
+
+<p class="x-unstyled">Think of a staged classifier where each stage uses the cheapest/most fundamental counts first:</p>
+
+<p class="x-unstyled"><strong>Stage 0: file class</strong></p>
+
+<ul>
+  <li>bytes, NUL presence, high-bit rate, line ending patterns →    text vs binary, maybe UTF-16 suspicion</li>
+</ul>
+
+<p class="x-unstyled"><strong>Stage 1: coarse family</strong></p>
+
+<ul>
+  <li>1Char + 2Char → C-like vs XML-like vs JSON-like vs    shell-like vs compressed-like</li>
+</ul>
+
+<p class="x-unstyled"><strong>Stage 2: language / subtype</strong></p>
+
+<ul>
+  <li>3Char + token uniques → C vs C++ vs Rust vs Go; XML vs HTML   vs SVG; etc.</li>
+</ul>
+
+<p class="x-unstyled"><strong>Stage 3: specific generator / toolchain</strong></p>
+
+<ul>
+  <li>signature fragments and directory context → “clang-format     output”, “protobuf”, “autogen”, “minified JS”, etc.</li>
+</ul>
+
+<p class="x-unstyled">That <em>is</em> a Bayesian decision tree in practice: you’re just using <strong>evidence accumulation by counts</strong> before you ever convert them into normalized probabilities.</p>
+
+<h3 class="x-header-two">Co-counting beats “single-feature” summaries</h3>
+
+<p class="x-unstyled">Once you add co-counting (even sparse), you get the “network” effect:</p>
+
+<ul>
+  <li>token–token co-occurrence (within line, within file, within   window)</li>
+  <li>ngram–token co-occurrence (e.g., #include co-count with &lt;…&gt; patterns)</li>
+  <li>filetype–path-context co-count (directory names are   strongly predictive)</li>
+</ul>
+
+<p class="x-unstyled">This is where classic Bayesian network optimization ideas apply:</p>
+
+<ul>
+  <li>feature selection / pruning</li>
+  <li>mutual information (from counts)</li>
+  <li>smoothing/backoff (Laplace/Dirichlet) when you <em>do</em>    want probabilities</li>
+  <li>incremental updates and online learning</li>
+</ul>
+
+<h3 class="x-header-two">Practical next “everything running” target</h3>
+
+<p class="x-unstyled">To support your workflow immediately, the minimal table set that unlocks the whole approach is:</p>
+
+<ul>
+  <li>Provenance</li>
+  <li>Summary</li>
+  <li>FileSummary (per file:    bytes_read, tokens_total, tokens_unique, 1/2/3-gram unique counts,  maybe top-1/2 ngram counts)</li>
+  <li>global: Unique_lf_sp, 1Char,  2Char, 3Char    (aggregates)</li>
+</ul>
+
+<p class="x-unstyled">With that, you can:</p>
+
+<ul>
+  <li>sort files by “weirdness” (e.g., high unique 3-grams, low     token uniqueness, etc.)</li>
+  <li>pick candidates for deeper parsing rules (C-ish vs XML-ish)</li>
+  <li>iteratively add new tables without breaking the core scan</li>
+</ul>
+
+<p class="x-unstyled">If you want, I’ll specify the exact FileSummarycolumns so they’re stable and machine-joinable with RepoCounter outputs (path normalization, ext, size, unreadable flags, etc.), and we’ll keep the TSV contract strict for long-term automation.</p>
+
+<p class="x-unstyled"><strong>Richard wrote:</strong>  Can you make another image for the &quot;Bayesian tree framing (incremental, interactive)&quot; we talked about earlier and how that complement and can replace parts of the LLM (no index of  the raw data, no provenance for any raw sources, no real tokens tied to real entities) ---&gt; with low cost counting methods and direct use of raw data - without churning everything though an expensive big iron style, black box, linear regression machine?</p>
+
+<p class="x-unstyled"><strong>OpenAI GPT 5.2 Thinking created: </strong></p>
+
+<figure class="x-media"><a href="/assets/images/articles/HBIx97FWkAAiAAw.jpg"><img src="/assets/images/articles/HBIx97FWkAAiAAw.jpg" width="1536" height="1024" alt="" loading="lazy"></a></figure>
+
+<p class="x-blank">&nbsp;</p>
       </div>
 
       <footer class="article-footer-nav">

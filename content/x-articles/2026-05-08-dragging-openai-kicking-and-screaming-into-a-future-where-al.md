@@ -6,6 +6,7 @@ handle: '@RichardKCollin2'
 original_url: https://x.com/RichardKCollin2/status/2052958549014118414
 platform: x
 source: x-article
+format: x-content-state-html
 tags:
 - writing
 - research
@@ -15,35 +16,20 @@ cover_image: /assets/images/articles/HH2SS3dW0AUWxkD.jpg
 published_at_utc: '2026-05-09T03:47:14.000Z'
 ---
 
-*Originally published on [X](https://x.com/RichardKCollin2/status/2052958549014118414) on 2026-05-08*
+<p class="x-unstyled">Input:</p>
 
----
+<figure class="x-media"><a href="/assets/images/articles/HH2Rra4XgAQpmCo.jpg"><img src="/assets/images/articles/HH2Rra4XgAQpmCo.jpg" width="1920" height="1080" alt="" loading="lazy"></a></figure>
 
-![Article cover image](/assets/images/articles/HH2SS3dW0AUWxkD.jpg)
+<p class="x-unstyled">Output:</p>
 
-# Dragging OpenAI kicking and screaming, into a future where all knowledge is accessible to all
+<figure class="x-media"><a href="/assets/images/articles/HH2R2rJXIAQz5E_.jpg"><img src="/assets/images/articles/HH2R2rJXIAQz5E_.jpg" width="2085" height="1184" alt="" loading="lazy"></a></figure>
 
-1 min read
+<p class="x-unstyled">Before (TimeSeries View) </p>
 
-Input:
+<figure class="x-media"><a href="/assets/images/articles/HH2sTY5XYAMwHFN.jpg"><img src="/assets/images/articles/HH2sTY5XYAMwHFN.jpg" width="1920" height="1040" alt="" loading="lazy"></a></figure>
 
-Output:
+<p class="x-unstyled">After (RefDiff View)</p>
 
-Before (TimeSeries View)
+<figure class="x-media"><a href="/assets/images/articles/HH2shKVWQAIYy3v.jpg"><img src="/assets/images/articles/HH2shKVWQAIYy3v.jpg" width="1920" height="1040" alt="" loading="lazy"></a></figure>
 
-After (RefDiff View)
-
-The noisy complicated multichannel EEG can be vastly simplified with elementary statistical methods that run in a browser. With a c based local host operating systems server that can be universal for all operating systems now.
-
-
----
-
-*Images from the original article (inline position not available via the API):*
-
-![](/assets/images/articles/HH2Rra4XgAQpmCo.jpg)
-
-![](/assets/images/articles/HH2R2rJXIAQz5E_.jpg)
-
-![](/assets/images/articles/HH2sTY5XYAMwHFN.jpg)
-
-![](/assets/images/articles/HH2shKVWQAIYy3v.jpg)
+<p class="x-unstyled">The noisy complicated multichannel EEG can be vastly simplified with elementary statistical methods that run in a browser. With a c based local host operating systems server that can be universal for all operating systems now.</p>

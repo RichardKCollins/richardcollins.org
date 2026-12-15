@@ -6,6 +6,7 @@ handle: '@RichardKCollin2'
 original_url: https://x.com/RichardKCollin2/status/2103941801530863870
 platform: x
 source: x-article
+format: x-content-state-html
 tags:
 - writing
 - research
@@ -15,2169 +16,1788 @@ cover_image: /assets/images/articles/HTKw9luWIAEdKnH.jpg
 published_at_utc: '2026-09-26T20:16:29.000Z'
 ---
 
-*Originally published on [X](https://x.com/RichardKCollin2/status/2103941801530863870) on 2026-09-26*
+<p class="x-unstyled">Full conversation with OpenAI GPT at <br>
+<a href="https://chatgpt.com/share/6ab8252c-5660-83e9-9de5-c8ffa51c811b" target="_blank" rel="noopener">https://chatgpt.com/share/6ab8252c-5660-83e9-9de5-c8ffa51c811b</a></p>
 
----
+<p class="x-unstyled">Raw Neutrino and other Detector Data Streams</p>
 
-![Article cover image](/assets/images/articles/HTKw9luWIAEdKnH.jpg)
+<p class="x-unstyled"><strong>Richard wrote to GPT: </strong>Is there any neutrino experiment data accessible on the Internet?  Not paywalled, not registration-walled, not &quot;email someone&quot;-walled.  There are a lot of neutrino experiments using photomulitiplier tubes and photon detectors.  Is there any open data at all from any individual photo detector over time.  I want to look at the fine details of the individual signals over time to look for very very small changes.</p>
 
-# From Fragmented Knowledge to a Shared Species Memory
+<p class="x-unstyled"><strong>OpenAI GPT created:</strong></p>
 
-47 min read
+<p class="x-unstyled">I’ll look specifically for genuinely anonymous-access data: direct downloads or browsable files, with priority on raw or near-raw PMT/SiPM waveforms, hit times, charge/ADC samples, and continuous/background streams rather than reconstructed neutrino events.</p>
 
-Full conversation with OpenAI GPT at
+<p class="x-unstyled">Searched 18 websites</p>
 
-<https://chatgpt.com/share/6ab8252c-5660-83e9-9de5-c8ffa51c811b>
+<p class="x-unstyled">A useful distinction is emerging: several collaborations publish “open data,” but most of it is reconstructed event catalogs. That is not what you want. The closest genuinely open material I am finding is IceCube’s older Open Data Format and some OPERA electronic-detector records; I’m checking how close those get to an individual detector’s native time sequence.</p>
 
-Raw Neutrino and other Detector Data Streams
+<p class="x-unstyled">Yes. There is genuinely open neutrino-experiment detector data on the Internet, but the really interesting low-level material is surprisingly scarce. I found several things worth examining, including one IceCube resource that comes fairly close to what you are asking for.</p>
 
-Richard wrote to GPT: Is there any neutrino experiment data accessible on the Internet?  Not paywalled, not registration-walled, not "email someone"-walled.  There are a lot of neutrino experiments using photomulitiplier tubes and photon detectors.  Is there any open data at all from any individual photo detector over time.  I want to look at the fine details of the individual signals over time to look for very very small changes.
+<p class="x-unstyled">1. IceCube — probably the best starting point</p>
 
-OpenAI GPT created:
+<p class="x-unstyled">IceCube has an older <strong>Public Data Project / Open Data Format</strong> that is quite different from its modern high-level neutrino catalogs. It explicitly says its purpose is to provide <strong>calibrated data without reconstruction</strong>, consisting of triggers and arrays of photoelectron signals. For each detected photoelectron it retains charge, arrival time, and the physical location of the DOM that detected it. <a href="https://icecube.umd.edu/PublicData/" target="_blank" rel="noopener">IceCube</a></p>
 
-I’ll look specifically for genuinely anonymous-access data: direct downloads or browsable files, with priority on raw or near-raw PMT/SiPM waveforms, hit times, charge/ADC samples, and continuous/background streams rather than reconstructed neutrino events.
+<p class="x-unstyled">The event record contains an absolute event start time specified in <strong>tenths of a nanosecond</strong>, event duration, triggers, and then individual hits as:</p>
 
-Searched 18 websites
+<p class="x-unstyled">q, t, x, y, z</p>
 
-A useful distinction is emerging: several collaborations publish “open data,” but most of it is reconstructed event catalogs. That is not what you want. The closest genuinely open material I am finding is IceCube’s older Open Data Format and some OPERA electronic-detector records; I’m checking how close those get to an individual detector’s native time sequence.
+<p class="x-unstyled">So you can isolate one DOM by its fixed (x,y,z) coordinate and examine its photon detections. <a href="https://icecube.umd.edu/PublicData/" target="_blank" rel="noopener">IceCube</a></p>
 
-Yes. There is genuinely open neutrino-experiment detector data on the Internet, but the really interesting low-level material is surprisingly scarce. I found several things worth examining, including one IceCube resource that comes fairly close to what you are asking for.
+<p class="x-unstyled">There are direct anonymous downloadable files—no registration. I verified that these links resolve directly to gzip data:</p>
 
-1. IceCube — probably the best starting point
+<p class="x-unstyled"><a href="https://icecube.umd.edu/PublicData/?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube Open Data Format project</a></p>
 
-IceCube has an older Public Data Project / Open Data Format that is quite different from its modern high-level neutrino catalogs. It explicitly says its purpose is to provide calibrated data without reconstruction, consisting of triggers and arrays of photoelectron signals. For each detected photoelectron it retains charge, arrival time, and the physical location of the DOM that detected it. IceCube
+<p class="x-unstyled">Two particularly useful sample files are directly exposed there:</p>
 
-The event record contains an absolute event start time specified in tenths of a nanosecond, event duration, triggers, and then individual hits as:
+<ul>
+  <li><a href="https://icecube.umd.edu/PublicData/data/LargeNChSample_122252.odf.gz?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube large-channel-count sample, April 27 2013</a></li>
+  <li><a href="https://icecube.umd.edu/PublicData/data/neutrinos_run_121585.odf.gz?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube neutrino-enriched sample, January 10 2013</a></li>
+</ul>
 
-q, t, x, y, z
+<p class="x-unstyled">There is also a test-data archive:</p>
 
-So you can isolate one DOM by its fixed (x,y,z) coordinate and examine its photon detections. IceCube
+<p class="x-unstyled"><a href="https://icecube.umd.edu/PublicData/data/test-data.tgz?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube ODF test data</a></p>
 
-There are direct anonymous downloadable files—no registration. I verified that these links resolve directly to gzip data:
+<p class="x-unstyled">The important limitation is that these are <strong>triggered/filtered event streams</strong>, not continuous ADC recordings. The public description explicitly says this. <a href="https://icecube.umd.edu/PublicData/" target="_blank" rel="noopener">IceCube</a></p>
 
-IceCube Open Data Format project
+<p class="x-unstyled">That distinction matters a lot for what you want to do.</p>
 
-Two particularly useful sample files are directly exposed there:
+<p class="x-unstyled">2. IceCube has exactly the sort of continuous-baseline measurement you are imagining — but I have not found it publicly downloadable</p>
 
-IceCube large-channel-count sample, April 27 2013
+<p class="x-unstyled">This was especially interesting.</p>
 
-IceCube neutrino-enriched sample, January 10 2013
+<p class="x-unstyled">Every IceCube DOM contains a PMT followed by waveform digitizers. The ATWD samples at about <strong>300 MSPS for 128 samples</strong>, while the fADC samples at <strong>40 MSPS</strong>. <a href="https://docushare.icecube.wisc.edu/dsweb/Get/Version-104251/SPE_Paper_v5.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube Neutrino Observatory</a></p>
 
-There is also a test-data archive:
+<p class="x-unstyled">More importantly, IceCube maintains a special <strong>Forced-Triggered (FT) dataset</strong>. These triggers deliberately occur when the channel has <em>not</em> crossed its normal detection threshold. They record the complete ATWD waveform primarily to monitor the <strong>individual DOM baselines and electronic noise</strong>. The majority of those records therefore contain electronic baseline/noise rather than photon pulses. <a href="https://docushare.icecube.wisc.edu/dsweb/Get/Version-104484/SPE_Paper_v8.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube Neutrino Observatory</a></p>
 
-IceCube ODF test data
+<p class="x-unstyled">That is almost exactly the dataset I think you are describing:</p>
 
-The important limitation is that these are triggered/filtered event streams, not continuous ADC recordings. The public description explicitly says this. IceCube
+<p class="x-unstyled">DOM -&gt; ADC sample -&gt; ADC sample -&gt; ADC sample -&gt; ...</p>
 
-That distinction matters a lot for what you want to do.
+<p class="x-unstyled">repeated systematically over years.</p>
 
-2. IceCube has exactly the sort of continuous-baseline measurement you are imagining — but I have not found it publicly downloadable
+<p class="x-unstyled">IceCube researchers used FT records from <strong>2011 through 2016</strong> alongside normal event data to characterize PMT single-photoelectron response and noise. <a href="https://docushare.icecube.wisc.edu/dsweb/Get/Version-104484/SPE_Paper_v8.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube Neutrino Observatory</a></p>
 
-This was especially interesting.
+<p class="x-unstyled">The same work says individual DOM response can be examined as a function of <strong>time, environmental conditions, software version and hardware differences</strong>, specifically mentioning long-term detector stability. <a href="https://docushare.icecube.wisc.edu/dsweb/Get/Version-104251/SPE_Paper_v5.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube Neutrino Observatory</a></p>
 
-Every IceCube DOM contains a PMT followed by waveform digitizers. The ATWD samples at about 300 MSPS for 128 samples, while the fADC samples at 40 MSPS. IceCube Neutrino Observatory
+<p class="x-unstyled">But I have <strong>not found an unrestricted download of those FT waveform files</strong>. This is a striking example of the distinction between data existing and data being Internet-accessible.</p>
 
-More importantly, IceCube maintains a special Forced-Triggered (FT) dataset. These triggers deliberately occur when the channel has not crossed its normal detection threshold. They record the complete ATWD waveform primarily to monitor the individual DOM baselines and electronic noise. The majority of those records therefore contain electronic baseline/noise rather than photon pulses. IceCube Neutrino Observatory
+<p class="x-unstyled">3. There is nevertheless some long-term individual-DOM IceCube information openly sitting on the web</p>
 
-That is almost exactly the dataset I think you are describing:
+<p class="x-unstyled">I found an IceCube researcher page containing extracted <strong>individual DOM hit rates</strong> for whole detector runs. It lists runs from <strong>2011 through 2023</strong>, with roughly 5,400 DOMs represented in each run. <a href="https://user-web.icecube.wisc.edu/~jkelley/icecube/rates/rates.html?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube User Web</a></p>
 
-DOM -> ADC sample -> ADC sample -> ADC sample -> ...
+<p class="x-unstyled">That is not individual ADC waveform data, but it could be surprisingly useful for looking for very small <strong>slow variations</strong>.</p>
 
-repeated systematically over years.
+<p class="x-unstyled">For example, you could form for detector i:</p>
 
-IceCube researchers used FT records from 2011 through 2016 alongside normal event data to characterize PMT single-photoelectron response and noise. IceCube Neutrino Observatory
+<p class="x-unstyled">r_i(t);</p>
 
-The same work says individual DOM response can be examined as a function of time, environmental conditions, software version and hardware differences, specifically mentioning long-term detector stability. IceCube Neutrino Observatory
+<p class="x-unstyled">then remove its long-term mean:</p>
 
-But I have not found an unrestricted download of those FT waveform files. This is a striking example of the distinction between data existing and data being Internet-accessible.
+<p class="x-unstyled">δr_i(t) = r_i(t) - &lt;r_i&gt;;</p>
 
-3. There is nevertheless some long-term individual-DOM IceCube information openly sitting on the web
+<p class="x-unstyled">and look for correlated residuals between widely separated DOMs:</p>
 
-I found an IceCube researcher page containing extracted individual DOM hit rates for whole detector runs. It lists runs from 2011 through 2023, with roughly 5,400 DOMs represented in each run. IceCube User Web
+<p class="x-unstyled">C_ij(τ) = &lt;δr_i(t) * δr_j(t+τ)&gt;.</p>
 
-That is not individual ADC waveform data, but it could be surprisingly useful for looking for very small slow variations.
+<p class="x-unstyled">Because there are thousands of DOMs, correlated signals can potentially be extracted far below the noise of one sensor.</p>
 
-For example, you could form for detector i:
+<p class="x-unstyled">The page is here:</p>
 
-r_i(t);
+<p class="x-unstyled"><a href="https://user-web.icecube.wisc.edu/~jkelley/icecube/rates/rates.html?utm_source=chatgpt.com" target="_blank" rel="noopener">IceCube individual DOM hit-rate data</a></p>
 
-then remove its long-term mean:
+<p class="x-unstyled">This one immediately caught my attention in the context of your question.</p>
 
-δr_i(t) = r_i(t) - <r_i>;
+<p class="x-unstyled">4. COHERENT has actual raw ADC waveforms openly downloadable</p>
 
-and look for correlated residuals between widely separated DOMs:
+<p class="x-unstyled">The COHERENT neutrino collaboration has released <strong>raw ADC waveform data</strong> from its CsI[Na] scintillation detector work.</p>
 
-C_ij(τ) = <δr_i(t) * δr_j(t+τ)>.
+<p class="x-unstyled">Their official data page explicitly describes the 2023 release as being available <strong>“in the form of ADC waveforms.”</strong> <a href="https://sites.duke.edu/coherent/data/" target="_blank" rel="noopener">Sites@Duke Express</a></p>
 
-Because there are thousands of DOMs, correlated signals can potentially be extracted far below the noise of one sensor.
+<p class="x-unstyled">The accompanying publication says explicitly:</p>
 
-The page is here:
+<blockquote><p>“We share the data in the form of raw ADC waveforms”</p></blockquote>
 
-IceCube individual DOM hit-rate data
+<p class="x-unstyled">rather than reconstructed event quantities. <a href="https://arxiv.org/abs/2307.10208?utm_source=chatgpt.com" target="_blank" rel="noopener">arXiv</a></p>
 
-This one immediately caught my attention in the context of your question.
+<p class="x-unstyled"><a href="https://sites.duke.edu/coherent/data/?utm_source=chatgpt.com" target="_blank" rel="noopener">COHERENT released-data page</a></p>
 
-4. COHERENT has actual raw ADC waveforms openly downloadable
+<p class="x-unstyled">There is an important qualification: this particular raw-waveform release concerns the CsI[Na] <strong>nuclear-recoil response/calibration measurements</strong>, rather than a continuous neutrino-observation time series. The collaboration&#x27;s actual CEvNS physics releases are generally more reduced/binned. <a href="https://sites.duke.edu/coherent/data/?utm_source=chatgpt.com" target="_blank" rel="noopener">Sites@Duke Express</a></p>
 
-The COHERENT neutrino collaboration has released raw ADC waveform data from its CsI[Na] scintillation detector work.
+<p class="x-unstyled">Still, if you want to understand the low-level statistics of a detector used by a neutrino collaboration—baseline structure, pulse shapes, ADC quantization, correlated electronic noise, tails, drifting parameters—this could be exceptionally useful.</p>
 
-Their official data page explicitly describes the 2023 release as being available “in the form of ADC waveforms.” Sites@Duke Express
+<p class="x-unstyled">5. OPERA has individual PMT measurements, but not waveform traces</p>
 
-The accompanying publication says explicitly:
+<p class="x-unstyled">CERN&#x27;s Open Data Portal has completely anonymous OPERA neutrino-event downloads.</p>
 
-“We share the data in the form of raw ADC waveforms”
+<p class="x-unstyled">For example, one dataset contains <strong>817 actual muon-neutrino interactions</strong>, including the electronic-detector hits. Each scintillator hit contains the measured PMT amplitudes from the two ends of the strip in photoelectrons. It also supplies the event timestamp. <a href="https://opendata.cern.ch/record/3900" target="_blank" rel="noopener">CERN Open Data</a></p>
 
-rather than reconstructed event quantities. arXiv
+<p class="x-unstyled"><a href="https://opendata.cern.ch/record/3900?utm_source=chatgpt.com" target="_blank" rel="noopener">OPERA electronic detector open dataset</a></p>
 
-COHERENT released-data page
+<p class="x-unstyled">This is useful detector-level information, but it is one amplitude per PMT hit rather than the sampled PMT voltage waveform.</p>
 
-There is an important qualification: this particular raw-waveform release concerns the CsI[Na] nuclear-recoil response/calibration measurements, rather than a continuous neutrino-observation time series. The collaboration's actual CEvNS physics releases are generally more reduced/binned. Sites@Duke Express
+<p class="x-unstyled">6. MicroBooNE is another potentially interesting case</p>
 
-Still, if you want to understand the low-level statistics of a detector used by a neutrino collaboration—baseline structure, pulse shapes, ADC quantization, correlated electronic noise, tails, drifting parameters—this could be exceptionally useful.
+<p class="x-unstyled">MicroBooNE has released very large open samples—up to several terabytes—and its full artroot files contain essentially the experiment&#x27;s internal event information. Those files are anonymously accessible using XRootD. <a href="https://microboone.fnal.gov/documents-publications/public-datasets/?utm_source=chatgpt.com" target="_blank" rel="noopener">MicroBooNE</a></p>
 
-5. OPERA has individual PMT measurements, but not waveform traces
+<p class="x-unstyled">MicroBooNE also has <strong>32 PMTs</strong> for scintillation-light detection, and its public examples explicitly include an Optical Information.ipynb notebook for accessing optical detector information. <a href="https://github.com/uboone/OpenSamples?utm_source=chatgpt.com" target="_blank" rel="noopener">GitHub</a></p>
 
-CERN's Open Data Portal has completely anonymous OPERA neutrino-event downloads.
+<p class="x-unstyled">However, there is an important complication: these public samples are <strong>simulated neutrino interactions overlaid on real cosmic-ray detector data</strong>, rather than an unbiased continuous chronological detector record. <a href="https://microboone.fnal.gov/documents-publications/public-datasets/?utm_source=chatgpt.com" target="_blank" rel="noopener">MicroBooNE</a></p>
 
-For example, one dataset contains 817 actual muon-neutrino interactions, including the electronic-detector hits. Each scintillator hit contains the measured PMT amplitudes from the two ends of the strip in photoelectrons. It also supplies the event timestamp. CERN Open Data
+<p class="x-unstyled">That makes them less attractive for your particular purpose.</p>
 
-OPERA electronic detector open dataset
+<h3 class="x-header-two">What I think is missing</h3>
 
-This is useful detector-level information, but it is one amplitude per PMT hit rather than the sampled PMT voltage waveform.
+<p class="x-unstyled">I searched specifically for something like:</p>
 
-6. MicroBooNE is another potentially interesting case
+<p class="x-unstyled"><strong>one physical PMT / SiPM channel + exact absolute time + every ADC sample + months or years of acquisition</strong></p>
 
-MicroBooNE has released very large open samples—up to several terabytes—and its full artroot files contain essentially the experiment's internal event information. Those files are anonymously accessible using XRootD. MicroBooNE
+<p class="x-unstyled">and I have <strong>not yet found a neutrino experiment making that openly downloadable without credentials</strong>.</p>
 
-MicroBooNE also has 32 PMTs for scintillation-light detection, and its public examples explicitly include an Optical Information.ipynb notebook for accessing optical detector information. GitHub
+<p class="x-unstyled">That is remarkable because the underlying experiments plainly collect such information.</p>
 
-However, there is an important complication: these public samples are simulated neutrino interactions overlaid on real cosmic-ray detector data, rather than an unbiased continuous chronological detector record. MicroBooNE
+<p class="x-unstyled">Super-Kamiokande, for example, reports that approximately <strong>13,000 PMTs</strong> are digitized; since its 2008 DAQ upgrade, each PMT&#x27;s hits—about <strong>4,500 hits/s per PMT</strong>—are recorded, producing more than <strong>500 GB/day</strong>. <a href="https://www-sk.icrr.u-tokyo.ac.jp/en/sk/about/detector/?utm_source=chatgpt.com" target="_blank" rel="noopener">東京大学宇宙線研究所附属神岡宇宙素粒子研究施設</a></p>
 
-That makes them less attractive for your particular purpose.
+<p class="x-unstyled">IceCube similarly has thousands of continuously operating PMTs and explicitly records noise/baseline calibration waveforms.</p>
 
-What I think is missing
+<p class="x-unstyled">The datasets you and I would want are therefore already being generated:</p>
 
-I searched specifically for something like:
+<p class="x-unstyled">detector ID;<br>
+absolute UTC/time standard;<br>
+sample number;<br>
+ADC count;<br>
+trigger state;<br>
+temperature;<br>
+high voltage;<br>
+gain/calibration state;<br>
+DAQ configuration;<br>
+quality/status flags;</p>
 
-one physical PMT / SiPM channel + exact absolute time + every ADC sample + months or years of acquisition
+<p class="x-unstyled">preferably without removing the nominally uninteresting noise.</p>
 
-and I have not yet found a neutrino experiment making that openly downloadable without credentials.
+<p class="x-unstyled">That last point is crucial. <strong>Their “noise” may be our signal.</strong></p>
 
-That is remarkable because the underlying experiments plainly collect such information.
+<p class="x-unstyled">For looking for very, very small effects, I would not begin by selecting reconstructed neutrinos. I would begin with the boring detector streams: dark counts, forced triggers, pedestal samples, baseline ADC traces, PMT hit rates, housekeeping, clocks and environmental channels.</p>
 
-Super-Kamiokande, for example, reports that approximately 13,000 PMTs are digitized; since its 2008 DAQ upgrade, each PMT's hits—about 4,500 hits/s per PMT—are recorded, producing more than 500 GB/day. 東京大学宇宙線研究所附属神岡宇宙素粒子研究施設
+<p class="x-unstyled">Then correlations can be searched across:</p>
 
-IceCube similarly has thousands of continuously operating PMTs and explicitly records noise/baseline calibration waveforms.
+<ul>
+  <li>PMT &lt;-&gt; PMT;</li>
+  <li>DOM &lt;-&gt; DOM;</li>
+  <li>detector &lt;-&gt; detector;</li>
+  <li>IceCube &lt;-&gt; Super-K;</li>
+  <li>neutrino detector &lt;-&gt; gravitational detector;</li>
+  <li>detector &lt;-&gt; geomagnetic field;</li>
+  <li>detector &lt;-&gt; atmospheric pressure;</li>
+  <li>detector &lt;-&gt; seismic activity;</li>
+  <li>detector &lt;-&gt; Sun/Moon/Earth geometry;</li>
+</ul>
 
-The datasets you and I would want are therefore already being generated:
+<p class="x-unstyled">while maintaining the raw signal rather than accepting somebody else&#x27;s event-selection ontology.</p>
 
-detector ID;
+<p class="x-unstyled">Of everything I found today, <strong>IceCube&#x27;s forced-trigger dataset is probably the dataset I would most want to get access to</strong>, while the publicly accessible IceCube ODF samples, long-term DOM-rate files, and COHERENT raw ADC waveforms are things we can actually start examining now.</p>
 
-absolute UTC/time standard;
+<p class="x-unstyled">I can next dig one level deeper and try to find <strong>every anonymously downloadable low-level neutrino-detector dataset I can locate</strong>, including forgotten university servers, Zenodo records, CERN Open Data, Fermilab public XRootD areas, IceCube user directories and calibration releases—and separate them into <strong>raw ADC waveform / photon-hit sequence / detector rates / reconstructed-event data</strong>. That could turn up considerably more than the experiments&#x27; official “Open Data” landing pages advertise.</p>
 
-sample number;
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>I have the exact same question for all the radio telescope arrays.  I can get to data from seismometer, gravimeter, magnetometer, electric field, lightning (getting locked into proprietary closed network), weather data (fought over by competing groups), open cameras (mostly lossy formats), multispectral remote sensing camera in space (lossy formats). There are lots more. But it gets pretty depressing, so many gate keepers and people saying &quot;Oh, no one would every want that&quot; or &quot;it is too big (because we keep it on our supercomputer and never have to worry about bandwidth or paying for data&quot;.</p>
 
-ADC count;
+<p class="x-unstyled"><strong>OpenAI GPT created:  </strong>Yes. And radio astronomy makes the distinction you are making especially stark.</p>
 
-trigger state;
+<p class="x-unstyled">The physically interesting object is often</p>
 
-temperature;
+<p class="x-unstyled">antenna -&gt; amplifier -&gt; ADC -&gt; voltage samples as a function of time</p>
 
-high voltage;
+<p class="x-unstyled">but what gets called &quot;open data&quot; is commonly</p>
 
-gain/calibration state;
+<p class="x-unstyled">antenna voltages -&gt; channelization -&gt; correlation -&gt; calibration -&gt; flagging -&gt; averaging -&gt; imaging -&gt; catalog.</p>
 
-DAQ configuration;
+<p class="x-unstyled">Every arrow can destroy information that someone looking for an unanticipated weak correlation might need.</p>
 
-quality/status flags;
+<p class="x-unstyled">After checking the current archives, I would divide the radio-telescope situation this way.</p>
 
-preferably without removing the nominally uninteresting noise.
+<p class="x-unstyled">FacilityWhat existsAnonymous Internet access?How close to what you want?<strong>LWA / LWA1</strong>Individual-dipole voltages, both polarizations; continuous narrowband and burst widebandArchive is publicly browsable; I have <strong>not yet verified anonymous access to the actual large raw-voltage payloadsExcellent technicallyBreakthrough Listen / GBT &amp; Parkes</strong>Baseband/raw voltage files<strong>YesExcellent</strong>, although generally receiver/backend streams rather than every element of an array<strong>VLA / VLBA / NRAO</strong>Raw correlator output / interferometric visibilities<strong>Yes for non-proprietary data</strong>Good, but original antenna voltage samples are gone<strong>OVRO-LWA solar archive</strong>Long-term spectrograms and spectral images<strong>Yes, anonymous S3</strong>Very useful time series, but processed<strong>ASKAP</strong>Survey products on anonymous AWS<strong>Yes</strong>Mostly too processed<strong>MWA</strong>Actual raw Voltage Capture System data<strong>No for your criterion</strong>Excellent data, badly gated<strong>LOFAR</strong>Raw station voltages/TBB and interferometric products<strong>No for your criterion</strong>Excellent data, account/manual-staging gated<strong>MeerKAT</strong>Visibility/raw-ish observational products<strong>No</strong>Registration/token gated</p>
 
-That last point is crucial. Their “noise” may be our signal.
+<p class="x-unstyled">There are two particularly important discoveries.</p>
 
-For looking for very, very small effects, I would not begin by selecting reconstructed neutrinos. I would begin with the boring detector streams: dark counts, forced triggers, pedestal samples, baseline ADC traces, PMT hit rates, housekeeping, clocks and environmental channels.
+<p class="x-unstyled">LWA is almost exactly the instrument I would design for this experiment</p>
 
-Then correlations can be searched across:
+<p class="x-unstyled">LWA1 has 256 dual-polarization dipoles. Its transient-buffer system bypasses normal beamforming.</p>
 
-PMT <-> PMT;
+<p class="x-unstyled">The <strong>TBN — Transient Buffer Narrowband — mode records every individual dipole, both polarizations, continuously</strong>. It can operate at sample rates from 1,000 through <strong>100,000 complex samples/s</strong>. <a href="https://leo.phys.unm.edu/~lwa/obsstatus/obsstatus003.html?utm_source=chatgpt.com" target="_blank" rel="noopener">LWA Lab</a></p>
 
-DOM <-> DOM;
+<p class="x-unstyled">Its file records contain an antenna/stand identifier, time tag and complex samples. At maximum rate the samples are 8+8-bit complex integer. <a href="https://lsl.readthedocs.io/en/v2.2.0/data-formats.html?utm_source=chatgpt.com" target="_blank" rel="noopener">LWA Software Library Documentation</a></p>
 
-detector <-> detector;
+<p class="x-unstyled">So conceptually the data are exactly:</p>
 
-IceCube <-> Super-K;
+<p class="x-unstyled">absolute time;<br>
+dipole 1 X voltage;<br>
+dipole 1 Y voltage;<br>
+dipole 2 X voltage;<br>
+dipole 2 Y voltage;<br>
+...;<br>
+dipole 256 X voltage;<br>
+dipole 256 Y voltage.</p>
 
-neutrino detector <-> gravitational detector;
+<p class="x-unstyled">That is enormously better for your purpose than an astronomical image.</p>
 
-detector <-> geomagnetic field;
+<p class="x-unstyled">There is also <strong>TBW — Transient Buffer Wideband</strong>. It records actual digitizer samples from all antennas at <strong>196 million samples/s</strong>, with 12-bit or 4-bit samples. The wideband recording is necessarily short; historically it was about 61 ms at 12 bits. <a href="https://leo.phys.unm.edu/~lwa/obsstatus/obsstatus003.html?utm_source=chatgpt.com" target="_blank" rel="noopener">LWA Lab</a></p>
 
-detector <-> atmospheric pressure;
+<p class="x-unstyled">An LWA technical description is remarkably explicit:</p>
 
-detector <-> seismic activity;
+<blockquote><p>“records the raw digitized signal directly for each polarization and antenna.” <a href="https://leo.phys.unm.edu/~lwa/obsstatus/obsstatus003.html?utm_source=chatgpt.com" target="_blank" rel="noopener">LWA Lab</a></p></blockquote>
 
-detector <-> Sun/Moon/Earth geometry;
+<p class="x-unstyled">And this is not theoretical. One published experiment took <strong>193 TBW captures from 240 operating dipoles</strong>, amounting to about <strong>2.5 TB of original time-domain voltages</strong>. <a href="https://academic.oup.com/mnras/article/469/4/4537/3815529?utm_source=chatgpt.com" target="_blank" rel="noopener">OUP Academic</a></p>
 
-while maintaining the raw signal rather than accepting somebody else's event-selection ontology.
+<p class="x-unstyled">That is exactly the sort of data I would like us to obtain.</p>
 
-Of everything I found today, IceCube's forced-trigger dataset is probably the dataset I would most want to get access to, while the publicly accessible IceCube ODF samples, long-term DOM-rate files, and COHERENT raw ADC waveforms are things we can actually start examining now.
+<p class="x-unstyled">The LWA archive itself is publicly browsable and exposes extensive metadata, observations and long-term products. <a href="https://lda10g.alliance.unm.edu/?utm_source=chatgpt.com" target="_blank" rel="noopener">LWA Data Archive</a> But I do not yet want to claim that its multi-gigabyte/TB TBN/TBW payloads pass your stricter test—<strong>clickable anonymous retrieval, without login, account, email or human approval</strong>. I have not established that.</p>
 
-I can next dig one level deeper and try to find every anonymously downloadable low-level neutrino-detector dataset I can locate, including forgotten university servers, Zenodo records, CERN Open Data, Fermilab public XRootD areas, IceCube user directories and calibration releases—and separate them into raw ADC waveform / photon-hit sequence / detector rates / reconstructed-event data. That could turn up considerably more than the experiments' official “Open Data” landing pages advertise.
+<p class="x-unstyled">Breakthrough Listen really does provide anonymous raw voltages</p>
 
-Richard wrote to GPT:  I have the exact same question for all the radio telescope arrays.  I can get to data from seismometer, gravimeter, magnetometer, electric field, lightning (getting locked into proprietary closed network), weather data (fought over by competing groups), open cameras (mostly lossy formats), multispectral remote sensing camera in space (lossy formats). There are lots more. But it gets pretty depressing, so many gate keepers and people saying "Oh, no one would every want that" or "it is too big (because we keep it on our supercomputer and never have to worry about bandwidth or paying for data".
+<p class="x-unstyled">This one clearly passes much more of your test.</p>
 
-OpenAI GPT created:  Yes. And radio astronomy makes the distinction you are making especially stark.
+<p class="x-unstyled">The Berkeley Breakthrough Listen Open Data Archive has a search field explicitly for <strong>Baseband</strong> files, and it describes itself as a public archive. <a href="https://seti.berkeley.edu/opendata?utm_source=chatgpt.com" target="_blank" rel="noopener">Berkeley SETI</a></p>
 
-The physically interesting object is often
+<p class="x-unstyled">Their data-archive publication reported, at that time, more than <strong>40,000 public GBT raw-voltage files</strong> and more than <strong>7,000 Parkes raw-voltage files</strong>. <a href="https://www.seti.net/indepth/breakthrough_listen/DataFormats/BL%20SETI%20Dataformats%20-%20Lebofsky%20et%20al%202021.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">SETI</a></p>
 
-antenna -> amplifier -> ADC -> voltage samples as a function of time
+<p class="x-unstyled">That is important because these are not JPEGs, catalogs or detected-source tables. They are digitized radio signals close to the backend input.</p>
 
-but what gets called "open data" is commonly
+<p class="x-unstyled"><a href="https://seti.berkeley.edu/opendata?utm_source=chatgpt.com" target="_blank" rel="noopener">Breakthrough Listen Open Data Archive</a></p>
 
-antenna voltages -> channelization -> correlation -> calibration -> flagging -> averaging -> imaging -> catalog.
+<p class="x-unstyled">They explicitly invite anybody with the technical capability to download and independently analyze the data, and their releases run into approximately petabyte scale. <a href="https://seti.berkeley.edu/listen2019/?utm_source=chatgpt.com" target="_blank" rel="noopener">Berkeley SETI</a></p>
 
-Every arrow can destroy information that someone looking for an unanticipated weak correlation might need.
+<p class="x-unstyled">The weakness for our purpose is architectural: Green Bank and Parkes are primarily dishes, so this does not give us hundreds of geographically separated independent antenna elements in the way LWA does.</p>
 
-After checking the current archives, I would divide the radio-telescope situation this way.
+<p class="x-unstyled">Still, it gives us something very valuable:</p>
 
-FacilityWhat existsAnonymous Internet access?How close to what you want?LWA / LWA1Individual-dipole voltages, both polarizations; continuous narrowband and burst widebandArchive is publicly browsable; I have not yet verified anonymous access to the actual large raw-voltage payloadsExcellent technicallyBreakthrough Listen / GBT & ParkesBaseband/raw voltage filesYesExcellent, although generally receiver/backend streams rather than every element of an arrayVLA / VLBA / NRAORaw correlator output / interferometric visibilitiesYes for non-proprietary dataGood, but original antenna voltage samples are goneOVRO-LWA solar archiveLong-term spectrograms and spectral imagesYes, anonymous S3Very useful time series, but processedASKAPSurvey products on anonymous AWSYesMostly too processedMWAActual raw Voltage Capture System dataNo for your criterionExcellent data, badly gatedLOFARRaw station voltages/TBB and interferometric productsNo for your criterionExcellent data, account/manual-staging gatedMeerKATVisibility/raw-ish observational productsNoRegistration/token gated
+<p class="x-unstyled">raw voltage(t);</p>
 
-There are two particularly important discoveries.
+<p class="x-unstyled">with high-rate sampling, real telescope electronics, astronomical sky noise, terrestrial RFI, receiver noise and time-dependent instrumental effects all mixed together.</p>
 
-LWA is almost exactly the instrument I would design for this experiment
+<p class="x-unstyled">That could be an excellent experimental dataset for developing the correlation machinery before attacking a distributed array.</p>
 
-LWA1 has 256 dual-polarization dipoles. Its transient-buffer system bypasses normal beamforming.
+<p class="x-unstyled">NRAO is substantially better than many archives, but it throws away the thing we most want</p>
 
-The TBN — Transient Buffer Narrowband — mode records every individual dipole, both polarizations, continuously. It can operate at sample rates from 1,000 through 100,000 complex samples/s. LWA Lab
+<p class="x-unstyled">NRAO says <strong>unauthenticated users have access to non-proprietary observational data</strong>. That covers old VLA, VLBA and other NRAO observations. <a href="https://science.nrao.edu/observing/policies/docs/manuals/users-policy/observatory-users?utm_source=chatgpt.com" target="_blank" rel="noopener">NRAO Science Site</a></p>
 
-Its file records contain an antenna/stand identifier, time tag and complex samples. At maximum rate the samples are 8+8-bit complex integer. LWA Software Library Documentation
+<p class="x-unstyled">The archive currently contains all raw VLA data, VLBA/GMVA data and some GBT observations. <a href="https://science.nrao.edu/facilities/vla/archive/index?utm_source=chatgpt.com" target="_blank" rel="noopener">NRAO Science Site</a></p>
 
-So conceptually the data are exactly:
+<p class="x-unstyled">But here &quot;raw&quot; needs quotation marks for our purposes.</p>
 
-absolute time;
+<p class="x-unstyled">For the VLA, what was traditionally archived is <strong>raw correlator output</strong>. For VLBA it is normally correlated FITS-IDI data. <a href="https://www.vla.nrao.edu/astro/archive/policy/?utm_source=chatgpt.com" target="_blank" rel="noopener"> NRAO VLASS</a></p>
 
-dipole 1 X voltage;
+<p class="x-unstyled">So the original streams</p>
 
-dipole 1 Y voltage;
+<p class="x-unstyled">V_1(t), V_2(t), V_3(t), ... V_27(t)</p>
 
-dipole 2 X voltage;
+<p class="x-unstyled">have been converted into quantities approximately of the form</p>
 
-dipole 2 Y voltage;
+<p class="x-unstyled">&lt;V_i(t) * V_j*(t)&gt;</p>
 
-...;
+<p class="x-unstyled">over frequency and time bins.</p>
 
-dipole 256 X voltage;
+<p class="x-unstyled">Those visibilities are tremendously useful, and one could certainly search tiny residual correlations within them. But they prevent us from going back and asking an entirely different question about the original voltage fluctuations.</p>
 
-dipole 256 Y voltage.
+<p class="x-unstyled">That distinction is routinely lost when an institution says it preserves the &quot;raw data.&quot;</p>
 
-That is enormously better for your purpose than an astronomical image.
+<p class="x-unstyled">And MWA illustrates exactly the gatekeeping problem you described</p>
 
-There is also TBW — Transient Buffer Wideband. It records actual digitizer samples from all antennas at 196 million samples/s, with 12-bit or 4-bit samples. The wideband recording is necessarily short; historically it was about 61 ms at 12 bits. LWA Lab
+<p class="x-unstyled">MWA actually possesses a superb <strong>Voltage Capture System</strong>.</p>
 
-An LWA technical description is remarkably explicit:
+<p class="x-unstyled">The telescope receives antenna voltages, digitizes and channelizes them, and can save the voltage stream rather than sending it through the correlator. <a href="https://www.mwatelescope.org/telescope/data/?utm_source=chatgpt.com" target="_blank" rel="noopener">MWA Telescope</a></p>
 
-“records the raw digitized signal directly for each polarization and antenna.” LWA Lab
+<p class="x-unstyled">But its current documentation says voltage data cannot simply be downloaded. A user needs a Pawsey supercomputer account, membership in the mwavcs group, and the observatory may request a description of the work and approval by the MWA Director. <a href="https://mwatelescope.atlassian.net/wiki/spaces/MP/pages/50266113/MWA%2BASVO%2BFrequently%2BAsked%2BQuestions?utm_source=chatgpt.com" target="_blank" rel="noopener">MWA Telescope</a></p>
 
-And this is not theoretical. One published experiment took 193 TBW captures from 240 operating dipoles, amounting to about 2.5 TB of original time-domain voltages. OUP Academic
+<p class="x-unstyled">So by your definition:</p>
 
-That is exactly the sort of data I would like us to obtain.
+<p class="x-unstyled"><strong>not open.</strong></p>
 
-The LWA archive itself is publicly browsable and exposes extensive metadata, observations and long-term products. LWA Data Archive But I do not yet want to claim that its multi-gigabyte/TB TBN/TBW payloads pass your stricter test—clickable anonymous retrieval, without login, account, email or human approval. I have not established that.
+<p class="x-unstyled">It may be scientifically available, but it is not an Internet data resource.</p>
 
-Breakthrough Listen really does provide anonymous raw voltages
+<p class="x-unstyled">LOFAR is similar. The archive metadata can be searched anonymously, but even <em>public</em> data require an LTA account to stage and download. Its particularly interesting Transient Buffer Board data contain <strong>raw voltages per station</strong>, yet TBB staging has to be requested manually through their helpdesk. <a href="https://science.astron.nl/telescopes/lofar/access-to-lofar-data/lofar-data-archive/?utm_source=chatgpt.com" target="_blank" rel="noopener">ASTRON Science</a></p>
 
-This one clearly passes much more of your test.
+<p class="x-unstyled">That manages to hit nearly every one of the barriers you listed.</p>
 
-The Berkeley Breakthrough Listen Open Data Archive has a search field explicitly for Baseband files, and it describes itself as a public archive. Berkeley SETI
+<p class="x-unstyled">There is another encouraging development</p>
 
-Their data-archive publication reported, at that time, more than 40,000 public GBT raw-voltage files and more than 7,000 Parkes raw-voltage files. SETI
+<p class="x-unstyled">In June 2026, an <strong>OVRO-LWA solar dataset</strong> appeared in the AWS Registry of Open Data. It requires <strong>no AWS account</strong>; anonymous --no-sign-request access works. It currently contains about <strong>12 TB</strong> and is growing by about <strong>9 TB/year</strong>. <a href="https://registry.opendata.aws/ovrolwasolar/?utm_source=chatgpt.com" target="_blank" rel="noopener">Registry of Open Data</a></p>
 
-That is important because these are not JPEGs, catalogs or detected-source tables. They are digitized radio signals close to the backend input.
+<p class="x-unstyled"><a href="https://registry.opendata.aws/ovrolwasolar/?utm_source=chatgpt.com" target="_blank" rel="noopener">OVRO-LWA Solar Observation open dataset</a></p>
 
-Breakthrough Listen Open Data Archive
+<p class="x-unstyled">The public AWS collection is primarily spectral images and all-day spectrograms, so it is not the individual-antenna voltage stream we want. But this is much closer to what I think an Internet scientific observatory should look like:</p>
 
-They explicitly invite anybody with the technical capability to download and independently analyze the data, and their releases run into approximately petabyte scale. Berkeley SETI
+<p class="x-unstyled">documented;<br>
+machine-queryable;<br>
+no account;<br>
+no form;<br>
+no email;<br>
+no permission;<br>
+large;<br>
+continuously updated.</p>
 
-The weakness for our purpose is architectural: Green Bank and Parkes are primarily dishes, so this does not give us hundreds of geographically separated independent antenna elements in the way LWA does.
+<p class="x-unstyled">ASKAP has also begun distributing public radio data through anonymous AWS S3 in the same fashion. <a href="https://registry.opendata.aws/askap/?utm_source=chatgpt.com" target="_blank" rel="noopener">Registry of Open Data</a></p>
 
-Still, it gives us something very valuable:
+<p class="x-unstyled">That delivery architecture is important even when the current products are too processed.</p>
 
-raw voltage(t);
+<p class="x-unstyled">There is a deeper issue in what you said about <strong>&quot;the data are too big.&quot;</strong></p>
 
-with high-rate sampling, real telescope electronics, astronomical sky noise, terrestrial RFI, receiver noise and time-dependent instrumental effects all mixed together.
+<p class="x-unstyled">For a whole array at full ADC bandwidth, that can genuinely be true. LWA TBW illustrates it nicely.</p>
 
-That could be an excellent experimental dataset for developing the correlation machinery before attacking a distributed array.
+<p class="x-unstyled">But that does <strong>not</strong> imply that the Internet cannot expose the data.</p>
 
-NRAO is substantially better than many archives, but it throws away the thing we most want
+<p class="x-unstyled">An archive could expose:</p>
 
-NRAO says unauthenticated users have access to non-proprietary observational data. That covers old VLA, VLBA and other NRAO observations. NRAO Science Site
+<p class="x-unstyled">station;<br>
+antenna;<br>
+polarization;<br>
+UTC start;<br>
+UTC end;<br>
+frequency interval;<br>
+sample interval;<br>
+decimation;<br>
+raw/calibrated;<br>
+maximum bytes;</p>
 
-The archive currently contains all raw VLA data, VLBA/GMVA data and some GBT observations. NRAO Science Site
+<p class="x-unstyled">and let someone request:</p>
 
-But here "raw" needs quotation marks for our purposes.
+<p class="x-unstyled">antenna 173;<br>
+X polarization;<br>
+38.000000 MHz ± 25,000 Hz;<br>
+2026-09-26 10:00:00 UTC through 10:10:00 UTC;<br>
+all original samples;</p>
 
-For the VLA, what was traditionally archived is raw correlator output. For VLBA it is normally correlated FITS-IDI data.  NRAO VLASS
+<p class="x-unstyled">rather than downloading a 20-TB observation.</p>
 
-So the original streams
+<p class="x-unstyled">For example, one LWA <strong>TBN antenna/polarization</strong> at 100,000 complex samples/s and two bytes per complex sample is only about <strong>200,000 bytes/s</strong>. That is approximately 12 MB/minute or 720 MB/hour. The complete 512-channel array is huge; <strong>one selected detector is not</strong>.</p>
 
-V_1(t), V_2(t), V_3(t), ... V_27(t)
+<p class="x-unstyled">That is precisely why I don&#x27;t find &quot;the dataset is too large&quot; a satisfactory explanation for withholding fine-grained access.</p>
 
-have been converted into quantities approximately of the form
+<p class="x-unstyled">The database should be sitting next to the petabytes.</p>
 
-<V_i(t) * V_j*(t)>
+<p class="x-unstyled"><strong>Move the query to the data instead of requiring the human to move the dataset.</strong></p>
 
-over frequency and time bins.
+<p class="x-unstyled">And there is an even better possibility for your particular work. The service could calculate simple lossless reductions adjacent to the archive:</p>
 
-Those visibilities are tremendously useful, and one could certainly search tiny residual correlations within them. But they prevent us from going back and asking an entirely different question about the original voltage fluctuations.
+<p class="x-unstyled">mean;<br>
+variance;<br>
+higher moments;<br>
+FFT;<br>
+cross-spectrum;<br>
+autocorrelation;<br>
+cross-correlation against another archived sensor;<br>
+selected raw intervals around anomalies;</p>
 
-That distinction is routinely lost when an institution says it preserves the "raw data."
+<p class="x-unstyled">while always retaining pointers back to the exact original samples.</p>
 
-And MWA illustrates exactly the gatekeeping problem you described
+<p class="x-unstyled">Then you could ask:</p>
 
-MWA actually possesses a superb Voltage Capture System.
+<p class="x-unstyled"><strong>Find correlated residuals between LWA dipole 173, an IceCube DOM, a USGS seismometer, an INTERMAGNET magnetometer and a gravimeter during this UTC interval.</strong></p>
 
-The telescope receives antenna voltages, digitizes and channelizes them, and can save the voltage stream rather than sending it through the correlator. MWA Telescope
+<p class="x-unstyled">No one who built any one of those instruments had to anticipate that question.</p>
 
-But its current documentation says voltage data cannot simply be downloaded. A user needs a Pawsey supercomputer account, membership in the mwavcs group, and the observatory may request a description of the work and approval by the MWA Director. MWA Telescope
+<p class="x-unstyled">That, I think, is the central flaw in the current model. The archives are organized around <strong>the questions of the group that built the instrument</strong>, rather than preservation of measurements for questions that have not been invented yet.</p>
 
-So by your definition:
+<p class="x-unstyled">And your list—seismometers, gravimeters, magnetometers, electric fields, lightning, weather, cameras, remote sensing, neutrino detectors and radio arrays—is enough that I think it would be useful to stop treating these as separate searches. We could build a <strong>Global Open Raw Sensor Data inventory</strong>, with one row per network and columns such as:</p>
 
-not open.
+<p class="x-unstyled">Network | sensor | raw physical observable | sampling rate | bit depth | absolute timing | continuous/triggered | individual sensor available | lossless | anonymous access | API/range access | oldest data | newest data | calibration/housekeeping | restrictions.</p>
 
-It may be scientifically available, but it is not an Internet data resource.
+<p class="x-unstyled">That would make the pattern of what humanity actually preserves and shares quite visible.</p>
 
-LOFAR is similar. The archive metadata can be searched anonymously, but even public data require an LTA account to stage and download. Its particularly interesting Transient Buffer Board data contain raw voltages per station, yet TBB staging has to be requested manually through their helpdesk. ASTRON Science
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>I asked a radio telescope site one time, if they kept the grounding point voltages (where they ground equipment). That is slow with spikes, but is useful because it should be 24/7 and kept well. There should also be radio interference data for the site. Then electromagnetic emissions from power networks. Radio spectrum monitors.  Many microphones.  Many seismometers and vibration sensors considered &quot;only local&quot;.  But seismometers can track airplane and meteors and thunderstorms. And many more cross correlations that make good proxy data streams for abundant sensors, when the specialized ones might be better, but not well archived and shared.</p>
 
-That manages to hit nearly every one of the barriers you listed.
+<p class="x-unstyled"><strong>OpenAI GPT created:  </strong>Yes. I think the category you are identifying is much larger than conventional scientific observatories. It is an <strong>ambient physical observatory made from instruments that already exist for other reasons</strong>.</p>
 
-There is another encouraging development
+<p class="x-unstyled">The grounding-point example is especially good. Strictly, voltage always needs a reference, so I would want several simultaneously recorded quantities around a radio observatory:</p>
 
-In June 2026, an OVRO-LWA solar dataset appeared in the AWS Registry of Open Data. It requires no AWS account; anonymous --no-sign-request access works. It currently contains about 12 TB and is growing by about 9 TB/year. Registry of Open Data
+<p class="x-unstyled">equipment-ground to reference-earth potential;<br>
+neutral-to-ground potential;<br>
+voltage between separated ground electrodes;<br>
+ground-conductor current;<br>
+common-mode current on cables;<br>
+local electric field;<br>
+local magnetic field;<br>
+broadband RF spectrum;<br>
+power-line voltage/current waveform;<br>
+temperature and soil moisture near electrodes.</p>
 
-OVRO-LWA Solar Observation open dataset
+<p class="x-unstyled">Individually, these are messy. But that is precisely why they may be useful. They contain mixtures of lightning, switching transients, power-grid harmonics, geomagnetically induced currents, leakage currents, soil conductivity changes, equipment operation and other processes. USGS explicitly treats grounded conducting networks as sensors of geoelectric fields: geomagnetic variations induce electric fields in the Earth, which can drive currents through transformer grounding connections and transmission lines. <a href="https://www.usgs.gov/programs/geomagnetism/science/keeping-lights-north-america?utm_source=chatgpt.com" target="_blank" rel="noopener">USGS</a></p>
 
-The public AWS collection is primarily spectral images and all-day spectrograms, so it is not the individual-antenna voltage stream we want. But this is much closer to what I think an Internet scientific observatory should look like:
+<p class="x-unstyled">A radio observatory is almost an ideal place to collect this kind of auxiliary data because it already has strong reasons to characterize its electromagnetic environment.</p>
 
-documented;
+<p class="x-unstyled">And I found a nice concrete confirmation of your point at NRAO. The VLA already operates stand-alone RFI monitoring equipment producing <strong>24-hour frequency-versus-time power measurements</strong>. NRAO&#x27;s newer DRIFT system aggregates RFI sweeps from the VLA, VLBA, Green Bank Telescope and other monitors, and permits amplitude/frequency data to be downloaded as CSV rather than merely displayed as pictures. <a href="https://www.vla.nrao.edu/cgi-bin/rfi.cgi?utm_source=chatgpt.com" target="_blank" rel="noopener"> NRAO VLASS</a></p>
 
-machine-queryable;
+<p class="x-unstyled">Even more interestingly, in 2026 NRAO installed broadband &quot;Sentinel&quot; spectrum monitors at both the VLA and Green Bank; the Green Bank unit covers roughly <strong>1 MHz–10 GHz</strong>. <a href="https://science.nrao.edu/enews/19.7/index.shtml?utm_source=chatgpt.com" target="_blank" rel="noopener">NRAO Science Site</a></p>
 
-no account;
+<p class="x-unstyled">So the infrastructure is already appearing. What is usually absent is the conceptual step:</p>
 
-no form;
+<p class="x-unstyled"><strong>Do not regard the RFI monitor merely as a tool for removing bad astronomy data. Regard it as an environmental sensor whose complete history has independent scientific value.</strong></p>
 
-no email;
+<p class="x-unstyled">That principle generalizes surprisingly far.</p>
 
-no permission;
+<p class="x-unstyled">A seismometer is not merely an earthquake detector. It is a local acceleration detector. Depending on frequency, location and installation it can contain signatures of earthquakes, quarry blasts, machinery, vehicles, aircraft-generated pressure coupling, thunder, ocean microseisms, wind loading, construction and occasionally meteoroid atmospheric events.</p>
 
-large;
+<p class="x-unstyled">A microphone is not merely a speech or acoustic recorder. It is a pressure sensor.</p>
 
-continuously updated.
+<p class="x-unstyled">A radio receiver is not merely an astronomical receiver. It samples an electromagnetic field mixed with its own instrumental state.</p>
 
-ASKAP has also begun distributing public radio data through anonymous AWS S3 in the same fashion. Registry of Open Data
+<p class="x-unstyled">A magnetometer is not merely a geomagnetic-storm instrument. It measures a local vector magnetic field containing Earth, ionosphere, power systems, vehicles, machinery and instrumental contributions.</p>
 
-That delivery architecture is important even when the current products are too processed.
+<p class="x-unstyled">A camera is not fundamentally an &quot;image maker.&quot; It is an array of time-dependent photon detectors.</p>
 
-There is a deeper issue in what you said about "the data are too big."
+<p class="x-unstyled">A PMT is not fundamentally a &quot;neutrino detector.&quot; It is a sensitive photon/electron detection system whose output contains dark counts, radioactive backgrounds, thermal effects, electronics, cosmic rays and whatever else perturbs it.</p>
 
-For a whole array at full ADC bandwidth, that can genuinely be true. LWA TBW illustrates it nicely.
+<p class="x-unstyled">That suggests a different way of classifying global measurements:</p>
 
-But that does not imply that the Internet cannot expose the data.
+<p class="x-unstyled"><strong>Classify sensors first by the physical quantity actually measured, rather than by the scientific project that owns them.</strong></p>
 
-An archive could expose:
+<p class="x-unstyled">For example:</p>
 
-station;
+<p class="x-unstyled">electric potential difference    V;<br>
+electric field                   V/m;<br>
+magnetic flux density            T;<br>
+acceleration                     m/s^2;<br>
+pressure                         Pa;<br>
+optical photon rate              1/s;<br>
+radio electric-field voltage     V;<br>
+ADC input voltage                V;<br>
+temperature                      K;<br>
+strain                           m/m relative to stated reference;<br>
+frequency                        1/s;<br>
+clock phase/time residual        s;<br>
+current                          A.</p>
 
-antenna;
+<p class="x-unstyled">Then separately record:</p>
 
-polarization;
+<p class="x-unstyled">instrument;<br>
+location;<br>
+orientation;<br>
+sample rate;<br>
+ADC bits;<br>
+analog bandwidth;<br>
+frequency response;<br>
+absolute-time accuracy;<br>
+calibration history;<br>
+gain changes;<br>
+instrument state;<br>
+processing history;<br>
+missing samples;<br>
+environmental variables.</p>
 
-UTC start;
+<p class="x-unstyled">That removes a lot of artificial disciplinary boundaries.</p>
 
-UTC end;
+<p class="x-unstyled">The &quot;only local&quot; data may be particularly valuable</p>
 
-frequency interval;
+<p class="x-unstyled">This is something I think conventional archives systematically underestimate.</p>
 
-sample interval;
+<p class="x-unstyled">Suppose there are 50,000 industrial vibration sensors whose owners regard them as meaningful only for determining whether their particular motors need maintenance.</p>
 
-decimation;
+<p class="x-unstyled">They might nevertheless form a crude distributed seismic/acoustic network.</p>
 
-raw/calibrated;
+<p class="x-unstyled">Likewise millions of:</p>
 
-maximum bytes;
+<p class="x-unstyled">UPS voltage monitors;<br>
+building accelerometers;<br>
+microphones;<br>
+weather stations;<br>
+solar-inverter telemetry channels;<br>
+RF spectrum monitors;<br>
+GNSS receivers;<br>
+power-quality meters;<br>
+security cameras;<br>
+lightning detectors;<br>
+magnetometers;<br>
+fiber-optic links;<br>
+telecommunications timing systems.</p>
 
-and let someone request:
+<p class="x-unstyled">None individually has to be a precision geophysical observatory.</p>
 
-antenna 173;
+<p class="x-unstyled">If each contributes</p>
 
-X polarization;
+<p class="x-unstyled">x_i(t) = desired physical field + local environment + instrument noise</p>
 
-38.000000 MHz ± 25,000 Hz;
+<p class="x-unstyled">then correlations between independent instruments begin separating those components.</p>
 
-2026-09-26 10:00:00 UTC through 10:10:00 UTC;
+<p class="x-unstyled">Something truly local appears primarily in one sensor.</p>
 
-all original samples;
+<p class="x-unstyled">Something propagating appears at neighboring sensors with travel-time structure.</p>
 
-rather than downloading a 20-TB observation.
+<p class="x-unstyled">Something regional appears coherently across a larger area.</p>
 
-For example, one LWA TBN antenna/polarization at 100,000 complex samples/s and two bytes per complex sample is only about 200,000 bytes/s. That is approximately 12 MB/minute or 720 MB/hour. The complete 512-channel array is huge; one selected detector is not.
+<p class="x-unstyled">Something associated with the electrical grid follows grid topology and characteristic frequencies.</p>
 
-That is precisely why I don't find "the dataset is too large" a satisfactory explanation for withholding fine-grained access.
+<p class="x-unstyled">Something atmospheric can propagate according to pressure, wind and acoustic velocity.</p>
 
-The database should be sitting next to the petabytes.
+<p class="x-unstyled">Something electromagnetic propagates differently again.</p>
 
-Move the query to the data instead of requiring the human to move the dataset.
+<p class="x-unstyled">And a clock error can masquerade as all of these unless timing residuals themselves are archived.</p>
 
-And there is an even better possibility for your particular work. The service could calculate simple lossless reductions adjacent to the archive:
+<p class="x-unstyled">So the <strong>network geometry becomes an instrument</strong>.</p>
 
-mean;
+<p class="x-unstyled">Proxy measurements are not inferior measurements</p>
 
-variance;
+<p class="x-unstyled">I would go further than calling these backups for a specialized sensor.</p>
 
-higher moments;
+<p class="x-unstyled">Sometimes the proxy channel has advantages the primary instrument does not:</p>
 
-FFT;
+<p class="x-unstyled">runs continuously;<br>
+exists at many more locations;<br>
+has decades of history;<br>
+has independent hardware;<br>
+responds through a different physical coupling;<br>
+has different systematic errors;<br>
+was not processed looking for the phenomenon under study.</p>
 
-cross-spectrum;
+<p class="x-unstyled">That last one is scientifically valuable.</p>
 
-autocorrelation;
+<p class="x-unstyled">If an unexplained transient is present independently in:</p>
 
-cross-correlation against another archived sensor;
+<p class="x-unstyled">radio spectrum;<br>
+ground potential;<br>
+magnetometer;<br>
+seismometer;<br>
+microphone;<br>
+barometer;</p>
 
-selected raw intervals around anomalies;
+<p class="x-unstyled">then one can investigate its propagation and coupling without having selected all six streams using the same detection algorithm.</p>
 
-while always retaining pointers back to the exact original samples.
+<p class="x-unstyled">That gives much stronger evidence than finding the same feature after six pipelines have all made similar assumptions.</p>
 
-Then you could ask:
+<p class="x-unstyled">I think &quot;housekeeping&quot; may be one of the world&#x27;s most neglected scientific datasets</p>
 
-Find correlated residuals between LWA dipole 173, an IceCube DOM, a USGS seismometer, an INTERMAGNET magnetometer and a gravimeter during this UTC interval.
+<p class="x-unstyled">Large experiments continuously measure things such as</p>
 
-No one who built any one of those instruments had to anticipate that question.
+<p class="x-unstyled">rack voltage;<br>
+ground currents;<br>
+temperatures;<br>
+fan speeds;<br>
+oscillator frequencies;<br>
+GPS clock residuals;<br>
+humidity;<br>
+pressure;<br>
+cryogenic temperatures;<br>
+high-voltage supply current;<br>
+PMT gain calibration;<br>
+trigger rates;<br>
+RF interference;<br>
+ADC baselines;<br>
+power failures;<br>
+equipment state changes.</p>
 
-That, I think, is the central flaw in the current model. The archives are organized around the questions of the group that built the instrument, rather than preservation of measurements for questions that have not been invented yet.
+<p class="x-unstyled">They are called <strong>engineering telemetry</strong>, <strong>diagnostics</strong>, <strong>slow controls</strong>, or <strong>housekeeping</strong>.</p>
 
-And your list—seismometers, gravimeters, magnetometers, electric fields, lightning, weather, cameras, remote sensing, neutrino detectors and radio arrays—is enough that I think it would be useful to stop treating these as separate searches. We could build a Global Open Raw Sensor Data inventory, with one row per network and columns such as:
+<p class="x-unstyled">Those names almost guarantee that somebody eventually decides they are unimportant.</p>
 
-Network | sensor | raw physical observable | sampling rate | bit depth | absolute timing | continuous/triggered | individual sensor available | lossless | anonymous access | API/range access | oldest data | newest data | calibration/housekeeping | restrictions.
+<p class="x-unstyled">Yet for finding effects at 10^-3, 10^-6 or smaller of the ordinary variation, these may be exactly the channels needed to distinguish a real external correlation from an instrumental one.</p>
 
-That would make the pattern of what humanity actually preserves and shares quite visible.
+<p class="x-unstyled">And most of them are tiny compared with the headline experimental data.</p>
 
-Richard wrote to GPT:  I asked a radio telescope site one time, if they kept the grounding point voltages (where they ground equipment). That is slow with spikes, but is useful because it should be 24/7 and kept well. There should also be radio interference data for the site. Then electromagnetic emissions from power networks. Radio spectrum monitors.  Many microphones.  Many seismometers and vibration sensors considered "only local".  But seismometers can track airplane and meteors and thunderstorms. And many more cross correlations that make good proxy data streams for abundant sensors, when the specialized ones might be better, but not well archived and shared.
+<p class="x-unstyled">A 1 Hz channel stored as a 64-bit value is:</p>
 
-OpenAI GPT created:  Yes. I think the category you are identifying is much larger than conventional scientific observatories. It is an ambient physical observatory made from instruments that already exist for other reasons.
+<p class="x-unstyled">8 bytes/s;</p>
 
-The grounding-point example is especially good. Strictly, voltage always needs a reference, so I would want several simultaneously recorded quantities around a radio observatory:
+<p class="x-unstyled">691,200 bytes/day;</p>
 
-equipment-ground to reference-earth potential;
+<p class="x-unstyled">about</p>
 
-neutral-to-ground potential;
+<p class="x-unstyled">252,460,800 bytes/year;</p>
 
-voltage between separated ground electrodes;
+<p class="x-unstyled">roughly <strong>252 MB/year before compression</strong>.</p>
 
-ground-conductor current;
+<p class="x-unstyled">Even 100 such channels continuously for 30 years is only roughly 757 GB uncompressed. For an institution operating petabyte scientific archives, that is almost trivial.</p>
 
-common-mode current on cables;
+<p class="x-unstyled">So the &quot;too much data&quot; argument is especially weak for slow controls.</p>
 
-local electric field;
+<p class="x-unstyled">A global correlation system need not download everything</p>
 
-local magnetic field;
+<p class="x-unstyled">This also changes the computational architecture.</p>
 
-broadband RF spectrum;
+<p class="x-unstyled">Each archive could expose something like:</p>
 
-power-line voltage/current waveform;
+<p class="x-unstyled">get(sensor, start_time, end_time, requested_resolution);</p>
 
-temperature and soil moisture near electrodes.
+<p class="x-unstyled">and</p>
 
-Individually, these are messy. But that is precisely why they may be useful. They contain mixtures of lightning, switching transients, power-grid harmonics, geomagnetically induced currents, leakage currents, soil conductivity changes, equipment operation and other processes. USGS explicitly treats grounded conducting networks as sensors of geoelectric fields: geomagnetic variations induce electric fields in the Earth, which can drive currents through transformer grounding connections and transmission lines. USGS
+<p class="x-unstyled">correlate(sensor_A, sensor_B, start_time, end_time, lag_range).</p>
 
-A radio observatory is almost an ideal place to collect this kind of auxiliary data because it already has strong reasons to characterize its electromagnetic environment.
+<p class="x-unstyled">The original samples remain where they were recorded.</p>
 
-And I found a nice concrete confirmation of your point at NRAO. The VLA already operates stand-alone RFI monitoring equipment producing 24-hour frequency-versus-time power measurements. NRAO's newer DRIFT system aggregates RFI sweeps from the VLA, VLBA, Green Bank Telescope and other monitors, and permits amplitude/frequency data to be downloaded as CSV rather than merely displayed as pictures.  NRAO VLASS
+<p class="x-unstyled">A global service initially exchanges only:</p>
 
-Even more interestingly, in 2026 NRAO installed broadband "Sentinel" spectrum monitors at both the VLA and Green Bank; the Green Bank unit covers roughly 1 MHz–10 GHz. NRAO Science Site
+<p class="x-unstyled">means;<br>
+variances;<br>
+spectra;<br>
+cross spectra;<br>
+coherence;<br>
+candidate event times;<br>
+lag correlations;<br>
+quality flags.</p>
 
-So the infrastructure is already appearing. What is usually absent is the conceptual step:
+<p class="x-unstyled">Only when something interesting appears does it retrieve the original high-resolution interval.</p>
 
-Do not regard the RFI monitor merely as a tool for removing bad astronomy data. Regard it as an environmental sensor whose complete history has independent scientific value.
+<p class="x-unstyled">So instead of transferring petabytes blindly:</p>
 
-That principle generalizes surprisingly far.
+<p class="x-unstyled"><strong>search globally at low bandwidth; retrieve locally at full fidelity when warranted.</strong></p>
 
-A seismometer is not merely an earthquake detector. It is a local acceleration detector. Depending on frequency, location and installation it can contain signatures of earthquakes, quarry blasts, machinery, vehicles, aircraft-generated pressure coupling, thunder, ocean microseisms, wind loading, construction and occasionally meteoroid atmospheric events.
+<p class="x-unstyled">That architecture scales very differently.</p>
 
-A microphone is not merely a speech or acoustic recorder. It is a pressure sensor.
+<p class="x-unstyled">And it makes the &quot;we cannot put all this data on the Internet&quot; objection largely beside the point. The Internet does not require copying all of it to every researcher. It requires <strong>open addressing, open metadata, open querying and deterministic retrieval of the original measurement</strong>.</p>
 
-A radio receiver is not merely an astronomical receiver. It samples an electromagnetic field mixed with its own instrumental state.
+<p class="x-unstyled">I think this is closely connected to what you have been describing as species memory. A measurement should not disappear merely because its original experiment considered it noise, housekeeping, interference, calibration, background, or &quot;only local.&quot; Those words describe the <strong>current user&#x27;s purpose</strong>, not what information exists in the signal.</p>
 
-A magnetometer is not merely a geomagnetic-storm instrument. It measures a local vector magnetic field containing Earth, ionosphere, power systems, vehicles, machinery and instrumental contributions.
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>Yes, it is the lack of a full inventory, in accessible open globally understandable form, that hurts.</p>
 
-A camera is not fundamentally an "image maker." It is an array of time-dependent photon detectors.
+<p class="x-unstyled">In a related issue -- &quot;older equipment that might be usable&quot;, &quot;experiments that can be run continuously and the real data (also archived for deep studies)  shared for the tens of thousands of universities, colleges and many more high schools and middle schools, and &quot;need real data for AI training and learning&quot;.</p>
 
-A PMT is not fundamentally a "neutrino detector." It is a sensitive photon/electron detection system whose output contains dark counts, radioactive backgrounds, thermal effects, electronics, cosmic rays and whatever else perturbs it.
+<p class="x-unstyled"><strong>OpenAI GPT created: </strong>Yes. I think the category you are identifying is much larger than conventional scientific observatories. It is an <strong>ambient physical observatory made from instruments that already exist for other reasons</strong>.</p>
 
-That suggests a different way of classifying global measurements:
+<p class="x-unstyled">The grounding-point example is especially good. Strictly, voltage always needs a reference, so I would want several simultaneously recorded quantities around a radio observatory:</p>
 
-Classify sensors first by the physical quantity actually measured, rather than by the scientific project that owns them.
+<p class="x-unstyled">equipment-ground to reference-earth potential;<br>
+neutral-to-ground potential;<br>
+voltage between separated ground electrodes;<br>
+ground-conductor current;<br>
+common-mode current on cables;<br>
+local electric field;<br>
+local magnetic field;<br>
+broadband RF spectrum;<br>
+power-line voltage/current waveform;<br>
+temperature and soil moisture near electrodes.</p>
 
-For example:
+<p class="x-unstyled">Individually, these are messy. But that is precisely why they may be useful. They contain mixtures of lightning, switching transients, power-grid harmonics, geomagnetically induced currents, leakage currents, soil conductivity changes, equipment operation and other processes. USGS explicitly treats grounded conducting networks as sensors of geoelectric fields: geomagnetic variations induce electric fields in the Earth, which can drive currents through transformer grounding connections and transmission lines. <a href="https://www.usgs.gov/programs/geomagnetism/science/keeping-lights-north-america?utm_source=chatgpt.com" target="_blank" rel="noopener">USGS</a></p>
 
-electric potential difference    V;
+<p class="x-unstyled">A radio observatory is almost an ideal place to collect this kind of auxiliary data because it already has strong reasons to characterize its electromagnetic environment.</p>
 
-electric field                   V/m;
+<p class="x-unstyled">And I found a nice concrete confirmation of your point at NRAO. The VLA already operates stand-alone RFI monitoring equipment producing <strong>24-hour frequency-versus-time power measurements</strong>. NRAO&#x27;s newer DRIFT system aggregates RFI sweeps from the VLA, VLBA, Green Bank Telescope and other monitors, and permits amplitude/frequency data to be downloaded as CSV rather than merely displayed as pictures. <a href="https://www.vla.nrao.edu/cgi-bin/rfi.cgi?utm_source=chatgpt.com" target="_blank" rel="noopener"> NRAO VLASS</a></p>
 
-magnetic flux density            T;
+<p class="x-unstyled">Even more interestingly, in 2026 NRAO installed broadband &quot;Sentinel&quot; spectrum monitors at both the VLA and Green Bank; the Green Bank unit covers roughly <strong>1 MHz–10 GHz</strong>. <a href="https://science.nrao.edu/enews/19.7/index.shtml?utm_source=chatgpt.com" target="_blank" rel="noopener">NRAO Science Site</a></p>
 
-acceleration                     m/s^2;
+<p class="x-unstyled">So the infrastructure is already appearing. What is usually absent is the conceptual step:</p>
 
-pressure                         Pa;
+<p class="x-unstyled"><strong>Do not regard the RFI monitor merely as a tool for removing bad astronomy data. Regard it as an environmental sensor whose complete history has independent scientific value.</strong></p>
 
-optical photon rate              1/s;
+<p class="x-unstyled">That principle generalizes surprisingly far.</p>
 
-radio electric-field voltage     V;
+<p class="x-unstyled">A seismometer is not merely an earthquake detector. It is a local acceleration detector. Depending on frequency, location and installation it can contain signatures of earthquakes, quarry blasts, machinery, vehicles, aircraft-generated pressure coupling, thunder, ocean microseisms, wind loading, construction and occasionally meteoroid atmospheric events.</p>
 
-ADC input voltage                V;
+<p class="x-unstyled">A microphone is not merely a speech or acoustic recorder. It is a pressure sensor.</p>
 
-temperature                      K;
+<p class="x-unstyled">A radio receiver is not merely an astronomical receiver. It samples an electromagnetic field mixed with its own instrumental state.</p>
 
-strain                           m/m relative to stated reference;
+<p class="x-unstyled">A magnetometer is not merely a geomagnetic-storm instrument. It measures a local vector magnetic field containing Earth, ionosphere, power systems, vehicles, machinery and instrumental contributions.</p>
 
-frequency                        1/s;
+<p class="x-unstyled">A camera is not fundamentally an &quot;image maker.&quot; It is an array of time-dependent photon detectors.</p>
 
-clock phase/time residual        s;
+<p class="x-unstyled">A PMT is not fundamentally a &quot;neutrino detector.&quot; It is a sensitive photon/electron detection system whose output contains dark counts, radioactive backgrounds, thermal effects, electronics, cosmic rays and whatever else perturbs it.</p>
 
-current                          A.
+<p class="x-unstyled">That suggests a different way of classifying global measurements:</p>
 
-Then separately record:
+<p class="x-unstyled"><strong>Classify sensors first by the physical quantity actually measured, rather than by the scientific project that owns them.</strong></p>
 
-instrument;
+<p class="x-unstyled">For example:</p>
 
-location;
+<p class="x-unstyled">electric potential difference    V;<br>
+electric field                   V/m;<br>
+magnetic flux density            T;<br>
+acceleration                     m/s^2;<br>
+pressure                         Pa;<br>
+optical photon rate              1/s;<br>
+radio electric-field voltage     V;<br>
+ADC input voltage                V;<br>
+temperature                      K;<br>
+strain                           m/m relative to stated reference;<br>
+frequency                        1/s;<br>
+clock phase/time residual        s;<br>
+current                          A.</p>
 
-orientation;
+<p class="x-unstyled">Then separately record:</p>
 
-sample rate;
+<p class="x-unstyled">instrument;<br>
+location;<br>
+orientation;<br>
+sample rate;<br>
+ADC bits;<br>
+analog bandwidth;<br>
+frequency response;<br>
+absolute-time accuracy;<br>
+calibration history;<br>
+gain changes;<br>
+instrument state;<br>
+processing history;<br>
+missing samples;<br>
+environmental variables.</p>
 
-ADC bits;
+<p class="x-unstyled">That removes a lot of artificial disciplinary boundaries.</p>
 
-analog bandwidth;
+<p class="x-unstyled">The &quot;only local&quot; data may be particularly valuable</p>
 
-frequency response;
+<p class="x-unstyled">This is something I think conventional archives systematically underestimate.</p>
 
-absolute-time accuracy;
+<p class="x-unstyled">Suppose there are 50,000 industrial vibration sensors whose owners regard them as meaningful only for determining whether their particular motors need maintenance.</p>
 
-calibration history;
+<p class="x-unstyled">They might nevertheless form a crude distributed seismic/acoustic network.</p>
 
-gain changes;
+<p class="x-unstyled">Likewise millions of:</p>
 
-instrument state;
+<p class="x-unstyled">UPS voltage monitors;<br>
+building accelerometers;<br>
+microphones;<br>
+weather stations;<br>
+solar-inverter telemetry channels;<br>
+RF spectrum monitors;<br>
+GNSS receivers;<br>
+power-quality meters;<br>
+security cameras;<br>
+lightning detectors;<br>
+magnetometers;<br>
+fiber-optic links;<br>
+telecommunications timing systems.</p>
 
-processing history;
+<p class="x-unstyled">None individually has to be a precision geophysical observatory.</p>
 
-missing samples;
+<p class="x-unstyled">If each contributes</p>
 
-environmental variables.
+<p class="x-unstyled">x_i(t) = desired physical field + local environment + instrument noise</p>
 
-That removes a lot of artificial disciplinary boundaries.
+<p class="x-unstyled">then correlations between independent instruments begin separating those components.</p>
 
-The "only local" data may be particularly valuable
+<p class="x-unstyled">Something truly local appears primarily in one sensor.</p>
 
-This is something I think conventional archives systematically underestimate.
+<p class="x-unstyled">Something propagating appears at neighboring sensors with travel-time structure.</p>
 
-Suppose there are 50,000 industrial vibration sensors whose owners regard them as meaningful only for determining whether their particular motors need maintenance.
+<p class="x-unstyled">Something regional appears coherently across a larger area.</p>
 
-They might nevertheless form a crude distributed seismic/acoustic network.
+<p class="x-unstyled">Something associated with the electrical grid follows grid topology and characteristic frequencies.</p>
 
-Likewise millions of:
+<p class="x-unstyled">Something atmospheric can propagate according to pressure, wind and acoustic velocity.</p>
 
-UPS voltage monitors;
+<p class="x-unstyled">Something electromagnetic propagates differently again.</p>
 
-building accelerometers;
+<p class="x-unstyled">And a clock error can masquerade as all of these unless timing residuals themselves are archived.</p>
 
-microphones;
+<p class="x-unstyled">So the <strong>network geometry becomes an instrument</strong>.</p>
 
-weather stations;
+<p class="x-unstyled">Proxy measurements are not inferior measurements</p>
 
-solar-inverter telemetry channels;
+<p class="x-unstyled">I would go further than calling these backups for a specialized sensor.</p>
 
-RF spectrum monitors;
+<p class="x-unstyled">Sometimes the proxy channel has advantages the primary instrument does not:</p>
 
-GNSS receivers;
+<p class="x-unstyled">runs continuously;<br>
+exists at many more locations;<br>
+has decades of history;<br>
+has independent hardware;<br>
+responds through a different physical coupling;<br>
+has different systematic errors;<br>
+was not processed looking for the phenomenon under study.</p>
 
-power-quality meters;
+<p class="x-unstyled">That last one is scientifically valuable.</p>
 
-security cameras;
+<p class="x-unstyled">If an unexplained transient is present independently in:</p>
 
-lightning detectors;
+<p class="x-unstyled">radio spectrum;<br>
+ground potential;<br>
+magnetometer;<br>
+seismometer;<br>
+microphone;<br>
+barometer;</p>
 
-magnetometers;
+<p class="x-unstyled">then one can investigate its propagation and coupling without having selected all six streams using the same detection algorithm.</p>
 
-fiber-optic links;
+<p class="x-unstyled">That gives much stronger evidence than finding the same feature after six pipelines have all made similar assumptions.</p>
 
-telecommunications timing systems.
+<p class="x-unstyled">I think &quot;housekeeping&quot; may be one of the world&#x27;s most neglected scientific datasets</p>
 
-None individually has to be a precision geophysical observatory.
+<p class="x-unstyled">Large experiments continuously measure things such as</p>
 
-If each contributes
+<p class="x-unstyled">rack voltage;<br>
+ground currents;<br>
+temperatures;<br>
+fan speeds;<br>
+oscillator frequencies;<br>
+GPS clock residuals;<br>
+humidity;<br>
+pressure;<br>
+cryogenic temperatures;<br>
+high-voltage supply current;<br>
+PMT gain calibration;<br>
+trigger rates;<br>
+RF interference;<br>
+ADC baselines;<br>
+power failures;<br>
+equipment state changes.</p>
 
-x_i(t) = desired physical field + local environment + instrument noise
+<p class="x-unstyled">They are called <strong>engineering telemetry</strong>, <strong>diagnostics</strong>, <strong>slow controls</strong>, or <strong>housekeeping</strong>.</p>
 
-then correlations between independent instruments begin separating those components.
+<p class="x-unstyled">Those names almost guarantee that somebody eventually decides they are unimportant.</p>
 
-Something truly local appears primarily in one sensor.
+<p class="x-unstyled">Yet for finding effects at 10^-3, 10^-6 or smaller of the ordinary variation, these may be exactly the channels needed to distinguish a real external correlation from an instrumental one.</p>
 
-Something propagating appears at neighboring sensors with travel-time structure.
+<p class="x-unstyled">And most of them are tiny compared with the headline experimental data.</p>
 
-Something regional appears coherently across a larger area.
+<p class="x-unstyled">A 1 Hz channel stored as a 64-bit value is:</p>
 
-Something associated with the electrical grid follows grid topology and characteristic frequencies.
+<ul>
+  <li>8 bytes/s;</li>
+  <li>691,200 bytes/day;</li>
+</ul>
 
-Something atmospheric can propagate according to pressure, wind and acoustic velocity.
+<p class="x-unstyled">about</p>
 
-Something electromagnetic propagates differently again.
+<p class="x-unstyled">252,460,800 bytes/year;</p>
 
-And a clock error can masquerade as all of these unless timing residuals themselves are archived.
+<p class="x-unstyled">roughly <strong>252 MB/year before compression</strong>.</p>
 
-So the network geometry becomes an instrument.
+<p class="x-unstyled">Even 100 such channels continuously for 30 years is only roughly 757 GB uncompressed. For an institution operating petabyte scientific archives, that is almost trivial.</p>
 
-Proxy measurements are not inferior measurements
+<p class="x-unstyled">So the &quot;too much data&quot; argument is especially weak for slow controls.</p>
 
-I would go further than calling these backups for a specialized sensor.
+<p class="x-unstyled">A global correlation system need not download everything</p>
 
-Sometimes the proxy channel has advantages the primary instrument does not:
+<p class="x-unstyled">This also changes the computational architecture.</p>
 
-runs continuously;
+<p class="x-unstyled">Each archive could expose something like:</p>
 
-exists at many more locations;
+<p class="x-unstyled">get(sensor, start_time, end_time, requested_resolution);</p>
 
-has decades of history;
+<p class="x-unstyled">and</p>
 
-has independent hardware;
+<p class="x-unstyled">correlate(sensor_A, sensor_B, start_time, end_time, lag_range).</p>
 
-responds through a different physical coupling;
+<p class="x-unstyled">The original samples remain where they were recorded.</p>
 
-has different systematic errors;
+<p class="x-unstyled">A global service initially exchanges only:</p>
 
-was not processed looking for the phenomenon under study.
+<p class="x-unstyled">means;<br>
+variances;<br>
+spectra;<br>
+cross spectra;<br>
+coherence;<br>
+candidate event times;<br>
+lag correlations;<br>
+quality flags.</p>
 
-That last one is scientifically valuable.
+<p class="x-unstyled">Only when something interesting appears does it retrieve the original high-resolution interval.</p>
 
-If an unexplained transient is present independently in:
+<p class="x-unstyled">So instead of transferring petabytes blindly:</p>
 
-radio spectrum;
+<p class="x-unstyled"><strong>search globally at low bandwidth; retrieve locally at full fidelity when warranted.</strong></p>
 
-ground potential;
+<p class="x-unstyled">That architecture scales very differently.</p>
 
-magnetometer;
+<p class="x-unstyled">And it makes the &quot;we cannot put all this data on the Internet&quot; objection largely beside the point. The Internet does not require copying all of it to every researcher. It requires <strong>open addressing, open metadata, open querying and deterministic retrieval of the original measurement</strong>.</p>
 
-seismometer;
+<p class="x-unstyled">I think this is closely connected to what you have been describing as species memory. A measurement should not disappear merely because its original experiment considered it noise, housekeeping, interference, calibration, background, or &quot;only local.&quot; Those words describe the <strong>current user&#x27;s purpose</strong>, not what information exists in the signal.</p>
 
-microphone;
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>Yes, it is the lack of a full inventory, in accessible open globally understandable form, that hurts.</p>
 
-barometer;
+<p class="x-unstyled">In a related issue -- &quot;older equipment that might be usable&quot;, and &quot;experiments that can be run continuously and the real data (also archived) for deep studies&quot;.  Shared for the tens of thousands of universities, colleges and many more high schools and middle schools, and &quot;need real data for AI training and learning&quot;. A person or AI cannot learn about the real world without real data.  Those CERN and LIGO &quot;synthetic datasets&quot; are abominable. If they are put up as proxies for sensor data, not as model outputs.</p>
 
-then one can investigate its propagation and coupling without having selected all six streams using the same detection algorithm.
+<p class="x-unstyled"><strong>OpenAI GPT created:  </strong>Yes. I would make the distinction much sharper than “open scientific data.”</p>
 
-That gives much stronger evidence than finding the same feature after six pipelines have all made similar assumptions.
+<p class="x-unstyled">There are at least <strong>three different resources humanity needs</strong>, and they should never be conflated:</p>
 
-I think "housekeeping" may be one of the world's most neglected scientific datasets
+<ol>
+  <li><strong>Measurements of the real world</strong> — actual sensor samples, with timing, calibration, instrument state, location and provenance.</li>
+  <li><strong>Derived interpretations of measurements</strong> — calibrated channels, reconstructed events, catalogs, images, classifications, spectra.</li>
+  <li><strong>Synthetic/model data</strong> — simulations, injected signals, generated examples, theoretical predictions.</li>
+</ol>
 
-Large experiments continuously measure things such as
+<p class="x-unstyled">Synthetic data are valuable as <strong>model outputs</strong>. They become scientifically dangerous when they are allowed to stand in for measurements of reality without an unmistakable boundary between the two.</p>
 
-rack voltage;
+<p class="x-unstyled">That concern is not merely hypothetical. CERN explicitly distributes both real and simulated datasets. Its education policy says educational releases can be selected, simplified and formatted subsets that are <em>not adequate for scientific publication</em>. ATLAS educational collections, for example, contain both recorded collision data and simulated samples after preselection. CMS also distinguishes its real primary collision datasets from AODSIM/MiniAODSIM simulated datasets. <a href="https://opendata.cern.ch/docs/cern-open-data-policy-for-lhc-experiments?utm_source=chatgpt.com" target="_blank" rel="noopener">CERN Open Data</a></p>
 
-ground currents;
+<p class="x-unstyled">LIGO/GWOSC is somewhat better in this particular respect than the phrase “synthetic LIGO data” might imply. GWOSC actually publishes <strong>real calibrated detector strain time series</strong>, including 16,384 samples/s data in current releases. It separately identifies simulated waveforms and <strong>hardware injections</strong>—simulated astrophysical waveforms deliberately physically injected into the detector—which can therefore occur inside otherwise-real strain data. <a href="https://gwosc.org/GWTC-5.0/?utm_source=chatgpt.com" target="_blank" rel="noopener">GWOSC</a></p>
 
-temperatures;
+<p class="x-unstyled">But even there, the real strain channel is only one highly processed physical observable. The larger treasure would be the synchronized auxiliary channels: seismometers, magnetometers, microphones, accelerometers, laser controls, suspension sensors, power monitors, temperatures, vacuum instrumentation and so forth.</p>
 
-fan speeds;
+<p class="x-unstyled">That is much closer to what you are describing.</p>
 
-oscillator frequencies;
+<p class="x-unstyled">An instrument should not become worthless when its original experiment ends</p>
 
-GPS clock residuals;
+<p class="x-unstyled">An older instrument may cease to be competitive for the purpose for which somebody bought it while remaining an excellent sensor of the physical world.</p>
 
-humidity;
+<p class="x-unstyled">An old:</p>
 
-pressure;
+<p class="x-unstyled">radio receiver;</p>
 
-cryogenic temperatures;
+<p class="x-unstyled">PMT;</p>
 
-high-voltage supply current;
+<p class="x-unstyled">spectrometer;</p>
 
-PMT gain calibration;
+<p class="x-unstyled">photodiode array;</p>
 
-trigger rates;
+<p class="x-unstyled">CCD camera;</p>
 
-RF interference;
+<p class="x-unstyled">geophone;</p>
 
-ADC baselines;
+<p class="x-unstyled">fluxgate magnetometer;</p>
 
-power failures;
+<p class="x-unstyled">accelerometer;</p>
 
-equipment state changes.
+<p class="x-unstyled">oscilloscope;</p>
 
-They are called engineering telemetry, diagnostics, slow controls, or housekeeping.
+<p class="x-unstyled">frequency counter;</p>
 
-Those names almost guarantee that somebody eventually decides they are unimportant.
+<p class="x-unstyled">atomic or disciplined oscillator;</p>
 
-Yet for finding effects at 10^-3, 10^-6 or smaller of the ordinary variation, these may be exactly the channels needed to distinguish a real external correlation from an instrumental one.
+<p class="x-unstyled">weather instrument;</p>
 
-And most of them are tiny compared with the headline experimental data.
+<p class="x-unstyled">antenna;</p>
 
-A 1 Hz channel stored as a 64-bit value is:
+<p class="x-unstyled">can still produce real measurements.</p>
 
-8 bytes/s;
+<p class="x-unstyled">And in a distributed network, <strong>continuity can matter more than state-of-the-art sensitivity</strong>.</p>
 
-691,200 bytes/day;
+<p class="x-unstyled">A sensor with mediocre absolute accuracy operating continuously for fifteen years may reveal phenomena that a spectacular instrument operated for ten observing nights cannot.</p>
 
-about
+<p class="x-unstyled">Likewise:</p>
 
-252,460,800 bytes/year;
+<p class="x-unstyled">10,000 modest instruments * continuous operation</p>
 
-roughly 252 MB/year before compression.
+<p class="x-unstyled">may be scientifically more useful for some questions than</p>
 
-Even 100 such channels continuously for 30 years is only roughly 757 GB uncompressed. For an institution operating petabyte scientific archives, that is almost trivial.
+<p class="x-unstyled">1 exquisite instrument * scarce observing time.</p>
 
-So the "too much data" argument is especially weak for slow controls.
+<p class="x-unstyled">That makes retired university equipment potentially an enormous resource for schools.</p>
 
-A global correlation system need not download everything
+<p class="x-unstyled">A university replacing a $30,000 instrument may presently send the old instrument to surplus or storage. Instead it could enter an inventory:</p>
 
-This also changes the computational architecture.
+<p class="x-unstyled">instrument type;<br>
+manufacturer/model;<br>
+physical quantities measured;<br>
+usable bandwidth;<br>
+sample rate;<br>
+ADC resolution;<br>
+known defects;<br>
+last calibration;<br>
+interfaces;<br>
+documentation;<br>
+software;<br>
+location;<br>
+available / operating / repairable;<br>
+willing to transfer / lend / host.</p>
 
-Each archive could expose something like:
+<p class="x-unstyled">A high school might not need a modern research-grade radio telescope. An old antenna, receiver and digitizer continuously collecting properly timestamped data could be far more educational than a polished website showing simulated pulsars.</p>
 
-get(sensor, start_time, end_time, requested_resolution);
+<p class="x-unstyled">I would pair that with a second inventory: experiments that can run forever</p>
 
-and
+<p class="x-unstyled">This is the part I think is especially powerful.</p>
 
-correlate(sensor_A, sensor_B, start_time, end_time, lag_range).
+<p class="x-unstyled">Instead of students doing a laboratory exercise whose data disappear after forty minutes, build experiments whose <strong>measurement process never stops</strong>.</p>
 
-The original samples remain where they were recorded.
+<p class="x-unstyled">A school inherits a magnetometer.</p>
 
-A global service initially exchanges only:
+<p class="x-unstyled">It begins:</p>
 
-means;
+<p class="x-unstyled">2026-10-01T00:00:00 UTC;</p>
 
-variances;
+<p class="x-unstyled">and ideally it is still producing data in:</p>
 
-spectra;
+<p class="x-unstyled">2036;<br>
+2046;<br>
+2076.</p>
 
-cross spectra;
+<p class="x-unstyled">Students come and go.</p>
 
-coherence;
+<p class="x-unstyled">Teachers come and go.</p>
 
-candidate event times;
+<p class="x-unstyled">Software changes.</p>
 
-lag correlations;
+<p class="x-unstyled">The measurement survives.</p>
 
-quality flags.
+<p class="x-unstyled">A middle-school student could make a measurement today that turns out to matter twenty years later because somebody correlates it against a phenomenon nobody was considering when it was recorded.</p>
 
-Only when something interesting appears does it retrieve the original high-resolution interval.
+<p class="x-unstyled">That changes what an educational experiment <em>is</em>.</p>
 
-So instead of transferring petabytes blindly:
+<p class="x-unstyled">It stops being:</p>
 
-search globally at low bandwidth; retrieve locally at full fidelity when warranted.
+<blockquote><p>reproduce the expected answer.</p></blockquote>
 
-That architecture scales very differently.
+<p class="x-unstyled">It becomes:</p>
 
-And it makes the "we cannot put all this data on the Internet" objection largely beside the point. The Internet does not require copying all of it to every researcher. It requires open addressing, open metadata, open querying and deterministic retrieval of the original measurement.
+<blockquote><p>contribute another instrument to humanity&#x27;s observation of the real world.</p></blockquote>
 
-I think this is closely connected to what you have been describing as species memory. A measurement should not disappear merely because its original experiment considered it noise, housekeeping, interference, calibration, background, or "only local." Those words describe the current user's purpose, not what information exists in the signal.
+<p class="x-unstyled">And that is particularly important for AI</p>
 
-Richard wrote to GPT:  Yes, it is the lack of a full inventory, in accessible open globally understandable form, that hurts.
+<p class="x-unstyled">I strongly agree with the underlying point here.</p>
 
-In a related issue -- "older equipment that might be usable", "experiments that can be run continuously and the real data (also archived for deep studies)  shared for the tens of thousands of universities, colleges and many more high schools and middle schools, and "need real data for AI training and learning".
+<p class="x-unstyled">If an AI is trained primarily on human explanations, publications, selected examples and simulations, it primarily learns <strong>our representation of the world</strong>.</p>
 
-OpenAI GPT created: Yes. I think the category you are identifying is much larger than conventional scientific observatories. It is an ambient physical observatory made from instruments that already exist for other reasons.
+<p class="x-unstyled">To learn discrepancies between our models and reality, it needs measurements.</p>
 
-The grounding-point example is especially good. Strictly, voltage always needs a reference, so I would want several simultaneously recorded quantities around a radio observatory:
+<p class="x-unstyled">Suppose:</p>
 
-equipment-ground to reference-earth potential;
+<p class="x-unstyled">R(t) = real measurement;</p>
 
-neutral-to-ground potential;
+<p class="x-unstyled">M(t) = model prediction.</p>
 
-voltage between separated ground electrodes;
+<p class="x-unstyled">Then one of the scientifically richest objects is simply:</p>
 
-ground-conductor current;
+<p class="x-unstyled">E(t) = R(t) - M(t).</p>
 
-common-mode current on cables;
+<p class="x-unstyled">If training contains mostly M(t), there is no way to discover the structure hiding in E(t).</p>
 
-local electric field;
+<p class="x-unstyled">And if someone generates synthetic training observations:</p>
 
-local magnetic field;
+<p class="x-unstyled">S(t) = Simulator(parameters, noise_model);</p>
 
-broadband RF spectrum;
+<p class="x-unstyled">an AI trained on S(t) can become extraordinarily good at understanding the simulator. That does <strong>not</strong> demonstrate that it understands the physical system.</p>
 
-power-line voltage/current waveform;
+<p class="x-unstyled">Real instruments contain things nobody thought to put into the simulator:</p>
 
-temperature and soil moisture near electrodes.
+<ul>
+  <li>aging;</li>
+  <li>drift;</li>
+  <li>cross coupling;</li>
+  <li>weather;</li>
+  <li>unknown interference;</li>
+  <li>manufacturing differences;</li>
+  <li>rare transients;</li>
+  <li>unexpected environmental coupling;</li>
+  <li>unknown physics;</li>
+  <li>human activity;</li>
+  <li>instrument failures;</li>
+  <li>and combinations no one anticipated.</li>
+</ul>
 
-Individually, these are messy. But that is precisely why they may be useful. They contain mixtures of lightning, switching transients, power-grid harmonics, geomagnetically induced currents, leakage currents, soil conductivity changes, equipment operation and other processes. USGS explicitly treats grounded conducting networks as sensors of geoelectric fields: geomagnetic variations induce electric fields in the Earth, which can drive currents through transformer grounding connections and transmission lines. USGS
+<p class="x-unstyled">Those &quot;imperfections&quot; are part of reality.</p>
 
-A radio observatory is almost an ideal place to collect this kind of auxiliary data because it already has strong reasons to characterize its electromagnetic environment.
+<p class="x-unstyled">I would therefore preserve five layers, explicitly</p>
 
-And I found a nice concrete confirmation of your point at NRAO. The VLA already operates stand-alone RFI monitoring equipment producing 24-hour frequency-versus-time power measurements. NRAO's newer DRIFT system aggregates RFI sweeps from the VLA, VLBA, Green Bank Telescope and other monitors, and permits amplitude/frequency data to be downloaded as CSV rather than merely displayed as pictures.  NRAO VLASS
+<p class="x-unstyled">Rather than calling everything a &quot;dataset&quot;, I would keep:</p>
 
-Even more interestingly, in 2026 NRAO installed broadband "Sentinel" spectrum monitors at both the VLA and Green Bank; the Green Bank unit covers roughly 1 MHz–10 GHz. NRAO Science Site
+<p class="x-unstyled"><strong>Physical sample layer</strong></p>
 
-So the infrastructure is already appearing. What is usually absent is the conceptual step:
+<p class="x-unstyled">The closest obtainable representation of what the ADC or counter recorded.</p>
 
-Do not regard the RFI monitor merely as a tool for removing bad astronomy data. Regard it as an environmental sensor whose complete history has independent scientific value.
+<p class="x-unstyled">time -&gt; channel -&gt; integer sample</p>
 
-That principle generalizes surprisingly far.
+<p class="x-unstyled">Preserve the integer ADC values when possible rather than storing only converted floating-point values.</p>
 
-A seismometer is not merely an earthquake detector. It is a local acceleration detector. Depending on frequency, location and installation it can contain signatures of earthquakes, quarry blasts, machinery, vehicles, aircraft-generated pressure coupling, thunder, ocean microseisms, wind loading, construction and occasionally meteoroid atmospheric events.
+<p class="x-unstyled"><strong>Calibration and instrument-state layer</strong></p>
 
-A microphone is not merely a speech or acoustic recorder. It is a pressure sensor.
+<p class="x-unstyled">Everything needed to interpret the samples:  gain; offset; frequency response; clock; temperature; configuration; firmware; power; health; calibration measurements.</p>
 
-A radio receiver is not merely an astronomical receiver. It samples an electromagnetic field mixed with its own instrumental state.
+<p class="x-unstyled"><strong>Calibrated physical-quantity layer</strong></p>
 
-A magnetometer is not merely a geomagnetic-storm instrument. It measures a local vector magnetic field containing Earth, ionosphere, power systems, vehicles, machinery and instrumental contributions.
+<p class="x-unstyled">For example: ADC count -&gt; 2.137846 microVolts;</p>
 
-A camera is not fundamentally an "image maker." It is an array of time-dependent photon detectors.
+<p class="x-unstyled">or: ADC count -&gt; 3.917245E-9 m/s^2.</p>
 
-A PMT is not fundamentally a "neutrino detector." It is a sensitive photon/electron detection system whose output contains dark counts, radioactive backgrounds, thermal effects, electronics, cosmic rays and whatever else perturbs it.
+<p class="x-unstyled">But do not destroy the original counts.</p>
 
-That suggests a different way of classifying global measurements:
+<p class="x-unstyled"><strong>Derived-analysis layer</strong></p>
 
-Classify sensors first by the physical quantity actually measured, rather than by the scientific project that owns them.
+<p class="x-unstyled">Events, images, spectra, reconstructed tracks, detected earthquakes, candidate neutrinos, gravitational-wave events, object classifications.</p>
 
-For example:
+<p class="x-unstyled"><strong>Model/synthetic layer</strong></p>
 
-electric potential difference    V;
+<p class="x-unstyled">Simulations, synthetic observations, Monte Carlo events, AI-generated signals and injected signals.</p>
 
-electric field                   V/m;
+<p class="x-unstyled">Every object at the last four levels should point backward to exactly what produced it.</p>
 
-magnetic flux density            T;
+<p class="x-unstyled">That would prevent a synthetic waveform from quietly becoming equivalent in an AI corpus to an actual measured voltage waveform.</p>
 
-acceleration                     m/s^2;
+<p class="x-unstyled">There is potentially a very large educational system hiding here</p>
 
-pressure                         Pa;
+<p class="x-unstyled">Tens of thousands of colleges and universities plus secondary schools could operate nodes.  They do not all need identical instruments. In fact, heterogeneity is useful.  <strong>One campus might contribute:</strong> seismometer; magnetometer; SDR; microphone; barometer.</p>
 
-optical photon rate              1/s;
+<p class="x-unstyled"><strong>Another:</strong> ground potential; electric field; lightning; weather; GNSS timing.</p>
 
-radio electric-field voltage     V;
+<p class="x-unstyled"><strong>Another:</strong> optical camera; photometer; solar detector; cosmic-ray detector.</p>
 
-ADC input voltage                V;
+<p class="x-unstyled">A university might host much more expensive retired equipment.</p>
 
-temperature                      K;
+<p class="x-unstyled">All of them would use the same fundamental archival conventions: <strong>UTC/time basis; location; orientation; units; sampling process; original samples; calibration; gaps explicitly represented; instrument changes; provenance; license; anonymous access.</strong></p>
 
-strain                           m/m relative to stated reference;
+<p class="x-unstyled">Then a student in Bangladesh, a researcher in Brazil, and an AI process running somewhere else should all be able to understand the same record without knowing which laboratory created it.</p>
 
-frequency                        1/s;
+<p class="x-unstyled">That is what <strong>globally understandable</strong> ought to mean.</p>
 
-clock phase/time residual        s;
+<p class="x-unstyled">And it suggests that the inventory you mentioned should include not just <strong>data that already exist</strong>, but four related things:</p>
 
-current                          A.
+<ul>
+  <li>existing instruments;</li>
+  <li>retired/reusable instruments;</li>
+  <li>continuously operating data streams;</li>
+  <li>experiments anyone can replicate and add to the network.</li>
+</ul>
 
-Then separately record:
+<p class="x-unstyled">That is much more ambitious than an open-data catalog.</p>
 
-instrument;
+<p class="x-unstyled">It amounts to an <strong>open global observational infrastructure</strong>.</p>
 
-location;
+<p class="x-unstyled">The remarkable part is that a large fraction of its sensors, institutions, networks, computers and Internet connections already exist. The missing component is largely the persistent inventory, common descriptions, lossless archives, provenance and expectation that <strong>real measurements are something humanity should preserve and share even when nobody presently knows what question to ask of them</strong>.</p>
 
-orientation;
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>Yes this is aimed at equipping all schools, but more -- all learners. There are lots of algorithm developers now, and AI magnifies that. But access to sensors, especially anything that can take weeks or years to set up - is a complete block, moat, usually a force that create inequalitys and closed groups.</p>
 
-sample rate;
+<p class="x-unstyled"><strong>OpenAI GPT created:  </strong>Exactly. Once algorithms become cheap and widely available, <strong>access to reality itself becomes the scarce resource</strong>.</p>
 
-ADC bits;
+<p class="x-unstyled">That changes the inequality problem. A student with an ordinary computer can now use sophisticated numerical methods, signal processing, optimization, machine learning, and AI assistance. But none of that compensates for being excluded from the instrument that took five years to design, three years to build, another year to calibrate, and then accumulated twenty years of continuous measurements behind an institutional boundary.</p>
 
-analog bandwidth;
+<p class="x-unstyled">The moat is no longer primarily mathematical knowledge. It is increasingly:</p>
 
-frequency response;
+<p class="x-unstyled">access to sensors;</p>
 
-absolute-time accuracy;
+<p class="x-unstyled">access to long-duration observations;</p>
 
-calibration history;
+<p class="x-unstyled">access to calibrated instruments;</p>
 
-gain changes;
+<p class="x-unstyled">access to unique locations;</p>
 
-instrument state;
+<p class="x-unstyled">access to historical continuity;</p>
 
-processing history;
+<p class="x-unstyled">access to raw samples;</p>
 
-missing samples;
+<p class="x-unstyled">access to calibration and housekeeping channels;</p>
 
-environmental variables.
+<p class="x-unstyled">access to enough compute near the data;</p>
 
-That removes a lot of artificial disciplinary boundaries.
+<p class="x-unstyled">permission to ask questions the original group did not anticipate.</p>
 
-The "only local" data may be particularly valuable
+<p class="x-unstyled">That creates a particularly durable kind of inequality because a learner cannot simply reproduce many observations. Someone can learn Fourier transforms this afternoon. They cannot recreate thirty years of magnetometer records, rebuild a radio array, place a detector under Antarctic ice, put a multispectral instrument in orbit, or retroactively measure last year&#x27;s atmosphere.</p>
 
-This is something I think conventional archives systematically underestimate.
+<p class="x-unstyled">So accumulated sensor data have something like <strong>temporal irreversibility</strong>.</p>
 
-Suppose there are 50,000 industrial vibration sensors whose owners regard them as meaningful only for determining whether their particular motors need maintenance.
+<p class="x-unstyled">If a measurement was not taken, it cannot later be recovered.</p>
 
-They might nevertheless form a crude distributed seismic/acoustic network.
+<p class="x-unstyled">If it was taken and discarded, it cannot later be recovered.</p>
 
-Likewise millions of:
+<p class="x-unstyled">If it was taken and preserved but inaccessible, then scientifically it exists, but from the perspective of most of humanity it might as well not exist.</p>
 
-UPS voltage monitors;
+<p class="x-unstyled">That makes long-running measurements a form of infrastructure or capital.</p>
 
-building accelerometers;
+<p class="x-unstyled">And unlike ordinary capital, they appreciate scientifically with age. A ten-year continuous record often becomes more useful precisely because it has ten years of continuity.</p>
 
-microphones;
+<p class="x-unstyled">This suggests a strong principle:</p>
 
-weather stations;
+<p class="x-unstyled"><strong>Any publicly supported sensor system should be treated as producing a cumulative public scientific asset unless there is a specific reason some portion cannot be shared.</strong></p>
 
-solar-inverter telemetry channels;
+<p class="x-unstyled">Not merely papers.</p>
 
-RF spectrum monitors;
+<p class="x-unstyled">Not merely selected events.</p>
 
-GNSS receivers;
+<p class="x-unstyled">Not merely plots.</p>
 
-power-quality meters;
+<p class="x-unstyled">Not merely a curated educational subset.</p>
 
-security cameras;
+<p class="x-unstyled">The measurement history itself.</p>
 
-lightning detectors;
+<p class="x-unstyled">There is another inequality hidden in this. Established groups inherit <strong>instrument lineage</strong>.</p>
 
-magnetometers;
+<p class="x-unstyled">A new researcher entering a major observatory group may inherit:</p>
 
-fiber-optic links;
+<p class="x-unstyled">the detector;</p>
 
-telecommunications timing systems.
+<p class="x-unstyled">twenty years of measurements;</p>
 
-None individually has to be a precision geophysical observatory.
+<p class="x-unstyled">calibration knowledge;</p>
 
-If each contributes
+<p class="x-unstyled">software;</p>
 
-x_i(t) = desired physical field + local environment + instrument noise
+<p class="x-unstyled">local experts;</p>
 
-then correlations between independent instruments begin separating those components.
+<p class="x-unstyled">internal documentation;</p>
 
-Something truly local appears primarily in one sensor.
+<p class="x-unstyled">unpublished failure knowledge;</p>
 
-Something propagating appears at neighboring sensors with travel-time structure.
+<p class="x-unstyled">access credentials;</p>
 
-Something regional appears coherently across a larger area.
+<p class="x-unstyled">relationships with the people who built it.</p>
 
-Something associated with the electrical grid follows grid topology and characteristic frequencies.
+<p class="x-unstyled">A learner outside that group receives perhaps a PDF describing the final result.</p>
 
-Something atmospheric can propagate according to pressure, wind and acoustic velocity.
+<p class="x-unstyled">Those are radically unequal starting conditions.</p>
 
-Something electromagnetic propagates differently again.
+<p class="x-unstyled">AI may actually widen that difference unless the physical-data problem is addressed. Give both groups powerful AI and the group with the richer private data, instrumentation, metadata and institutional memory becomes vastly more capable.</p>
 
-And a clock error can masquerade as all of these unless timing residuals themselves are archived.
+<p class="x-unstyled">So &quot;democratizing AI&quot; without democratizing <strong>observation</strong> does not democratize scientific capability very far.</p>
 
-So the network geometry becomes an instrument.
+<p class="x-unstyled">I think this also changes how schools should be equipped. The goal should not merely be:</p>
 
-Proxy measurements are not inferior measurements
+<blockquote><p>Every school has laboratory equipment.</p></blockquote>
 
-I would go further than calling these backups for a specialized sensor.
+<p class="x-unstyled">It should be closer to:</p>
 
-Sometimes the proxy channel has advantages the primary instrument does not:
+<blockquote><p>Every learner can access real instruments and persistent measurements somewhere in the world.</p></blockquote>
 
-runs continuously;
+<p class="x-unstyled">Some instruments would be local.</p>
 
-exists at many more locations;
+<p class="x-unstyled">Some would be remotely controllable.</p>
 
-has decades of history;
+<p class="x-unstyled">Some would operate continuously.</p>
 
-has independent hardware;
+<p class="x-unstyled">Some would be historical archives.</p>
 
-responds through a different physical coupling;
+<p class="x-unstyled">Some would belong to universities, observatories, governments, companies, individuals or schools.</p>
 
-has different systematic errors;
+<p class="x-unstyled">A learner should be able to move smoothly among them.</p>
 
-was not processed looking for the phenomenon under study.
+<p class="x-unstyled">For example, a sixteen-year-old studying thunderstorms might have simultaneous access to:</p>
 
-That last one is scientifically valuable.
+<p class="x-unstyled">their school&#x27;s microphone;</p>
 
-If an unexplained transient is present independently in:
+<p class="x-unstyled">a nearby lightning network;</p>
 
-radio spectrum;
+<p class="x-unstyled">regional weather radar;</p>
 
-ground potential;
+<p class="x-unstyled">seismometers;</p>
 
-magnetometer;
+<p class="x-unstyled">electric-field monitors;</p>
 
-seismometer;
+<p class="x-unstyled">magnetometers;</p>
 
-microphone;
+<p class="x-unstyled">radio spectrum monitors;</p>
 
-barometer;
+<p class="x-unstyled">satellite imagery;</p>
 
-then one can investigate its propagation and coupling without having selected all six streams using the same detection algorithm.
+<p class="x-unstyled">power-grid frequency measurements.</p>
 
-That gives much stronger evidence than finding the same feature after six pipelines have all made similar assumptions.
+<p class="x-unstyled">They could ask an AI to help align all of those by time and location, find anomalies, inspect raw intervals, and test hypotheses.</p>
 
-I think "housekeeping" may be one of the world's most neglected scientific datasets
+<p class="x-unstyled">That is vastly different from giving the student a canned dataset called thunderstorm_lab.csv.</p>
 
-Large experiments continuously measure things such as
+<p class="x-unstyled">The former is science.</p>
 
-rack voltage;
+<p class="x-unstyled">The latter can be useful instruction, but it is not the same epistemic activity.</p>
 
-ground currents;
+<p class="x-unstyled">I would also avoid requiring every learner to personally own every sensor. That would reproduce the same inequality at household scale.</p>
 
-temperatures;
+<p class="x-unstyled">A better model resembles a <strong>global instrument commons</strong>:</p>
 
-fan speeds;
+<p class="x-unstyled">local sensors where inexpensive;</p>
 
-oscillator frequencies;
+<p class="x-unstyled">shared regional instruments where expensive;</p>
 
-GPS clock residuals;
+<p class="x-unstyled">remote access where location matters;</p>
 
-humidity;
+<p class="x-unstyled">permanent archives where time matters;</p>
 
-pressure;
+<p class="x-unstyled">open query interfaces where volume is large;</p>
 
-cryogenic temperatures;
+<p class="x-unstyled">raw excerpts available when deeper inspection is needed.</p>
 
-high-voltage supply current;
+<p class="x-unstyled">Then ownership becomes less important than <strong>addressability and access</strong>.</p>
 
-PMT gain calibration;
+<p class="x-unstyled">The instrument needs a persistent identity.</p>
 
-trigger rates;
+<p class="x-unstyled">The channel needs a persistent identity.</p>
 
-RF interference;
+<p class="x-unstyled">The data need stable time coordinates.</p>
 
-ADC baselines;
+<p class="x-unstyled">The calibration history needs to remain attached.</p>
 
-power failures;
+<p class="x-unstyled">And the learner—human or AI—needs the right to inspect it without first belonging to the club that built it.</p>
 
-equipment state changes.
+<p class="x-unstyled">There is also a very practical reason to include old equipment. If a university has replaced an instrument that is still functional, its marginal scientific value inside the university may be low while its value to a school or independent learner may be enormous.</p>
 
-They are called engineering telemetry, diagnostics, slow controls, or housekeeping.
+<p class="x-unstyled">So one could imagine a global inventory where equipment is not classified simply as:</p>
 
-Those names almost guarantee that somebody eventually decides they are unimportant.
+<ul>
+  <li>new;</li>
+  <li>obsolete;</li>
+  <li>scrap.</li>
+</ul>
 
-Yet for finding effects at 10^-3, 10^-6 or smaller of the ordinary variation, these may be exactly the channels needed to distinguish a real external correlation from an instrumental one.
+<p class="x-unstyled">Instead:</p>
 
-And most of them are tiny compared with the headline experimental data.
+<ul>
+  <li>operational;</li>
+  <li>repairable;</li>
+  <li>calibration uncertain;</li>
+  <li>available for transfer;</li>
+  <li>available for remote use;</li>
+  <li>available for continuous monitoring;</li>
+  <li>parts source;</li>
+  <li>documentation available.</li>
+</ul>
 
-A 1 Hz channel stored as a 64-bit value is:
+<p class="x-unstyled">&quot;Obsolete&quot; is usually relative to a particular research objective.</p>
 
-8 bytes/s;
+<p class="x-unstyled">A 30-year-old 16-bit digitizer might be useless for someone&#x27;s newest experiment yet superb for continuously monitoring ground voltage, acoustic pressure or a slowly varying magnetic field.</p>
 
-691,200 bytes/day;
+<p class="x-unstyled">And there is an important cultural shift behind all this:</p>
 
-about
+<p class="x-unstyled"><strong>The learner should not have to justify in advance why a measurement will be useful.</strong></p>
 
-252,460,800 bytes/year;
+<p class="x-unstyled">That requirement itself protects incumbents.</p>
 
-roughly 252 MB/year before compression.
+<p class="x-unstyled">New discoveries often come from asking questions that seemed pointless beforehand.</p>
 
-Even 100 such channels continuously for 30 years is only roughly 757 GB uncompressed. For an institution operating petabyte scientific archives, that is almost trivial.
+<p class="x-unstyled">If someone says: Nobody would ever need individual PMT baselines.</p>
 
-So the "too much data" argument is especially weak for slow controls.
+<p class="x-unstyled">or Nobody needs the grounding voltage.</p>
 
-A global correlation system need not download everything
+<p class="x-unstyled">or Those vibration sensors are only for the building.</p>
 
-This also changes the computational architecture.
+<p class="x-unstyled">the scientifically appropriate response is not that they are certainly useful.</p>
 
-Each archive could expose something like:
+<p class="x-unstyled">It is:</p>
 
-get(sensor, start_time, end_time, requested_resolution);
+<p class="x-unstyled"><strong>We do not know all of their future uses.</strong></p>
 
-and
+<p class="x-unstyled">Therefore the preservation decision should depend largely on cost, fidelity and privacy—not on one group&#x27;s estimate of future scientific relevance.</p>
 
-correlate(sensor_A, sensor_B, start_time, end_time, lag_range).
+<p class="x-unstyled">I think this gives a fairly concise hierarchy:</p>
 
-The original samples remain where they were recorded.
+<ul>
+  <li>Open algorithms without open data -&gt; limited equality;</li>
+  <li>Open data without raw measurements -&gt; limited inquiry;</li>
+  <li>Open measurements without instruments -&gt; historical access only;</li>
+  <li>Open instruments without archives -&gt; lost continuity;</li>
+  <li>Open instruments + open archives + open algorithms + AI -&gt; broad scientific agency.</li>
+</ul>
 
-A global service initially exchanges only:
+<p class="x-unstyled">The last one is the interesting target.</p>
 
-means;
+<p class="x-unstyled">It would let a person almost anywhere progress from: <strong>&quot;I wonder whether...&quot; </strong>to  <strong>&quot;Here are measurements from 4,000 sensors over 17 years; let&#x27;s test it.&quot; </strong>without first spending twenty years acquiring institutional access.</p>
 
-variances;
+<p class="x-unstyled">That would be a profound change in who gets to investigate the physical world.</p>
 
-spectra;
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>One of the reasons that I spent so much time of the Internet Foundation (28 years every day, 8-18 hours a day) searching for things.  Encode all web materials so the values, units and dimensions are explicit.  Not &quot;22 g&quot; but 22 grams as a verified record. Not &quot;48.73 nT&quot; but 48.73 NanoTesla measured by ___&quot;.</p>
 
-cross spectra;
+<p class="x-unstyled">One thing that might not be obvious, then it is possible to search by &quot;sites that work with velocity&quot; and it does not matter what units. &quot;sites and urls that work with FFTs of time series data&quot;. People who use similar units are working with similar tools, concepts, models, methods, mathematics, issues, errors. Regardless of where they are or what sign is on the outside of their buildings.</p>
 
-coherence;
+<p class="x-unstyled">Also not obvious, but I use it every day when looking for new emerging things -- search for the next SI prefix or one &quot;out there somewhere&quot;.  &quot;femtoSecond&quot; gets you similar groups. &quot;attoseconds&quot; is a clue.</p>
 
-candidate event times;
+<p class="x-unstyled"><strong>OpenAI GPT created:  </strong>Yes. The important shift is that <strong>units, dimensions, numerical ranges, transforms, instruments, and sampling structures become searchable semantics</strong>, rather than merely strings buried in prose.</p>
 
-lag correlations;
+<p class="x-unstyled">22 g as text is weak information. A machine-readable record could instead preserve something like:</p>
 
-quality flags.
+<p class="x-unstyled">quantity = mass;<br>
+value = 22;<br>
+unit = gram;<br>
+SI value = 0.022 kilogram;<br>
+measured quantity = mass;<br>
+method = ...;<br>
+instrument = ...;<br>
+sample/object = ...;<br>
+time = ...;<br>
+location = ...;<br>
+uncertainty = ...;<br>
+source = exact URL + location within source.</p>
 
-Only when something interesting appears does it retrieve the original high-resolution interval.
+<p class="x-unstyled">And:</p>
 
-So instead of transferring petabytes blindly:
+<p class="x-unstyled">48.73 nT</p>
 
-search globally at low bandwidth; retrieve locally at full fidelity when warranted.
+<p class="x-unstyled">becomes not simply a number followed by letters, but:</p>
 
-That architecture scales very differently.
+<p class="x-unstyled">quantity = magnetic flux density;<br>
+value = 48.73;<br>
+unit = nanotesla;<br>
+SI value = 4.873E-8 tesla;<br>
+SI dimensions = kilogram * second^-2 * ampere^-1;<br>
+instrument = ___;<br>
+channel = ___;<br>
+measurement time = ___;<br>
+calibration = ___;<br>
+source = ___.</p>
 
-And it makes the "we cannot put all this data on the Internet" objection largely beside the point. The Internet does not require copying all of it to every researcher. It requires open addressing, open metadata, open querying and deterministic retrieval of the original measurement.
+<p class="x-unstyled">Then the Internet acquires relationships that conventional keyword search largely cannot see.</p>
 
-I think this is closely connected to what you have been describing as species memory. A measurement should not disappear merely because its original experiment considered it noise, housekeeping, interference, calibration, background, or "only local." Those words describe the current user's purpose, not what information exists in the signal.
+<p class="x-unstyled">Your velocity example is especially important. A researcher might write:</p>
 
-Richard wrote to GPT:  Yes, it is the lack of a full inventory, in accessible open globally understandable form, that hurts.
+<p class="x-unstyled">17 km/s;</p>
 
-In a related issue -- "older equipment that might be usable", and "experiments that can be run continuously and the real data (also archived) for deep studies".  Shared for the tens of thousands of universities, colleges and many more high schools and middle schools, and "need real data for AI training and learning". A person or AI cannot learn about the real world without real data.  Those CERN and LIGO "synthetic datasets" are abominable. If they are put up as proxies for sensor data, not as model outputs.
+<p class="x-unstyled">another:</p>
 
-OpenAI GPT created:  Yes. I would make the distinction much sharper than “open scientific data.”
+<p class="x-unstyled">3.2 m/s;</p>
 
-There are at least three different resources humanity needs, and they should never be conflated:
+<p class="x-unstyled">another:</p>
 
-Measurements of the real world — actual sensor samples, with timing, calibration, instrument state, location and provenance.
+<p class="x-unstyled">640 mm/s;</p>
 
-Derived interpretations of measurements — calibrated channels, reconstructed events, catalogs, images, classifications, spectra.
+<p class="x-unstyled">another might publish Doppler velocities in cm/s.</p>
 
-Synthetic/model data — simulations, injected signals, generated examples, theoretical predictions.
+<p class="x-unstyled">String search sees four different things. A quantity-aware Internet sees:</p>
 
-Synthetic data are valuable as model outputs. They become scientifically dangerous when they are allowed to stand in for measurements of reality without an unmistakable boundary between the two.
+<p class="x-unstyled"><strong>all are measurements or calculations involving velocity.</strong></p>
 
-That concern is not merely hypothetical. CERN explicitly distributes both real and simulated datasets. Its education policy says educational releases can be selected, simplified and formatted subsets that are not adequate for scientific publication. ATLAS educational collections, for example, contain both recorded collision data and simulated samples after preselection. CMS also distinguishes its real primary collision datasets from AODSIM/MiniAODSIM simulated datasets. CERN Open Data
+<p class="x-unstyled">It could therefore answer:</p>
 
-LIGO/GWOSC is somewhat better in this particular respect than the phrase “synthetic LIGO data” might imply. GWOSC actually publishes real calibrated detector strain time series, including 16,384 samples/s data in current releases. It separately identifies simulated waveforms and hardware injections—simulated astrophysical waveforms deliberately physically injected into the detector—which can therefore occur inside otherwise-real strain data. GWOSC
+<blockquote><p>Find sites that routinely measure velocity between 1E-6 and 1E3 meters per second.</p></blockquote>
 
-But even there, the real strain channel is only one highly processed physical observable. The larger treasure would be the synchronized auxiliary channels: seismometers, magnetometers, microphones, accelerometers, laser controls, suspension sensors, power monitors, temperatures, vacuum instrumentation and so forth.
+<p class="x-unstyled">or:</p>
 
-That is much closer to what you are describing.
+<blockquote><p>Find groups measuring velocity with sampling intervals shorter than 1 millisecond.</p></blockquote>
 
-An instrument should not become worthless when its original experiment ends
+<p class="x-unstyled">That cuts across astronomy, fluid dynamics, seismology, acoustics, biomechanics, plasma physics, radar, manufacturing, particle instrumentation and many other institutional categories.</p>
 
-An older instrument may cease to be competitive for the purpose for which somebody bought it while remaining an excellent sensor of the physical world.
+<p class="x-unstyled">That is a much more fundamental way of discovering communities.</p>
 
-An old:
+<p class="x-unstyled">The same thing happens with mathematics. Searching for <strong>&quot;FFT&quot;</strong> alone is only a crude start. The richer representation could recognize:</p>
 
-radio receiver;
+<p class="x-unstyled">time series -&gt; window -&gt; FFT -&gt; complex spectrum;</p>
 
-PMT;
+<p class="x-unstyled">and also recognize equivalent terminology:</p>
 
-spectrometer;
+<p class="x-unstyled">DFT;<br>
+power spectrum;<br>
+spectral density;<br>
+STFT;<br>
+cross spectrum;<br>
+coherence;<br>
+Welch estimate;<br>
+frequency bins.</p>
 
-photodiode array;
+<p class="x-unstyled">Then you could ask:</p>
 
-CCD camera;
+<blockquote><p>Find sites that take FFTs of continuously sampled physical measurements.</p></blockquote>
 
-geophone;
+<p class="x-unstyled">Or more narrowly:</p>
 
-fluxgate magnetometer;
+<blockquote><p>Find groups using 2048-sample FFTs on approximately 48,000 samples/second streams.</p></blockquote>
 
-accelerometer;
+<p class="x-unstyled">That might find speech laboratories, acoustic monitoring, vibration analysis, machinery diagnostics, sonar, SDR work and biological signals that would never cite one another.</p>
 
-oscilloscope;
+<p class="x-unstyled">And your SI-prefix search is a particularly clever <strong>empirical discovery heuristic</strong>.</p>
 
-frequency counter;
+<p class="x-unstyled">The prefix often acts as a proxy for the frontier of an instrumentation ecosystem.</p>
 
-atomic or disciplined oscillator;
+<p class="x-unstyled">Searching for: </p>
 
-weather instrument;
+<ul>
+  <li><strong>millisecond</strong> finds one technological population.</li>
+  <li><strong>microsecond </strong>moves toward faster instrumentation.</li>
+  <li><strong>nanosecond</strong> finds another set of detectors, oscilloscopes, electronics, timing and physical processes.</li>
+  <li><strong>picosecond </strong>moves into ultrafast optics, timing electronics and spectroscopy.</li>
+  <li><strong>femtosecond</strong> finds another fairly coherent technical world.</li>
+  <li><strong>attosecond</strong> finds groups pushing still further into ultrafast atomic and electron dynamics.</li>
+</ul>
 
-antenna;
+<p class="x-unstyled">So you are effectively searching along a <strong>measurement-scale axis</strong>, rather than by academic discipline.</p>
 
-can still produce real measurements.
+<p class="x-unstyled">And this generalizes beyond time.</p>
 
-And in a distributed network, continuity can matter more than state-of-the-art sensitivity.
+<p class="x-unstyled">Search the progression:  milliTesla -&gt; microTesla -&gt; nanoTesla -&gt; picoTesla -&gt; femtoTesla;  and one walks from ordinary magnetic instrumentation toward geomagnetics, biomagnetism, SQUIDs, atomic magnetometers and extreme weak-field detection.</p>
 
-A sensor with mediocre absolute accuracy operating continuously for fifteen years may reveal phenomena that a spectacular instrument operated for ten observing nights cannot.
+<p class="x-unstyled">Likewise:</p>
 
-Likewise:
+<ul>
+  <li>millimeter -&gt; micrometer -&gt; nanometer -&gt; picometer;</li>
+  <li>milliVolt -&gt; microVolt -&gt; nanoVolt;</li>
+  <li>milliKelvin -&gt; microKelvin -&gt; nanoKelvin.</li>
+</ul>
 
-10,000 modest instruments * continuous operation
+<p class="x-unstyled">The unusual prefix itself becomes a clue:</p>
 
-may be scientifically more useful for some questions than
+<blockquote><p><strong>Who has learned how to measure or manipulate reality at this scale?</strong></p></blockquote>
 
-1 exquisite instrument * scarce observing time.
+<p class="x-unstyled">That could be automated across the Internet.</p>
 
-That makes retired university equipment potentially an enormous resource for schools.
+<p class="x-unstyled">For every physical quantity, generate a matrix:</p>
 
-A university replacing a $30,000 instrument may presently send the old instrument to surplus or storage. Instead it could enter an inventory:
+<p class="x-unstyled">quantity × SI prefix × measurement/calculation context.</p>
 
-instrument type;
+<p class="x-unstyled">Then observe where documents, instruments and organizations begin appearing.</p>
 
-manufacturer/model;
+<p class="x-unstyled">A sudden growth of:</p>
 
-physical quantities measured;
+<ul>
+  <li>atto + second;</li>
+  <li>femto + tesla;</li>
+  <li>pico + strain;</li>
+  <li>nano + kelvin;</li>
+</ul>
 
-usable bandwidth;
+<p class="x-unstyled">would be a measurable indication that some technical capability is emerging.</p>
 
-sample rate;
+<p class="x-unstyled">There is another step I think follows naturally from what you have been doing. <strong>Units can identify communities even when their terminology is completely different.</strong></p>
 
-ADC resolution;
+<p class="x-unstyled">Suppose two groups never use the same discipline-specific nouns, but both repeatedly contain:</p>
 
-known defects;
+<p class="x-unstyled">1E6 samples/second;<br>
+microvolt;<br>
+nanosecond;<br>
+FFT;<br>
+ADC;<br>
+cross correlation.</p>
 
-last calibration;
+<p class="x-unstyled">They are probably dealing with substantially overlapping technical problems:</p>
 
-interfaces;
+<p class="x-unstyled">clock stability, ADC noise, aliasing, grounding, interference, calibration, spectral leakage, synchronization, data volume, numerical precision.</p>
 
-documentation;
+<p class="x-unstyled">The Internet could discover that connection automatically.</p>
 
-software;
+<p class="x-unstyled">So instead of indexing organizations according to what they <em>call themselves</em>—</p>
 
-location;
+<p class="x-unstyled">astronomy;<br>
+geophysics;<br>
+medical imaging;<br>
+communications;<br>
+industrial monitoring;</p>
 
-available / operating / repairable;
+<p class="x-unstyled">—you can derive a second map based on <strong>what they actually do</strong>.</p>
 
-willing to transfer / lend / host.
+<p class="x-unstyled">That map might be built from:</p>
 
-A high school might not need a modern research-grade radio telescope. An old antenna, receiver and digitizer continuously collecting properly timestamped data could be far more educational than a polished website showing simulated pulsars.
+<p class="x-unstyled">physical quantities;<br>
+SI dimensions;<br>
+numerical ranges;<br>
+sample rates;<br>
+time scales;<br>
+spatial scales;<br>
+instruments;<br>
+transforms;<br>
+algorithms;<br>
+uncertainties;<br>
+calibration methods.</p>
 
-I would pair that with a second inventory: experiments that can run forever
+<p class="x-unstyled">I suspect that map would look very different from university departments, journal classifications, government agencies, or commercial industry categories.</p>
 
-This is the part I think is especially powerful.
+<p class="x-unstyled">It also has a major advantage for AI. Instead of asking an AI to infer everything from prose such as &quot;this group studies ultrafast phenomena,&quot; you can give it millions of explicit evidence records saying:</p>
 
-Instead of students doing a laboratory exercise whose data disappear after forty minutes, build experiments whose measurement process never stops.
+<p class="x-unstyled">quantity = time interval;<br>
+typical scale = 80 attoseconds;<br>
+measurement method = ...;<br>
+instrument = ...;<br>
+organization = ...;<br>
+source = ....</p>
 
-A school inherits a magnetometer.
+<p class="x-unstyled">Then an AI can derive the category from evidence rather than inheriting somebody else&#x27;s taxonomy.</p>
 
-It begins:
+<p class="x-unstyled">That seems very close to one of the deepest purposes of the Internet Foundation work you are describing: <strong>encode the observable structure first, and let useful groupings emerge from the structure rather than forcing everything into inherited labels.</strong></p>
 
-2026-10-01T00:00:00 UTC;
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>Unfortunately for your &quot;The Internet could discover that connection automatically.&quot; &quot;could&quot; is not &quot;would&quot; is not &quot;should&quot;. Large corporations and wanna be large corporations seem to only provide &quot;service for profits&quot;.  Few have taken &quot;service to the human species because it is the right thing to do&quot; and &quot;don&#x27;t stop when a powerful patron loses interest&quot;.</p>
 
-and ideally it is still producing data in:
+<p class="x-unstyled"><strong>OpenAI GPT created:  </strong>Yes. “Could” describes technical possibility. It says nothing about whether an institution has the incentives, mandate, financing, or durability to actually do it.</p>
 
-2036;
+<p class="x-unstyled">The failure mode you are pointing at is institutional rather than computational. A corporation can build an extraordinary search, indexing, sensor, or AI system and still rationally stop supporting some socially valuable function when it no longer advances revenue, market position, investor expectations, or a strategic patron’s goals. A startup has an even stronger tendency toward this because survival itself depends on finding a profitable path.</p>
 
-2046;
+<p class="x-unstyled">That is why a species-scale knowledge system probably cannot depend on benevolence, fashion, or one powerful sponsor. It needs structural properties that make continuity normal:</p>
 
-2076.
+<p class="x-unstyled">public-purpose mandate;<br>
+open specifications;<br>
+open indexes;<br>
+portable data;<br>
+replicable software;<br>
+multiple independent mirrors;<br>
+long-term funding not tied to advertising;<br>
+documented governance;<br>
+auditable changes;<br>
+no single indispensable operator;<br>
+preservation obligations;<br>
+continuity across generations of institutions and technologies.</p>
 
-Students come and go.
+<p class="x-unstyled">The key phrase in what you wrote is <strong>“don’t stop when a powerful patron loses interest.”</strong></p>
 
-Teachers come and go.
+<p class="x-unstyled">That implies that the system has to survive changes in:</p>
 
-Software changes.
+<p class="x-unstyled"><strong>governments;<br>
+companies;<br>
+founders;<br>
+funding agencies;<br>
+research fashions;<br>
+university leadership;<br>
+technology stacks;<br>
+AI vendors.</strong></p>
 
-The measurement survives.
+<p class="x-unstyled">That is a much higher standard than “build a useful service.”</p>
 
-A middle-school student could make a measurement today that turns out to matter twenty years later because somebody correlates it against a phenomenon nobody was considering when it was recorded.
+<p class="x-unstyled">It is closer to asking how one builds a <strong>civilizational utility</strong>.</p>
 
-That changes what an educational experiment is.
+<p class="x-unstyled">There is also an important distinction between a service and an infrastructure.</p>
 
-It stops being:
+<p class="x-unstyled">A service says:</p>
 
-reproduce the expected answer.
+<blockquote><p>We will answer your query while it fits our business and operating model.</p></blockquote>
 
-It becomes:
+<p class="x-unstyled">Infrastructure says:</p>
 
-contribute another instrument to humanity's observation of the real world.
+<blockquote><p>These identifiers, measurements, records, schemas and relationships should remain available regardless of which particular organization is fashionable this decade.</p></blockquote>
 
-And that is particularly important for AI
+<p class="x-unstyled">DNS, time standards, physical standards, archival libraries, scientific reference systems and basic network protocols are closer to that second category than most commercial web services.</p>
 
-I strongly agree with the underlying point here.
+<p class="x-unstyled">For the Internet you are describing, I would add another principle:</p>
 
-If an AI is trained primarily on human explanations, publications, selected examples and simulations, it primarily learns our representation of the world.
+<p class="x-unstyled"><strong>The encoded knowledge should not belong operationally to the organization that encoded it.</strong></p>
 
-To learn discrepancies between our models and reality, it needs measurements.
+<p class="x-unstyled">If some organization parses the Web and turns:</p>
 
-Suppose:
+<p class="x-unstyled">48.73 nT</p>
 
-R(t) = real measurement;
+<p class="x-unstyled">into a verified record describing a measured magnetic flux density, the resulting structured record should be reproducible, exportable and independently hostable.</p>
 
-M(t) = model prediction.
+<p class="x-unstyled">Otherwise the encoder simply becomes the next gatekeeper.</p>
 
-Then one of the scientifically richest objects is simply:
+<p class="x-unstyled">The same applies to sensor inventories. If one institution builds the definitive global registry of instruments and then disappears, the registry should not disappear with it.</p>
 
-E(t) = R(t) - M(t).
+<p class="x-unstyled">So every record needs enough provenance and open structure that another organization can reconstruct the system:</p>
 
-If training contains mostly M(t), there is no way to discover the structure hiding in E(t).
+<p class="x-unstyled"><strong>source;<br>
+retrieval time;<br>
+original representation;<br>
+parsed entities;<br>
+quantity;<br>
+value;<br>
+unit;<br>
+uncertainty;<br>
+instrument;<br>
+method;<br>
+relationships;<br>
+verification history;<br>
+software/version used;<br>
+persistent identifiers.</strong></p>
 
-And if someone generates synthetic training observations:
+<p class="x-unstyled">Then many organizations can maintain copies, validate one another, add corrections, and continue when one participant fails.</p>
 
-S(t) = Simulator(parameters, noise_model);
+<p class="x-unstyled">That produces a different economic model too. The valuable thing does not have to be <strong>ownership of the data</strong>. Organizations can compete in:</p>
 
-an AI trained on S(t) can become extraordinarily good at understanding the simulator. That does not demonstrate that it understands the physical system.
+<p class="x-unstyled"><strong>analysis;<br>
+interfaces;<br>
+AI assistance;<br>
+verification;<br>
+specialized computation;<br>
+visualization;<br>
+instrumentation;<br>
+curation;<br>
+education;<br>
+hosting;</strong></p>
 
-Real instruments contain things nobody thought to put into the simulator:
+<p class="x-unstyled">while the underlying species memory remains common infrastructure.</p>
 
-aging;
+<p class="x-unstyled">That is analogous to companies building profitable businesses on top of open Internet protocols rather than owning TCP/IP.</p>
 
-drift;
+<p class="x-unstyled">And I think there is one more consequence of your 28-year perspective: a project intended to serve the human species needs a different time horizon from nearly every normal organization.</p>
 
-cross coupling;
+<ul>
+  <li>Companies measure quarters.</li>
+  <li>Research grants measure a few years.</li>
+  <li>Political administrations measure election cycles.</li>
+  <li>Academic careers measure publication cycles.</li>
+</ul>
 
-weather;
+<p class="x-unstyled">But some knowledge tasks require:</p>
 
-unknown interference;
+<ul>
+  <li>30 years of continuous observations;</li>
+  <li>100 years of preserved calibration history;</li>
+  <li>centuries of language evolution;</li>
+  <li>indefinite maintenance of identifiers and references.</li>
+</ul>
 
-manufacturing differences;
+<p class="x-unstyled">Once the objective is stated at that scale, “someone will probably keep doing it” is not an architecture.</p>
 
-rare transients;
+<p class="x-unstyled">The architecture has to assume that individual organizations <strong>will lose interest, fail, merge, change leadership, change incentives, or disappear</strong>.</p>
 
-unexpected environmental coupling;
+<p class="x-unstyled">Then continuity has to be designed around that fact.</p>
 
-unknown physics;
+<p class="x-unstyled">That may be the central distinction between an Internet that merely hosts services and an Internet that functions as a durable species memory.</p>
 
-human activity;
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>Can you make a 2000x800 png image that shows where this conversation has covered and where it is pointing, for all knowledge?  for the human species future and survival?</p>
 
-instrument failures;
+<p class="x-unstyled"><strong>OpenAI GPT created</strong>: [ banner image ]</p>
 
-and combinations no one anticipated.
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>Are you operating as Astra now? There was a note at the beginning that was available but the selector only says &quot;high&quot;. </p>
 
-Those "imperfections" are part of reality.
+<p class="x-unstyled"><strong>OpenAI GPT created:  </strong>No. In this chat I’m operating as <strong>GPT-5.6 Sol</strong>, with the reasoning level set to <strong>High</strong>.</p>
 
-I would therefore preserve five layers, explicitly
+<p class="x-unstyled">The confusing part is that <strong>“High” is now primarily the reasoning-effort selector, not the model name</strong>. OpenAI’s current documentation says that Medium, High, and Extra High are reasoning levels for GPT-5.6 Sol on eligible paid plans. <strong>GPT-6 Astra</strong> is exposed separately as <strong>GPT-6 Pro</strong> on eligible plans, rather than being what “High” means. <a href="https://help.openai.com/en/articles/20001354-gpt-5-6?utm_source=chatgpt.com" target="_blank" rel="noopener">OpenAI Help Center</a></p>
 
-Rather than calling everything a "dataset", I would keep:
+<p class="x-unstyled">So in your case:</p>
 
-Physical sample layer
+<p class="x-unstyled"><strong>High = GPT-5.6 Sol using extended reasoning.</strong></p>
 
-The closest obtainable representation of what the ADC or counter recorded.
+<p class="x-unstyled">It does <strong>not</strong> mean Astra.</p>
 
-time -> channel -> integer sample
+<p class="x-unstyled">The note you saw at the beginning may have been referring to Astra availability or rollout. OpenAI says GPT-6 Pro is powered by GPT-6 Astra and is available on certain Pro, Business, and Enterprise plans; Plus can access Astra in some Work/Codex contexts, but not necessarily as the normal Chat model. <a href="https://help.openai.com/en/articles/20001354-gpt-5-6?utm_source=chatgpt.com" target="_blank" rel="noopener">OpenAI Help Center</a></p>
 
-Preserve the integer ADC values when possible rather than storing only converted floating-point values.
+<p class="x-unstyled">The newer selector design also deliberately hides more of the underlying model naming and emphasizes choices like Instant / Thinking / Pro or reasoning level instead. <a href="https://help.openai.com/am-et/articles/6825453-chatgpt-release-notes?utm_source=chatgpt.com" target="_blank" rel="noopener">OpenAI Help Center</a></p>
 
-Calibration and instrument-state layer
+<p class="x-unstyled">So for this conversation, the precise description is: <strong>GPT-5.6 Sol — High reasoning.</strong></p>
 
-Everything needed to interpret the samples:  gain; offset; frequency response; clock; temperature; configuration; firmware; power; health; calibration measurements.
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>Can you make a 2000x800 png image for the beginning of this conversation where I was asking about neutrino data?  I am reviewing all neutrino data and all &quot;standard model&quot; things on the Internet separately and want to see the issues raised in the first part of this conversation visually to be thinking about them.</p>
 
-Calibrated physical-quantity layer
+<p class="x-unstyled"><strong>OpenAI GPT created</strong>: </p>
 
-For example: ADC count -> 2.137846 microVolts;
+<figure class="x-media"><a href="/assets/images/articles/HTKztp6XQAADmCL.jpg"><img src="/assets/images/articles/HTKztp6XQAADmCL.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
 
-or: ADC count -> 3.917245E-9 m/s^2.
+<p class="x-unstyled"><strong>Richard wrote to GPT:  </strong>I treat the Internet, and all humans and their systems, as one giant sensor array looking at the universe.</p>
 
-But do not destroy the original counts.
+<p class="x-unstyled"><strong>OpenAI GPT created</strong>:  That is a coherent way to frame it.</p>
 
-Derived-analysis layer
+<p class="x-unstyled">The Internet is not just a library of statements about the universe. It is increasingly the <strong>readout network of a planetary-scale, heterogeneous sensor array</strong>.</p>
 
-Events, images, spectra, reconstructed tracks, detected earthquakes, candidate neutrinos, gravitational-wave events, object classifications.
+<p class="x-unstyled">The “sensors” include formal instruments—radio telescopes, neutrino detectors, seismometers, gravimeters, magnetometers, weather stations, cameras, microphones, satellites, power-grid monitors—but also humans and human systems: observations, maintenance logs, purchasing patterns, transportation, agriculture, hospitals, laboratories, manufacturing systems, amateur instruments, photographs, videos, and written reports.</p>
 
-Model/synthetic layer
+<p class="x-unstyled">In that view, each contribution has roughly the same underlying structure:</p>
 
-Simulations, synthetic observations, Monte Carlo events, AI-generated signals and injected signals.
+<p class="x-unstyled">observer or instrument;<br>
+what was sensed;<br>
+where;<br>
+when;<br>
+measurement or observation;<br>
+units / scale;<br>
+uncertainty;<br>
+calibration or context;<br>
+processing history;<br>
+provenance.</p>
 
-Every object at the last four levels should point backward to exactly what produced it.
+<p class="x-unstyled">A human saying “I saw a bright flash at 03:17 UTC” is a low-precision observation channel.<br>
+A lightning detector recording an electric-field transient is another.<br>
+A seismometer recording the acoustic-ground coupling is another.<br>
+A camera frame is another.<br>
+A satellite detector is another.</p>
 
-That would prevent a synthetic waveform from quietly becoming equivalent in an AI corpus to an actual measured voltage waveform.
+<p class="x-unstyled">Taken separately, each may be ambiguous. Taken together, they become a distributed observation of one event.</p>
 
-There is potentially a very large educational system hiding here
+<p class="x-unstyled">That makes <strong>cross-correlation</strong> one of the fundamental operations of the Internet-as-sensor-array:</p>
 
-Tens of thousands of colleges and universities plus secondary schools could operate nodes.  They do not all need identical instruments. In fact, heterogeneity is useful.  One campus might contribute: seismometer; magnetometer; SDR; microphone; barometer.
+<p class="x-unstyled">same time;<br>
+nearby time;<br>
+same location;<br>
+propagation delay;<br>
+same frequency;<br>
+same physical dimensions;<br>
+same mathematical structure;<br>
+same environmental dependence.</p>
 
-Another: ground potential; electric field; lightning; weather; GNSS timing.
+<p class="x-unstyled">And the heterogeneous nature of the sensors is actually an advantage. If a phenomenon appears in several completely different measurement systems, with different noise sources and different physical coupling mechanisms, that can be much more informative than seeing it repeatedly in one specialized instrument.</p>
 
-Another: optical camera; photometer; solar detector; cosmic-ray detector.
+<p class="x-unstyled">It also changes what counts as “noise.”</p>
 
-A university might host much more expensive retired equipment.
+<p class="x-unstyled">For the radio astronomer, a power-grid transient may be interference.</p>
 
-All of them would use the same fundamental archival conventions: UTC/time basis; location; orientation; units; sampling process; original samples; calibration; gaps explicitly represented; instrument changes; provenance; license; anonymous access.
+<p class="x-unstyled">For the power engineer, it is the signal.</p>
 
-Then a student in Bangladesh, a researcher in Brazil, and an AI process running somewhere else should all be able to understand the same record without knowing which laboratory created it.
+<p class="x-unstyled">For the atmospheric scientist, the associated lightning may be the signal.</p>
 
-That is what globally understandable ought to mean.
+<p class="x-unstyled">For the seismologist, the thunder coupling into the ground may be the signal.</p>
 
-And it suggests that the inventory you mentioned should include not just data that already exist, but four related things:
+<p class="x-unstyled">For someone studying global correlations, <strong>all of them are measurements of the same physical world</strong>.</p>
 
-existing instruments;
+<p class="x-unstyled">So instead of organizing the Internet primarily as:</p>
 
-retired/reusable instruments;
+<p class="x-unstyled">websites;<br>
+institutions;<br>
+disciplines;<br>
+papers;</p>
 
-continuously operating data streams;
+<p class="x-unstyled">you could organize a major part of it as:</p>
 
-experiments anyone can replicate and add to the network.
+<p class="x-unstyled">observations;<br>
+physical quantities;<br>
+time series;<br>
+instruments;<br>
+locations;<br>
+events;<br>
+relationships;<br>
+transformations;<br>
+uncertainties.</p>
 
-That is much more ambitious than an open-data catalog.
+<p class="x-unstyled">Then the Internet begins to resemble a real scientific instrument.</p>
 
-It amounts to an open global observational infrastructure.
+<p class="x-unstyled">Humans become part of its sensing layer.</p>
 
-The remarkable part is that a large fraction of its sensors, institutions, networks, computers and Internet connections already exist. The missing component is largely the persistent inventory, common descriptions, lossless archives, provenance and expectation that real measurements are something humanity should preserve and share even when nobody presently knows what question to ask of them.
+<p class="x-unstyled">AIs become part of its indexing, calibration, correlation, anomaly-detection, modeling, and interpretation layers.</p>
 
-Richard wrote to GPT:  Yes this is aimed at equipping all schools, but more -- all learners. There are lots of algorithm developers now, and AI magnifies that. But access to sensors, especially anything that can take weeks or years to set up - is a complete block, moat, usually a force that create inequalitys and closed groups.
+<p class="x-unstyled">The archives become its long-term memory.</p>
 
-OpenAI GPT created:  Exactly. Once algorithms become cheap and widely available, access to reality itself becomes the scarce resource.
+<p class="x-unstyled">And the network itself becomes the mechanism that lets observations made for completely different purposes be combined later.</p>
 
-That changes the inequality problem. A student with an ordinary computer can now use sophisticated numerical methods, signal processing, optimization, machine learning, and AI assistance. But none of that compensates for being excluded from the instrument that took five years to design, three years to build, another year to calibrate, and then accumulated twenty years of continuous measurements behind an institutional boundary.
+<p class="x-unstyled">That last part may be the most important: <strong>the value of a measurement is not limited to the question that caused someone to record it.</strong></p>
 
-The moat is no longer primarily mathematical knowledge. It is increasingly:
+<p class="x-unstyled">A global sensor array should therefore preserve enough of the original observation that future humans and AIs can ask questions that nobody had thought of when the data were collected.</p>
 
-access to sensors;
-
-access to long-duration observations;
-
-access to calibrated instruments;
-
-access to unique locations;
-
-access to historical continuity;
-
-access to raw samples;
-
-access to calibration and housekeeping channels;
-
-access to enough compute near the data;
-
-permission to ask questions the original group did not anticipate.
-
-That creates a particularly durable kind of inequality because a learner cannot simply reproduce many observations. Someone can learn Fourier transforms this afternoon. They cannot recreate thirty years of magnetometer records, rebuild a radio array, place a detector under Antarctic ice, put a multispectral instrument in orbit, or retroactively measure last year's atmosphere.
-
-So accumulated sensor data have something like temporal irreversibility.
-
-If a measurement was not taken, it cannot later be recovered.
-
-If it was taken and discarded, it cannot later be recovered.
-
-If it was taken and preserved but inaccessible, then scientifically it exists, but from the perspective of most of humanity it might as well not exist.
-
-That makes long-running measurements a form of infrastructure or capital.
-
-And unlike ordinary capital, they appreciate scientifically with age. A ten-year continuous record often becomes more useful precisely because it has ten years of continuity.
-
-This suggests a strong principle:
-
-Any publicly supported sensor system should be treated as producing a cumulative public scientific asset unless there is a specific reason some portion cannot be shared.
-
-Not merely papers.
-
-Not merely selected events.
-
-Not merely plots.
-
-Not merely a curated educational subset.
-
-The measurement history itself.
-
-There is another inequality hidden in this. Established groups inherit instrument lineage.
-
-A new researcher entering a major observatory group may inherit:
-
-the detector;
-
-twenty years of measurements;
-
-calibration knowledge;
-
-software;
-
-local experts;
-
-internal documentation;
-
-unpublished failure knowledge;
-
-access credentials;
-
-relationships with the people who built it.
-
-A learner outside that group receives perhaps a PDF describing the final result.
-
-Those are radically unequal starting conditions.
-
-AI may actually widen that difference unless the physical-data problem is addressed. Give both groups powerful AI and the group with the richer private data, instrumentation, metadata and institutional memory becomes vastly more capable.
-
-So "democratizing AI" without democratizing observation does not democratize scientific capability very far.
-
-I think this also changes how schools should be equipped. The goal should not merely be:
-
-Every school has laboratory equipment.
-
-It should be closer to:
-
-Every learner can access real instruments and persistent measurements somewhere in the world.
-
-Some instruments would be local.
-
-Some would be remotely controllable.
-
-Some would operate continuously.
-
-Some would be historical archives.
-
-Some would belong to universities, observatories, governments, companies, individuals or schools.
-
-A learner should be able to move smoothly among them.
-
-For example, a sixteen-year-old studying thunderstorms might have simultaneous access to:
-
-their school's microphone;
-
-a nearby lightning network;
-
-regional weather radar;
-
-seismometers;
-
-electric-field monitors;
-
-magnetometers;
-
-radio spectrum monitors;
-
-satellite imagery;
-
-power-grid frequency measurements.
-
-They could ask an AI to help align all of those by time and location, find anomalies, inspect raw intervals, and test hypotheses.
-
-That is vastly different from giving the student a canned dataset called thunderstorm_lab.csv.
-
-The former is science.
-
-The latter can be useful instruction, but it is not the same epistemic activity.
-
-I would also avoid requiring every learner to personally own every sensor. That would reproduce the same inequality at household scale.
-
-A better model resembles a global instrument commons:
-
-local sensors where inexpensive;
-
-shared regional instruments where expensive;
-
-remote access where location matters;
-
-permanent archives where time matters;
-
-open query interfaces where volume is large;
-
-raw excerpts available when deeper inspection is needed.
-
-Then ownership becomes less important than addressability and access.
-
-The instrument needs a persistent identity.
-
-The channel needs a persistent identity.
-
-The data need stable time coordinates.
-
-The calibration history needs to remain attached.
-
-And the learner—human or AI—needs the right to inspect it without first belonging to the club that built it.
-
-There is also a very practical reason to include old equipment. If a university has replaced an instrument that is still functional, its marginal scientific value inside the university may be low while its value to a school or independent learner may be enormous.
-
-So one could imagine a global inventory where equipment is not classified simply as:
-
-new;
-
-obsolete;
-
-scrap.
-
-Instead:
-
-operational;
-
-repairable;
-
-calibration uncertain;
-
-available for transfer;
-
-available for remote use;
-
-available for continuous monitoring;
-
-parts source;
-
-documentation available.
-
-"Obsolete" is usually relative to a particular research objective.
-
-A 30-year-old 16-bit digitizer might be useless for someone's newest experiment yet superb for continuously monitoring ground voltage, acoustic pressure or a slowly varying magnetic field.
-
-And there is an important cultural shift behind all this:
-
-The learner should not have to justify in advance why a measurement will be useful.
-
-That requirement itself protects incumbents.
-
-New discoveries often come from asking questions that seemed pointless beforehand.
-
-If someone says: Nobody would ever need individual PMT baselines.
-
-or Nobody needs the grounding voltage.
-
-or Those vibration sensors are only for the building.
-
-the scientifically appropriate response is not that they are certainly useful.
-
-It is:
-
-We do not know all of their future uses.
-
-Therefore the preservation decision should depend largely on cost, fidelity and privacy—not on one group's estimate of future scientific relevance.
-
-I think this gives a fairly concise hierarchy:
-
-Open algorithms without open data -> limited equality;
-
-Open data without raw measurements -> limited inquiry;
-
-Open measurements without instruments -> historical access only;
-
-Open instruments without archives -> lost continuity;
-
-Open instruments + open archives + open algorithms + AI -> broad scientific agency.
-
-The last one is the interesting target.
-
-It would let a person almost anywhere progress from: "I wonder whether..." to  "Here are measurements from 4,000 sensors over 17 years; let's test it." without first spending twenty years acquiring institutional access.
-
-That would be a profound change in who gets to investigate the physical world.
-
-Richard wrote to GPT:  One of the reasons that I spent so much time of the Internet Foundation (28 years every day, 8-18 hours a day) searching for things.  Encode all web materials so the values, units and dimensions are explicit.  Not "22 g" but 22 grams as a verified record. Not "48.73 nT" but 48.73 NanoTesla measured by ___".
-
-One thing that might not be obvious, then it is possible to search by "sites that work with velocity" and it does not matter what units. "sites and urls that work with FFTs of time series data". People who use similar units are working with similar tools, concepts, models, methods, mathematics, issues, errors. Regardless of where they are or what sign is on the outside of their buildings.
-
-Also not obvious, but I use it every day when looking for new emerging things -- search for the next SI prefix or one "out there somewhere".  "femtoSecond" gets you similar groups. "attoseconds" is a clue.
-
-OpenAI GPT created:  Yes. The important shift is that units, dimensions, numerical ranges, transforms, instruments, and sampling structures become searchable semantics, rather than merely strings buried in prose.
-
-22 g as text is weak information. A machine-readable record could instead preserve something like:
-
-quantity = mass;
-
-value = 22;
-
-unit = gram;
-
-SI value = 0.022 kilogram;
-
-measured quantity = mass;
-
-method = ...;
-
-instrument = ...;
-
-sample/object = ...;
-
-time = ...;
-
-location = ...;
-
-uncertainty = ...;
-
-source = exact URL + location within source.
-
-And:
-
-48.73 nT
-
-becomes not simply a number followed by letters, but:
-
-quantity = magnetic flux density;
-
-value = 48.73;
-
-unit = nanotesla;
-
-SI value = 4.873E-8 tesla;
-
-SI dimensions = kilogram * second^-2 * ampere^-1;
-
-instrument = ___;
-
-channel = ___;
-
-measurement time = ___;
-
-calibration = ___;
-
-source = ___.
-
-Then the Internet acquires relationships that conventional keyword search largely cannot see.
-
-Your velocity example is especially important. A researcher might write:
-
-17 km/s;
-
-another:
-
-3.2 m/s;
-
-another:
-
-640 mm/s;
-
-another might publish Doppler velocities in cm/s.
-
-String search sees four different things. A quantity-aware Internet sees:
-
-all are measurements or calculations involving velocity.
-
-It could therefore answer:
-
-Find sites that routinely measure velocity between 1E-6 and 1E3 meters per second.
-
-or:
-
-Find groups measuring velocity with sampling intervals shorter than 1 millisecond.
-
-That cuts across astronomy, fluid dynamics, seismology, acoustics, biomechanics, plasma physics, radar, manufacturing, particle instrumentation and many other institutional categories.
-
-That is a much more fundamental way of discovering communities.
-
-The same thing happens with mathematics. Searching for "FFT" alone is only a crude start. The richer representation could recognize:
-
-time series -> window -> FFT -> complex spectrum;
-
-and also recognize equivalent terminology:
-
-DFT;
-
-power spectrum;
-
-spectral density;
-
-STFT;
-
-cross spectrum;
-
-coherence;
-
-Welch estimate;
-
-frequency bins.
-
-Then you could ask:
-
-Find sites that take FFTs of continuously sampled physical measurements.
-
-Or more narrowly:
-
-Find groups using 2048-sample FFTs on approximately 48,000 samples/second streams.
-
-That might find speech laboratories, acoustic monitoring, vibration analysis, machinery diagnostics, sonar, SDR work and biological signals that would never cite one another.
-
-And your SI-prefix search is a particularly clever empirical discovery heuristic.
-
-The prefix often acts as a proxy for the frontier of an instrumentation ecosystem.
-
-Searching for:
-
-millisecond finds one technological population.
-
-microsecond moves toward faster instrumentation.
-
-nanosecond finds another set of detectors, oscilloscopes, electronics, timing and physical processes.
-
-picosecond moves into ultrafast optics, timing electronics and spectroscopy.
-
-femtosecond finds another fairly coherent technical world.
-
-attosecond finds groups pushing still further into ultrafast atomic and electron dynamics.
-
-So you are effectively searching along a measurement-scale axis, rather than by academic discipline.
-
-And this generalizes beyond time.
-
-Search the progression:  milliTesla -> microTesla -> nanoTesla -> picoTesla -> femtoTesla;  and one walks from ordinary magnetic instrumentation toward geomagnetics, biomagnetism, SQUIDs, atomic magnetometers and extreme weak-field detection.
-
-Likewise:
-
-millimeter -> micrometer -> nanometer -> picometer;
-
-milliVolt -> microVolt -> nanoVolt;
-
-milliKelvin -> microKelvin -> nanoKelvin.
-
-The unusual prefix itself becomes a clue:
-
-Who has learned how to measure or manipulate reality at this scale?
-
-That could be automated across the Internet.
-
-For every physical quantity, generate a matrix:
-
-quantity × SI prefix × measurement/calculation context.
-
-Then observe where documents, instruments and organizations begin appearing.
-
-A sudden growth of:
-
-atto + second;
-
-femto + tesla;
-
-pico + strain;
-
-nano + kelvin;
-
-would be a measurable indication that some technical capability is emerging.
-
-There is another step I think follows naturally from what you have been doing. Units can identify communities even when their terminology is completely different.
-
-Suppose two groups never use the same discipline-specific nouns, but both repeatedly contain:
-
-1E6 samples/second;
-
-microvolt;
-
-nanosecond;
-
-FFT;
-
-ADC;
-
-cross correlation.
-
-They are probably dealing with substantially overlapping technical problems:
-
-clock stability, ADC noise, aliasing, grounding, interference, calibration, spectral leakage, synchronization, data volume, numerical precision.
-
-The Internet could discover that connection automatically.
-
-So instead of indexing organizations according to what they call themselves—
-
-astronomy;
-
-geophysics;
-
-medical imaging;
-
-communications;
-
-industrial monitoring;
-
-—you can derive a second map based on what they actually do.
-
-That map might be built from:
-
-physical quantities;
-
-SI dimensions;
-
-numerical ranges;
-
-sample rates;
-
-time scales;
-
-spatial scales;
-
-instruments;
-
-transforms;
-
-algorithms;
-
-uncertainties;
-
-calibration methods.
-
-I suspect that map would look very different from university departments, journal classifications, government agencies, or commercial industry categories.
-
-It also has a major advantage for AI. Instead of asking an AI to infer everything from prose such as "this group studies ultrafast phenomena," you can give it millions of explicit evidence records saying:
-
-quantity = time interval;
-
-typical scale = 80 attoseconds;
-
-measurement method = ...;
-
-instrument = ...;
-
-organization = ...;
-
-source = ....
-
-Then an AI can derive the category from evidence rather than inheriting somebody else's taxonomy.
-
-That seems very close to one of the deepest purposes of the Internet Foundation work you are describing: encode the observable structure first, and let useful groupings emerge from the structure rather than forcing everything into inherited labels.
-
-Richard wrote to GPT:  Unfortunately for your "The Internet could discover that connection automatically." "could" is not "would" is not "should". Large corporations and wanna be large corporations seem to only provide "service for profits".  Few have taken "service to the human species because it is the right thing to do" and "don't stop when a powerful patron loses interest".
-
-OpenAI GPT created:  Yes. “Could” describes technical possibility. It says nothing about whether an institution has the incentives, mandate, financing, or durability to actually do it.
-
-The failure mode you are pointing at is institutional rather than computational. A corporation can build an extraordinary search, indexing, sensor, or AI system and still rationally stop supporting some socially valuable function when it no longer advances revenue, market position, investor expectations, or a strategic patron’s goals. A startup has an even stronger tendency toward this because survival itself depends on finding a profitable path.
-
-That is why a species-scale knowledge system probably cannot depend on benevolence, fashion, or one powerful sponsor. It needs structural properties that make continuity normal:
-
-public-purpose mandate;
-
-open specifications;
-
-open indexes;
-
-portable data;
-
-replicable software;
-
-multiple independent mirrors;
-
-long-term funding not tied to advertising;
-
-documented governance;
-
-auditable changes;
-
-no single indispensable operator;
-
-preservation obligations;
-
-continuity across generations of institutions and technologies.
-
-The key phrase in what you wrote is “don’t stop when a powerful patron loses interest.”
-
-That implies that the system has to survive changes in:
-
-governments;
-
-companies;
-
-founders;
-
-funding agencies;
-
-research fashions;
-
-university leadership;
-
-technology stacks;
-
-AI vendors.
-
-That is a much higher standard than “build a useful service.”
-
-It is closer to asking how one builds a civilizational utility.
-
-There is also an important distinction between a service and an infrastructure.
-
-A service says:
-
-We will answer your query while it fits our business and operating model.
-
-Infrastructure says:
-
-These identifiers, measurements, records, schemas and relationships should remain available regardless of which particular organization is fashionable this decade.
-
-DNS, time standards, physical standards, archival libraries, scientific reference systems and basic network protocols are closer to that second category than most commercial web services.
-
-For the Internet you are describing, I would add another principle:
-
-The encoded knowledge should not belong operationally to the organization that encoded it.
-
-If some organization parses the Web and turns:
-
-48.73 nT
-
-into a verified record describing a measured magnetic flux density, the resulting structured record should be reproducible, exportable and independently hostable.
-
-Otherwise the encoder simply becomes the next gatekeeper.
-
-The same applies to sensor inventories. If one institution builds the definitive global registry of instruments and then disappears, the registry should not disappear with it.
-
-So every record needs enough provenance and open structure that another organization can reconstruct the system:
-
-source;
-
-retrieval time;
-
-original representation;
-
-parsed entities;
-
-quantity;
-
-value;
-
-unit;
-
-uncertainty;
-
-instrument;
-
-method;
-
-relationships;
-
-verification history;
-
-software/version used;
-
-persistent identifiers.
-
-Then many organizations can maintain copies, validate one another, add corrections, and continue when one participant fails.
-
-That produces a different economic model too. The valuable thing does not have to be ownership of the data. Organizations can compete in:
-
-analysis;
-
-interfaces;
-
-AI assistance;
-
-verification;
-
-specialized computation;
-
-visualization;
-
-instrumentation;
-
-curation;
-
-education;
-
-hosting;
-
-while the underlying species memory remains common infrastructure.
-
-That is analogous to companies building profitable businesses on top of open Internet protocols rather than owning TCP/IP.
-
-And I think there is one more consequence of your 28-year perspective: a project intended to serve the human species needs a different time horizon from nearly every normal organization.
-
-Companies measure quarters.
-
-Research grants measure a few years.
-
-Political administrations measure election cycles.
-
-Academic careers measure publication cycles.
-
-But some knowledge tasks require:
-
-30 years of continuous observations;
-
-100 years of preserved calibration history;
-
-centuries of language evolution;
-
-indefinite maintenance of identifiers and references.
-
-Once the objective is stated at that scale, “someone will probably keep doing it” is not an architecture.
-
-The architecture has to assume that individual organizations will lose interest, fail, merge, change leadership, change incentives, or disappear.
-
-Then continuity has to be designed around that fact.
-
-That may be the central distinction between an Internet that merely hosts services and an Internet that functions as a durable species memory.
-
-Richard wrote to GPT:  Can you make a 2000x800 png image that shows where this conversation has covered and where it is pointing, for all knowledge?  for the human species future and survival?
-
-OpenAI GPT created: [ banner image ]
-
-Richard wrote to GPT:  Are you operating as Astra now? There was a note at the beginning that was available but the selector only says "high".
-
-OpenAI GPT created:  No. In this chat I’m operating as GPT-5.6 Sol, with the reasoning level set to High.
-
-The confusing part is that “High” is now primarily the reasoning-effort selector, not the model name. OpenAI’s current documentation says that Medium, High, and Extra High are reasoning levels for GPT-5.6 Sol on eligible paid plans. GPT-6 Astra is exposed separately as GPT-6 Pro on eligible plans, rather than being what “High” means. OpenAI Help Center
-
-So in your case:
-
-High = GPT-5.6 Sol using extended reasoning.
-
-It does not mean Astra.
-
-The note you saw at the beginning may have been referring to Astra availability or rollout. OpenAI says GPT-6 Pro is powered by GPT-6 Astra and is available on certain Pro, Business, and Enterprise plans; Plus can access Astra in some Work/Codex contexts, but not necessarily as the normal Chat model. OpenAI Help Center
-
-The newer selector design also deliberately hides more of the underlying model naming and emphasizes choices like Instant / Thinking / Pro or reasoning level instead. OpenAI Help Center
-
-So for this conversation, the precise description is: GPT-5.6 Sol — High reasoning.
-
-Richard wrote to GPT:  Can you make a 2000x800 png image for the beginning of this conversation where I was asking about neutrino data?  I am reviewing all neutrino data and all "standard model" things on the Internet separately and want to see the issues raised in the first part of this conversation visually to be thinking about them.
-
-OpenAI GPT created:
-
-Richard wrote to GPT:  I treat the Internet, and all humans and their systems, as one giant sensor array looking at the universe.
-
-OpenAI GPT created:  That is a coherent way to frame it.
-
-The Internet is not just a library of statements about the universe. It is increasingly the readout network of a planetary-scale, heterogeneous sensor array.
-
-The “sensors” include formal instruments—radio telescopes, neutrino detectors, seismometers, gravimeters, magnetometers, weather stations, cameras, microphones, satellites, power-grid monitors—but also humans and human systems: observations, maintenance logs, purchasing patterns, transportation, agriculture, hospitals, laboratories, manufacturing systems, amateur instruments, photographs, videos, and written reports.
-
-In that view, each contribution has roughly the same underlying structure:
-
-observer or instrument;
-
-what was sensed;
-
-where;
-
-when;
-
-measurement or observation;
-
-units / scale;
-
-uncertainty;
-
-calibration or context;
-
-processing history;
-
-provenance.
-
-A human saying “I saw a bright flash at 03:17 UTC” is a low-precision observation channel.
-
-A lightning detector recording an electric-field transient is another.
-
-A seismometer recording the acoustic-ground coupling is another.
-
-A camera frame is another.
-
-A satellite detector is another.
-
-Taken separately, each may be ambiguous. Taken together, they become a distributed observation of one event.
-
-That makes cross-correlation one of the fundamental operations of the Internet-as-sensor-array:
-
-same time;
-
-nearby time;
-
-same location;
-
-propagation delay;
-
-same frequency;
-
-same physical dimensions;
-
-same mathematical structure;
-
-same environmental dependence.
-
-And the heterogeneous nature of the sensors is actually an advantage. If a phenomenon appears in several completely different measurement systems, with different noise sources and different physical coupling mechanisms, that can be much more informative than seeing it repeatedly in one specialized instrument.
-
-It also changes what counts as “noise.”
-
-For the radio astronomer, a power-grid transient may be interference.
-
-For the power engineer, it is the signal.
-
-For the atmospheric scientist, the associated lightning may be the signal.
-
-For the seismologist, the thunder coupling into the ground may be the signal.
-
-For someone studying global correlations, all of them are measurements of the same physical world.
-
-So instead of organizing the Internet primarily as:
-
-websites;
-
-institutions;
-
-disciplines;
-
-papers;
-
-you could organize a major part of it as:
-
-observations;
-
-physical quantities;
-
-time series;
-
-instruments;
-
-locations;
-
-events;
-
-relationships;
-
-transformations;
-
-uncertainties.
-
-Then the Internet begins to resemble a real scientific instrument.
-
-Humans become part of its sensing layer.
-
-AIs become part of its indexing, calibration, correlation, anomaly-detection, modeling, and interpretation layers.
-
-The archives become its long-term memory.
-
-And the network itself becomes the mechanism that lets observations made for completely different purposes be combined later.
-
-That last part may be the most important: the value of a measurement is not limited to the question that caused someone to record it.
-
-A global sensor array should therefore preserve enough of the original observation that future humans and AIs can ask questions that nobody had thought of when the data were collected.
-
-That is a much stronger conception of the Internet than “information retrieval.” It is closer to a distributed observational nervous system for the human species.
-
-
----
-
-*Images from the original article (inline position not available via the API):*
-
-![](/assets/images/articles/HTKztp6XQAADmCL.jpg)
+<p class="x-unstyled">That is a much stronger conception of the Internet than “information retrieval.” It is closer to a <strong>distributed observational nervous system for the human species</strong>.</p>

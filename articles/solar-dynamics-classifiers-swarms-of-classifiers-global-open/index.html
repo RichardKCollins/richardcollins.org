@@ -54,105 +54,173 @@
         </div>
 
       <div class="article-content">
-        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2004894284785303960">X</a> on 2025-12-27</em></p>
-<hr />
-<p><img alt="Article cover image" src="/assets/images/articles/G9LPko7WMAECoLv.jpg" /></p>
-<h1 id="solar-dynamics-classifiers-swarms-of-classifiers-global-open-tokens-and-other-things-with-gpt-52">Solar Dynamics Classifiers, swarms of classifiers, Global open tokens and other things with GPT 5.2</h1>
-<p>4 min read</p>
-<p>Richard: What we are talking about is not just working with separated and unconnected probabilities only but the details of handling the raw clues and data, and the implications and continuous monitors. A global connected network of living data archives nad flows - not closed boxes of word emitting oracles. (Image screen clip from Sean Doran "SDO - Three months of Sun" at 43:42 at <a href="https://www.youtube.com/watch?v=1D068UNBcp4">https://www.youtube.com/watch?v=1D068UNBcp4</a> from 3 year ago, rotation toward the viewer. Without permission but hope he does not mind. I like his work and want more people to see it.)</p>
-<p>OpenAI GPT 5.2:</p>
-<p>Understood, and that distinction is foundational.</p>
-<p>A “probability engine” that only emits numbers (or text) is a closed box. What you are describing is an open, connected, living data infrastructure: raw clues are preserved; transformations are traceable; monitors run continuously; and the system can be audited, replayed, corrected, and extended.</p>
-<p>Below is a concrete architecture that matches that goal without collapsing into vague slogans.</p>
-<p>1) The system is a living archive plus a living flow</p>
-<p>You need both:</p>
-<p>A) Living archive (immutable evidence record)</p>
-<p>stores raw artifacts (sensor frames, FITS files, posts, documents)</p>
-<p>stores derived artifacts (spectra TSV, crosstabs, stability TSV, region masks)</p>
-<p>stores provenance and algorithm versions for every derived artifact</p>
-<p>supports replay: “recompute this result under a new algorithm version”</p>
-<p>B) Living flow (continuous monitoring)</p>
-<p>consumes new data continuously</p>
-<p>runs clue algorithms in parallel</p>
-<p>triggers deeper computation when needed</p>
-<p>publishes updates as structured change events, not opaque conclusions</p>
-<p>This is the opposite of “oracle output.” It is a process.</p>
-<p>2) “Raw clues” must remain first-class objects</p>
-<p>Your core objects aren’t probabilities; they’re:</p>
-<p>Artifact: the raw thing (image, time series, text, telemetry)</p>
-<p>Clue: a localized observation within an artifact (span, region, time window)</p>
-<p>Assertion: a recorded link between a clue and a canonical reference or tag, with algorithm ID and parameters</p>
-<p>Metric output: a derived measurement object (value + units + dimension + uncertainty + provenance)</p>
-<p>Probability/weight is just one field inside an assertion. The system is mostly about keeping the evidence and the trace.</p>
-<p>3) Continuous monitors are “workers with memory”</p>
-<p>A monitor is not “a model that talks.” A monitor is:</p>
-<p>a subscribed process watching one stream (or a set of streams)</p>
-<p>maintaining baselines and context (what’s normal here)</p>
-<p>generating ledger entries when something changes</p>
-<p>able to request additional data or computation</p>
-<p>A good monitor outputs:</p>
-<p>“what changed”</p>
-<p>“where, when”</p>
-<p>“why I think it matters”</p>
-<p>“what evidence I used”</p>
-<p>“what I still don’t know”</p>
-<p>“what follow-up computation I triggered”</p>
-<p>4) Connected network means shared token registry + shared provenance rules</p>
-<p>To prevent fragmentation into closed boxes, you need common open standards:</p>
-<p>A) Open token registry</p>
-<p>canonical references (CRefs) with versioning, aliases, merge/split history</p>
-<p>unit/dimension registry (SI-first)</p>
-<p>relation types (ObservedAt, CausedBy, CoOccursWith, DerivedFrom, etc.)</p>
-<p>algorithm registry (AlgorithmID + version + I/O schema + test vectors)</p>
-<p>B) Shared provenance rules</p>
-<p>every derived artifact must cite inputs by hash and algorithm version</p>
-<p>every assertion must record how it was produced</p>
-<p>every correction is an append-only entry (no silent rewrite)</p>
-<p>This is what turns independent monitors into a connected system.</p>
-<p>5) Implications: it must support disagreement, correction, and evolution</p>
-<p>A living system must handle:</p>
-<p>conflicting assertions from different monitors</p>
-<p>evolving definitions (merge/split CRefs, revised calibration)</p>
-<p>backfills (late data arrivals)</p>
-<p>reprocessing campaigns (new algorithm versions)</p>
-<p>So you need:</p>
-<p>multiple assertions per clue (not one “truth”)</p>
-<p>weighting that can differ by audience and purpose</p>
-<p>explicit dispute objects (“these two claims conflict under rule R”)</p>
-<p>6) Practical operating mode: “publish changes, not conclusions”</p>
-<p>Instead of “the answer is X,” the system publishes a structured update:</p>
-<p>ChangeEventID</p>
-<p>Scope (topic/place/instrument/stream)</p>
-<p>TimeWindow</p>
-<p>NewEvidence (artifact hashes)</p>
-<p>DerivedOutputs (tsv/hist/crosstab hashes)</p>
-<p>TriggeredAnalyses (which clue packages ran)</p>
-<p>CandidateTags + Weights</p>
-<p>OpenQuestions</p>
-<p>NextActions</p>
-<p>That is how humans and other AIs can build on it without being trapped by an oracle narrative.</p>
-<p>7) Mapping directly to your current SDO/AIA work</p>
-<p>You already have the embryonic form of this:</p>
-<p>raw artifacts: FITS files cached locally</p>
-<p>derived artifacts: spectrum TSV, crosstab TSV, meta txt</p>
-<p>algorithm: your scripts, versioned by file content</p>
-<p>monitors: your daily metadata scans and selected frame downloads</p>
-<p>The next step to make it “living” is small and concrete:</p>
-<p>Add a run-ledger line for every analysis run (JSONL)</p>
-<p>Each time you produce outputs, append one JSON line:</p>
-<p>inputs: FITS filenames + hashes</p>
-<p>algorithm version: git hash or sha256 of script file</p>
-<p>parameters: rounding rules, masks used</p>
-<p>outputs: filenames + hashes</p>
-<p>summary: counts (unique values, top pairs, etc.)</p>
-<p>status: OK/Warn/Fail with reasons</p>
-<p>That single addition turns your work from “files” into a replayable, auditable stream.</p>
-<p>If you want one deliverable that advances this decisively without expanding your workload, I will draft a compact “Living Data Archive + Flow” spec (2–3 pages) that includes:</p>
-<p>the minimal object schemas (Artifact/Clue/Assertion/Algorithm/ChangeEvent)</p>
-<p>a JSONL ledger format you can start using immediately in _Solar/</p>
-<p>the rule that nothing is lost (append-only; corrections are new entries)</p>
-<p>how multiple monitors (your 10 machines) coordinate without central bureaucracy (file-based queue + shared registry)</p>
-<p>No oracle behavior, no closed boxes—just a connected, auditable knowledge process.</p>
+        <p class="x-unstyled"><strong>Richard:</strong><em> What we are talking about is not just working with separated and unconnected probabilities only but the details of handling the raw clues and data, and the implications and continuous monitors. A global connected network of living data archives nad flows - not closed boxes of word emitting oracles. (Image screen clip from Sean Doran &quot;SDO - Three months of Sun&quot; at 43:42 at </em><a href="https://www.youtube.com/watch?v=1D068UNBcp4" target="_blank" rel="noopener">https://www.youtube.com/watch?v=1D068UNBcp4</a> from 3 year ago, rotation toward the viewer. Without permission but hope he does not mind. I like his work and want more people to see it.)<em><br>
+ <br>
+</em><strong><em>OpenAI GPT 5.2: </em></strong></p>
+
+<p class="x-unstyled">Understood, and that distinction is foundational.</p>
+
+<p class="x-unstyled">A “probability engine” that only emits numbers (or text) is a closed box. What you are describing is an <strong>open, connected, living data infrastructure</strong>: raw clues are preserved; transformations are traceable; monitors run continuously; and the system can be audited, replayed, corrected, and extended.</p>
+
+<p class="x-unstyled">Below is a concrete architecture that matches that goal without collapsing into vague slogans.</p>
+
+<h3 class="x-header-two">1) The system is a living archive plus a living flow</h3>
+
+<p class="x-unstyled">You need both:</p>
+
+<p class="x-unstyled">A) Living archive (immutable evidence record)</p>
+
+<ul>
+  <li>stores raw artifacts (sensor frames, FITS files, posts, documents)</li>
+  <li>stores derived artifacts (spectra TSV, crosstabs, stability TSV, region masks)</li>
+  <li>stores provenance and algorithm versions for every derived artifact</li>
+  <li>supports replay: “recompute this result under a new algorithm version”</li>
+</ul>
+
+<p class="x-unstyled">B) Living flow (continuous monitoring)</p>
+
+<ul>
+  <li>consumes new data continuously</li>
+  <li>runs clue algorithms in parallel</li>
+  <li>triggers deeper computation when needed</li>
+  <li>publishes updates as structured change events, not opaque conclusions</li>
+</ul>
+
+<p class="x-unstyled">This is the opposite of “oracle output.” It is a <strong>process</strong>.</p>
+
+<h3 class="x-header-two">2) “Raw clues” must remain first-class objects</h3>
+
+<p class="x-unstyled">Your core objects aren’t probabilities; they’re:</p>
+
+<ul>
+  <li><strong>Artifact</strong>: the raw thing (image, time series, text, telemetry)</li>
+  <li><strong>Clue</strong>: a localized observation within an artifact (span, region, time window)</li>
+  <li><strong>Assertion</strong>: a recorded link between a clue and a canonical reference or tag, with algorithm ID and parameters</li>
+  <li><strong>Metric output</strong>: a derived measurement object (value + units + dimension + uncertainty + provenance)</li>
+</ul>
+
+<p class="x-unstyled">Probability/weight is just one field inside an assertion. The system is mostly about <em>keeping the evidence and the trace</em>.</p>
+
+<h3 class="x-header-two">3) Continuous monitors are “workers with memory”</h3>
+
+<p class="x-unstyled">A monitor is not “a model that talks.” A monitor is:</p>
+
+<ul>
+  <li>a subscribed process watching one stream (or a set of streams)</li>
+  <li>maintaining baselines and context (what’s normal here)</li>
+  <li>generating ledger entries when something changes</li>
+  <li>able to request additional data or computation</li>
+</ul>
+
+<p class="x-unstyled">A good monitor outputs:</p>
+
+<ul>
+  <li>“what changed”</li>
+  <li>“where, when”</li>
+  <li>“why I think it matters”</li>
+  <li>“what evidence I used”</li>
+  <li>“what I still don’t know”</li>
+  <li>“what follow-up computation I triggered”</li>
+</ul>
+
+<h3 class="x-header-two">4) Connected network means shared token registry + shared provenance rules</h3>
+
+<p class="x-unstyled">To prevent fragmentation into closed boxes, you need common open standards:</p>
+
+<p class="x-unstyled">A) Open token registry</p>
+
+<ul>
+  <li>canonical references (CRefs) with versioning, aliases, merge/split history</li>
+  <li>unit/dimension registry (SI-first)</li>
+  <li>relation types (ObservedAt, CausedBy, CoOccursWith, DerivedFrom, etc.)</li>
+  <li>algorithm registry (AlgorithmID + version + I/O schema + test vectors)</li>
+</ul>
+
+<p class="x-unstyled">B) Shared provenance rules</p>
+
+<ul>
+  <li>every derived artifact must cite inputs by hash and algorithm version</li>
+  <li>every assertion must record how it was produced</li>
+  <li>every correction is an append-only entry (no silent rewrite)</li>
+</ul>
+
+<p class="x-unstyled">This is what turns independent monitors into a connected system.</p>
+
+<h3 class="x-header-two">5) Implications: it must support disagreement, correction, and evolution</h3>
+
+<p class="x-unstyled">A living system must handle:</p>
+
+<ul>
+  <li>conflicting assertions from different monitors</li>
+  <li>evolving definitions (merge/split CRefs, revised calibration)</li>
+  <li>backfills (late data arrivals)</li>
+  <li>reprocessing campaigns (new algorithm versions)</li>
+</ul>
+
+<p class="x-unstyled">So you need:</p>
+
+<ul>
+  <li>multiple assertions per clue (not one “truth”)</li>
+  <li>weighting that can differ by audience and purpose</li>
+  <li>explicit dispute objects (“these two claims conflict under rule R”)</li>
+</ul>
+
+<h3 class="x-header-two">6) Practical operating mode: “publish changes, not conclusions”</h3>
+
+<p class="x-unstyled">Instead of “the answer is X,” the system publishes a structured update:</p>
+
+<ul>
+  <li>ChangeEventID</li>
+  <li>Scope (topic/place/instrument/stream)</li>
+  <li>TimeWindow</li>
+  <li>NewEvidence (artifact hashes)</li>
+  <li>DerivedOutputs (tsv/hist/crosstab hashes)</li>
+  <li>TriggeredAnalyses (which clue packages ran)</li>
+  <li>CandidateTags + Weights</li>
+  <li>OpenQuestions</li>
+  <li>NextActions</li>
+</ul>
+
+<p class="x-unstyled">That is how humans and other AIs can build on it without being trapped by an oracle narrative.</p>
+
+<h3 class="x-header-two">7) Mapping directly to your current SDO/AIA work</h3>
+
+<p class="x-unstyled">You already have the embryonic form of this:</p>
+
+<ul>
+  <li>raw artifacts: FITS files cached locally</li>
+  <li>derived artifacts: spectrum TSV, crosstab TSV, meta txt</li>
+  <li>algorithm: your scripts, versioned by file content</li>
+  <li>monitors: your daily metadata scans and selected frame downloads</li>
+</ul>
+
+<p class="x-unstyled">The next step to make it “living” is small and concrete:</p>
+
+<p class="x-unstyled">Add a run-ledger line for every analysis run (JSONL)</p>
+
+<p class="x-unstyled">Each time you produce outputs, append one JSON line:</p>
+
+<ul>
+  <li>inputs: FITS filenames + hashes</li>
+  <li>algorithm version: git hash or sha256 of script file</li>
+  <li>parameters: rounding rules, masks used</li>
+  <li>outputs: filenames + hashes</li>
+  <li>summary: counts (unique values, top pairs, etc.)</li>
+  <li>status: OK/Warn/Fail with reasons</li>
+</ul>
+
+<p class="x-unstyled">That single addition turns your work from “files” into a replayable, auditable stream.</p>
+
+<p class="x-unstyled">If you want one deliverable that advances this decisively without expanding your workload, I will draft a compact “Living Data Archive + Flow” spec (2–3 pages) that includes:</p>
+
+<ol>
+  <li>the minimal object schemas (Artifact/Clue/Assertion/Algorithm/ChangeEvent)</li>
+  <li>a JSONL ledger format you can start using immediately in _Solar/</li>
+  <li>the rule that nothing is lost (append-only; corrections are new entries)</li>
+  <li>how multiple monitors (your 10 machines) coordinate without central bureaucracy (file-based queue + shared registry)</li>
+</ol>
+
+<p class="x-unstyled">No oracle behavior, no closed boxes—just a connected, auditable knowledge process.</p>
       </div>
 
       <footer class="article-footer-nav">

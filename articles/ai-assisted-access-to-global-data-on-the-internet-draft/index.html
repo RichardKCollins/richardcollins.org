@@ -36,7 +36,7 @@
       <header class="article-header">
         <div class="article-meta-top">
           <time datetime="2025-12-17T23:16:00Z">Dec 17, 2025</time>
-          <span class="meta-dot">·</span><span class="read-time">2 min read</span>
+          <span class="meta-dot">·</span><span class="read-time">1 min read</span>
           <span class="meta-dot">·</span>
         <a href="https://x.com/RichardKCollin2/status/2001521956894515404" class="original-link" target="_blank" rel="noopener">
           Originally published on X ↗
@@ -54,38 +54,49 @@
         </div>
 
       <div class="article-content">
-        <p><em>Originally published on <a href="https://x.com/RichardKCollin2/status/2001521956894515404">X</a> on 2025-12-17</em></p>
-<hr />
-<p><img alt="Article cover image" src="/assets/images/articles/G8bVfIzWgAAKidf.jpg" /></p>
-<h1 id="ai-assisted-access-to-global-data-on-the-internet-draft">AI assisted access to global data on the Internet - draft</h1>
-<p>2 min read</p>
-<p>With GPT 5.2 looking at JSOC (Joint Science Operations Center) at Stanford University for NASA.</p>
-<p>RichardKCollin2 wrote:  Can you give me the query to get the count of all AIA 193 images taken by Solar Dynamic Observatory for Dec 1, 2024?</p>
-<p>GPT 5.2 Answers:  [ Most of the OpenAI interactive content is not accessible in its content specific form because OpenAI does not have a decent content management system on their interface. None of the AIs do.  And copy and paste does not keep track of what the original data means after it get interpreted and places on their site in those limited hand crafted htlm panels of the AI conversation sessions online ].</p>
-<p>Here are two practical “queries” you can use to get the record count of SDO/AIA 193 Å images for 2024-12-01 (Dec 1, 2024).</p>
-<p>1) JSOC RecordSet string (paste into JSOC “RecordSet” box, then click Recount)</p>
-<p>Use the AIA Level 1 EUV 12-second series (aia.lev1_euv_12s) and select the 193 Å channel with [193]: (JSOC)</p>
-<p>aia.lev1_euv_12s[2024.12.01_00:00:00/1d][193]</p>
-<p>This is the same recordset selection pattern JSOC uses (time-range then wavelength selector), and “Recount” returns the number of records. (Peter Young)</p>
-<p>2) Direct HTTP query to JSOC that returns the count (JSON)</p>
-<p>JSOC exposes jsoc_info over HTTP; you can request a recordset summary with op=rs_summary. (Google Groups)</p>
-<p>curl example (robust URL-encoding):</p>
-<p>curl -sG "http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info" \</p>
-<p>--data-urlencode "op=rs_summary" \</p>
-<p>--data-urlencode "ds=aia.lev1_euv_12s[2024.12.01_00:00:00/1d][193]" \</p>
-<p>--data-urlencode "seg=<strong>NONE</strong>" \</p>
-<p>--data-urlencode "link=<strong>NONE</strong>"</p>
-<p>That JSON response includes the record count (field name varies by op/version; if you don’t immediately see it, print the whole JSON and search for n or count). (JSOC)</p>
-<p>[ Here is what it shows on the screen:  And the actual files you need are shown in colored html insets that have to be manually copied or clocked.]</p>
-<hr />
-<p><em>Images from the original article (inline position not available via the API):</em></p>
-<p><img alt="" src="/assets/images/articles/G8bUbc3WYAAI0cY.png" /></p>
+        <p class="x-unstyled">With GPT 5.2 looking at JSOC (Joint Science Operations Center) at Stanford University for NASA.<br>
+<br>
+<strong>RichardKCollin2 wrote:  C</strong>an you give me the query to get the count of all AIA 193 images taken by Solar Dynamic Observatory for Dec 1, 2024?<br>
+<br>
+<strong>GPT 5.2 Answers:  </strong>[ Most of the OpenAI interactive content is not accessible in its content specific form because OpenAI does not have a decent content management system on their interface. None of the AIs do.  And copy and paste does not keep track of what the original data means after it get interpreted and places on their site in those limited hand crafted htlm panels of the AI conversation sessions online ].<br>
+<br>
+Here are two practical “queries” you can use to get the <strong>record count</strong> of <strong>SDO/AIA 193 Å</strong> images for <strong>2024-12-01</strong> (Dec 1, 2024).</p>
+
+<h3 class="x-header-two">1) JSOC RecordSet string (paste into JSOC “RecordSet” box, then click <strong>Recount</strong>)</h3>
+
+<p class="x-unstyled">Use the AIA Level 1 EUV 12-second series (aia.lev1_euv_12s) and select the 193 Å channel with [193]: (<a href="https://jsoc.stanford.edu/AIA/AIA_lev1.html?utm_source=chatgpt.com" target="_blank" rel="noopener">JSOC</a>)</p>
+
+<p class="x-unstyled">aia.lev1_euv_12s[2024.12.01_00:00:00/1d][193]</p>
+
+<p class="x-unstyled">This is the same recordset selection pattern JSOC uses (time-range then wavelength selector), and “Recount” returns the number of records. (<a href="https://pyoung.org/quick_guides/aia_eis_wiki.html?utm_source=chatgpt.com" target="_blank" rel="noopener">Peter Young</a>)</p>
+
+<h3 class="x-header-two">2) Direct HTTP query to JSOC that returns the count (JSON)</h3>
+
+<p class="x-unstyled">JSOC exposes jsoc_info over HTTP; you can request a recordset summary with op=rs_summary. (<a href="https://groups.google.com/g/sunpy/c/KoB5dVnj-EA/discussion?utm_source=chatgpt.com" target="_blank" rel="noopener">Google Groups</a>)</p>
+
+<p class="x-unstyled"><strong>curl example (robust URL-encoding):</strong></p>
+
+<p class="x-unstyled">curl -sG &quot;<a href="http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info" target="_blank" rel="noopener">http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info</a>&quot; \<br>
+  --data-urlencode &quot;op=rs_summary&quot; \<br>
+  --data-urlencode &quot;ds=aia.lev1_euv_12s[2024.12.01_00:00:00/1d][193]&quot; \<br>
+  --data-urlencode &quot;seg=**NONE**&quot; \<br>
+  --data-urlencode &quot;link=**NONE**&quot;</p>
+
+<p class="x-unstyled">That JSON response includes the record count (field name varies by op/version; if you don’t immediately see it, print the whole JSON and search for n or count). (<a href="https://jsoc.stanford.edu/jsocwiki/AjaxJsocConnect?utm_source=chatgpt.com" target="_blank" rel="noopener">JSOC</a>)<br>
+<br>
+[ Here is what it shows on the screen:  And the actual files you need are shown in colored html insets that have to be manually copied or clocked.]<br>
+<br>
+</p>
+
+<figure class="x-media"><a href="/assets/images/articles/G8bUbc3WYAAI0cY.png"><img src="/assets/images/articles/G8bUbc3WYAAI0cY.png" width="818" height="809" alt="" loading="lazy"></a></figure>
+
+<p class="x-blank">&nbsp;</p>
       </div>
 
       <footer class="article-footer-nav">
         <div class="article-nav-links">
           <a href="/articles/with-gemini-pulse-density-modulation-at-sdr-frequencies-and/" class="btn-link">← With Gemini - pulse density modulation a...</a>
-          <a href="/articles/internet-at-the-community-level/" class="btn-link">Internet at the community level... →</a>
+          <a href="/articles/internet-at-the-community-level/" class="btn-link">Internet at the community level ... →</a>
         </div>
         <div class="article-footer-author">
           <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>

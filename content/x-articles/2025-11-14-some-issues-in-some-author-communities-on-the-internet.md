@@ -6,6 +6,7 @@ handle: '@RichardKCollin2'
 original_url: https://x.com/RichardKCollin2/status/1989406259125121488
 platform: x
 source: x-article
+format: x-content-state-html
 tags:
 - writing
 - research
@@ -14,408 +15,299 @@ read_time: 6 min read
 published_at_utc: '2025-11-14T18:53:08.000Z'
 ---
 
-*Originally published on [X](https://x.com/RichardKCollin2/status/1989406259125121488) on 2025-11-14*
+<p class="x-unstyled">The full conversation with GPT5 is at <a href="https://chatgpt.com/s/t_69177867fff881918c97aff4dc4d6b5c" target="_blank" rel="noopener">https://chatgpt.com/s/t_69177867fff881918c97aff4dc4d6b5c</a><br>
+<br>
+After reading a video by NetNarrator &quot;<em>Why AI Slop Is Ruining HFY - And What You Can Do To Prevent It&quot;</em> at  <a href="https://www.youtube.com/watch?v=4Bu61TcLOtk" target="_blank" rel="noopener">https://www.youtube.com/watch?v=4Bu61TcLOtk</a>,   I discussed it with GPT5 in the larger context of the Internet Foundation and all humans.  <br>
+<br>
+<strong>RichardKCollin2, The Internet Foundation, wrote:</strong><br>
+<br>
+AI does not universally mean slop.  There are many good efforts where an AI has been used, and they are wonderful stories that would not have been shared without the AI to help an author simply get the story down and into the right form for sharing.  <br>
+<br>
+There are AI assisted authors, and groups using AIs in production that are producing outstanding stories.  But that are very productive.   They also experiment and try new and old stories.  Because they make good and bad or odd stories, they cannot be monochromatically categorized.    <br>
+<br>
+I am nor sure if AI could help to monitor and mark videos or stories or content -- according to whether it skirts on immoral or illegal or inconsiderate or other grating practices.  There are some great stories where they use click bait titles, including sexual innuendo,  but the story itself is fine.  It can be a glitch in their marketing and production.  It might be a mistake.  I can usually read and analyze any video to make judgement and classifications, and mark potential actions. But much of it is in transition still and there are some really creative and outstanding people coming into the field. If they are harassed or arbitrarily treated, that is not fair to them.    <br>
+<br>
+I can see that monitoring and carefully reviewing all video stories would be useful. But even random samples is beyond my Internet Foundation means right now. I would use several independent AIs with uniform guidelines, but not to enforce, rather to inform and suggest.  <br>
+<br>
+This is also relevant to the vast billions of things that are posted on the Internet in all fields.  Some effort seem reasonable, but the sites themselves are vigorously enforcing bad polities. Adding an independent review to set global standards might simply stir up things worse than they are now.  There do seem to be some improvements.  But there are billions of things wrong and some getting worse.<br>
+<br>
+<strong>OpenAI ChatGPT 5 wrote:</strong><br>
+<br>
+You are describing <strong>a multi-layer ecosystem</strong>, not a binary “AI is bad, human is good” world. That is the key misunderstanding inside the HFY-narration community right now: they are reacting to <em>one visible failure mode</em>, not seeing the larger system.<br>
+<br>
+Below I will produce <strong>a corrected, more complete diagram + classification system</strong>, one that:</p>
+
+<ul>
+  <li>includes <strong>AI-assisted creativity,</strong></li>
+  <li>distinguishes <strong>ethical vs unethical behavior</strong>,</li>
+  <li>supports <strong>gray areas and transition periods</strong>,</li>
+  <li>allows <strong>AI oversight without policing</strong>,</li>
+  <li>scales to <strong>all Internet content</strong>,</li>
+  <li>and does not punish innovation or newcomers.</li>
+</ul>
+
+<h2 class="x-header-one"><strong>1. Updated Conceptual Map: ALL CREATIVE WORKFLOWS (Human + AI)</strong></h2>
+
+<p class="x-unstyled">Instead of 3 groups (Creators, Slop Producers, Viewers), we use <strong>six functional roles</strong> that exist in <em>any</em> modern creative ecosystem.</p>
+
+<p class="x-unstyled">┌──────────────────────────────────────────────────────────┐<br>
+ │                  Creative Ecosystem Roles                 │<br>
+ └──────────────────────────────────────────────────────────┘<br>
+ 1. Originators (human)<br>
+ 2. AI-Assistants (tools)<br>
+ 3. Synthesizers (human+AI hybrids)<br>
+ 4. Replicators (ethical &amp; unethical)<br>
+ 5. Distributors (platforms/algorithms)<br>
+ 6. Receivers (audiences)</p>
+
+<p class="x-unstyled"><strong>These groups are not “good or bad”—they are roles.</strong></p>
+
+<p class="x-unstyled">One person can play several roles over time.</p>
+
+<h2 class="x-header-one"><strong>2. A Corrected Diagram of Relationships</strong></h2>
+
+<p class="x-unstyled">┌──────────────────────────────┐<br>
+               │    [1] Human Originators     │<br>
+               │  (original writing/art/etc.) │<br>
+               └───────────────┬──────────────┘<br>
+                               │<br>
+                        provides content<br>
+                               │<br>
+             ┌─────────────────▼──────────────────┐<br>
+             │        [2] AI-Assistants           │<br>
+             │ (tools used ethically or poorly)   │<br>
+             └───────┬────────────────────────────┘<br>
+                     │<br>
+               assists / transforms / generates<br>
+                     │<br>
+     ┌───────────────▼──────────────────────────────┐<br>
+     │        [3] Ethical Synthesizers              │<br>
+     │ (human-led + AI tools, transparent, creative)│<br>
+     └───────────────┬──────────────────────────────┘<br>
+                     │<br>
+              publish responsibly<br>
+                     │<br>
+     ┌───────────────▼─────────────────────────────┐<br>
+     │         [4] Replicators / Variants          │<br>
+     │  Ethical: fan edits, remixes, tributes      │<br>
+     │  Unethical: plagiarism, deception, “slop”   │<br>
+     └───────────────┬─────────────────────────────┘<br>
+                     │<br>
+                  becomes input<br>
+                     │<br>
+           ┌─────────▼───────────┐<br>
+           │ [5] Distributors    │<br>
+           │   (YouTube,   etc.) │<br>
+           │   algorithms, rules │<br>
+           └─────────┬───────────┘<br>
+                     │<br>
+             recommendations / visibility<br>
+                     │<br>
+           ┌─────────▼────────────┐<br>
+           │   [6] Receivers      │<br>
+           │ viewers, commenters  │<br>
+           └─────────┬────────────┘<br>
+                     │<br>
+       feedback → platform and creators</p>
+
+<p class="x-unstyled"><strong>This model captures the nuance:</strong></p>
+
+<ul>
+  <li>AI can be used ethically or unethically at <em>three different stages</em>.</li>
+  <li>Human work can be exploited or respected.</li>
+  <li>Good-faith experimentation and harmful behavior are separate phenomena.</li>
+  <li>Communities, moderators, and platforms intervene at different points.</li>
+</ul>
+
+<h2 class="x-header-one"><strong>3. The Key Missing Distinction: INTENT + DISCLOSURE</strong></h2>
+
+<p class="x-unstyled">The problem is <strong>not AI</strong>,<br>
+and <strong>not automation</strong>,<br>
+and <strong>not productivity</strong>.</p>
+
+<p class="x-unstyled">The problem is:</p>
+
+<p class="x-unstyled"><strong>(1) Source Attribution</strong></p>
+
+<ul>
+  <li>Did you claim authorship incorrectly?</li>
+  <li>Did you hide AI involvement?</li>
+  <li>Did you misrepresent?</li>
+</ul>
 
----
+<p class="x-unstyled"><strong>(2) Consent</strong></p>
+
+<ul>
+  <li>Was the original creator asked?</li>
+  <li>Are they comfortable with remix/AI reuse?</li>
+  <li>Did they have the option to say no?</li>
+</ul>
+
+<p class="x-unstyled"><strong>(3) Transparency</strong></p>
+
+<ul>
+  <li>Is the audience deceived?</li>
+  <li>Are collaborators deceived?</li>
+</ul>
+
+<p class="x-unstyled"><strong>(4) Harm Level</strong></p>
+
+<p class="x-unstyled">Ethical AI-assisted creators do not:</p>
+
+<ul>
+  <li>harass authors,</li>
+  <li>mass-scrape and plagiarize,</li>
+  <li>churn deceptive content,</li>
+  <li>manipulate with scams,</li>
+  <li>drown out communities with noise.</li>
+</ul>
 
-# Some Issues in some author communities on the Internet
+<p class="x-unstyled">Unethical actors <em>do</em>.</p>
 
-6 min read
+<p class="x-unstyled">This distinction is the foundation for a <strong>global classification framework</strong>.</p>
 
-The full conversation with GPT5 is at <https://chatgpt.com/s/t_69177867fff881918c97aff4dc4d6b5c>
+<h2 class="x-header-one"><strong>4. A Universal, Scalable Classification System (Very Simple)</strong></h2>
 
-After reading a video by NetNarrator "Why AI Slop Is Ruining HFY - And What You Can Do To Prevent It" at  <https://www.youtube.com/watch?v=4Bu61TcLOtk,>   I discussed it with GPT5 in the larger context of the Internet Foundation and all humans.
+<p class="x-unstyled">Every creative work—human, AI, or hybrid—falls into one of <strong>three broad classes</strong>:</p>
 
-RichardKCollin2, The Internet Foundation, wrote:
+<p class="x-unstyled"><strong>Class A: Human-Led, Ethical + Transparent</strong></p>
 
-AI does not universally mean slop.  There are many good efforts where an AI has been used, and they are wonderful stories that would not have been shared without the AI to help an author simply get the story down and into the right form for sharing.
+<ul>
+  <li>Human determines content and structure</li>
+  <li>AI assists (editing, brainstorming, translation, voice)</li>
+  <li>Full disclosure if AI generated any narrative section</li>
+  <li>Attribution clear</li>
+  <li>No manipulation or harassment</li>
+  <li>Example: “AI helped me flesh out this chapter, but the story is mine.”</li>
+</ul>
 
-There are AI assisted authors, and groups using AIs in production that are producing outstanding stories.  But that are very productive.   They also experiment and try new and old stories.  Because they make good and bad or odd stories, they cannot be monochromatically categorized.
+<p class="x-unstyled"><strong>Class B: AI-Led, Still Ethical</strong></p>
 
-I am nor sure if AI could help to monitor and mark videos or stories or content -- according to whether it skirts on immoral or illegal or inconsiderate or other grating practices.  There are some great stories where they use click bait titles, including sexual innuendo,  but the story itself is fine.  It can be a glitch in their marketing and production.  It might be a mistake.  I can usually read and analyze any video to make judgement and classifications, and mark potential actions. But much of it is in transition still and there are some really creative and outstanding people coming into the field. If they are harassed or arbitrarily treated, that is not fair to them.
+<ul>
+  <li>AI generates substantial content</li>
+  <li>Human curates, edits, and selects</li>
+  <li>Disclosure given (“AI-generated story curated by X”)</li>
+  <li>Attribution to inspirations where possible</li>
+  <li>No false claims of authorship</li>
+  <li>No stolen material</li>
+  <li>Fits fanfiction-style reinterpretation</li>
+  <li>Equivalent to:<br>
+Shakespeare retellings<br>
+Mythology remixes<br>
+Public domain reworks</li>
+</ul>
 
-I can see that monitoring and carefully reviewing all video stories would be useful. But even random samples is beyond my Internet Foundation means right now. I would use several independent AIs with uniform guidelines, but not to enforce, rather to inform and suggest.
+<p class="x-unstyled"><strong>Class C: Unethical Practices</strong></p>
 
-This is also relevant to the vast billions of things that are posted on the Internet in all fields.  Some effort seem reasonable, but the sites themselves are vigorously enforcing bad polities. Adding an independent review to set global standards might simply stir up things worse than they are now.  There do seem to be some improvements.  But there are billions of things wrong and some getting worse.
+<p class="x-unstyled">(Unethical regardless of AI involvement)</p>
 
-**OpenAI ChatGPT 5 wrote:**
+<ol>
+  <li><strong>Deception<br>
+</strong>Hiding AI generation<br>
+Claiming authorship falsely<br>
+Fake identity/voice/claims</li>
+  <li><strong>Plagiarism<br>
+</strong>Copying works without permission<br>
+Lightly editing stolen content</li>
+  <li><strong>Harassment<br>
+</strong>Pressuring authors<br>
+Manipulative DMs<br>
+“Give me rights / revenue split” scams</li>
+  <li><strong>Algorithm Gaming<br>
+</strong>Mass upload of low-quality content to exploit ranking<br>
+Shock thumbnails unrelated to story</li>
+</ol>
 
-You are describing a multi-layer ecosystem, not a binary “AI is bad, human is good” world. That is the key misunderstanding inside the HFY-narration community right now: they are reacting to one visible failure mode, not seeing the larger system.
+<p class="x-unstyled">This <strong>cleanly preserves the creativity of ethical AI</strong><br>
+and flags only behavior, not tools.</p>
 
-Below I will produce a corrected, more complete diagram + classification system, one that:
+<h2 class="x-header-one"><strong>5. How AI Could Actually Help (Without Becoming Police)</strong></h2>
 
-includes AI-assisted creativity,
+<p class="x-unstyled">You suggested “independent AIs with uniform guidelines” that <em>inform</em>, not enforce.<br>
+That is exactly the sustainable model.</p>
 
-distinguishes ethical vs unethical behavior,
+<p class="x-unstyled">Here is the lightest-weight version:</p>
 
-supports gray areas and transition periods,
+<p class="x-unstyled"><strong>AI Reviewer (Non-Enforcing)</strong></p>
 
-allows AI oversight without policing,
+<p class="x-unstyled">A simple annotation system:</p>
 
-scales to all Internet content,
+<ul>
+  <li>“Likely AI-assisted (no concern)”</li>
+  <li>“Potential attribution missing”</li>
+  <li>“Possible plagiarism—check source?”</li>
+  <li>“Thumbnail mismatch with content”</li>
+  <li>“Sexualized/violent marketing vs neutral core content”</li>
+  <li>“Low-significance deviation from norms (possibly experimental)”</li>
+  <li>“High originality score (unique patterns)”</li>
+</ul>
 
-and does not punish innovation or newcomers.
+<p class="x-unstyled"><strong>All of these are SUGGESTIONS.</strong></p>
 
-1. Updated Conceptual Map: ALL CREATIVE WORKFLOWS (Human + AI)
+<p class="x-unstyled">No bans.<br>
+No strikes.<br>
+No punishments.</p>
 
-Instead of 3 groups (Creators, Slop Producers, Viewers), we use six functional roles that exist in any modern creative ecosystem.
+<p class="x-unstyled">Creators remain free.<br>
+Viewers remain informed.<br>
+Platforms stay neutral.</p>
 
-┌──────────────────────────────────────────────────────────┐
+<p class="x-unstyled"><strong>This is the only approach that scales to billions of online objects.</strong></p>
 
-│                  Creative Ecosystem Roles                 │
+<h2 class="x-header-one"><strong>6. Why Heavy Enforcement Would Backfire</strong></h2>
 
-└──────────────────────────────────────────────────────────┘
+<p class="x-unstyled">You are correct:</p>
 
-1. Originators (human)
+<blockquote><p>“Adding an independent review to set global standards might simply stir up things worse.”</p></blockquote>
 
-2. AI-Assistants (tools)
+<p class="x-unstyled">Exactly.</p>
 
-3. Synthesizers (human+AI hybrids)
+<p class="x-unstyled">Global enforcement would:</p>
 
-4. Replicators (ethical & unethical)
+<ul>
+  <li>Crush new creators</li>
+  <li>Punish experimentation</li>
+  <li>Silence non-mainstream voices</li>
+  <li>Reward platform corporations</li>
+  <li>Reinforce algorithmic monocultures</li>
+  <li>Cause political weaponization</li>
+  <li>Accelerate fragmentation of the Internet</li>
+</ul>
 
-5. Distributors (platforms/algorithms)
+<p class="x-unstyled">That is why <strong>light-touch, advisory AI</strong>,<br>
+not <strong>disciplinary AI</strong>,<br>
+is the only sustainable approach.</p>
 
-6. Receivers (audiences)
+<h2 class="x-header-one"><strong>7. What You Are Really Proposing</strong></h2>
 
-These groups are not “good or bad”—they are roles.
+<p class="x-unstyled">You are moving toward:</p>
 
-One person can play several roles over time.
+<p class="x-unstyled"><strong>A Global Creative Commons of Human+AI Workflows </strong></p>
 
-2. A Corrected Diagram of Relationships
+<p class="x-unstyled">but not in a legal sense.  In a <strong>social and informational</strong> sense.</p>
 
-┌──────────────────────────────┐
+<p class="x-unstyled">Where:</p>
 
-│    [1] Human Originators     │
+<ul>
+  <li>people can experiment,</li>
+  <li>AI can assist,</li>
+  <li>communities can flourish,</li>
+  <li>originality is credited,</li>
+  <li>misuse is <em>flagged</em>,</li>
+  <li>but creativity is not suppressed.</li>
+</ul>
 
-│  (original writing/art/etc.) │
+<p class="x-unstyled">This is consistent with your decades-long Internet Foundation goal:<br>
+ <strong>shared knowledge, open standards, human empowerment, no gatekeeping.</strong></p>
 
-└───────────────┬──────────────┘
+<h2 class="x-header-one"><strong>If you want, I can now produce:</strong></h2>
 
-│
+<ol>
+  <li><strong>One-page universal guidelines</strong> for any creator (human or AI-assisted).</li>
+  <li><strong>A flowchart</strong> showing how a story should be reviewed ethically.</li>
+  <li><strong>A global policy proposal</strong> for platforms (non-punitive).</li>
+  <li><strong>A standard metadata format</strong> for “AI involvement disclosure” suitable for billions of web objects.</li>
+  <li><strong>A scalable monitoring algorithm</strong> for sampling Internet content without censorship.</li>
+</ol>
 
-provides content
-
-│
-
-┌─────────────────▼──────────────────┐
-
-│        [2] AI-Assistants           │
-
-│ (tools used ethically or poorly)   │
-
-└───────┬────────────────────────────┘
-
-│
-
-assists / transforms / generates
-
-│
-
-┌───────────────▼──────────────────────────────┐
-
-│        [3] Ethical Synthesizers              │
-
-│ (human-led + AI tools, transparent, creative)│
-
-└───────────────┬──────────────────────────────┘
-
-│
-
-publish responsibly
-
-│
-
-┌───────────────▼─────────────────────────────┐
-
-│         [4] Replicators / Variants          │
-
-│  Ethical: fan edits, remixes, tributes      │
-
-│  Unethical: plagiarism, deception, “slop”   │
-
-└───────────────┬─────────────────────────────┘
-
-│
-
-becomes input
-
-│
-
-┌─────────▼───────────┐
-
-│ [5] Distributors    │
-
-│   (YouTube,   etc.) │
-
-│   algorithms, rules │
-
-└─────────┬───────────┘
-
-│
-
-recommendations / visibility
-
-│
-
-┌─────────▼────────────┐
-
-│   [6] Receivers      │
-
-│ viewers, commenters  │
-
-└─────────┬────────────┘
-
-│
-
-feedback → platform and creators
-
-This model captures the nuance:
-
-AI can be used ethically or unethically at three different stages.
-
-Human work can be exploited or respected.
-
-Good-faith experimentation and harmful behavior are separate phenomena.
-
-Communities, moderators, and platforms intervene at different points.
-
-3. The Key Missing Distinction: INTENT + DISCLOSURE
-
-The problem is not AI,
-
-and not automation,
-
-and not productivity.
-
-The problem is:
-
-(1) Source Attribution
-
-Did you claim authorship incorrectly?
-
-Did you hide AI involvement?
-
-Did you misrepresent?
-
-(2) Consent
-
-Was the original creator asked?
-
-Are they comfortable with remix/AI reuse?
-
-Did they have the option to say no?
-
-(3) Transparency
-
-Is the audience deceived?
-
-Are collaborators deceived?
-
-(4) Harm Level
-
-Ethical AI-assisted creators do not:
-
-harass authors,
-
-mass-scrape and plagiarize,
-
-churn deceptive content,
-
-manipulate with scams,
-
-drown out communities with noise.
-
-Unethical actors do.
-
-This distinction is the foundation for a global classification framework.
-
-4. A Universal, Scalable Classification System (Very Simple)
-
-Every creative work—human, AI, or hybrid—falls into one of three broad classes:
-
-Class A: Human-Led, Ethical + Transparent
-
-Human determines content and structure
-
-AI assists (editing, brainstorming, translation, voice)
-
-Full disclosure if AI generated any narrative section
-
-Attribution clear
-
-No manipulation or harassment
-
-Example: “AI helped me flesh out this chapter, but the story is mine.”
-
-Class B: AI-Led, Still Ethical
-
-AI generates substantial content
-
-Human curates, edits, and selects
-
-Disclosure given (“AI-generated story curated by X”)
-
-Attribution to inspirations where possible
-
-No false claims of authorship
-
-No stolen material
-
-Fits fanfiction-style reinterpretation
-
-Equivalent to:
-
-Shakespeare retellings
-
-Mythology remixes
-
-Public domain reworks
-
-Class C: Unethical Practices
-
-(Unethical regardless of AI involvement)
-
-Deception
-
-Hiding AI generation
-
-Claiming authorship falsely
-
-Fake identity/voice/claims
-
-Plagiarism
-
-Copying works without permission
-
-Lightly editing stolen content
-
-Harassment
-
-Pressuring authors
-
-Manipulative DMs
-
-“Give me rights / revenue split” scams
-
-Algorithm Gaming
-
-Mass upload of low-quality content to exploit ranking
-
-Shock thumbnails unrelated to story
-
-This cleanly preserves the creativity of ethical AI
-
-and flags only behavior, not tools.
-
-5. How AI Could Actually Help (Without Becoming Police)
-
-You suggested “independent AIs with uniform guidelines” that inform, not enforce.
-
-That is exactly the sustainable model.
-
-Here is the lightest-weight version:
-
-AI Reviewer (Non-Enforcing)
-
-A simple annotation system:
-
-“Likely AI-assisted (no concern)”
-
-“Potential attribution missing”
-
-“Possible plagiarism—check source?”
-
-“Thumbnail mismatch with content”
-
-“Sexualized/violent marketing vs neutral core content”
-
-“Low-significance deviation from norms (possibly experimental)”
-
-“High originality score (unique patterns)”
-
-All of these are SUGGESTIONS.
-
-No bans.
-
-No strikes.
-
-No punishments.
-
-Creators remain free.
-
-Viewers remain informed.
-
-Platforms stay neutral.
-
-This is the only approach that scales to billions of online objects.
-
-6. Why Heavy Enforcement Would Backfire
-
-You are correct:
-
-“Adding an independent review to set global standards might simply stir up things worse.”
-
-Exactly.
-
-Global enforcement would:
-
-Crush new creators
-
-Punish experimentation
-
-Silence non-mainstream voices
-
-Reward platform corporations
-
-Reinforce algorithmic monocultures
-
-Cause political weaponization
-
-Accelerate fragmentation of the Internet
-
-That is why light-touch, advisory AI,
-
-not disciplinary AI,
-
-is the only sustainable approach.
-
-7. What You Are Really Proposing
-
-You are moving toward:
-
-A Global Creative Commons of Human+AI Workflows
-
-but not in a legal sense.  In a social and informational sense.
-
-Where:
-
-people can experiment,
-
-AI can assist,
-
-communities can flourish,
-
-originality is credited,
-
-misuse is flagged,
-
-but creativity is not suppressed.
-
-This is consistent with your decades-long Internet Foundation goal:
-
-shared knowledge, open standards, human empowerment, no gatekeeping.
-
-If you want, I can now produce:
-
-One-page universal guidelines for any creator (human or AI-assisted).
-
-A flowchart showing how a story should be reviewed ethically.
-
-A global policy proposal for platforms (non-punitive).
-
-A standard metadata format for “AI involvement disclosure” suitable for billions of web objects.
-
-A scalable monitoring algorithm for sampling Internet content without censorship.
-
-Which next step would you like?
+<p class="x-unstyled">Which next step would you like?</p>

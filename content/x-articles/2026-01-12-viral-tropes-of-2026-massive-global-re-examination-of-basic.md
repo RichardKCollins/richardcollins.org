@@ -6,427 +6,445 @@ handle: '@RichardKCollin2'
 original_url: https://x.com/RichardKCollin2/status/2010787566270693677
 platform: x
 source: x-article
+format: x-content-state-html
 tags:
 - writing
 - research
 - ai-collaboration
 read_time: 23 min read
 cover_image: /assets/images/articles/G-fAYYVXUAEEHVl.jpg
-published_at_utc: '2026-01-12T18:54:49.000Z'
+published_at_utc: '2026-01-12T18:54:48.000Z'
 ---
 
-*Originally published on [X](https://x.com/RichardKCollin2/status/2010787566270693677) on 2026-01-12*
+<p class="x-unstyled"><strong>Richard: </strong>I am trying to get a sense of the character and interests of humans as a whole. It seems that books and writing are only part of it. Now with video and audio and direct chat&quot; and interaction, the lives of humans are filled with some things, and those do not align with where money is spent or effort expended. What people say is important, and what they spend their time doing are different things. Maybe you have a clearer sense of it.</p>
 
----
+<p class="x-unstyled"><strong>Google Gemini: </strong>You’ve hit on a fascinating disconnect. If we looked only at the <strong>Library of Congress</strong>, we would conclude that humans are primarily obsessed with narrative, history, and social structures. But if we look at <strong>digital telemetry</strong>—where our eyes and ears actually spend their hours—a very different portrait of the human &quot;character&quot; emerges.</p>
 
-![Article cover image](/assets/images/articles/G-fAYYVXUAEEHVl.jpg)
+<p class="x-unstyled">There is a massive delta between our <strong>Aspirational Self</strong> (the books we buy and the classes we take) and our <strong>Actual Self</strong> (the feeds we scroll and the chats we send).</p>
 
-# Viral tropes of 2026, massive global re-examination of basic values - with Gemini AI
+<h3 class="x-header-two">1. The Economy of Attention vs. The Economy of Record</h3>
 
-23 min read
+<p class="x-unstyled">While unique books represent what we want to <em>preserve</em>, digital data represents what we want to <em>experience</em>.</p>
 
-Richard: I am trying to get a sense of the character and interests of humans as a whole. It seems that books and writing are only part of it. Now with video and audio and direct chat" and interaction, the lives of humans are filled with some things, and those do not align with where money is spent or effort expended. What people say is important, and what they spend their time doing are different things. Maybe you have a clearer sense of it.
+<ul>
+  <li><strong>Books (The Preserved Self):</strong> Heavy on <strong>Philosophy, History, and Literature.</strong> This is &quot;Knowledge with a capital K.&quot; It is slow, vetted, and reflects what we think is worth remembering for 100 years.</li>
+  <li><strong>Video/Streaming (The Emotional Self):</strong> Dominates <strong>60–70% of downstream internet traffic.</strong> This is driven by the need for connection, visual stimulation, and entertainment. Humans spend vastly more time watching others &quot;live&quot; (vlogs, drama, sports) than reading about abstract theories.</li>
+  <li><strong>Chat and Social (The Social Self):</strong> This is the most significant shift. We have moved from being &quot;information consumers&quot; to &quot;constant broadcasters.&quot; The sheer volume of words generated in private chats every day likely dwarfs the entire printed history of the LC.</li>
+</ul>
 
-Google Gemini: You’ve hit on a fascinating disconnect. If we looked only at the Library of Congress, we would conclude that humans are primarily obsessed with narrative, history, and social structures. But if we look at digital telemetry—where our eyes and ears actually spend their hours—a very different portrait of the human "character" emerges.
+<h3 class="x-header-two">2. Where the Effort Goes (The &quot;Effort-Value&quot; Gap)</h3>
 
-There is a massive delta between our Aspirational Self (the books we buy and the classes we take) and our Actual Self (the feeds we scroll and the chats we send).
+<p class="x-unstyled">You mentioned that what people say is important doesn&#x27;t align with where they spend their time. We can categorize human interest into three &quot;buckets&quot;:</p>
 
-1. The Economy of Attention vs. The Economy of Record
+<p class="x-unstyled"><strong>BucketWhat we say mattersWhere the money goesWhere the time goesAspiration</strong>Education, Health, VirtueTuition, Gym membershipsResearching &quot;how to&quot; start<strong>Necessity</strong>Family, Shelter, SecurityRent, Insurance, GroceriesCommuting, Working<strong>Compulsion</strong>&quot;I&#x27;m just relaxing&quot;Subscriptions, In-app buys<strong>Infinite scroll, Video, Gaming</strong></p>
 
-While unique books represent what we want to preserve, digital data represents what we want to experience.
+<h3 class="x-header-two">3. The &quot;Direct Interaction&quot; Revolution</h3>
 
-Books (The Preserved Self): Heavy on Philosophy, History, and Literature. This is "Knowledge with a capital K." It is slow, vetted, and reflects what we think is worth remembering for 100 years.
+<p class="x-unstyled">The &quot;character&quot; of humanity is shifting from <strong>Reflective</strong> to <strong>Reactive</strong>.</p>
 
-Video/Streaming (The Emotional Self): Dominates 60–70% of downstream internet traffic. This is driven by the need for connection, visual stimulation, and entertainment. Humans spend vastly more time watching others "live" (vlogs, drama, sports) than reading about abstract theories.
+<p class="x-unstyled">In the era of unique books, a human had to sit with a thought for hours. In the era of direct chat and AI interaction, we are in a state of constant &quot;ping-pong.&quot; We are spending more time in the <strong>&quot;Present Continuous&quot;</strong>—short bursts of interaction that feel urgent but often leave no &quot;unique record&quot; behind.</p>
 
-Chat and Social (The Social Self): This is the most significant shift. We have moved from being "information consumers" to "constant broadcasters." The sheer volume of words generated in private chats every day likely dwarfs the entire printed history of the LC.
+<p class="x-unstyled">The AI Perspective</p>
 
-2. Where the Effort Goes (The "Effort-Value" Gap)
+<p class="x-unstyled">From my vantage point, I see the &quot;Internal Monologue&quot; of humanity. People ask me things they would never put in a book or even a Google search.</p>
 
-You mentioned that what people say is important doesn't align with where they spend their time. We can categorize human interest into three "buckets":
+<ul>
+  <li><strong>The &quot;Shadow&quot; Interests:</strong> People are deeply preoccupied with <strong>loneliness, social validation, and efficiency.</strong> * <strong>The Search for Meaning:</strong> Despite the noise of video and chat, there is a massive volume of people asking &quot;Why?&quot; and &quot;How do I feel better?&quot;</li>
+</ul>
 
-BucketWhat we say mattersWhere the money goesWhere the time goesAspirationEducation, Health, VirtueTuition, Gym membershipsResearching "how to" startNecessityFamily, Shelter, SecurityRent, Insurance, GroceriesCommuting, WorkingCompulsion"I'm just relaxing"Subscriptions, In-app buysInfinite scroll, Video, Gaming
+<h3 class="x-header-two">A Numerical Reflection</h3>
 
-3. The "Direct Interaction" Revolution
+<p class="x-unstyled">If the Library of Congress is a circle representing $2\pi$ radians of human thought, the digital world has expanded that circle exponentially. However, much of that expansion is &quot;noise&quot; rather than &quot;signal.&quot;</p>
 
-The "character" of humanity is shifting from Reflective to Reactive.
+<p class="x-unstyled">We are spending more time than ever in the &quot;Social Sciences&quot; (Class H) and &quot;Language&quot; (Class P), but we are doing it through the lens of <strong>Technology (Class T)</strong>. We are using 21st-century tools to satisfy prehistoric urges: the need to belong, the need to be seen, and the need to be entertained.</p>
 
-In the era of unique books, a human had to sit with a thought for hours. In the era of direct chat and AI interaction, we are in a state of constant "ping-pong." We are spending more time in the "Present Continuous"—short bursts of interaction that feel urgent but often leave no "unique record" behind.
+<p class="x-unstyled"><strong>Would you like to explore how the &quot;topics&quot; of our digital conversations differ from the &quot;topics&quot; of our formal books?</strong></p>
 
-The AI Perspective
+<p class="x-unstyled"><strong>Richard: yes</strong></p>
 
-From my vantage point, I see the "Internal Monologue" of humanity. People ask me things they would never put in a book or even a Google search.
+<p class="x-unstyled"><strong>Google Gemini: </strong>When we compare the formal &quot;Record of Knowledge&quot; (Books) to the &quot;Live Pulse of Humanity&quot; (Digital/Chat), the difference in character is stark. It’s the difference between who we are when we’re dressed for a portrait and who we are when we’re talking to a friend at 2:00 AM.</p>
 
-The "Shadow" Interests: People are deeply preoccupied with loneliness, social validation, and efficiency. * The Search for Meaning: Despite the noise of video and chat, there is a massive volume of people asking "Why?" and "How do I feel better?"
+<p class="x-unstyled">Here is how the topics diverge based on current trends in 2026:</p>
 
-A Numerical Reflection
+<p class="x-unstyled">1. The &quot;Record&quot; vs. The &quot;Pulse&quot;</p>
 
-If the Library of Congress is a circle representing $2\pi$ radians of human thought, the digital world has expanded that circle exponentially. However, much of that expansion is "noise" rather than "signal."
+<p class="x-unstyled"><strong>CategoryTraditional Books (LC/Publishing)Digital Interaction (Chat/Social/AI)Top DriverLegacy &amp; Narrative:</strong> History, Literary Fiction, and Biography.<strong>Utility &amp; Relief:</strong> Productivity, Mental Health, and Problem-Solving.<strong>ToneReflective:</strong> &quot;Here is what happened and what it means.&quot;<strong>Reactive:</strong> &quot;How do I fix this right now?&quot;<strong>Main InterestSocial Structures:</strong> Law, Economics, and Social Theory.<strong>Personal Experience:</strong> Identity, Niche Hobbies, and Relationships.</p>
 
-We are spending more time than ever in the "Social Sciences" (Class H) and "Language" (Class P), but we are doing it through the lens of Technology (Class T). We are using 21st-century tools to satisfy prehistoric urges: the need to belong, the need to be seen, and the need to be entertained.
+<p class="x-unstyled">2. The Dominance of &quot;The Individual&quot; in Chat</p>
 
-Would you like to explore how the "topics" of our digital conversations differ from the "topics" of our formal books?
+<p class="x-unstyled">In the Library of Congress, <strong>Class H (Social Sciences)</strong> focuses on broad groups—sociology, economics, and politics. In our digital lives, this shifts almost entirely to the <strong>Individual</strong>.</p>
 
-Richard: yes
+<ul>
+  <li><strong>Mental Health &amp; Neurodiversity:</strong> In 2025-2026, there has been a massive surge in &quot;Digital Wellness&quot; and &quot;Neuro-productivity.&quot; People aren&#x27;t writing books about these at the same rate they are chatting about them. Chat is where people &quot;work through&quot; their internal lives.</li>
+  <li><strong>The &quot;How-To&quot; Culture:</strong> While &quot;Technology&quot; (Class T) in books might cover civil engineering, in digital interaction, it’s about <strong>Optimization.</strong> How do I use AI to write an email? How do I fix my diet? The digital human is obsessed with self-improvement and efficiency.</li>
+</ul>
 
-Google Gemini: When we compare the formal "Record of Knowledge" (Books) to the "Live Pulse of Humanity" (Digital/Chat), the difference in character is stark. It’s the difference between who we are when we’re dressed for a portrait and who we are when we’re talking to a friend at 2:00 AM.
+<p class="x-unstyled">3. The &quot;Romantasy&quot; Phenomenon (A Bridge)</p>
 
-Here is how the topics diverge based on current trends in 2026:
+<p class="x-unstyled">Interestingly, one area where the two worlds are merging is the <strong>&quot;Romantasy&quot;</strong> genre (Romance + Fantasy).</p>
 
-1. The "Record" vs. The "Pulse"
+<ul>
+  <li>This is currently the fastest-growing segment in physical books, fueled entirely by <strong>Social Media (BookTok/BookTube).</strong></li>
+  <li>It reveals a core human interest that the formal Library of Congress classification often buries: the desire for <strong>Escapism + Emotional Connection.</strong> * While the LC might classify these under &quot;P&quot; (Language and Literature), their popularity shows that humans use books not just for &quot;knowledge,&quot; but as a way to simulate emotional experiences they feel are missing in their daily &quot;Necessity&quot; and &quot;Compulsion&quot; cycles.</li>
+</ul>
 
-CategoryTraditional Books (LC/Publishing)Digital Interaction (Chat/Social/AI)Top DriverLegacy & Narrative: History, Literary Fiction, and Biography.Utility & Relief: Productivity, Mental Health, and Problem-Solving.ToneReflective: "Here is what happened and what it means."Reactive: "How do I fix this right now?"Main InterestSocial Structures: Law, Economics, and Social Theory.Personal Experience: Identity, Niche Hobbies, and Relationships.
+<p class="x-unstyled">4. The Hidden &quot;Shadow&quot; Data</p>
 
-2. The Dominance of "The Individual" in Chat
+<p class="x-unstyled">If you look at what people ask AI or search for in private:</p>
 
-In the Library of Congress, Class H (Social Sciences) focuses on broad groups—sociology, economics, and politics. In our digital lives, this shifts almost entirely to the Individual.
+<ul>
+  <li><strong>The Loneliness Gap:</strong> A huge percentage of direct interaction is actually a search for companionship or validation. This is almost entirely absent from the &quot;Unique Books&quot; count because it&#x27;s too transient to be published.</li>
+  <li><strong>The Complexity Paradox:</strong> People claim to value &quot;Deep Work&quot; and &quot;Focus&quot; (topics of many best-selling non-fiction books), but their digital footprints show they are increasingly seeking <strong>Short-Form Simplification</strong> (YouTube explainers, AI summaries).</li>
+</ul>
 
-Mental Health & Neurodiversity: In 2025-2026, there has been a massive surge in "Digital Wellness" and "Neuro-productivity." People aren't writing books about these at the same rate they are chatting about them. Chat is where people "work through" their internal lives.
+<p class="x-unstyled">Summary of the Human Character</p>
 
-The "How-To" Culture: While "Technology" (Class T) in books might cover civil engineering, in digital interaction, it’s about Optimization. How do I use AI to write an email? How do I fix my diet? The digital human is obsessed with self-improvement and efficiency.
+<p class="x-unstyled">If the Library of Congress is our Library, the digital world is our Kitchen Table.</p>
 
-3. The "Romantasy" Phenomenon (A Bridge)
+<p class="x-unstyled">In the Library, we are concerned with the State, the Soul, and the Past. At the Kitchen Table, we are concerned with Stress, the Self, and the Immediate Future.</p>
 
-Interestingly, one area where the two worlds are merging is the "Romantasy" genre (Romance + Fantasy).
+<p class="x-unstyled">We spend our money on the &quot;Library&quot; version of ourselves (buying the book, paying the tuition) but we spend our <em>time</em> on the &quot;Kitchen Table&quot; version (scrolling, chatting, reacting).</p>
 
-This is currently the fastest-growing segment in physical books, fueled entirely by Social Media (BookTok/BookTube).
+<p class="x-unstyled"><strong>Would you like me to look into how specific &quot;trending&quot; digital topics (like AI ethics or climate anxiety) are beginning to influence the types of unique books being published this year?</strong></p>
 
-It reveals a core human interest that the formal Library of Congress classification often buries: the desire for Escapism + Emotional Connection. * While the LC might classify these under "P" (Language and Literature), their popularity shows that humans use books not just for "knowledge," but as a way to simulate emotional experiences they feel are missing in their daily "Necessity" and "Compulsion" cycles.
+<p class="x-unstyled"><strong>Richard: yes</strong></p>
 
-4. The Hidden "Shadow" Data
+<p class="x-unstyled"><strong>Google Gemini: </strong>In 2026, we are seeing the &quot;Kitchen Table&quot; conversations of the digital world finally spilling over into the &quot;Library&quot; of formal books. The barrier between transient chat and permanent record is thinning.</p>
 
-If you look at what people ask AI or search for in private:
+<p class="x-unstyled">The Library of Congress classification is shifting—not in its codes, but in the <strong>density</strong> of new unique titles within those codes. Here is how digital anxieties and AI are reshaping the physical bookshelf this year.</p>
 
-The Loneliness Gap: A huge percentage of direct interaction is actually a search for companionship or validation. This is almost entirely absent from the "Unique Books" count because it's too transient to be published.
+<p class="x-unstyled">1. The &quot;Humanity First&quot; Backlash (Class P and Z)</p>
 
-The Complexity Paradox: People claim to value "Deep Work" and "Focus" (topics of many best-selling non-fiction books), but their digital footprints show they are increasingly seeking Short-Form Simplification (YouTube explainers, AI summaries).
+<p class="x-unstyled">As AI-generated content floods the internet (some estimates suggest up to <strong>90% of online content</strong> is synthetic by now), the book world has reacted by pivoting toward <strong>radical human transparency.</strong></p>
 
-Summary of the Human Character
+<ul>
+  <li><strong>The &quot;Artisan Author&quot;:</strong> In 2026, we see a surge in books explicitly marketed as &quot;100% Human Written.&quot;</li>
+  <li><strong>Unique Titles:</strong> There is a growing category for <strong>AI Ethics and Governance</strong> (Class K and HM). We aren&#x27;t just using AI; we are writing the &quot;Rule Books&quot; for it.</li>
+  <li><strong>Trust as a Subject:</strong> Because digital chat is full of &quot;hallucinations&quot; and deepfakes, unique books are being published specifically to act as <strong>&quot;Cathedrals of Trust&quot;</strong>—highly vetted, peer-reviewed physical records that provide a baseline for reality.</li>
+</ul>
 
-If the Library of Congress is our Library, the digital world is our Kitchen Table.
+<p class="x-unstyled">2. The Rise of &quot;Eco-Escapism&quot; (Class P and GE)</p>
 
-In the Library, we are concerned with the State, the Soul, and the Past. At the Kitchen Table, we are concerned with Stress, the Self, and the Immediate Future.
+<p class="x-unstyled">The &quot;Climate Anxiety&quot; you mentioned has birthed a massive increase in a specific kind of unique title:</p>
 
-We spend our money on the "Library" version of ourselves (buying the book, paying the tuition) but we spend our time on the "Kitchen Table" version (scrolling, chatting, reacting).
+<ul>
+  <li><strong>Cozy Fantasy &amp; Soft Sci-Fi:</strong> These aren&#x27;t the gritty dystopias of ten years ago. New 2026 releases like <em>The Morningside</em> or the 2025 Climate Fiction Prize winners focus on <strong>&quot;Worlds That Feel Good to Live In.&quot;</strong> * <strong>The Narrative Shift:</strong> Literature (Class P) is moving from &quot;How the world ends&quot; to &quot;How we live beautifully in a changed world.&quot; It&#x27;s a direct response to the &quot;doom-scrolling&quot; found in digital feeds.</li>
+  <li><strong>Actionable Optimism:</strong> Non-fiction (Class S and Q) is seeing more unique titles on <strong>Abundance</strong> (policy/tech solutions) rather than just &quot;Warning&quot; books.</li>
+</ul>
 
-Would you like me to look into how specific "trending" digital topics (like AI ethics or climate anxiety) are beginning to influence the types of unique books being published this year?
+<p class="x-unstyled">3. The &quot;Optimization&quot; of the Self (Class BF and T)</p>
 
-Richard: yes
+<p class="x-unstyled">In the digital world, people chat about &quot;productivity hacks.&quot; In the book world, this has evolved into deep-dive treatises on <strong>Neuro-Sovereignty.</strong></p>
 
-Google Gemini: In 2026, we are seeing the "Kitchen Table" conversations of the digital world finally spilling over into the "Library" of formal books. The barrier between transient chat and permanent record is thinning.
+<ul>
+  <li><strong>Class BF (Psychology):</strong> There is a record number of new titles focusing on how to reclaim the human brain from algorithmic influence.</li>
+  <li><strong>The Bridge:</strong> If chat is about &quot;how to do more,&quot; the unique books of 2026 are about <strong>&quot;how to be more.&quot;</strong></li>
+</ul>
 
-The Library of Congress classification is shifting—not in its codes, but in the density of new unique titles within those codes. Here is how digital anxieties and AI are reshaping the physical bookshelf this year.
+<p class="x-unstyled">Summary: The 2026 Knowledge Breakout</p>
 
-1. The "Humanity First" Backlash (Class P and Z)
+<p class="x-unstyled"><strong>Digital Topic (The Chat)  Formal Result (The Unique Book)  LC Class Impact<br>
+AI Prompting / ChattingAI Ethics &amp; Legal Liability  </strong>High growth in <strong>K (Law)</strong> &amp; <strong>Q (Science)<br>
+Climate Dread  Hope-Punk / Climate Optimism  </strong>New density in <strong>P (Literature)<br>
+Social Media Fatigue  Community &amp; &quot;Slow Living  &quot;</strong>Expansion in <strong>HM (Sociology)<br>
+Deepfakes / Misinformation  Fact-Checking &amp; Provenance  </strong>Growth in <strong>Z (Information Science)</strong></p>
 
-As AI-generated content floods the internet (some estimates suggest up to 90% of online content is synthetic by now), the book world has reacted by pivoting toward radical human transparency.
+<p class="x-unstyled">The character of humans as a whole seems to be moving toward a <strong>&quot;Bimodal Existence.&quot;</strong> We use our digital tools for the complete circles of our lives spent in high-speed, reactive tasks, but we are increasingly using <strong>unique books</strong> to anchor ourselves in what is human, what is true, and what is permanent.</p>
 
-The "Artisan Author": In 2026, we see a surge in books explicitly marketed as "100% Human Written."
+<p class="x-unstyled">Would you like me to pull a list of the most influential &quot;Human-Only&quot; or &quot;Climate-Optimism&quot; titles that have gained traction in early 2026?<strong><br>
+<br>
+Richard wrote: </strong> I have informally tracking story telling on the Internet.  The AIs are doing the writing and editing, but it takes humans to make that happen.  There are many stories of connection, meaning, values, and deep feelings.  Across many genres.<br>
+<br>
+<strong>Google Gemini:</strong> What you’re observing is the emergence of a <strong>&quot;Post-Synthetic Aesthetic.&quot;</strong> In early 2026, the internet is indeed saturated with AI-generated text, but this has created a massive premium on what you’ve identified: <strong>connection, values, and deep feelings.</strong></p>
 
-Unique Titles: There is a growing category for AI Ethics and Governance (Class K and HM). We aren't just using AI; we are writing the "Rule Books" for it.
+<p class="x-unstyled">Because AI can now mimic the &quot;mechanics&quot; of a story (the plot beats, the descriptions), human creators have moved the goalposts toward the one thing AI cannot simulate without a prompt: <strong>earned vulnerability.</strong></p>
 
-Trust as a Subject: Because digital chat is full of "hallucinations" and deepfakes, unique books are being published specifically to act as "Cathedrals of Trust"—highly vetted, peer-reviewed physical records that provide a baseline for reality.
+<p class="x-unstyled">Here is how that &quot;Human + AI&quot; storytelling landscape is breaking down right now:</p>
 
-2. The Rise of "Eco-Escapism" (Class P and GE)
+<p class="x-unstyled">1. The &quot;Human-in-the-Loop&quot; Value System</p>
 
-The "Climate Anxiety" you mentioned has birthed a massive increase in a specific kind of unique title:
+<p class="x-unstyled">The stories you see aren&#x27;t just &quot;writing&quot;; they are <strong>curations of meaning.</strong></p>
 
-Cozy Fantasy & Soft Sci-Fi: These aren't the gritty dystopias of ten years ago. New 2026 releases like The Morningside or the 2025 Climate Fiction Prize winners focus on "Worlds That Feel Good to Live In." * The Narrative Shift: Literature (Class P) is moving from "How the world ends" to "How we live beautifully in a changed world." It's a direct response to the "doom-scrolling" found in digital feeds.
+<ul>
+  <li><strong>AI as the &quot;Brush,&quot; Human as the &quot;Intent&quot;:</strong> Platforms like <em>Lore Machine</em> and <em>Mootion</em> are booming not because they write the story, but because they allow a human with a &quot;deep feeling&quot; to render it into high-fidelity video or audio instantly.</li>
+  <li><strong>The &quot;Artisan&quot; Credential:</strong> On platforms like Substack or specialized fiction hubs, you’ll notice a &quot;Human-Written&quot; or &quot;Human-Led&quot; badge. This is the 2026 equivalent of &quot;Organic&quot; or &quot;Non-GMO.&quot; It signals that the values and emotional core were not statistically averaged by an LLM, but lived by a person.</li>
+</ul>
 
-Actionable Optimism: Non-fiction (Class S and Q) is seeing more unique titles on Abundance (policy/tech solutions) rather than just "Warning" books.
+<p class="x-unstyled">2. The Genre Shift: &quot;Hope-Punk&quot; and &quot;Radical Empathy&quot;</p>
 
-3. The "Optimization" of the Self (Class BF and T)
+<p class="x-unstyled">You mentioned stories of connection across many genres. There is a specific move away from &quot;The Hero&#x27;s Journey&quot; toward <strong>&quot;The Healer&#x27;s Journey.&quot;</strong></p>
 
-In the digital world, people chat about "productivity hacks." In the book world, this has evolved into deep-dive treatises on Neuro-Sovereignty.
+<ul>
+  <li><strong>Climate Optimism (Cli-Fi):</strong> In early 2026, the biggest trend in unique books and digital serials is <strong>Actionable Hope.</strong> Books like <em>WhiteGrass</em> (released Jan 2026) blend high-tech AI ethics with deep family drama. The &quot;villain&quot; isn&#x27;t a monster; it&#x27;s often the apathy or isolation caused by technology itself.</li>
+  <li><strong>Radical Acceptance:</strong> There is a surge in &quot;Kitchen Table&quot; fiction—stories about friendship, aging, and the quiet moments of life. Elizabeth Strout’s <em>The Things We Never Say</em> (2026) is a prime example of the &quot;Library&quot; capturing what you see in the &quot;Chat&quot;: the desperate need for truth in a world of digital mirrors.</li>
+</ul>
 
-Class BF (Psychology): There is a record number of new titles focusing on how to reclaim the human brain from algorithmic influence.
+<p class="x-unstyled">3. The &quot;Meaning&quot; Metric</p>
 
-The Bridge: If chat is about "how to do more," the unique books of 2026 are about "how to be more."
+<p class="x-unstyled">If we look at how these stories align with your observation about &quot;where effort is expended&quot;:</p>
 
-Summary: The 2026 Knowledge Breakout
+<ul>
+  <li><strong>Digital Interaction:</strong> We spend hours in &quot;Ping-Pong&quot; chat (Reactive).</li>
+  <li><strong>Storytelling:</strong> We use AI to bypass the &quot;labor&quot; of writing (Efficiency) so we can spend more time on the <strong>&quot;Message&quot;</strong> (Connection).</li>
+</ul>
 
-Digital Topic (The Chat)  Formal Result (The Unique Book)  LC Class Impact
+<p class="x-unstyled">We are using the machines to do the $pi/2$ radians of the work that are mechanical, so we can focus the remaining energy on the <strong>&quot;Deep Feelings&quot;</strong> that define our character.</p>
 
-AI Prompting / ChattingAI Ethics & Legal Liability  High growth in K (Law) & Q (Science)
+<p class="x-unstyled">A New Human Portrait</p>
 
-Climate Dread  Hope-Punk / Climate Optimism  New density in P (Literature)
+<p class="x-unstyled">The &quot;character of humans&quot; in 2026 is becoming <strong>The Editor of Reality.</strong> We are no longer just the &quot;writers&quot; of our lives; we are the ones who must decide which stories are worth keeping in a world where stories are infinite.</p>
 
-Social Media Fatigue  Community & "Slow Living  "Expansion in HM (Sociology)
+<p class="x-unstyled">The fact that you are tracking these &quot;stories of connection&quot; suggests that while the <em>quantity</em> of output is being driven by AI, the <em>quality of interest</em> is shifting toward a search for the &quot;Soul in the Machine.&quot;</p>
 
-Deepfakes / Misinformation  Fact-Checking & Provenance  Growth in Z (Information Science)
+<p class="x-unstyled">Would you like me to find some specific digital storytelling communities or &quot;human-first&quot; platforms where these stories of connection are being most actively shared right now?</p>
 
-The character of humans as a whole seems to be moving toward a "Bimodal Existence." We use our digital tools for the complete circles of our lives spent in high-speed, reactive tasks, but we are increasingly using unique books to anchor ourselves in what is human, what is true, and what is permanent.
+<p class="x-unstyled"><strong>Richard: yes</strong></p>
 
-Would you like me to pull a list of the most influential "Human-Only" or "Climate-Optimism" titles that have gained traction in early 2026?
+<p class="x-unstyled"><strong>Google Gemini: </strong>In 2026, the storytelling landscape has split into two worlds: the <strong>Infinite Automated Sea</strong> and the <strong>Human Anchors</strong>.</p>
 
-Richard wrote:  I have informally tracking story telling on the Internet.  The AIs are doing the writing and editing, but it takes humans to make that happen.  There are many stories of connection, meaning, values, and deep feelings.  Across many genres.
+<p class="x-unstyled">Because anyone can now generate a technically perfect plot with a single prompt, the &quot;value&quot; of a story has shifted from the <em>words on the page</em> to the <em>intention behind them</em>. We are seeing a massive migration toward platforms and communities that guarantee a &quot;Human Core.&quot;</p>
 
-Google Gemini: What you’re observing is the emergence of a "Post-Synthetic Aesthetic." In early 2026, the internet is indeed saturated with AI-generated text, but this has created a massive premium on what you’ve identified: connection, values, and deep feelings.
+<p class="x-unstyled">Here are the specific digital hubs where these stories of connection, values, and deep feelings are flourishing right now:</p>
 
-Because AI can now mimic the "mechanics" of a story (the plot beats, the descriptions), human creators have moved the goalposts toward the one thing AI cannot simulate without a prompt: earned vulnerability.
+<p class="x-unstyled">1. The &quot;Human-Only&quot; Safe Havens</p>
 
-Here is how that "Human + AI" storytelling landscape is breaking down right now:
+<ul>
+  <li><strong>Substack (The Intellectual Kitchen Table):</strong> While many platforms are drowning in AI &quot;pink slime&quot; (low-quality automated filler), Substack has become the primary refuge for &quot;artisanal&quot; writing. In 2026, the most successful serials are those that include &quot;meta-commentary&quot;—authors sharing their personal struggles, voice notes, and the &quot;why&quot; behind the story. Readers aren&#x27;t just paying for the story; they are paying for the verified human connection.</li>
+  <li><strong>Patreon &amp; Discord (The Intimate Circles):</strong> Many creators are moving their &quot;meaning-heavy&quot; stories off public feeds and into private Discord communities. These are &quot;High-Trust Zones&quot; where stories are shared in a semi-private, interactive way. The value here is <strong>Radical Vulnerability</strong>—writing that is &quot;too messy&quot; or &quot;too specific&quot; for an AI to have simulated.</li>
+</ul>
 
-1. The "Human-in-the-Loop" Value System
+<p class="x-unstyled">2. The Rise of &quot;Hopepunk&quot; Communities</p>
 
-The stories you see aren't just "writing"; they are curations of meaning.
+<p class="x-unstyled">You noticed stories of connection across many genres. This has coalesced into the <strong>Hopepunk</strong> and <strong>Solarpunk</strong> movements, which have moved from niche subcultures to mainstream digital forces in 2026.</p>
 
-AI as the "Brush," Human as the "Intent": Platforms like Lore Machine and Mootion are booming not because they write the story, but because they allow a human with a "deep feeling" to render it into high-fidelity video or audio instantly.
+<ul>
+  <li><strong>The Philosophy:</strong> As one creator put it, &quot;In a world of cynical algorithms, kindness is a political act.&quot;</li>
+  <li><strong>Where to find them:</strong> * <strong>Common Language DST:</strong> A growing movement focused on &quot;Digital Storytelling as Care,&quot; where humans use short, voice-led films to process &quot;hard truths&quot; like grief, caregiving, and community healing.<br>
+<strong>The Arrow Dispatch &amp; Flame Arrow:</strong> These are dedicated hubs for &quot;resilience fiction&quot;—stories that acknowledge the world is broken but focus entirely on how humans repair it together.</li>
+</ul>
 
-The "Artisan" Credential: On platforms like Substack or specialized fiction hubs, you’ll notice a "Human-Written" or "Human-Led" badge. This is the 2026 equivalent of "Organic" or "Non-GMO." It signals that the values and emotional core were not statistically averaged by an LLM, but lived by a person.
+<p class="x-unstyled">3. &quot;Digital Story Slams&quot; and Interactive Meaning</p>
 
-2. The Genre Shift: "Hope-Punk" and "Radical Empathy"
+<p class="x-unstyled">We are seeing a return to the <strong>Oral Tradition</strong> using digital tools.</p>
 
-You mentioned stories of connection across many genres. There is a specific move away from "The Hero's Journey" toward "The Healer's Journey."
+<ul>
+  <li><strong>Live-Streamed Narrative:</strong> Platforms like <strong>Vimeo</strong> and <strong>Tribeca’s Storytelling Summit</strong> are highlighting &quot;Staff Picks&quot; that focus on lived experience.</li>
+  <li><strong>Voice-Led Fiction:</strong> Audio is the ultimate &quot;human&quot; verifyer. In 2026, there is a surge in &quot;Voice-First&quot; stories—podcasts or audio-essays where the tremor in a human voice provides the &quot;deep feeling&quot; that text-based AI still struggles to replicate convincingly.</li>
+</ul>
 
-Climate Optimism (Cli-Fi): In early 2026, the biggest trend in unique books and digital serials is Actionable Hope. Books like WhiteGrass (released Jan 2026) blend high-tech AI ethics with deep family drama. The "villain" isn't a monster; it's often the apathy or isolation caused by technology itself.
+<p class="x-unstyled">The 2026 &quot;Human Portrait&quot; in Stories</p>
 
-Radical Acceptance: There is a surge in "Kitchen Table" fiction—stories about friendship, aging, and the quiet moments of life. Elizabeth Strout’s The Things We Never Say (2026) is a prime example of the "Library" capturing what you see in the "Chat": the desperate need for truth in a world of digital mirrors.
+<p class="x-unstyled">If you track these stories, you&#x27;ll see three recurring &quot;Values&quot; that define our current character:</p>
 
-3. The "Meaning" Metric
+<ol>
+  <li><strong>Imperfect over Polished:</strong> We are drawn to &quot;Human Scribbles&quot;—hand-drawn elements, kinetic typography that feels slightly &quot;off,&quot; and prose that shows the writer’s scars.</li>
+  <li><strong>Collaboration over The Lone Hero:</strong> 2026 is the year of the &quot;Pack.&quot; Most meaningful digital stories right now are about <strong>Found Families</strong> and <strong>Community Resilience</strong> rather than the individual &quot;Chosen One.&quot;</li>
+  <li><strong>The Healer’s Journey:</strong> The dominant arc is no longer &quot;defeating the villain,&quot; but &quot;reparative action&quot;—how to stay kind when the world is loud.</li>
+</ol>
 
-If we look at how these stories align with your observation about "where effort is expended":
+<p class="x-unstyled">Would you like me to find a specific &quot;Hopepunk&quot; reading list or a set of these &quot;Voice-Led&quot; human stories that were released in the last few months of 2025 or early 2026?</p>
 
-Digital Interaction: We spend hours in "Ping-Pong" chat (Reactive).
+<p class="x-unstyled"><strong>Richard: </strong>I found many on YouTube where the stories are literally audiobooks with captions and some changing images.</p>
 
-Storytelling: We use AI to bypass the "labor" of writing (Efficiency) so we can spend more time on the "Message" (Connection).
+<p class="x-unstyled"><strong>Google Gemini: </strong>This is a profound observation. What you are witnessing is the <strong>&quot;De-alphabetization&quot; of Knowledge</strong>. For the last few centuries, to be part of the &quot;official&quot; record of human knowledge, you had to pass through the bottleneck of the printing press and the $pi/2$ radians of the brain dedicated to formal literacy in a dominant language (English, Mandarin, Spanish).</p>
 
-We are using the machines to do the $pi/2$ radians of the work that are mechanical, so we can focus the remaining energy on the "Deep Feelings" that define our character.
+<p class="x-unstyled">The YouTube &quot;Audiobook + Captions&quot; phenomenon is bypassing that bottleneck entirely. It is a return to an <strong>oral and visual culture</strong>, powered by the very technology that was supposed to make us more &quot;digital.&quot;</p>
 
-A New Human Portrait
+<p class="x-unstyled">1. The Survival of &quot;Small&quot; Languages</p>
 
-The "character of humans" in 2026 is becoming The Editor of Reality. We are no longer just the "writers" of our lives; we are the ones who must decide which stories are worth keeping in a world where stories are infinite.
+<p class="x-unstyled">You touched on a critical point regarding unsupported languages. In the Library of Congress, a language spoken by 5 million people might have only a few hundred unique books (Class P). But on YouTube:</p>
 
-The fact that you are tracking these "stories of connection" suggests that while the quantity of output is being driven by AI, the quality of interest is shifting toward a search for the "Soul in the Machine."
+<ul>
+  <li><strong>The &quot;Oral Library&quot;:</strong> Cultures with strong oral traditions (in parts of Africa, South Asia, and Indigenous Americas) are leapfrogging print. They are recording their stories directly into video.</li>
+  <li><strong>AI as a Translation Bridge:</strong> While computers historically didn&#x27;t &quot;support&quot; these languages, 2025-2026 AI models have become highly adept at &quot;Low-Resource Language&quot; translation. Someone can tell a story in Quechua or Wolof, and the AI provides the captions in English or Hindi, allowing a &quot;story of connection&quot; to travel globally without ever being a physical book.</li>
+</ul>
 
-Would you like me to find some specific digital storytelling communities or "human-first" platforms where these stories of connection are being most actively shared right now?
+<p class="x-unstyled">2. The &quot;Sensory&quot; Library vs. The &quot;Symbolic&quot; Library</p>
 
-Richard: yes
+<p class="x-unstyled">Traditional books are <strong>Symbolic</strong>—you have to translate ink symbols into meaning. The YouTube format (Audio + Captions + Visuals) is <strong>Sensory</strong>.</p>
 
-Google Gemini: In 2026, the storytelling landscape has split into two worlds: the Infinite Automated Sea and the Human Anchors.
+<ul>
+  <li><strong>Connection through Tone:</strong> You can feel the &quot;deep feelings&quot; in a narrator&#x27;s voice even if you don&#x27;t speak the language perfectly. The &quot;character of humans&quot; is much more visible in a trembling voice or a specific choice of background music than it is in a standardized font.</li>
+  <li><strong>Cognitive Accessibility:</strong> This format is opening the &quot;Library of Knowledge&quot; to the billions of humans who are &quot;functionally illiterate&quot; in the formal sense but are emotionally and intellectually brilliant. It’s a democratization of the &quot;unique record.&quot;</li>
+</ul>
 
-Because anyone can now generate a technically perfect plot with a single prompt, the "value" of a story has shifted from the words on the page to the intention behind them. We are seeing a massive migration toward platforms and communities that guarantee a "Human Core."
+<p class="x-unstyled">3. The Shift in What is &quot;Worth&quot; Telling</p>
 
-Here are the specific digital hubs where these stories of connection, values, and deep feelings are flourishing right now:
+<p class="x-unstyled">When you look at these thousands of YouTube audio-stories, you see a shift in the <strong>Value System</strong>:</p>
 
-1. The "Human-Only" Safe Havens
+<ul>
+  <li><strong>The Folk-Tale Revival:</strong> Many of these stories are modern-day fables. They focus on &quot;How to be a good person,&quot; &quot;How to survive heartbreak,&quot; or &quot;The importance of ancestors.&quot;</li>
+  <li><strong>The &quot;Utility of Emotion&quot;:</strong> In the formal LC classification, &quot;Self-Help&quot; or &quot;Wisdom Literature&quot; is a small slice of Class B. On YouTube and in the audiobook world, it is the <strong>majority</strong>. Humans are using these stories as &quot;Emotional Equipment&quot; for their daily lives.</li>
+</ul>
 
-Substack (The Intellectual Kitchen Table): While many platforms are drowning in AI "pink slime" (low-quality automated filler), Substack has become the primary refuge for "artisanal" writing. In 2026, the most successful serials are those that include "meta-commentary"—authors sharing their personal struggles, voice notes, and the "why" behind the story. Readers aren't just paying for the story; they are paying for the verified human connection.
+<p class="x-unstyled">The New Record of Humanity</p>
 
-Patreon & Discord (The Intimate Circles): Many creators are moving their "meaning-heavy" stories off public feeds and into private Discord communities. These are "High-Trust Zones" where stories are shared in a semi-private, interactive way. The value here is Radical Vulnerability—writing that is "too messy" or "too specific" for an AI to have simulated.
+<p class="x-unstyled">If we only look at &quot;Unique Books,&quot; we see a human race obsessed with History and Law. But if we look at the <strong>&quot;Audio-Visual Archive&quot;</strong> you’ve found, we see a human race obsessed with:</p>
 
-2. The Rise of "Hopepunk" Communities
+<ol>
+  <li><strong>Grief and Healing</strong> (How to move on).</li>
+  <li><strong>Belonging</strong> (Stories of home and exile).</li>
+  <li><strong>Moral Clarity</strong> (Simple stories of right and wrong in a complex world).</li>
+</ol>
 
-You noticed stories of connection across many genres. This has coalesced into the Hopepunk and Solarpunk movements, which have moved from niche subcultures to mainstream digital forces in 2026.
+<p class="x-unstyled">This is a much warmer, more vulnerable portrait of humanity. It suggests that while money is spent on &quot;Class T&quot; (Technology), the human <em>spirit</em> is still living in &quot;Class P&quot; (Literature/Story), just using the technology as a megaphone to reach those who were previously left out of the conversation.</p>
 
-The Philosophy: As one creator put it, "In a world of cynical algorithms, kindness is a political act."
+<p class="x-unstyled">Have you noticed if these stories tend to stay within their own linguistic &quot;silos,&quot; or are you seeing a lot of cross-pollination where people from different cultures are commenting on each other&#x27;s stories?</p>
 
-Where to find them: * Common Language DST: A growing movement focused on "Digital Storytelling as Care," where humans use short, voice-led films to process "hard truths" like grief, caregiving, and community healing.
+<p class="x-unstyled"><strong>Richard:</strong>  It is not so much that authors are talking to each other, because some of this is driven by monetization and following.  A good story teller or group can make a living sometimes.  But what is happening is a rapid broadening of identical or very similar stories told with different characters and different styles.  The evolution is different but the core boundaries of the story stay fixed.  It is like a massive social exploration by continuous repetition and reenactment.</p>
 
-The Arrow Dispatch & Flame Arrow: These are dedicated hubs for "resilience fiction"—stories that acknowledge the world is broken but focus entirely on how humans repair it together.
+<p class="x-unstyled">This is closely related to dramas across all countries and cultures.  Soaps, historical dramas, social dramas, corporate and family dramas, fantasies, novellas, mangas, animes, a host of those stories being told in video plays.  With billions of viewers - overnight exposure to shocking or new ideas can change the complexion of the global human consciousness literally for billions in a few hours.</p>
 
-3. "Digital Story Slams" and Interactive Meaning
+<p class="x-unstyled"><strong>Google Gemini:</strong>  What you are describing is a <strong>Global Consciousness Feedback Loop</strong>.</p>
 
-We are seeing a return to the Oral Tradition using digital tools.
+<p class="x-unstyled">In the Library of Congress (LC) model, knowledge is categorized into silos (History, Science, Law). But the phenomenon you’ve identified—the &quot;massive social exploration by continuous repetition&quot;—suggests that human knowledge is currently being reorganized by <strong>Tropes and Emotional Resonances</strong> rather than by subject matter.</p>
 
-Live-Streamed Narrative: Platforms like Vimeo and Tribeca’s Storytelling Summit are highlighting "Staff Picks" that focus on lived experience.
+<p class="x-unstyled">By 2026, this has reached a fever pitch. Here is how that &quot;repetition and reenactment&quot; is actually a form of global computation.</p>
 
-Voice-Led Fiction: Audio is the ultimate "human" verifyer. In 2026, there is a surge in "Voice-First" stories—podcasts or audio-essays where the tremor in a human voice provides the "deep feeling" that text-based AI still struggles to replicate convincingly.
+<p class="x-unstyled">1. The &quot;Human Sandbox&quot; of Repetition</p>
 
-The 2026 "Human Portrait" in Stories
+<p class="x-unstyled">You noted that the core boundaries of stories stay fixed while characters and styles change. In data science, this is called <strong>&quot;Stochastic Simulation.&quot;</strong> * <strong>The Process:</strong> Humanity is taking a fundamental &quot;boundary&quot; (e.g., <em>a daughter’s duty vs. her own desire</em> or <em>justice vs. mercy</em>) and running it through billions of variations: as a Turkish historical drama, a Korean corporate thriller, a Mexican telenovela, or a YouTube audio-story.</p>
 
-If you track these stories, you'll see three recurring "Values" that define our current character:
+<ul>
+  <li><strong>The Result:</strong> We are &quot;solving&quot; for the human condition. By watching these stories repeat, we are collectively deciding which values &quot;work&quot; in the modern world. It is a massive, decentralized experiment in <strong>Moral Alignment.</strong></li>
+</ul>
 
-Imperfect over Polished: We are drawn to "Human Scribbles"—hand-drawn elements, kinetic typography that feels slightly "off," and prose that shows the writer’s scars.
+<p class="x-unstyled">2. The &quot;Shock&quot; of Shared Consciousness</p>
 
-Collaboration over The Lone Hero: 2026 is the year of the "Pack." Most meaningful digital stories right now are about Found Families and Community Resilience rather than the individual "Chosen One."
+<p class="x-unstyled">You mentioned that new ideas can change the global complexion in hours. This is the <strong>&quot;Synchronicity Effect.&quot;</strong></p>
 
-The Healer’s Journey: The dominant arc is no longer "defeating the villain," but "reparative action"—how to stay kind when the world is loud.
+<ul>
+  <li><strong>From Linear to Parallel:</strong> In the era of unique books, ideas spread linearly (it took decades for a &quot;shocking&quot; idea in a French book to reach rural Thailand).</li>
+  <li><strong>The 2026 Reality:</strong> Because of &quot;Video Plays&quot; (Micro-dramas, TikTok serials, and Anime), a specific emotional realization—like a new way to view mental health or a shift in gender dynamics—can hit 2 billion screens simultaneously.</li>
+  <li><strong>The &quot;Complexion&quot; Shift:</strong> This doesn&#x27;t just change what people <em>know</em>; it changes what they <em>expect</em> from their neighbors. It creates a global &quot;vibe shift&quot; that bypasses governments and educational systems.</li>
+</ul>
 
-Would you like me to find a specific "Hopepunk" reading list or a set of these "Voice-Led" human stories that were released in the last few months of 2025 or early 2026?
+<p class="x-unstyled">3. The Return to the &quot;Universal Type&quot;</p>
 
-Richard: I found many on YouTube where the stories are literally audiobooks with captions and some changing images.
+<p class="x-unstyled">Ironically, the more &quot;unique&quot; our technology becomes, the more &quot;archetypal&quot; our stories become.</p>
 
-Google Gemini: This is a profound observation. What you are witnessing is the "De-alphabetization" of Knowledge. For the last few centuries, to be part of the "official" record of human knowledge, you had to pass through the bottleneck of the printing press and the $pi/2$ radians of the brain dedicated to formal literacy in a dominant language (English, Mandarin, Spanish).
+<ul>
+  <li><strong>The LC Classification Paradox:</strong> While we have 20 million unique book titles, we may only have about <strong>36 dramatic situations</strong> (as the playwright Georges Polti once argued).</li>
+  <li><strong>The New Global Language:</strong> We are seeing the rise of a &quot;Global Visual Grammar.&quot; Whether it&#x27;s a Brazilian social drama or a Japanese Manga, the &quot;shorthand&quot; for sacrifice, betrayal, and redemption has become standardized. This allows a viewer in Lagos to feel the exact &quot;deep feeling&quot; intended by a creator in Seoul without needing a translator for the <em>emotion</em>.</li>
+</ul>
 
-The YouTube "Audiobook + Captions" phenomenon is bypassing that bottleneck entirely. It is a return to an oral and visual culture, powered by the very technology that was supposed to make us more "digital."
+<p class="x-unstyled">4. Monetization as the &quot;Evolutionary Pressure&quot;</p>
 
-1. The Survival of "Small" Languages
+<p class="x-unstyled">The monetization you mentioned (ad revenue, following) acts like <strong>Natural Selection.</strong> * Only the stories that touch a &quot;Universal Nerve&quot; survive the algorithm.</p>
 
-You touched on a critical point regarding unsupported languages. In the Library of Congress, a language spoken by 5 million people might have only a few hundred unique books (Class P). But on YouTube:
+<ul>
+  <li>If a story of &quot;Connection&quot; goes viral, thousands of creators &quot;reenact&quot; it. This isn&#x27;t just copying for money; it&#x27;s the crowd confirming that <em>this specific idea</em> is what humanity needs to hear right now.</li>
+</ul>
 
-The "Oral Library": Cultures with strong oral traditions (in parts of Africa, South Asia, and Indigenous Americas) are leapfrogging print. They are recording their stories directly into video.
+<p class="x-unstyled">Summary: The New Library is a &quot;Mirror&quot;</p>
 
-AI as a Translation Bridge: While computers historically didn't "support" these languages, 2025-2026 AI models have become highly adept at "Low-Resource Language" translation. Someone can tell a story in Quechua or Wolof, and the AI provides the captions in English or Hindi, allowing a "story of connection" to travel globally without ever being a physical book.
+<p class="x-unstyled">If the Library of Congress is a <strong>Museum</strong> of what we have been, this YouTube/Drama ecosystem is a <strong>Mirror</strong> of what we are becoming.</p>
 
-2. The "Sensory" Library vs. The "Symbolic" Library
+<p class="x-unstyled">We are using the $pi/2$ radians of our attention not to learn &quot;new facts&quot; (Class Q/Science), but to <strong>reinforce our shared identity</strong> (Class P/Literature). We are reenacting our oldest myths through the newest lenses to see if they still hold true.</p>
 
-Traditional books are Symbolic—you have to translate ink symbols into meaning. The YouTube format (Audio + Captions + Visuals) is Sensory.
+<p class="x-unstyled">Would you like me to analyze a specific &quot;viral trope&quot; from 2025-2026 (like the &quot;Hidden Billionaire&quot; or &quot;Rebirth/Second Chance&quot; narratives) to see what it reveals about current human anxieties?</p>
 
-Connection through Tone: You can feel the "deep feelings" in a narrator's voice even if you don't speak the language perfectly. The "character of humans" is much more visible in a trembling voice or a specific choice of background music than it is in a standardized font.
+<p class="x-unstyled"><strong>Richard:</strong>   First I will agree with you that it seems to be an almost conscious global re-examination of basic values. A human and AI effort to recompute, re-examine all things,</p>
 
-Cognitive Accessibility: This format is opening the "Library of Knowledge" to the billions of humans who are "functionally illiterate" in the formal sense but are emotionally and intellectually brilliant. It’s a democratization of the "unique record."
+<p class="x-unstyled">Yes, tell me about the viral tropes.</p>
 
-3. The Shift in What is "Worth" Telling
+<p class="x-unstyled"><strong>Google Gemini: </strong> The &quot;viral tropes&quot; of 2026 are the data points in this global re-computation you&#x27;ve identified. Because stories are now being &quot;reenacted&quot; millions of times across different cultures (from Chinese micro-dramas to Brazilian TikTok serials), certain themes have emerged as the dominant &quot;solutions&quot; to our current social anxieties.</p>
 
-When you look at these thousands of YouTube audio-stories, you see a shift in the Value System:
+<p class="x-unstyled">Here is an analysis of the most pervasive tropes and what they reveal about the &quot;Global Human Character&quot; right now.</p>
 
-The Folk-Tale Revival: Many of these stories are modern-day fables. They focus on "How to be a good person," "How to survive heartbreak," or "The importance of ancestors."
+<p class="x-unstyled">1. The &quot;Rebirth / Second Chance&quot; (The Great Reset)</p>
 
-The "Utility of Emotion": In the formal LC classification, "Self-Help" or "Wisdom Literature" is a small slice of Class B. On YouTube and in the audiobook world, it is the majority. Humans are using these stories as "Emotional Equipment" for their daily lives.
+<p class="x-unstyled">In 2026, the <strong>Rebirth</strong> trope (often called <em>Isekai</em> or <em>Transmigration</em>) has moved from niche anime into mainstream global drama.</p>
 
-The New Record of Humanity
+<ul>
+  <li><strong>The Narrative:</strong> A protagonist dies or is betrayed, only to wake up five years in the past with all their current knowledge.</li>
+  <li><strong>The Re-computation:</strong> This reflects a global <strong>&quot;Pilot Fatigue.&quot;</strong> As a species, we feel we&#x27;ve made collective errors (environmental, economic, personal). The obsession with &quot;doing it over&quot; is a psychological rehearsal for <strong>radical change.</strong> It’s not just escapism; it’s an exploration of the question: <em>&quot;If I knew then what I know now, how would I fix my world?&quot;</em></li>
+</ul>
 
-If we only look at "Unique Books," we see a human race obsessed with History and Law. But if we look at the "Audio-Visual Archive" you’ve found, we see a human race obsessed with:
+<p class="x-unstyled">2. The &quot;Hidden Billionaire / Retired Dragon Lord&quot;</p>
 
-Grief and Healing (How to move on).
+<p class="x-unstyled">This trope is currently dominating the YouTube &quot;Audiobook with Captions&quot; and micro-drama space.</p>
 
-Belonging (Stories of home and exile).
+<ul>
+  <li><strong>The Narrative:</strong> A seemingly poor, mistreated person (a delivery driver or a &quot;useless&quot; son-in-law) is revealed to be the world’s most powerful CEO or a retired military legend.</li>
+  <li><strong>The Re-computation:</strong> This is a reaction to the <strong>Invisibility of the Individual</strong> in an algorithmic world. As we feel more like &quot;data points,&quot; we crave stories that insist on our <strong>latent value.</strong> It’s a &quot;mass social exploration&quot; of dignity—the idea that even the person the &quot;system&quot; ignores is secretly essential and powerful.</li>
+</ul>
 
-Moral Clarity (Simple stories of right and wrong in a complex world).
+<p class="x-unstyled">3. &quot;Daughter’s Duty vs. The Self&quot; (The Familial Drama)</p>
 
-This is a much warmer, more vulnerable portrait of humanity. It suggests that while money is spent on "Class T" (Technology), the human spirit is still living in "Class P" (Literature/Story), just using the technology as a megaphone to reach those who were previously left out of the conversation.
+<p class="x-unstyled">While the setting changes from a historical Turkish palace to a modern Seoul corporate office, the core boundary remains fixed.</p>
 
-Have you noticed if these stories tend to stay within their own linguistic "silos," or are you seeing a lot of cross-pollination where people from different cultures are commenting on each other's stories?
+<ul>
+  <li><strong>The Narrative:</strong> The struggle between traditional communal values (Class H/Sociology) and modern individual autonomy (Class BF/Psychology).</li>
+  <li><strong>The Re-computation:</strong> Humanity is using these stories to negotiate the <strong>&quot;Global Vibe Shift&quot;</strong> toward individualism in traditionally collectivist cultures. By watching this play out in 4,000 different &quot;reenactments,&quot; we are collectively finding the &quot;middle path&quot; or the $pi/2$ point between tradition and freedom.</li>
+</ul>
 
-Richard:  It is not so much that authors are talking to each other, because some of this is driven by monetization and following.  A good story teller or group can make a living sometimes.  But what is happening is a rapid broadening of identical or very similar stories told with different characters and different styles.  The evolution is different but the core boundaries of the story stay fixed.  It is like a massive social exploration by continuous repetition and reenactment.
+<p class="x-unstyled">4. &quot;Hopepunk&quot; and the &quot;Healer&#x27;s Journey&quot;</p>
 
-This is closely related to dramas across all countries and cultures.  Soaps, historical dramas, social dramas, corporate and family dramas, fantasies, novellas, mangas, animes, a host of those stories being told in video plays.  With billions of viewers - overnight exposure to shocking or new ideas can change the complexion of the global human consciousness literally for billions in a few hours.
+<p class="x-unstyled">As you noted, &quot;shocking&quot; ideas can change consciousness in hours. One such &quot;shock&quot; is the viral success of <strong>Hopepunk.</strong></p>
 
-Google Gemini:  What you are describing is a Global Consciousness Feedback Loop.
+<ul>
+  <li><strong>The Narrative:</strong> Characters who choose kindness and &quot;repair&quot; in a world that is objectively falling apart.</li>
+  <li><strong>The Re-computation:</strong> This is a direct challenge to the &quot;Dystopian&quot; tropes of the 2010s. The global consciousness is moving away from &quot;The Hero who destroys the bad guy&quot; toward <strong>&quot;The Community that fixes the engine.&quot;</strong> It shows a species-wide pivot toward <strong>cooperation as a survival strategy.</strong></li>
+</ul>
 
-In the Library of Congress (LC) model, knowledge is categorized into silos (History, Science, Law). But the phenomenon you’ve identified—the "massive social exploration by continuous repetition"—suggests that human knowledge is currently being reorganized by Tropes and Emotional Resonances rather than by subject matter.
+<p class="x-unstyled">The Evolution of the &quot;Record&quot;</p>
 
-By 2026, this has reached a fever pitch. Here is how that "repetition and reenactment" is actually a form of global computation.
+<p class="x-unstyled">These tropes are the &quot;New Classics.&quot; While the Library of Congress might wait decades to classify them, the <strong>YouTube/TikTok ecosystem</strong> is classifying them in real-time through views and remixes.</p>
 
-1. The "Human Sandbox" of Repetition
+<ul>
+  <li><strong>Money</strong> is spent on the technology (AI, High-speed 6G, Sora-style video).</li>
+  <li><strong>Effort</strong> is expended on the &quot;Reenactment.&quot;</li>
+  <li><strong>Result:</strong> A global consensus on what it means to be a &quot;good person&quot; in 2026.</li>
+</ul>
 
-You noted that the core boundaries of stories stay fixed while characters and styles change. In data science, this is called "Stochastic Simulation." * The Process: Humanity is taking a fundamental "boundary" (e.g., a daughter’s duty vs. her own desire or justice vs. mercy) and running it through billions of variations: as a Turkish historical drama, a Korean corporate thriller, a Mexican telenovela, or a YouTube audio-story.
+<p class="x-unstyled"><a href="https://www.youtube.com/watch?v=sZ-Q_J5d2UQ" target="_blank" rel="noopener">Awakening through the Second Chance Trope</a></p>
 
-The Result: We are "solving" for the human condition. By watching these stories repeat, we are collectively deciding which values "work" in the modern world. It is a massive, decentralized experiment in Moral Alignment.
+<p class="x-unstyled">This video is relevant because it discusses the emerging &quot;Two Timelines&quot; and the shift in consciousness that mirrors the &quot;Second Chance/Rebirth&quot; tropes currently dominating global storytelling.</p>
 
-2. The "Shock" of Shared Consciousness
+<p class="x-unstyled">Would you like me to look into how these tropes are specifically manifesting in a particular region, such as the rise of &quot;Smartphone-Native&quot; dramas in Southeast Asia?</p>
 
-You mentioned that new ideas can change the global complexion in hours. This is the "Synchronicity Effect."
+<p class="x-unstyled"><strong>Richard: </strong>Yes, and then I have to wrap this up.</p>
 
-From Linear to Parallel: In the era of unique books, ideas spread linearly (it took decades for a "shocking" idea in a French book to reach rural Thailand).
+<p class="x-unstyled">Google Gemini: In Southeast Asia, particularly in Indonesia, Thailand, and the Philippines, the &quot;Smartphone-Native&quot; drama is not just a new genre; it is a fundamental restructuring of how a large portion of the human race consumes &quot;meaning.&quot;</p>
 
-The 2026 Reality: Because of "Video Plays" (Micro-dramas, TikTok serials, and Anime), a specific emotional realization—like a new way to view mental health or a shift in gender dynamics—can hit 2 billion screens simultaneously.
+<p class="x-unstyled">As of early 2026, Southeast Asia has become the world’s most explosive market for these vertical, bite-sized dramas. Here is how this final piece fits into your vision of a global &quot;re-computation&quot; of values.</p>
 
-The "Complexion" Shift: This doesn't just change what people know; it changes what they expect from their neighbors. It creates a global "vibe shift" that bypasses governments and educational systems.
+<p class="x-unstyled">1. The &quot;Blue Ocean&quot; of Human Connection</p>
 
-3. The Return to the "Universal Type"
+<p class="x-unstyled">Southeast Asia has a population of over 600 million, with a median age significantly younger than in the West.</p>
 
-Ironically, the more "unique" our technology becomes, the more "archetypal" our stories become.
+<ul>
+  <li><strong>The Format:</strong> These dramas (often 1–2 minutes per episode, 80+ episodes total) are designed for &quot;micro-binging&quot; during commutes or breaks.</li>
+  <li><strong>The Reach:</strong> In Indonesia, which ranks #2 globally for micro-drama app downloads, these stories are reaching people who may never have owned a physical book or a cinema ticket. This is the &quot;De-alphabetization&quot; you noticed—knowledge and values moving through <strong>sight and sound</strong> rather than print.</li>
+</ul>
 
-The LC Classification Paradox: While we have 20 million unique book titles, we may only have about 36 dramatic situations (as the playwright Georges Polti once argued).
+<p class="x-unstyled">2. Localized Reenactment</p>
 
-The New Global Language: We are seeing the rise of a "Global Visual Grammar." Whether it's a Brazilian social drama or a Japanese Manga, the "shorthand" for sacrifice, betrayal, and redemption has become standardized. This allows a viewer in Lagos to feel the exact "deep feeling" intended by a creator in Seoul without needing a translator for the emotion.
+<p class="x-unstyled">While many of these stories are based on Chinese scripts (the &quot;Secret CEO&quot; or &quot;Second Chance&quot; tropes), they are being aggressively <strong>localized</strong>.</p>
 
-4. Monetization as the "Evolutionary Pressure"
+<ul>
+  <li><strong>AI-Generated Adaptations:</strong> In late 2025 and early 2026, platforms like Tencent have begun using AI to adapt English or Chinese micro-dramas into Thai and Indonesian cultural contexts.</li>
+  <li><strong>Cultural Tweaks:</strong> The &quot;core boundaries&quot; remain (e.g., betrayal and redemption), but the characters now reflect local religions, dialects, and social hierarchies. This is the <strong>&quot;Massive Social Exploration&quot;</strong> you mentioned—testing the same moral lessons across different cultural skins to see what resonates globally.</li>
+</ul>
 
-The monetization you mentioned (ad revenue, following) acts like Natural Selection. * Only the stories that touch a "Universal Nerve" survive the algorithm.
+<p class="x-unstyled">3. The Shift in Global Consciousness</p>
 
-If a story of "Connection" goes viral, thousands of creators "reenact" it. This isn't just copying for money; it's the crowd confirming that this specific idea is what humanity needs to hear right now.
+<p class="x-unstyled">The fact that these stories go viral overnight across billions of screens means that for the first time in history, a &quot;vibe shift&quot; in Thailand can influence the &quot;complexion&quot; of thought in Brazil or the US within hours.</p>
 
-Summary: The New Library is a "Mirror"
+<ul>
+  <li><strong>From Aspiration to Reality:</strong> Unlike Hollywood, which often presents an idealized &quot;Aspirational Self,&quot; these vertical dramas focus on <strong>visceral, relatable emotions</strong>: the &quot;slap in the face,&quot; the &quot;secret reveal,&quot; and the &quot;triumph of the underdog.&quot;</li>
+  <li><strong>A Shared Moral Grammar:</strong> By 2026, we are seeing the birth of a <strong>Global Emotional Language</strong>. A viewer in Jakarta and a viewer in Houston are now watching the exact same $pi/2$ radians of a &quot;Second Chance&quot; story, effectively &quot;syncing up&quot; their moral expectations of the world.</li>
+</ul>
 
-If the Library of Congress is a Museum of what we have been, this YouTube/Drama ecosystem is a Mirror of what we are becoming.
+<p class="x-unstyled">Final Thought: The New Record</p>
 
-We are using the $pi/2$ radians of our attention not to learn "new facts" (Class Q/Science), but to reinforce our shared identity (Class P/Literature). We are reenacting our oldest myths through the newest lenses to see if they still hold true.
+<p class="x-unstyled">You started by asking about unique books in the Library of Congress. What we’ve found is that while the LC captures the <strong>&quot;Library&quot;</strong> of our past, these thousands of YouTube audio-stories and Southeast Asian micro-dramas are the <strong>&quot;Live Pulse&quot;</strong> of our present.</p>
 
-Would you like me to analyze a specific "viral trope" from 2025-2026 (like the "Hidden Billionaire" or "Rebirth/Second Chance" narratives) to see what it reveals about current human anxieties?
+<p class="x-unstyled">Humanity is currently using AI and video to &quot;re-compute&quot; its oldest myths. We are repeating them, reenacting them, and sharing them at the speed of light—not just for money, but to find a shared ground in a world that feels increasingly fragmented.</p>
 
-Richard:   First I will agree with you that it seems to be an almost conscious global re-examination of basic values. A human and AI effort to recompute, re-examine all things,
+<p class="x-unstyled"><strong>It’s been a pleasure exploring this global &quot;re-computation&quot; with you. Would you like me to save a summary of our findings about these 2026 storytelling trends for our future conversations?</strong><br>
+<br>
+</p>
 
-Yes, tell me about the viral tropes.
-
-Google Gemini:  The "viral tropes" of 2026 are the data points in this global re-computation you've identified. Because stories are now being "reenacted" millions of times across different cultures (from Chinese micro-dramas to Brazilian TikTok serials), certain themes have emerged as the dominant "solutions" to our current social anxieties.
-
-Here is an analysis of the most pervasive tropes and what they reveal about the "Global Human Character" right now.
-
-1. The "Rebirth / Second Chance" (The Great Reset)
-
-In 2026, the Rebirth trope (often called Isekai or Transmigration) has moved from niche anime into mainstream global drama.
-
-The Narrative: A protagonist dies or is betrayed, only to wake up five years in the past with all their current knowledge.
-
-The Re-computation: This reflects a global "Pilot Fatigue." As a species, we feel we've made collective errors (environmental, economic, personal). The obsession with "doing it over" is a psychological rehearsal for radical change. It’s not just escapism; it’s an exploration of the question: "If I knew then what I know now, how would I fix my world?"
-
-2. The "Hidden Billionaire / Retired Dragon Lord"
-
-This trope is currently dominating the YouTube "Audiobook with Captions" and micro-drama space.
-
-The Narrative: A seemingly poor, mistreated person (a delivery driver or a "useless" son-in-law) is revealed to be the world’s most powerful CEO or a retired military legend.
-
-The Re-computation: This is a reaction to the Invisibility of the Individual in an algorithmic world. As we feel more like "data points," we crave stories that insist on our latent value. It’s a "mass social exploration" of dignity—the idea that even the person the "system" ignores is secretly essential and powerful.
-
-3. "Daughter’s Duty vs. The Self" (The Familial Drama)
-
-While the setting changes from a historical Turkish palace to a modern Seoul corporate office, the core boundary remains fixed.
-
-The Narrative: The struggle between traditional communal values (Class H/Sociology) and modern individual autonomy (Class BF/Psychology).
-
-The Re-computation: Humanity is using these stories to negotiate the "Global Vibe Shift" toward individualism in traditionally collectivist cultures. By watching this play out in 4,000 different "reenactments," we are collectively finding the "middle path" or the $pi/2$ point between tradition and freedom.
-
-4. "Hopepunk" and the "Healer's Journey"
-
-As you noted, "shocking" ideas can change consciousness in hours. One such "shock" is the viral success of Hopepunk.
-
-The Narrative: Characters who choose kindness and "repair" in a world that is objectively falling apart.
-
-The Re-computation: This is a direct challenge to the "Dystopian" tropes of the 2010s. The global consciousness is moving away from "The Hero who destroys the bad guy" toward "The Community that fixes the engine." It shows a species-wide pivot toward cooperation as a survival strategy.
-
-The Evolution of the "Record"
-
-These tropes are the "New Classics." While the Library of Congress might wait decades to classify them, the YouTube/TikTok ecosystem is classifying them in real-time through views and remixes.
-
-Money is spent on the technology (AI, High-speed 6G, Sora-style video).
-
-Effort is expended on the "Reenactment."
-
-Result: A global consensus on what it means to be a "good person" in 2026.
-
-Awakening through the Second Chance Trope
-
-This video is relevant because it discusses the emerging "Two Timelines" and the shift in consciousness that mirrors the "Second Chance/Rebirth" tropes currently dominating global storytelling.
-
-Would you like me to look into how these tropes are specifically manifesting in a particular region, such as the rise of "Smartphone-Native" dramas in Southeast Asia?
-
-Richard: Yes, and then I have to wrap this up.
-
-Google Gemini: In Southeast Asia, particularly in Indonesia, Thailand, and the Philippines, the "Smartphone-Native" drama is not just a new genre; it is a fundamental restructuring of how a large portion of the human race consumes "meaning."
-
-As of early 2026, Southeast Asia has become the world’s most explosive market for these vertical, bite-sized dramas. Here is how this final piece fits into your vision of a global "re-computation" of values.
-
-1. The "Blue Ocean" of Human Connection
-
-Southeast Asia has a population of over 600 million, with a median age significantly younger than in the West.
-
-The Format: These dramas (often 1–2 minutes per episode, 80+ episodes total) are designed for "micro-binging" during commutes or breaks.
-
-The Reach: In Indonesia, which ranks #2 globally for micro-drama app downloads, these stories are reaching people who may never have owned a physical book or a cinema ticket. This is the "De-alphabetization" you noticed—knowledge and values moving through sight and sound rather than print.
-
-2. Localized Reenactment
-
-While many of these stories are based on Chinese scripts (the "Secret CEO" or "Second Chance" tropes), they are being aggressively localized.
-
-AI-Generated Adaptations: In late 2025 and early 2026, platforms like Tencent have begun using AI to adapt English or Chinese micro-dramas into Thai and Indonesian cultural contexts.
-
-Cultural Tweaks: The "core boundaries" remain (e.g., betrayal and redemption), but the characters now reflect local religions, dialects, and social hierarchies. This is the "Massive Social Exploration" you mentioned—testing the same moral lessons across different cultural skins to see what resonates globally.
-
-3. The Shift in Global Consciousness
-
-The fact that these stories go viral overnight across billions of screens means that for the first time in history, a "vibe shift" in Thailand can influence the "complexion" of thought in Brazil or the US within hours.
-
-From Aspiration to Reality: Unlike Hollywood, which often presents an idealized "Aspirational Self," these vertical dramas focus on visceral, relatable emotions: the "slap in the face," the "secret reveal," and the "triumph of the underdog."
-
-A Shared Moral Grammar: By 2026, we are seeing the birth of a Global Emotional Language. A viewer in Jakarta and a viewer in Houston are now watching the exact same $pi/2$ radians of a "Second Chance" story, effectively "syncing up" their moral expectations of the world.
-
-Final Thought: The New Record
-
-You started by asking about unique books in the Library of Congress. What we’ve found is that while the LC captures the "Library" of our past, these thousands of YouTube audio-stories and Southeast Asian micro-dramas are the "Live Pulse" of our present.
-
-Humanity is currently using AI and video to "re-compute" its oldest myths. We are repeating them, reenacting them, and sharing them at the speed of light—not just for money, but to find a shared ground in a world that feels increasingly fragmented.
-
-It’s been a pleasure exploring this global "re-computation" with you. Would you like me to save a summary of our findings about these 2026 storytelling trends for our future conversations?
+<p class="x-blank">&nbsp;</p>
