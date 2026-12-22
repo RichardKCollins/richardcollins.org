@@ -499,6 +499,7 @@ def build(improve_repo):
         ("conversations", "Conversation archives"),
         ("feedback", "Feedback, support tickets and receipts"),
         ("articles", "Latest articles on richardcollins.org"),
+        ("tools", "Tools and converters"),
         ("links", "Quick links and how this page updates"),
     ]
     w('    <nav class="toc" aria-labelledby="toc-title">')
@@ -662,12 +663,35 @@ def build(improve_repo):
     w('      <p class="back-to-top"><a href="#top">Back to top</a></p>')
     w("    </section>")
 
-    # ---------------- 7. quick links ----------------
+    # ---------------- 7. tools and converters ----------------
+    w('    <section class="hub-section" id="tools" aria-labelledby="tools-title">')
+    w('      <h2 id="tools-title">Tools and Converters</h2>')
+    w('      <ul class="cards">')
+    w(card(
+        f'        <p><span class="tag done">Live</span><strong>X Article Editor Converter</strong> (Dec 22, 2026): converts a '
+        f'Gemini, Google Search AI Mode or OpenAI GPT conversation into rich HTML that pastes into the X Article Editor. '
+        f'Runs entirely in the browser.<br>{link(SITE_URL + "/tools/xae/", SITE_URL + "/tools/xae/")}</p>\n'
+        '        <p>Standalone plain-HTTPS files, readable directly by people and by AIs (Gemini, Google Search AI Mode, GPT, Grok). '
+        'The JavaScript modules are the canonical converter code: zero dependencies, no browser DOM needed, and safe to bundle in a Chrome Manifest V3 extension.</p>\n'
+        '        <ul>\n'
+        f'          <li>Rules engine (JavaScript, version 1.0.0): {link(SITE_URL + "/tools/xae/xae-core.js", SITE_URL + "/tools/xae/xae-core.js")}</li>\n'
+        f'          <li>Source parsers for Gemini, Google Search AI Mode and GPT (JavaScript, version 1.0.0): {link(SITE_URL + "/tools/xae/parsers.js", SITE_URL + "/tools/xae/parsers.js")}</li>\n'
+        f'          <li>Rules (plain text): {link(SITE_URL + "/tools/xae/XAE_RULES.md", SITE_URL + "/tools/xae/XAE_RULES.md")}</li>\n'
+        f'          <li>Manifest (#-header TSV with version, bytes, sha512, sha256 and updated_utc for each file): {link(SITE_URL + "/tools/xae/manifest.tsv", SITE_URL + "/tools/xae/manifest.tsv")}</li>\n'
+        f'          <li>Python toolkit (ImproveXandGrok): {link(GH_IXG + "/tree/main/tools/xae-converters", GH_IXG + "/tree/main/tools/xae-converters")}</li>\n'
+        '        </ul>'
+    ))
+    w("      </ul>")
+    w('      <p class="back-to-top"><a href="#top">Back to top</a></p>')
+    w("    </section>")
+
+    # ---------------- 8. quick links ----------------
     w('    <section class="hub-section" id="links" aria-labelledby="links-title">')
     w('      <h2 id="links-title">Quick Links and How This Page Updates</h2>')
     w("      <ul>")
     for url, label in [
         (SITE_URL + "/", "richardcollins.org — home and searchable article archive"),
+        (SITE_URL + "/tools/xae/", "X Article Editor Converter (Gemini, Google Search AI Mode, GPT)"),
         (GH_IXG, "ImproveXandGrok repository on GitHub"),
         (GH_IXG_BLOB + "TODO.md", "ImproveXandGrok TODO.md — checklist, log and open items"),
         (GH_SITE, "richardcollins.org repository on GitHub"),
