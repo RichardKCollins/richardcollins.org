@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAE inspection view: manifest.tsv and XAE_RULES.md (plain HTML for AIs and humans)</title>
+<meta name="description" content="Plain-HTML companion to the XAE converter manifest: the exact manifest.tsv digests and the verbatim manifest.tsv and XAE_RULES.md, readable by HTML-only fetchers.">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; line-height: 1.5; color: #111; background: #fff; }
+  main { max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 1.6em; margin: 0 0 8px; }
+  h2 { font-size: 1.25em; margin: 24px 0 8px; }
+  pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.45; background: #f5f5f5; border: 1px solid #ccc; border-radius: 6px; padding: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .note { border: 1px solid #ccc; border-radius: 6px; padding: 8px 14px; margin: 12px 0; background: #fafafa; }
+  dl dt { font-weight: 600; margin-top: 6px; }
+  dl dd { margin: 0 0 4px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  .links li { margin: 3px 0; }
+  footer { margin-top: 32px; font-size: 0.9em; color: #444; }
+</style>
+</head>
+<body>
+<main>
+<h1>XAE inspection view (manifest.tsv and XAE_RULES.md)</h1>
+<div class="note" id="notice">
+<p><strong>What this page is:</strong> inspect.html is a plain-HTML companion generated from the finalized <a href="https://richardcollins.org/tools/xae/manifest.tsv">manifest.tsv</a> and <a href="https://richardcollins.org/tools/xae/XAE_RULES.md">XAE_RULES.md</a> by <code>scripts/build_xae_manifest.py</code>, so that HTML-only fetchers (such as Gemini, whose fetcher returned URL_FETCH_STATUS_MISC_ERROR for the raw .tsv and .md files on Dec 22, 2026) can read the digests and rules verbatim.</p>
+<p><strong>Not hashed:</strong> inspect.html is <em>not</em> listed or hashed inside manifest.tsv, because it is generated after manifest.tsv, from manifest.tsv. The raw files remain the originals: programs and curl should read manifest.tsv and XAE_RULES.md directly. This page is a readable mirror, not a substitute for cryptographic checking.</p>
+<p>Generation order: (1) hash the finalized payload files and write manifest.tsv; (2) compute manifest.tsv's own bytes, sha512 and sha256; (3) write this page. Nothing hashes itself.</p>
+</div>
+<h2 id="manifest-self">manifest.tsv self-record</h2>
+<dl id="manifest-self-record">
+  <dt>file</dt><dd>https://richardcollins.org/tools/xae/manifest.tsv</dd>
+  <dt>bytes</dt><dd id="manifest-bytes">1272</dd>
+  <dt>sha512</dt><dd id="manifest-sha512">7e6809f3515d80fc6a7785413bb9a0118aa13ef49772961f98a2ffa5b5d4ded12b8176df7faafb5adfa64e85fa62b4b7d465ac891443f12168137ef97a230574</dd>
+  <dt>sha256</dt><dd id="manifest-sha256">c05a7510b113922e01465cbe5d85e1b4c0aed1b455ebf2dab31382eeb06b295a</dd>
+  <dt>generated_utc</dt><dd id="manifest-generated-utc">2026-12-22T20:02:51Z</dd>
+</dl>
+<h2 id="payload-files">Payload files listed in manifest.tsv</h2>
+<ul class="links" id="payload-list">
+  <li><a href="https://richardcollins.org/tools/xae/index.html">index.html</a><br>version: 1.0.0<br>bytes: 16333<br>sha512: <code>47d622dbab8d58930874e1d776435a20be20b68619aed968ebc38403c614cbe61ed5759b3c0c9f86a0bb1d6e9037fdf95612a5564c74664a30f976743b162ca3</code><br>sha256: <code>6e3a527a63ef8cda78e36229202f6b7bf591605b5e4578a08baa657b19677e0f</code><br>updated_utc: 2026-12-22T20:02:51Z</li>
+  <li><a href="https://richardcollins.org/tools/xae/xae-core.js">xae-core.js</a><br>version: 1.0.0<br>bytes: 92293<br>sha512: <code>f5f5e292686ebbe5ffe1b5c0efef44fb214ebcd3730dd728118570e2e1e148f07b634d2aeef877d28a11edc3390aa29f77ff7d17e09f177538389222eaeac708</code><br>sha256: <code>65af04e8bfff5630129b91bd4433f2b2786b121ceb7750e185ee9858d6a4c861</code><br>updated_utc: 2026-12-22T19:33:58Z</li>
+  <li><a href="https://richardcollins.org/tools/xae/parsers.js">parsers.js</a><br>version: 1.0.0<br>bytes: 22844<br>sha512: <code>69575163be31d58dfd3722581167558fbf77fbca9863c919af8b2118b26678d41c5d8e0a5d5e106ae33c671a5fd0bd66e5d15f3734609fe28fa801ca97edd8fb</code><br>sha256: <code>2e73ba58626b61d7358a1f4b7833ec823ad281c3f450c2bddfce2080e212ab43</code><br>updated_utc: 2026-12-22T19:33:58Z</li>
+  <li><a href="https://richardcollins.org/tools/xae/XAE_RULES.md">XAE_RULES.md</a><br>version: 1.0.0<br>bytes: 6580<br>sha512: <code>89aa460f95740e5ddd0fa57f4af4e1bbf2c6dd94f0b16abc000869a594454f570021986537331513e6288fe4d16b516a815312e7126f815635bc334d2b03faa5</code><br>sha256: <code>3890b80e722caa3f1527ac5c5fc10990772e2246bd5a2dcc98e7fd9c9c7fbf5d</code><br>updated_utc: 2026-12-22T19:33:58Z</li>
+</ul>
+<h2>manifest.tsv (verbatim)</h2>
+<pre id="manifest-tsv"># format: xae-manifest-tsv
+# version: 1.0.0
+# base_url: https://richardcollins.org/tools/xae/
+# generated_utc: 2026-12-22T20:02:51Z
+# note: Generated after payload files are finalized; does not hash itself. Verify manifest.tsv digest against the repository commit message.
+path	version	bytes	sha512	sha256	updated_utc
+index.html	1.0.0	16333	47d622dbab8d58930874e1d776435a20be20b68619aed968ebc38403c614cbe61ed5759b3c0c9f86a0bb1d6e9037fdf95612a5564c74664a30f976743b162ca3	6e3a527a63ef8cda78e36229202f6b7bf591605b5e4578a08baa657b19677e0f	2026-12-22T20:02:51Z
+xae-core.js	1.0.0	92293	f5f5e292686ebbe5ffe1b5c0efef44fb214ebcd3730dd728118570e2e1e148f07b634d2aeef877d28a11edc3390aa29f77ff7d17e09f177538389222eaeac708	65af04e8bfff5630129b91bd4433f2b2786b121ceb7750e185ee9858d6a4c861	2026-12-22T19:33:58Z
+parsers.js	1.0.0	22844	69575163be31d58dfd3722581167558fbf77fbca9863c919af8b2118b26678d41c5d8e0a5d5e106ae33c671a5fd0bd66e5d15f3734609fe28fa801ca97edd8fb	2e73ba58626b61d7358a1f4b7833ec823ad281c3f450c2bddfce2080e212ab43	2026-12-22T19:33:58Z
+XAE_RULES.md	1.0.0	6580	89aa460f95740e5ddd0fa57f4af4e1bbf2c6dd94f0b16abc000869a594454f570021986537331513e6288fe4d16b516a815312e7126f815635bc334d2b03faa5	3890b80e722caa3f1527ac5c5fc10990772e2246bd5a2dcc98e7fd9c9c7fbf5d	2026-12-22T19:33:58Z
+</pre>
+<h2>XAE_RULES.md (verbatim)</h2>
+<pre id="xae-rules-md"># X Article Editor (XAE) rules and the shared intermediate record
+
+Documentation license: CC BY 4.0. Richard Collins, The Internet Foundation. Written Dec 22, 2026.
+
+This is the plain-English rule sheet used by the converter toolkit in this folder (`xae_core.py`, `gemini_to_xae.py`, `aimode_to_xae.py`, `gpt_to_xae.py`) and by the browser tool at https://richardcollins.org/tools/xae/.
+
+## Where these rules come from
+
+- The Galaxy Expansion Limits conversion of Dec 20, 2026 (a 9-turn Gemini conversation; 4 tables turned into labeled lists; 116 doubled math spans cleaned), using `scripts/lossless/gemini_to_x_article_draft.py` in the richardcollins.org repository.
+- Richard's paste test of that article from richardcollins.org into the X Article Editor, published on X as "Galaxy Expansion Limits, Universe Expansion Limits", and the side-by-side check on Dec 21, 2026.
+- The Dec 19-21, 2026 work on copying rendered X Articles to richardcollins.org.
+
+Anything below marked "not yet verified" is a cautious default, not a tested fact. Each such case is written to the exception log so it can be checked after pasting.
+
+## What X Article Editor keeps cleanly when rich HTML is pasted
+
+- Paragraphs: `&lt;p&gt;`.
+- Headings: `&lt;h2&gt;`. Note: XAE stores a pasted `&lt;h2&gt;` as `&lt;h3&gt;` when the article is read back. The heading still shows as a heading.
+- Subheadings: `&lt;h3&gt;` (X Articles support two body heading levels).
+- Bulleted lists: `&lt;ul&gt;&lt;li&gt;`.
+- Numbered lists: `&lt;ol&gt;&lt;li&gt;`.
+- Quotations: `&lt;blockquote&gt;`.
+- Bold: `&lt;strong&gt;`. Italic: `&lt;em&gt;`.
+- Links: `&lt;a href="https://..."&gt;`.
+- Plain Unicode math, for example H₀, Λ, ∇ · g, 10⁻¹⁸ s⁻¹, ρ, Re = (ρ v L)/μ.
+
+## What X Article Editor drops or corrupts, and what the converters do
+
+- Markdown tables and HTML `&lt;table&gt;`: not kept. The converters write one bullet per data row, with each cell labeled in bold by its column header. Example: "**Regime:** Low; **Reynolds number:** Re &lt; 2300; **Flow type:** Laminar". Logged as `table_converted`.
+- Native LaTeX / MathJax / KaTeX math: not kept. The converters turn LaTeX into plain Unicode. Logged as `math_latex_converted`, or `math_complex` when a LaTeX command is not known and the result needs a human check.
+- Doubled math from Gemini: a Gemini text fetch writes the LaTeX and then a rendered copy, for example "$H_0$ H 0". The converters keep one Unicode copy (H₀) only after checking that the rendered copy matches the LaTeX. In saved HTML, KaTeX/MathJax write a visual copy plus a MathML copy; the converters keep one copy. Logged as `math_doubled_cleaned`.
+- Flattened math in Gemini tables, such as "1 0− 27" or "H 0": repaired to 10⁻²⁷ and H₀ where the flattened marks are present. Logged as `flat_math_repaired`.
+- Deeply nested sub-lists: paste behavior is not reliable. Nested items are written as top-level items, each starting with one en dash "– " per nesting level. Logged as `nested_list_flattened`.
+- Images: inline images do not travel with a clipboard paste. The converters leave a note such as "[Image: caption. Not included; upload by hand.]" and log `image_omitted`, so the image can be uploaded in X Article Editor by hand.
+- Heading levels 4-6: written as `&lt;h3&gt;`. Logged as `heading_level_reduced`.
+- Code blocks: written as `&lt;blockquote&gt;&lt;pre&gt;`. Paste support is not yet verified. Logged as `code_block`.
+- Horizontal rules: dropped and logged as `horizontal_rule_removed`.
+- Page interface text (share-page chrome, citation badges, suggested follow-up questions, buttons): removed and logged as `chrome_removed`, `citation_badge_removed`, `suggestion_chips_removed`.
+- Underscore italics (`_like this_`) are deliberately not converted, because underscores in AI conversations are usually math subscripts (u_μ).
+
+## Speaker labels
+
+Each turn starts with a bold label paragraph, by default "Richard wrote:" for Richard's turns and "Gemini produced:", "AI Mode produced:" or "GPT produced:" for the AI's turns. The labels can be changed with `--user-label` and `--ai-label`, and left out with `--no-labels`.
+
+## The shared intermediate record
+
+Every converter follows the same path:
+
+1. A source adapter reads one source (Gemini, Google Search AI Mode, or OpenAI GPT; text, Markdown, or HTML).
+2. The adapter builds the shared intermediate document: a `#`-prefixed header, then turns, each with blocks.
+3. The shared core (`xae_core.py`) writes all outputs from that one document.
+
+The intermediate preview is plain text, not JSON. It starts with `#key: value` header lines and then has one line per block, starting with a tag and separated by tabs:
+
+- `TURN &lt;n&gt; &lt;role&gt; &lt;label&gt;` starts a turn. Role is `user`, `ai` or `document`.
+- `H2 &lt;text&gt;` and `H3 &lt;text&gt;` are headings.
+- `P &lt;text&gt;` is a paragraph.
+- `LI &lt;depth&gt; &lt;text&gt;` is a bullet item.
+- `OL &lt;n&gt; &lt;text&gt;` is a numbered item.
+- `QUOTE &lt;text&gt;` is a quotation.
+- `CODE &lt;text&gt;` is a code block (new lines written as \n).
+- `NOTE &lt;text&gt;` is a converter note, such as an omitted image.
+- `LINK &lt;url&gt; &lt;text&gt;` repeats each link in the block above it, so links can be read without parsing.
+- `END` ends the record.
+
+Inside the text, bold is `**bold**`, italic is `*italic*`, code is in backticks, and links are `[text](url)`.
+
+## Why this gives a path to a Universal lossless format
+
+- Today there would be one converter for every pair of formats (Gemini to XAE, GPT to XAE, AI Mode to XAE, and later each of them to every other target). With N sources and M targets that is N × M converters.
+- With one shared intermediate record, each source needs only one reader (source to intermediate) and each target needs only one writer (intermediate to target). That is N + M pieces.
+- A Universal lossless format can then become the intermediate record itself, extended with attachments, timestamps, exact source bytes, and transaction records, without rewriting every source-to-target pair.
+- The exception log is part of that path: every place where something was changed, dropped or left for a human is listed, so a lossless format can later keep the original alongside the converted form.
+- This is a plan and a hope for how the toolkit can grow, not a finished Universal format.
+
+## The exception log
+
+The exception log is a `#`-header TSV file with four columns:
+
+- `kind`: what happened, for example `table_converted`.
+- `location`: where it happened, for example "turn 2 Gemini line 16".
+- `detail`: the source text or a short description.
+- `action_taken`: what the converter did.
+
+The header lines name the format, version, tool, source, input file, column names and number of entries.
+</pre>
+<h2>Links</h2>
+<ul class="links">
+  <li>Converter page: <a href="https://richardcollins.org/tools/xae/">https://richardcollins.org/tools/xae/</a></li>
+  <li>Manifest (#-header TSV): <a href="https://richardcollins.org/tools/xae/manifest.tsv">https://richardcollins.org/tools/xae/manifest.tsv</a></li>
+  <li>Rules engine (JavaScript): <a href="https://richardcollins.org/tools/xae/xae-core.js">https://richardcollins.org/tools/xae/xae-core.js</a></li>
+  <li>Source parsers (JavaScript): <a href="https://richardcollins.org/tools/xae/parsers.js">https://richardcollins.org/tools/xae/parsers.js</a></li>
+  <li>Rules (plain text): <a href="https://richardcollins.org/tools/xae/XAE_RULES.md">https://richardcollins.org/tools/xae/XAE_RULES.md</a></li>
+  <li>Work Hub: <a href="https://richardcollins.org/work/">https://richardcollins.org/work/</a></li>
+</ul>
+<footer>Code license: MIT. Page text: CC BY 4.0. Richard Collins, The Internet Foundation. Dec 22, 2026.</footer>
+</main>
+</body>
+</html>

@@ -678,6 +678,7 @@ def build(improve_repo):
         f'          <li>Source parsers for Gemini, Google Search AI Mode and GPT (JavaScript, version 1.0.0): {link(SITE_URL + "/tools/xae/parsers.js", SITE_URL + "/tools/xae/parsers.js")}</li>\n'
         f'          <li>Rules (plain text): {link(SITE_URL + "/tools/xae/XAE_RULES.md", SITE_URL + "/tools/xae/XAE_RULES.md")}</li>\n'
         f'          <li>Manifest (#-header TSV with version, bytes, sha512, sha256 and updated_utc for each file): {link(SITE_URL + "/tools/xae/manifest.tsv", SITE_URL + "/tools/xae/manifest.tsv")}</li>\n'
+        f'          <li>HTML inspection view for AIs &amp; humans (manifest.tsv and XAE_RULES.md verbatim, as plain HTML): {link(SITE_URL + "/tools/xae/inspect.html", SITE_URL + "/tools/xae/inspect.html")}</li>\n'
         f'          <li>Python toolkit (ImproveXandGrok): {link(GH_IXG + "/tree/main/tools/xae-converters", GH_IXG + "/tree/main/tools/xae-converters")}</li>\n'
         '        </ul>'
     ))
