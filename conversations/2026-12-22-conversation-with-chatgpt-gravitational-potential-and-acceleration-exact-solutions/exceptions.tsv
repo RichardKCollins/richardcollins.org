@@ -1,0 +1,13 @@
+# file: exceptions.tsv
+# written_at: 2026-12-23 00:22:03 CST (America/Chicago, UTC-6)
+# generator: scripts/finalize_publish.py (ordinary Python)
+# images: 66 referenced, 66 present (65 downloaded from the share, Image 27 supplied by Richard Collins)
+# exception_no	code	image_no	node	detail
+1	image_27_supplied_by_richard	27	74	Richard's uploaded screenshot could not be downloaded from the public share (HTTP 401 Unauthorized). Richard Collins supplied it on Dec 23, 2026 as a PNG screenshot (3424x1928), saved byte-for-byte as images/img-027-matsushiro-gravimeter.png. It is a screenshot of his screen, so it also shows the browser and spreadsheet window around the chart.
+2	share_page_shell_only			The share page HTML returned HTTP 200 but only a 2,968-byte shell with no conversation text; the full conversation came from the public share data endpoint https://chatgpt.com/backend-api/share/6b2b5ef8-e990-83e9-80e6-bc03a23cc174 (HTTP 200, 2,937,440 bytes).
+3	attachment_not_in_share		166	The final reply links Gravitational_Measurements_X_Article_Preview_V1.html at sandbox:/mnt/data/, a file inside Richard's ChatGPT account that is not part of the public share. The link is kept as text and pointed to a note.
+4	interactive_controls_static			15 interactive controls (sliders, inputs, selectors, buttons) are shown at their starting values; they do not respond on the static page.
+5	charts_redrawn			6 charts were redrawn as static SVG by script from the chart data in the share, with each chart's values listed in an HTML table below it.
+6	gallery_candidates			Each of the 6 image galleries is laid out by ChatGPT as bento-four, but the share data lists 7 candidate images per gallery. All 7 are kept, in stored order.
+7	progress_notes_included			12 short GPT Astra progress notes shown while it prepared the X Article Editor version are included as visible messages, labelled as progress notes.
+8	hidden_nodes_excluded			Hidden reasoning summaries, web search calls and tool outputs (marked hidden or redacted in the share data) are not part of the visible conversation and are not on the page.

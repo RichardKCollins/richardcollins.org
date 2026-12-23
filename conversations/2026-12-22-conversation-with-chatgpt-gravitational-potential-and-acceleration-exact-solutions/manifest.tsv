@@ -1,0 +1,162 @@
+# file: manifest.tsv
+# purpose: published record of the public ChatGPT shared conversation on richardcollins.org
+# source: https://chatgpt.com/share/6b2b5ef8-e990-83e9-80e6-bc03a23cc174
+# written_at: 2026-12-23 00:22:03 CST (America/Chicago, UTC-6)
+# generator: scripts/finalize_publish.py (ordinary Python)
+# url: https://richardcollins.org/conversations/2026-12-22-conversation-with-chatgpt-gravitational-potential-and-acceleration-exact-solutions/
+# entry_type: page_file (path relative to this folder), image (one per referenced image, 66 in all)
+# entry_type	path	bytes	sha256	details
+page_file	images/img-001.jpg	94243	7beded107be44f5343e00b3f68376a5d1aac356998709d426f40caf89edfdc92	
+page_file	images/img-002.jpg	49373	e080affc521877072735f18ebb2bd9a150aa32c5d817b8d2939992c462fc497a	
+page_file	images/img-003.jpg	71869	f46e388c5f88fb9bf53179f11cc024148e89c2f3fa740964cb2b142cabc4423f	
+page_file	images/img-004.jpg	132581	63fee13b862a12fa7b88ce02e45fb29652c7494986fdb5ff34e97dd7e5335d6a	
+page_file	images/img-005.jpg	1864725	f3f40c2e3fa30bca0c18e8693772a17d69786503f43ebe1616d4e8b6f5113f4f	
+page_file	images/img-006.jpg	851202	3d8e36c36678e7f4e93d19591f1345c9dfe8fa044338aa9f468c82bbe740f8bb	
+page_file	images/img-007.jpg	108897	427f39e454fd3f2af75705e5d4151ce8cad15fefbfc005d68ad6d340813b9b1f	
+page_file	images/img-008.jpg	199986	7b2e7893b8b8b0bcdf3ca32f4a6903a1a872b6ada72c5487dfebea58346d163a	
+page_file	images/img-009.jpg	705880	2b83efacb170cf71caf208d3dff48cce8fb891be2196c13c64d018cbe6f8d4b5	
+page_file	images/img-010.jpg	50900	33d4aa0e6be44c9321c08794120da2504e027e98285d92fb46ff5bb6677c09e9	
+page_file	images/img-011.jpg	23632	6fd263a27ae3e89f17dae13b6b1b8140f580cafb6453640db0a356ddbd3acef6	
+page_file	images/img-012.jpg	93829	1a76cb32569ed5e8c08c1d61f1b945c8cb55fd20a742dd374cba9b2b85fdf4ab	
+page_file	images/img-013.jpg	58743	c249f602e400660fa0e0df5aa76b737e9b423874acf16625e31cc1a0aa4795c2	
+page_file	images/img-014.jpg	522807	d09cbfe9b591b9dfe09d629d6dda8617d4070a376376e29fc6c9ab0b3c51f88e	
+page_file	images/img-015.jpg	185152	af9522b9ad03f43bc0cf551fe5d874fbb875c88cc1e3cc7f254a0b2adb194d44	
+page_file	images/img-016.jpg	77267	12aa9fc6305e8c7d81e784635b48fa9bd18f054c2c7ae7e6e4997a7612416d70	
+page_file	images/img-017.jpg	571062	4632a219486be5a2110ed2d96c0ece54f177614dbf86b1a39889154e367260c9	
+page_file	images/img-018.jpg	32142	fe14f1fa105a5cb349a0ea7753a1028096056cf89dae4be0646037f18b8d27d1	
+page_file	images/img-019.jpg	291006	45067ebb32922576df58764979f1039f1b83a5283aa7adcbc80412646f13b9d9	
+page_file	images/img-020.jpg	120818	e8a9b3811c78e379e957622b1af7869697b507ca27de8bbd03b1ac3b60e666d4	
+page_file	images/img-021.jpg	38579	cc0179a805a963e049c9738346d29ded1badcf51d7a3315745b57cebfb727f14	
+page_file	images/img-022.jpg	40810	80742f02c81b76c0f42d113b48df73ccd812c3a416a3be510e318d811c4ad21c	
+page_file	images/img-023.jpg	118985	0551f57f981303fb674c8f094e58c5924eab0c4262268187068ebacf03b6a1a4	
+page_file	images/img-024.jpg	86960	18df738790d0c11c6927bf1eadc4229cdd3c905849edc352ad7e6c4f751c1a4a	
+page_file	images/img-025.jpg	60918	9bd25f3cc83ef4e425b56c1b4daa65187c5b05bd43b33733243338699f00356c	
+page_file	images/img-026.jpg	304605	3d2a2045e84815e313fbfe9bd92acd29cd466bba9e44e07157a0ad1bd55fb11c	
+page_file	images/img-027-matsushiro-gravimeter.png	2572291	3e38c78237fe2d24345f96709a2426fb29445b52a68d14f6b741e45450b14d39	
+page_file	images/img-028.jpg	57084	8ae8feeb0bd1c61bd8864ce3960cb71717f6c1a3685a5ca0fe6962bae1cf25de	
+page_file	images/img-029.jpg	205223	d2403da8faf8de3fb5047c0a617293ceaa56e836e05e783aa366c6c560594ff4	
+page_file	images/img-030.jpg	452863	54b9c17c2b3ffe986d7aa828823c9627e8af30bc1c1cce1f2982af43b8eaf57c	
+page_file	images/img-031.jpg	282415	5f08302a5369ddc53459decf0c2fc4bcd0e99993c52f9f4f0a0808c9ff0bd7e8	
+page_file	images/img-032.jpg	20763	fec598421ba58e42b3c97fe1a8cf506f17e5367c93f7405dcd7c34f3c3a09701	
+page_file	images/img-033.jpg	35627	ed0a6afff66d07b45449f586cdf4a718a8d2b0371442234e9a3f024292aa842d	
+page_file	images/img-034.jpg	274445	cc2be56db5c588266e30bb1993c9c7d8c47fdce07a0ff838c8aca1be7cde637c	
+page_file	images/img-035.jpg	98598	af59497d4b30c364b131132f851f8fe2a0b8c7e4f5775625882e64b172d7d71e	
+page_file	images/img-036.jpg	78511	7571c0b5254273479a23f044f9f546d10d99e36c7167a9a6dff68455862e92da	
+page_file	images/img-037.jpg	93497	26d5b0ff3cdbf73f0d755e673fe8b9a6fbfc7ac3132ff7de24bfeb2a0135e55e	
+page_file	images/img-038.jpg	178027	dcbf83a6eafdb67e740f8ab1caff907572062801d804e5cf1e855b4b153dfc5e	
+page_file	images/img-039.jpg	1383641	ea1518b53a6b751157df05688eda6ee494560ef76a0039dc256d385e7dad0e81	
+page_file	images/img-040.jpg	1757495	90094ee90c58bb55d35de3ed942c1de0146790c420aec54f899d655ceab6189e	
+page_file	images/img-041.jpg	163847	25d64ca6fe7fedba3b9faa192a6efd656af6c2213a0aab85abca97857af28129	
+page_file	images/img-042.jpg	51623	579100f632f147dffb6f582faa8bb81c07dde15e3039f0548ca81e35a0453036	
+page_file	images/img-043.jpg	67464	66a47cdb0d383aae5b71bb49593f222a7348829bd0d8ae5b145b2f8bf1f88fe1	
+page_file	images/img-044.jpg	156923	80dab60570965777b7f40ede36ee969d0c2734f5b770549f27e89de4ea345f2d	
+page_file	images/img-045.jpg	79122	d97baa590207ef4f376caa1aa697a6ef8e4a0d677e97f07b3f8a2408e59ba396	
+page_file	images/img-046.jpg	202373	8726ec3acb62c807ccc6a7b827c0d08d07168e994fa2dce4af1a41abca7db8af	
+page_file	images/img-047.jpg	29864	34fd0374237c907bde8ccce723c7cb396fe8dbeb0b3eb37d720ccd6ad90503f5	
+page_file	images/img-048.jpg	176448	f0b970ac01dd6622530c1e6c85957246e7845ffb560acde1c55ed8c8932500ff	
+page_file	images/img-049.jpg	1306730	9dc2f4b635d797d1f39649047e601e53a99837faa96c9d33fcf2d152c3064e76	
+page_file	images/img-050.jpg	26820	333a09a36767576123e00584b035db01a1f80ea0cf936c38c1eb3f9f5d464c66	
+page_file	images/img-051.jpg	457694	0b14e731a4665866d7e71ea55b50c213a5e4cfcc034404758aa8c48987e4d406	
+page_file	images/img-052.jpg	45286	d568a2e2013adbcf7b1d756600f683a8d6d9c1cec6f9c3de6451dae97d9ce4c3	
+page_file	images/img-053.jpg	47088	d2977e5337ac282ac2383e197a2996d1e0e00aceb767c7d4536daf2f475c742a	
+page_file	images/img-054.jpg	51555	5e4586f92a35c4859341a0910eaafabdae5b7df8f6361929a5fd7820ad2de52f	
+page_file	images/img-055.jpg	995942	981861a0b9f72756cacb9daf6eca0d5a038bf0b0e6bd671f8d3fc24b56e11d39	
+page_file	images/img-056.jpg	71102	182c37cedb7152cfb19f55e83a651ba94f3b1e1e2ede78cb1e068eb4b772ecc8	
+page_file	images/img-057.jpg	1334888	2f2a1508abc6e62288679e613113fac7232335add3be520c8e2bab47833f29b1	
+page_file	images/img-058.jpg	230564	da902b63fac6407084c96e6e4729c2f68f91c9970d2b29a9ab34db914eacd073	
+page_file	images/img-059.jpg	189963	5133a109ceba1f18ca014db2db26753b1a7b6e5066407b5db87430fb0aea2ddb	
+page_file	images/img-060.jpg	39910	cf8b31e4d0937cc57f3e7fba22a5fb7654dc1dee9b1612609c172492565e29be	
+page_file	images/img-061.jpg	127469	6a68fabff8389ccbd6fb8bc5161e982d3417eb343eb55ab703710c54ff3f1308	
+page_file	images/img-062.jpg	309728	cdd1d5a9fe668a3412a18fee03642bd3c98afe049d146bef565d4cd7d96fa6ed	
+page_file	images/img-063.jpg	69515	8664dc8671fead8d1d3b140e1a4f025ef171e0d77ff955cf34c1417c4bd4d262	
+page_file	images/img-064.jpg	38509	bf50700cd821614ae46ac2951c48f333a71fd35ba4f4fb474888a468f35c9458	
+page_file	images/img-065.jpg	94947	777c74ab39f0eaa2c52e2a520b79c874442740dba27aab98422e1be0fffc6b41	
+page_file	images/img-066.jpg	89223	5819ed8e2ea171e478767a5b555ad047f4c4e30786299660cb7000c783a73758	
+page_file	index.html	675211	abecd42ac4c02086573ce929fbf981fa9d3e8c246a384226549354d4e7c0db4f	
+page_file	katex/fonts/KaTeX_AMS-Regular.woff2	28076	0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308	
+page_file	katex/fonts/KaTeX_Caligraphic-Bold.woff2	6912	de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c	
+page_file	katex/fonts/KaTeX_Caligraphic-Regular.woff2	6908	5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b	
+page_file	katex/fonts/KaTeX_Fraktur-Bold.woff2	11348	74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f	
+page_file	katex/fonts/KaTeX_Fraktur-Regular.woff2	11316	51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc	
+page_file	katex/fonts/KaTeX_Main-Bold.woff2	25324	0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021	
+page_file	katex/fonts/KaTeX_Main-BoldItalic.woff2	16780	99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b	
+page_file	katex/fonts/KaTeX_Main-Italic.woff2	16988	97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267	
+page_file	katex/fonts/KaTeX_Main-Regular.woff2	26272	c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866	
+page_file	katex/fonts/KaTeX_Math-BoldItalic.woff2	16400	dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1	
+page_file	katex/fonts/KaTeX_Math-Italic.woff2	16440	7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264	
+page_file	katex/fonts/KaTeX_SansSerif-Bold.woff2	12216	e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62	
+page_file	katex/fonts/KaTeX_SansSerif-Italic.woff2	12028	00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a	
+page_file	katex/fonts/KaTeX_SansSerif-Regular.woff2	10344	68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342	
+page_file	katex/fonts/KaTeX_Script-Regular.woff2	9644	036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b	
+page_file	katex/fonts/KaTeX_Size1-Regular.woff2	5468	6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe	
+page_file	katex/fonts/KaTeX_Size2-Regular.woff2	5208	d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd	
+page_file	katex/fonts/KaTeX_Size3-Regular.woff2	3624	73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995	
+page_file	katex/fonts/KaTeX_Size4-Regular.woff2	4928	a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0	
+page_file	katex/fonts/KaTeX_Typewriter-Regular.woff2	13568	71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b	
+page_file	katex/katex.min.css	21693	c9eac1c75c95f7dcbb6db0210cf0a49a150d07aaf599292e5f9ca099c596a119	
+image	images/img-001.jpg	94243	7beded107be44f5343e00b3f68376a5d1aac356998709d426f40caf89edfdc92	image_no=1; node=34; kind=async_image; status=downloaded; source_page=https://www.academia.edu/figures/51204245/figure-7-schematic-of-the-sg-sensor-shown-are-the-nb-sphere
+image	images/img-002.jpg	49373	e080affc521877072735f18ebb2bd9a150aa32c5d817b8d2939992c462fc497a	image_no=2; node=34; kind=async_image; status=downloaded; source_page=https://stereo.ru/news/acoustic-levitation-of-a-large-object
+image	images/img-003.jpg	71869	f46e388c5f88fb9bf53179f11cc024148e89c2f3fa740964cb2b142cabc4423f	image_no=3; node=34; kind=async_image; status=downloaded; source_page=https://www.cemhti.cnrs-orleans.fr/instruments/levitation.aspx
+image	images/img-004.jpg	132581	63fee13b862a12fa7b88ce02e45fb29652c7494986fdb5ff34e97dd7e5335d6a	image_no=4; node=34; kind=async_image; status=downloaded; source_page=https://www.mdpi.com/1424-8220/16/8/1262
+image	images/img-005.jpg	1864725	f3f40c2e3fa30bca0c18e8693772a17d69786503f43ebe1616d4e8b6f5113f4f	image_no=5; node=64; kind=async_image; status=downloaded; source_page=https://svs.gsfc.nasa.gov/3988
+image	images/img-006.jpg	851202	3d8e36c36678e7f4e93d19591f1345c9dfe8fa044338aa9f468c82bbe740f8bb	image_no=6; node=64; kind=async_image; status=downloaded; source_page=https://science.nasa.gov/resource/the-near-side-of-the-moon/
+image	images/img-007.jpg	108897	427f39e454fd3f2af75705e5d4151ce8cad15fefbfc005d68ad6d340813b9b1f	image_no=7; node=73; kind=async_image_group; status=downloaded; source_page=https://prokosmos.ru/2026/01/03/prilivy-i-otlivy
+image	images/img-008.jpg	199986	7b2e7893b8b8b0bcdf3ca32f4a6903a1a872b6ada72c5487dfebea58346d163a	image_no=8; node=73; kind=async_image_group; status=downloaded; source_page=https://phys.org/news/2020-02-compact-dark-scanning-earth-core.html
+image	images/img-009.jpg	705880	2b83efacb170cf71caf208d3dff48cce8fb891be2196c13c64d018cbe6f8d4b5	image_no=9; node=73; kind=async_image_group; status=downloaded; source_page=https://news.fnal.gov/2019/09/magis-100-atoms-in-free-fall-to-probe-dark-matter-gravity-and-quantum-science/
+image	images/img-010.jpg	50900	33d4aa0e6be44c9321c08794120da2504e027e98285d92fb46ff5bb6677c09e9	image_no=10; node=73; kind=async_image_group; status=downloaded; source_page=https://link.springer.com/article/10.1007/s00024-021-02938-1
+image	images/img-011.jpg	23632	6fd263a27ae3e89f17dae13b6b1b8140f580cafb6453640db0a356ddbd3acef6	image_no=11; node=73; kind=async_image_group; status=downloaded; source_page=https://www.biophlox.com/lab-equipment/general-lab-equipment/Electronics-Equipment-1/Seismic-Recorder/Broadband-Seismometer-Observer-PKA0000026
+image	images/img-012.jpg	93829	1a76cb32569ed5e8c08c1d61f1b945c8cb55fd20a742dd374cba9b2b85fdf4ab	image_no=12; node=73; kind=async_image_group; status=downloaded; source_page=https://www.geoq.uni-hannover.de/en/research/a-frontiers-of-quantum-sensors/a01
+image	images/img-013.jpg	58743	c249f602e400660fa0e0df5aa76b737e9b423874acf16625e31cc1a0aa4795c2	image_no=13; node=73; kind=async_image_group; status=downloaded; source_page=https://www.globalpeopledailynews.com/node/28185
+image	images/img-014.jpg	522807	d09cbfe9b591b9dfe09d629d6dda8617d4070a376376e29fc6c9ab0b3c51f88e	image_no=14; node=73; kind=async_image; status=downloaded; source_page=https://science.nasa.gov/space-weather-centers-of-excellence/
+image	images/img-015.jpg	185152	af9522b9ad03f43bc0cf551fe5d874fbb875c88cc1e3cc7f254a0b2adb194d44	image_no=15; node=73; kind=async_image; status=downloaded; source_page=https://earthobservatory.nasa.gov/images/46662/strong-extratropical-cyclone-over-the-us-midwest
+image	images/img-016.jpg	77267	12aa9fc6305e8c7d81e784635b48fa9bd18f054c2c7ae7e6e4997a7612416d70	image_no=16; node=73; kind=async_image; status=downloaded; source_page=https://www.miragenews.com/new-wave-buoys-network-to-track-coastal-changes-1498165/
+image	images/img-017.jpg	571062	4632a219486be5a2110ed2d96c0ece54f177614dbf86b1a39889154e367260c9	image_no=17; node=73; kind=async_image; status=downloaded; source_page=https://media.gettyimages.com/id/1247304912/photo/topshot-safrica-weather-floods.jpg?b=1&s=612x612&w=0&k=20&c=AkdBFpxe2ylwTihTbf6TJWmJ20ftN70S2j0qZUimAto=
+image	images/img-018.jpg	32142	fe14f1fa105a5cb349a0ea7753a1028096056cf89dae4be0646037f18b8d27d1	image_no=18; node=73; kind=async_image; status=downloaded; source_page=https://tacc.utexas.edu/research/scivis-gallery/global-seismic-wave-propagation/
+image	images/img-019.jpg	291006	45067ebb32922576df58764979f1039f1b83a5283aa7adcbc80412646f13b9d9	image_no=19; node=73; kind=async_image; status=downloaded; source_page=https://www.irecruit.co/insights/phoenix-data-center-construction-jobs-2026-hiring-pay-guide
+image	images/img-020.jpg	120818	e8a9b3811c78e379e957622b1af7869697b507ca27de8bbd03b1ac3b60e666d4	image_no=20; node=73; kind=async_image; status=downloaded; source_page=https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-strength-gravity
+image	images/img-021.jpg	38579	cc0179a805a963e049c9738346d29ded1badcf51d7a3315745b57cebfb727f14	image_no=21; node=73; kind=async_image; status=downloaded; source_page=https://www.gwrinstruments.com/igrav-gravity-sensors.html
+image	images/img-022.jpg	40810	80742f02c81b76c0f42d113b48df73ccd812c3a416a3be510e318d811c4ad21c	image_no=22; node=73; kind=async_image; status=downloaded; source_page=https://www.guralp.com/products/3t-series
+image	images/img-023.jpg	118985	0551f57f981303fb674c8f094e58c5924eab0c4262268187068ebacf03b6a1a4	image_no=23; node=73; kind=async_image; status=downloaded; source_page=https://www.colorado.edu/jila/2025/06/11/new-quantum-navigation-device-uses-atoms-measure-acceleration-3d
+image	images/img-024.jpg	86960	18df738790d0c11c6927bf1eadc4229cdd3c905849edc352ad7e6c4f751c1a4a	image_no=24; node=73; kind=async_image; status=downloaded; source_page=https://phys.org/news/2022-04-quantum-weirdness-electron-microscopes.html
+image	images/img-025.jpg	60918	9bd25f3cc83ef4e425b56c1b4daa65187c5b05bd43b33733243338699f00356c	image_no=25; node=73; kind=async_image; status=downloaded; source_page=https://quantumnano.at/research/universal-matter-waves/kdtl-interferometry/principle-of-operation/
+image	images/img-026.jpg	304605	3d2a2045e84815e313fbfe9bd92acd29cd466bba9e44e07157a0ad1bd55fb11c	image_no=26; node=73; kind=async_image; status=downloaded; source_page=https://clarkehardy.com/
+image	images/img-027-matsushiro-gravimeter.png	2572291	3e38c78237fe2d24345f96709a2426fb29445b52a68d14f6b741e45450b14d39	image_no=27; node=74; kind=user_upload; status=supplied_by_richard; source_page=
+image	images/img-028.jpg	57084	8ae8feeb0bd1c61bd8864ce3960cb71717f6c1a3685a5ca0fe6962bae1cf25de	image_no=28; node=80; kind=async_image_group; status=downloaded; source_page=https://www.nature.com/articles/s41598-022-16881-1
+image	images/img-029.jpg	205223	d2403da8faf8de3fb5047c0a617293ceaa56e836e05e783aa366c6c560594ff4	image_no=29; node=80; kind=async_image_group; status=downloaded; source_page=https://www.mdpi.com/2072-4292/16/14/2634
+image	images/img-030.jpg	452863	54b9c17c2b3ffe986d7aa828823c9627e8af30bc1c1cce1f2982af43b8eaf57c	image_no=30; node=80; kind=async_image_group; status=downloaded; source_page=https://www.fraunhofer.de/de/presse/presseinformationen/2011/mai/sensornetz-mikroklima-wald.html
+image	images/img-031.jpg	282415	5f08302a5369ddc53459decf0c2fc4bcd0e99993c52f9f4f0a0808c9ff0bd7e8	image_no=31; node=80; kind=async_image_group; status=downloaded; source_page=https://www.nature.com/articles/s41378-025-01039-6
+image	images/img-032.jpg	20763	fec598421ba58e42b3c97fe1a8cf506f17e5367c93f7405dcd7c34f3c3a09701	image_no=32; node=80; kind=async_image_group; status=downloaded; source_page=https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2020.573396/full
+image	images/img-033.jpg	35627	ed0a6afff66d07b45449f586cdf4a718a8d2b0371442234e9a3f024292aa842d	image_no=33; node=80; kind=async_image_group; status=downloaded; source_page=https://www.nature.com/articles/s41467-025-57176-z
+image	images/img-034.jpg	274445	cc2be56db5c588266e30bb1993c9c7d8c47fdce07a0ff838c8aca1be7cde637c	image_no=34; node=80; kind=async_image_group; status=downloaded; source_page=https://www.rdworldonline.com/wireless-sensor-network-monitors-earths-extremes-from-thousands-of-miles-away/
+image	images/img-035.jpg	98598	af59497d4b30c364b131132f851f8fe2a0b8c7e4f5775625882e64b172d7d71e	image_no=35; node=84; kind=async_image_group; status=downloaded; source_page=https://www.unicef.org/malawi/stories/jimmy-turns-stream-waste-compost-vulnerable-families
+image	images/img-036.jpg	78511	7571c0b5254273479a23f044f9f546d10d99e36c7167a9a6dff68455862e92da	image_no=36; node=84; kind=async_image_group; status=downloaded; source_page=https://www.ocac.gov.tw/OCAC/Pages/Detail.aspx?nodeid=329&pid=73592159
+image	images/img-037.jpg	93497	26d5b0ff3cdbf73f0d755e673fe8b9a6fbfc7ac3132ff7de24bfeb2a0135e55e	image_no=37; node=84; kind=async_image_group; status=downloaded; source_page=https://bobr.ai/p/4e9829-measuring-modulus-of-rigidity-using-maxwells-needle
+image	images/img-038.jpg	178027	dcbf83a6eafdb67e740f8ab1caff907572062801d804e5cf1e855b4b153dfc5e	image_no=38; node=84; kind=async_image_group; status=downloaded; source_page=https://ingenieria.udd.cl/enviro/proyectos/
+image	images/img-039.jpg	1383641	ea1518b53a6b751157df05688eda6ee494560ef76a0039dc256d385e7dad0e81	image_no=39; node=84; kind=async_image_group; status=downloaded; source_page=https://wotr.org/when-practice-shapes-policy/
+image	images/img-040.jpg	1757495	90094ee90c58bb55d35de3ed942c1de0146790c420aec54f899d655ceab6189e	image_no=40; node=84; kind=async_image_group; status=downloaded; source_page=https://engineers.tusur.ru/news
+image	images/img-041.jpg	163847	25d64ca6fe7fedba3b9faa192a6efd656af6c2213a0aab85abca97857af28129	image_no=41; node=84; kind=async_image_group; status=downloaded; source_page=https://ingenieria.udd.cl/noticias/2024/07/investigadores-dan-cierre-a-proyecto-unesco-de-monitoreo-ambiental-en-reservas-de-biosfera-de-latinoamerica/
+image	images/img-042.jpg	51623	579100f632f147dffb6f582faa8bb81c07dde15e3039f0548ca81e35a0453036	image_no=42; node=88; kind=async_image_group; status=downloaded; source_page=https://science.nasa.gov/moon/
+image	images/img-043.jpg	67464	66a47cdb0d383aae5b71bb49593f222a7348829bd0d8ae5b145b2f8bf1f88fe1	image_no=43; node=88; kind=async_image_group; status=downloaded; source_page=https://www.golem.de/news/forschung-der-stark-seismisch-aktive-mond-2404-183726.html
+image	images/img-044.jpg	156923	80dab60570965777b7f40ede36ee969d0c2734f5b770549f27e89de4ea345f2d	image_no=44; node=88; kind=async_image_group; status=downloaded; source_page=https://www.foxnews.com/science/nasa-launching-twin-moon-probes-to-measure-gravity
+image	images/img-045.jpg	79122	d97baa590207ef4f376caa1aa697a6ef8e4a0d677e97f07b3f8a2408e59ba396	image_no=45; node=88; kind=async_image_group; status=downloaded; source_page=https://www.nature.com/articles/s41598-024-79898-8
+image	images/img-046.jpg	202373	8726ec3acb62c807ccc6a7b827c0d08d07168e994fa2dce4af1a41abca7db8af	image_no=46; node=88; kind=async_image_group; status=downloaded; source_page=https://science.nasa.gov/resource/apollo-11-seismic-experiment/
+image	images/img-047.jpg	29864	34fd0374237c907bde8ccce723c7cb396fe8dbeb0b3eb37d720ccd6ad90503f5	image_no=47; node=88; kind=async_image_group; status=downloaded; source_page=https://www.jpl.nasa.gov/news/nasas-grail-a-spacecraft-24-hours-away-from-moon/
+image	images/img-048.jpg	176448	f0b970ac01dd6622530c1e6c85957246e7845ffb560acde1c55ed8c8932500ff	image_no=48; node=88; kind=async_image_group; status=downloaded; source_page=https://www.iag-ggos.org/sc/meetings/scm17/my_docs/GIC_White_Paper_draft%2027_01_10.html
+image	images/img-049.jpg	1306730	9dc2f4b635d797d1f39649047e601e53a99837faa96c9d33fcf2d152c3064e76	image_no=49; node=95; kind=async_image_group; status=downloaded; source_page=https://abclonal.com/catalog-antibodies/TubulinRabbitmAb/A6830
+image	images/img-050.jpg	26820	333a09a36767576123e00584b035db01a1f80ea0cf936c38c1eb3f9f5d464c66	image_no=50; node=95; kind=async_image_group; status=downloaded; source_page=https://www.photonics.com/Articles/STED-Microscopy-Uncovers-Signals-Between-Molecules/a69935
+image	images/img-051.jpg	457694	0b14e731a4665866d7e71ea55b50c213a5e4cfcc034404758aa8c48987e4d406	image_no=51; node=95; kind=async_image_group; status=downloaded; source_page=https://www.zeiss.com/microscopy/en/products/light-microscopes/super-resolution-microscopes/elyra-7.html
+image	images/img-052.jpg	45286	d568a2e2013adbcf7b1d756600f683a8d6d9c1cec6f9c3de6451dae97d9ce4c3	image_no=52; node=95; kind=async_image_group; status=downloaded; source_page=https://link.springer.com/chapter/10.1007/978-3-032-12594-1_9
+image	images/img-053.jpg	47088	d2977e5337ac282ac2383e197a2996d1e0e00aceb767c7d4536daf2f475c742a	image_no=53; node=95; kind=async_image_group; status=downloaded; source_page=https://pmc.ncbi.nlm.nih.gov/articles/PMC3272504/
+image	images/img-054.jpg	51555	5e4586f92a35c4859341a0910eaafabdae5b7df8f6361929a5fd7820ad2de52f	image_no=54; node=95; kind=async_image_group; status=downloaded; source_page=https://pmc.ncbi.nlm.nih.gov/articles/PMC3970242/
+image	images/img-055.jpg	995942	981861a0b9f72756cacb9daf6eca0d5a038bf0b0e6bd671f8d3fc24b56e11d39	image_no=55; node=95; kind=async_image_group; status=downloaded; source_page=https://caic.bio.cam.ac.uk/file/new-sted-super-resolution-microscopejpg
+image	images/img-056.jpg	71102	182c37cedb7152cfb19f55e83a651ba94f3b1e1e2ede78cb1e068eb4b772ecc8	image_no=56; node=104; kind=async_image_group; status=downloaded; source_page=https://gigazine.net/gsc_news/en/20200425-modern-meterology-60-years-ago/
+image	images/img-057.jpg	1334888	2f2a1508abc6e62288679e613113fac7232335add3be520c8e2bab47833f29b1	image_no=57; node=104; kind=async_image_group; status=downloaded; source_page=https://science.nasa.gov/mission/landsat/benefits/agriculture-food-security/
+image	images/img-058.jpg	230564	da902b63fac6407084c96e6e4729c2f68f91c9970d2b29a9ab34db914eacd073	image_no=58; node=104; kind=async_image_group; status=downloaded; source_page=https://apollomapping.com/worldview-3-satellite-imagery
+image	images/img-059.jpg	189963	5133a109ceba1f18ca014db2db26753b1a7b6e5066407b5db87430fb0aea2ddb	image_no=59; node=104; kind=async_image_group; status=downloaded; source_page=https://3d-geo.cz/
+image	images/img-060.jpg	39910	cf8b31e4d0937cc57f3e7fba22a5fb7654dc1dee9b1612609c172492565e29be	image_no=60; node=104; kind=async_image_group; status=downloaded; source_page=https://wgbis.ces.iisc.ac.in/envis/Remote/section147.htm
+image	images/img-061.jpg	127469	6a68fabff8389ccbd6fb8bc5161e982d3417eb343eb55ab703710c54ff3f1308	image_no=61; node=104; kind=async_image_group; status=downloaded; source_page=https://umsoplaneta.globo.com/biodiversidade/noticia/2025/03/17/imagens-da-nasa-mostram-como-a-vegetacao-do-cerrado-mudou-desde-2000.ghtml
+image	images/img-062.jpg	309728	cdd1d5a9fe668a3412a18fee03642bd3c98afe049d146bef565d4cd7d96fa6ed	image_no=62; node=104; kind=async_image_group; status=downloaded; source_page=https://biz.chosun.com/science-chosun/technology/2025/03/17/L6CFQES6VZFBHPCSFWRFTJADMU/
+image	images/img-063.jpg	69515	8664dc8671fead8d1d3b140e1a4f025ef171e0d77ff955cf34c1417c4bd4d262	image_no=63; node=111; kind=async_image; status=downloaded; source_page=https://www.nist.gov/news-events/news/2012/02/great-gravity-showdown
+image	images/img-064.jpg	38509	bf50700cd821614ae46ac2951c48f333a71fd35ba4f4fb474888a468f35c9458	image_no=64; node=111; kind=async_image; status=downloaded; source_page=https://www.instrumenthive.com/products/auniontech-fgm3d-triaxial-fluxgate-magnetometer/
+image	images/img-065.jpg	94947	777c74ab39f0eaa2c52e2a520b79c874442740dba27aab98422e1be0fffc6b41	image_no=65; node=111; kind=async_image; status=downloaded; source_page=https://chaparralphysics.com/sensors.html
+image	images/img-066.jpg	89223	5819ed8e2ea171e478767a5b555ad047f4c4e30786299660cb7000c783a73758	image_no=66; node=111; kind=async_image; status=downloaded; source_page=https://skyview-systems.co.uk/products/efm-100c-electric-field-mill
