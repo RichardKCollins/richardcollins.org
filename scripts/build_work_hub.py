@@ -682,6 +682,19 @@ def build(improve_repo):
         f'          <li>Python toolkit (ImproveXandGrok): {link(GH_IXG + "/tree/main/tools/xae-converters", GH_IXG + "/tree/main/tools/xae-converters")}</li>\n'
         '        </ul>'
     ))
+    w(card(
+        f'        <p><span class="tag done">v1.1.0</span><strong>Multi-AI Conversation Markdown Exporter &amp; Chrome Extension</strong> (Dec 23, 2026): '
+        f'reads live conversation DOMs on Google Search AI Mode, Gemini, ChatGPT, Grok, and other AI chats, cleans page chrome, '
+        f'and writes Markdown with a <code>#</code>-prefixed provenance header (SHA-256 and SHA-512), Full Archive or XAE-Safe mode, and capture notes.<br>'
+        f'{link(GH_IXG + "/tree/main/tools/xae-extension", GH_IXG + "/tree/main/tools/xae-extension")}</p>\n'
+        '        <ul>\n'
+        f'          <li>Standalone F12 Console script (zero install): {link(GH_IXG_BLOB + "tools/xae-extension/console/export-ai-conversation.js", "tools/xae-extension/console/export-ai-conversation.js")}</li>\n'
+        f'          <li>Core DOM-to-Markdown exporter: {link(GH_IXG_BLOB + "tools/xae-extension/src/md-export.js", "tools/xae-extension/src/md-export.js")}</li>\n'
+        f'          <li>Packaged Chrome MV3 extension (v1.1.0 zip): {link(GH_IXG_BLOB + "tools/xae-extension/release/xae-extension-v1.1.0.zip", "tools/xae-extension/release/xae-extension-v1.1.0.zip")}</li>\n'
+        f'          <li>README and usage guide: {link(GH_IXG_BLOB + "tools/xae-extension/README.md", "tools/xae-extension/README.md")}</li>\n'
+        f'          <li>Check-in specification: {link(GH_IXG_BLOB + "tools/xae-extension/CHECKIN_SPEC.md", "tools/xae-extension/CHECKIN_SPEC.md")}</li>\n'
+        '        </ul>'
+    ))
     w("      </ul>")
     w('      <p class="back-to-top"><a href="#top">Back to top</a></p>')
     w("    </section>")
