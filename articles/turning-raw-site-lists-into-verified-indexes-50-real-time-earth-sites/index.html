@@ -60,9 +60,9 @@
       </header>
 
 <div class="xae-toolbar">
-  <button type="button" id="copy-xae">Copy clean article for X Article Editor</button>
+  <button type="button" id="copy-xae">Copy clean article as plain text for X Article Editor</button>
   <span id="copy-xae-status" class="copy-status" aria-live="polite"></span>
-  <p class="xae-help">This copies the article as clean formatted text, with full https:// links and no Markdown marks. Images are not included in the copy: use the download link under each image, then add the image in X Article Editor.</p>
+  <p class="xae-help">This copies the article as plain text only, with full https:// links and no Markdown marks. Images are not included in the copy: use the download link under each image, then add the image in X Article Editor.</p>
 </div>
 
       <div class="article-content" id="xae-article-body">
@@ -340,55 +340,61 @@ Posted by @Jara2426 on December 25, 2026 at 8:21 PM CT, titled "Our Earth Atmosp
 <script>
 (function () {
   function setStatus(el, msg) { if (el) el.textContent = msg; }
-  function copyPlain(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
-    return Promise.reject(new Error("clipboard unavailable"));
+  function copyWithTextarea(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error("copy failed"));
+    });
   }
-  function copyHtmlAndText(htmlText, plainText) {
-    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
-      var item = new ClipboardItem({
-        "text/html": new Blob([htmlText], { type: "text/html" }),
-        "text/plain": new Blob([plainText], { type: "text/plain" })
-      });
-      return navigator.clipboard.write([item]).catch(function () { return copyPlain(plainText); });
+  function copyPlain(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return copyWithTextarea(text); });
     }
-    return copyPlain(plainText);
+    return copyWithTextarea(text);
   }
   function plainFrom(node) {
+    var selector = "h2, h3, h4, p, li, figcaption";
     var clone = node.cloneNode(true);
-    clone.querySelectorAll(".image-actions, .xae-toolbar, script, style").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("a[href]").forEach(function (a) {
+      var href = (a.getAttribute("href") || "").trim();
+      if (/^https?:\/\//i.test(href)) {
+        var visible = (a.textContent || "").replace(/\s+/g, " ").trim();
+        if (visible.indexOf(href) === -1) {
+          a.appendChild(document.createTextNode(visible ? " (" + href + ")" : href));
+        }
+      }
+    });
     var blocks = [];
-    clone.querySelectorAll("h2, h3, p, li, figcaption").forEach(function (el) {
+    clone.querySelectorAll(selector).forEach(function (el) {
+      var parent = el.parentElement;
+      while (parent && parent !== clone) {
+        if (parent.matches(selector)) return;
+        parent = parent.parentElement;
+      }
       var t = el.textContent.replace(/\s+/g, " ").trim();
       if (t) blocks.push(t);
     });
     return blocks.join("\n\n");
-  }
-  function cleanHtml(node) {
-    var clone = node.cloneNode(true);
-    clone.querySelectorAll(".image-actions, .xae-toolbar, script, style, img").forEach(function (n) { n.remove(); });
-    clone.querySelectorAll("figure").forEach(function (fig) {
-      var cap = fig.querySelector("figcaption");
-      if (cap) {
-        var p = document.createElement("p");
-        p.textContent = cap.textContent;
-        fig.parentNode.insertBefore(p, fig);
-      }
-      fig.remove();
-    });
-    clone.querySelectorAll("[id], [class]").forEach(function (el) {
-      el.removeAttribute("id");
-      el.removeAttribute("class");
-    });
-    return clone.innerHTML;
   }
   var copyBtn = document.getElementById("copy-xae");
   var copyStatus = document.getElementById("copy-xae-status");
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
       var source = document.getElementById("xae-article-body");
-      copyHtmlAndText(cleanHtml(source), plainFrom(source)).then(function () {
-        setStatus(copyStatus, "Copied for X Article Editor");
+      copyPlain(plainFrom(source)).then(function () {
+        setStatus(copyStatus, "Copied as plain text for X Article Editor");
       }).catch(function () {
         setStatus(copyStatus, "Copy did not work in this browser. Select the article text and copy it.");
       });
