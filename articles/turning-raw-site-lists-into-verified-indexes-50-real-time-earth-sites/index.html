@@ -60,9 +60,9 @@
       </header>
 
 <div class="xae-toolbar">
-  <button type="button" id="copy-xae">Copy clean article as plain text for X Article Editor</button>
+  <button type="button" id="copy-xae">Copy clean article for X Article Editor</button>
   <span id="copy-xae-status" class="copy-status" aria-live="polite"></span>
-  <p class="xae-help">This copies the article as plain text only, with full https:// links and no Markdown marks. Images are not included in the copy: use the download link under each image, then add the image in X Article Editor.</p>
+  <p class="xae-help">This copies the article as clean formatted text, with full https:// links and no Markdown marks. Images are not included in the copy: use the download link under each image, then add the image in X Article Editor.</p>
 </div>
 
       <div class="article-content" id="xae-article-body">
@@ -340,28 +340,19 @@ Posted by @Jara2426 on December 25, 2026 at 8:21 PM CT, titled "Our Earth Atmosp
 <script>
 (function () {
   function setStatus(el, msg) { if (el) el.textContent = msg; }
-  function copyWithTextarea(text) {
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "0";
-      ta.style.left = "-9999px";
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, ta.value.length);
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-      document.body.removeChild(ta);
-      if (ok) resolve(); else reject(new Error("copy failed"));
-    });
-  }
   function copyPlain(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () { return copyWithTextarea(text); });
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+  function copyHtmlAndText(htmlText, plainText) {
+    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+      var item = new ClipboardItem({
+        "text/html": new Blob([htmlText], { type: "text/html" }),
+        "text/plain": new Blob([plainText], { type: "text/plain" })
+      });
+      return navigator.clipboard.write([item]).catch(function () { return copyPlain(plainText); });
     }
-    return copyWithTextarea(text);
+    return copyPlain(plainText);
   }
   function plainFrom(node) {
     var selector = "h2, h3, h4, p, li, figcaption";
@@ -388,13 +379,48 @@ Posted by @Jara2426 on December 25, 2026 at 8:21 PM CT, titled "Our Earth Atmosp
     });
     return blocks.join("\n\n");
   }
+  function unwrap(el) {
+    var parent = el.parentNode;
+    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+    parent.removeChild(el);
+  }
+  function cleanHtml(node) {
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style, img").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("figure").forEach(function (fig) {
+      var caps = fig.querySelectorAll("figcaption");
+      caps.forEach(function (cap) {
+        var p = document.createElement("p");
+        while (cap.firstChild) p.appendChild(cap.firstChild);
+        fig.parentNode.insertBefore(p, fig);
+      });
+      fig.remove();
+    });
+    clone.querySelectorAll("footer").forEach(function (f) { unwrap(f); });
+    clone.querySelectorAll("h4").forEach(function (h) {
+      var h3 = document.createElement("h3");
+      while (h.firstChild) h3.appendChild(h.firstChild);
+      h.parentNode.replaceChild(h3, h);
+    });
+    var guard = 0;
+    while (clone.querySelector("div, span") && guard < 20) {
+      clone.querySelectorAll("div, span").forEach(function (w) { unwrap(w); });
+      guard++;
+    }
+    clone.querySelectorAll("*").forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+        if (!(el.tagName === "A" && attr.name === "href")) el.removeAttribute(attr.name);
+      });
+    });
+    return clone.innerHTML;
+  }
   var copyBtn = document.getElementById("copy-xae");
   var copyStatus = document.getElementById("copy-xae-status");
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
       var source = document.getElementById("xae-article-body");
-      copyPlain(plainFrom(source)).then(function () {
-        setStatus(copyStatus, "Copied as plain text for X Article Editor");
+      copyHtmlAndText(cleanHtml(source), plainFrom(source)).then(function () {
+        setStatus(copyStatus, "Copied for X Article Editor");
       }).catch(function () {
         setStatus(copyStatus, "Copy did not work in this browser. Select the article text and copy it.");
       });
