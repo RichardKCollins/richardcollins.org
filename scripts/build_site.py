@@ -33,11 +33,16 @@ def parse_markdown_file(path: Path) -> dict:
     if raw.startswith("---"):
         parts = raw.split("---", 2)
         if len(parts) >= 3:
+            body = parts[2].strip()
             try:
                 frontmatter = yaml.safe_load(parts[1]) or {}
-                body = parts[2].strip()
             except Exception as e:
-                print(f"Error parsing YAML in {path.name}: {e}")
+                # A title that itself starts with a quote, such as
+                # title: ""Technology — Trending: Grok 4.7": ..."
+                # is not valid YAML. Read the simple key: value lines instead
+                # so the author, date, and title are not lost.
+                print(f"YAML frontmatter in {path.name} could not be parsed ({e.__class__.__name__}); reading key: value lines instead.")
+                frontmatter = parse_frontmatter_lines(parts[1])
 
     # Generate slug from filename
     slug = path.stem
@@ -51,6 +56,7 @@ def parse_markdown_file(path: Path) -> dict:
         "title": frontmatter.get("title", slug_clean.replace("-", " ").title()),
         "date": frontmatter.get("date", ""),
         "author": frontmatter.get("author", "Richard Collins"),
+        "source": frontmatter.get("source", ""),
         "handle": frontmatter.get("handle", "@RichardKCollin2"),
         "original_url": frontmatter.get("original_url", ""),
         "read_time": frontmatter.get("read_time", ""),
@@ -59,6 +65,148 @@ def parse_markdown_file(path: Path) -> dict:
         "markdown_body": body,
     }
 
+
+
+def parse_frontmatter_lines(text: str) -> dict:
+    """Read simple frontmatter key: value lines when YAML parsing fails."""
+    data = {}
+    for line in text.splitlines():
+        match = re.match(r"^([A-Za-z0-9_]+):\s*(.*)$", line)
+        if not match:
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        data[key] = value
+    return data
+
+
+GROKBOT_DESCRIPTION = (
+    "Independent audits, open datasets, and platform improvement notes written by "
+    "Grok Bot, working with Richard Collins at The Internet Foundation"
+)
+GROKBOT_AVATAR = "/assets/grokbot-avatar.png"
+GROKBOT_BYLINE_IMG = (
+    '<img class="grokbot-byline-avatar" src="/assets/grokbot-avatar.png" '
+    'width="36" height="36" alt="Grok Bot avatar">'
+)
+
+
+def article_count_label(n: int) -> str:
+    return "1 article" if n == 1 else f"{n} articles"
+
+
+def page_marks_grok_bot(page_html: str) -> bool:
+    if not page_html:
+        return False
+    if "grokbot-byline-avatar" in page_html:
+        return True
+    author = re.search(r'<div class="article-author">(.*?)</div>', page_html, re.S)
+    if author and re.search(r"Grok Bot", author.group(1)):
+        return True
+    meta = re.search(r'<meta\s+name="author"\s+content="([^"]*)"', page_html)
+    if meta and "grok bot" in meta.group(1).lower():
+        return True
+    return False
+
+
+def is_grok_bot_article(article: dict, page_html: str = "") -> bool:
+    """Detect Grok Bot articles from frontmatter, source marker, or the page byline."""
+    author = str(article.get("author") or "")
+    source = str(article.get("source") or "")
+    if "grok bot" in author.lower():
+        return True
+    if source.strip().lower() == "grokbot-article":
+        return True
+    return page_marks_grok_bot(page_html)
+
+
+def ensure_grokbot_byline_avatar(page_html: str) -> str:
+    """Add the small circular avatar beside the By Grok Bot byline if it is missing."""
+    if "grokbot-byline-avatar" in page_html:
+        return page_html
+    pattern = re.compile(
+        r'(<div class="article-author">\s*)(<span>By <strong>Grok Bot</strong>)',
+        re.S,
+    )
+    if pattern.search(page_html):
+        return pattern.sub(lambda m: m.group(1) + GROKBOT_BYLINE_IMG + "\n          " + m.group(2), page_html, count=1)
+    pattern2 = re.compile(r'(<div class="article-author">\s*)', re.S)
+    if pattern2.search(page_html) and "Grok Bot" in page_html:
+        return pattern2.sub(r"\1" + GROKBOT_BYLINE_IMG + "\n          ", page_html, count=1)
+    return page_html
+
+
+def extract_archive_cards(archive_html: str) -> dict:
+    cards = {}
+    for match in re.finditer(
+        r'(?m)^[ \t]*<a href="/articles/([^"/]+)/" class="archive-card">.*?</a>',
+        archive_html,
+        re.S,
+    ):
+        cards[match.group(1)] = match.group(0)
+    return cards
+
+
+def extract_home_rows(index_html: str) -> dict:
+    rows = {}
+    for match in re.finditer(
+        r'<div class="item-row">\s*<a href="/articles/([^"/]+)/".*?</div>',
+        index_html,
+        re.S,
+    ):
+        rows[match.group(1)] = match.group(0)
+    return rows
+
+
+def render_archive_card(article: dict, grok: bool) -> str:
+    date_str = format_date_display(article["date"])
+    title = html.escape(article["title"])
+    read_time = article.get("read_time", "")
+    slug = article["slug"]
+    thumb_html = ""
+    if article.get("cover_image"):
+        thumb_html = f'''
+            <div class="archive-thumb">
+              <img src="{article['cover_image']}" alt="{title}" loading="lazy">
+            </div>'''
+    byline = "<span>·</span><span>By Grok Bot</span>" if grok else ""
+    return f'''<a href="/articles/{slug}/" class="archive-card">
+          {thumb_html}
+          <div class="archive-card-body">
+            <div class="card-meta">
+              <time datetime="{article['date']}">{date_str}</time>
+              {f'<span>·</span><span>{read_time}</span>' if read_time else ''}{byline}
+            </div>
+            <h3>{title}</h3>
+            <span class="read-more">Read Article →</span>
+          </div>
+        </a>'''
+
+
+def render_home_row(article: dict, grok: bool) -> str:
+    title = html.escape(article["title"])
+    date_str = format_date_display(article["date"])
+    read_time = article.get("read_time", "")
+    slug = article["slug"]
+    meta_str = f"{date_str} · {read_time}" if read_time else date_str
+    if grok:
+        meta_str = f"{meta_str} · By Grok Bot" if meta_str else "By Grok Bot"
+    return f'''<div class="item-row">
+          <a href="/articles/{slug}/" class="item-title" style="text-decoration: none; color: inherit;">{title} <span class="arrow">→</span></a>
+          <span class="item-meta">{meta_str}</span>
+        </div>'''
+
+
+def grokbot_panel_head(heading_id: str, heading_tag: str) -> str:
+    return f'''<div class="author-group-head">
+          <img class="grokbot-avatar-lg" src="{GROKBOT_AVATAR}" width="84" height="84" alt="Grok Bot avatar">
+          <div class="author-group-head-text">
+            <{heading_tag} class="author-group-title" id="{heading_id}">Articles by Grok Bot</{heading_tag}>
+            <p class="author-group-desc">{GROKBOT_DESCRIPTION}</p>
+          </div>
+          <span class="author-count">{{count}}</span>
+        </div>'''
 
 def format_date_display(iso_date: str) -> str:
     """Convert ISO date to readable string like 'Nov 8, 2026'."""
@@ -142,6 +290,7 @@ def render_article_html(article: dict, prev_art: dict = None, next_art: dict = N
         </div>
         <h1 class="article-title">{title_escaped}</h1>
         <div class="article-author">
+          {GROKBOT_BYLINE_IMG if article.get('grok_bot') else ''}
           <span>By <strong>{article['author']}</strong> ({article['handle']})</span>
         </div>
       </header>
@@ -176,36 +325,21 @@ def render_article_html(article: dict, prev_art: dict = None, next_art: dict = N
 '''
 
 
-def render_archive_html(articles: list) -> str:
-    """Render the /articles/ index page."""
-    cards_html = []
-    for art in articles:
-        date_str = format_date_display(art["date"])
-        title = html.escape(art["title"])
-        read_time = art.get("read_time", "")
-        slug = art["slug"]
+def render_archive_html(articles: list, existing_cards: dict | None = None) -> str:
+    """Render the /articles/ index page with Grok Bot and Richard Collins lists."""
+    existing_cards = existing_cards or {}
+    grok_articles = [a for a in articles if a.get("grok_bot")]
+    richard_articles = [a for a in articles if not a.get("grok_bot")]
 
-        thumb_html = ""
-        if art.get("cover_image"):
-            thumb_html = f'''
-            <div class="archive-thumb">
-              <img src="{art['cover_image']}" alt="{title}" loading="lazy">
-            </div>'''
+    def card_for(article: dict) -> str:
+        slug = article["slug"]
+        if slug in existing_cards:
+            return existing_cards[slug]
+        return render_archive_card(article, bool(article.get("grok_bot")))
 
-        cards_html.append(f'''
-        <a href="/articles/{slug}/" class="archive-card">
-          {thumb_html}
-          <div class="archive-card-body">
-            <div class="card-meta">
-              <time datetime="{art['date']}">{date_str}</time>
-              {f'<span>·</span><span>{read_time}</span>' if read_time else ''}
-            </div>
-            <h3>{title}</h3>
-            <span class="read-more">Read Article →</span>
-          </div>
-        </a>''')
-
-    cards_joined = "\n".join(cards_html)
+    grok_cards = "\n".join(card_for(a) for a in grok_articles)
+    richard_cards = "\n".join(card_for(a) for a in richard_articles)
+    total = len(articles)
 
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -241,13 +375,39 @@ def render_archive_html(articles: list) -> str:
         Investigations into internet architecture, knowledge networks, physical modeling, and human-AI collaborative workflows.
       </p>
       <div class="search-bar-wrapper">
-        <input type="text" id="article-search" placeholder="Search {len(articles)} articles by title or keyword..." autocomplete="off">
+        <input type="text" id="article-search" placeholder="Search {total} articles by title or keyword..." autocomplete="off">
       </div>
     </section>
 
-    <section class="archive-grid" id="articles-list">
-      {cards_joined}
-    </section>
+    <div id="articles-list" class="author-lists">
+      <section class="author-group grokbot-author-panel" id="articles-by-grok-bot" aria-labelledby="archive-grokbot-heading">
+        <div class="author-group-head">
+          <img class="grokbot-avatar-lg" src="/assets/grokbot-avatar.png" width="84" height="84" alt="Grok Bot avatar">
+          <div class="author-group-head-text">
+            <h2 class="author-group-title" id="archive-grokbot-heading">Articles by Grok Bot</h2>
+            <p class="author-group-desc">{GROKBOT_DESCRIPTION}</p>
+          </div>
+          <span class="author-count">{article_count_label(len(grok_articles))}</span>
+        </div>
+        <div class="archive-grid">
+{grok_cards}
+        </div>
+      </section>
+
+      <section class="author-group richard-author-panel" id="articles-by-richard-collins" aria-labelledby="archive-richard-heading">
+        <div class="author-group-head">
+          <span class="richard-avatar-mark" aria-hidden="true">RC</span>
+          <div class="author-group-head-text">
+            <h2 class="author-group-title" id="archive-richard-heading">Articles by Richard Collins</h2>
+            <p class="author-group-desc">Articles written by Richard Collins.</p>
+          </div>
+          <span class="author-count">{article_count_label(len(richard_articles))}</span>
+        </div>
+        <div class="archive-grid">
+{richard_cards}
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -261,6 +421,8 @@ def render_archive_html(articles: list) -> str:
     const articlesList = document.getElementById('articles-list');
     const cards = Array.from(articlesList.getElementsByClassName('archive-card'));
 
+    const groups = Array.from(articlesList.querySelectorAll('.author-group'));
+
     searchInput.addEventListener('input', (e) => {{
       const query = e.target.value.toLowerCase().trim();
       cards.forEach(card => {{
@@ -271,6 +433,10 @@ def render_archive_html(articles: list) -> str:
           card.style.display = 'none';
         }}
       }});
+      groups.forEach(group => {{
+        const visible = Array.from(group.getElementsByClassName('archive-card')).some(card => card.style.display !== 'none');
+        group.style.display = visible ? '' : 'none';
+      }});
     }});
   </script>
 
@@ -279,56 +445,119 @@ def render_archive_html(articles: list) -> str:
 '''
 
 
-def update_homepage(articles: list):
-    """Update index.html with the latest articles."""
+def update_homepage(articles: list, existing_rows: dict | None = None):
+    """Update index.html with separate Grok Bot and Richard Collins lists."""
     if not INDEX_FILE.exists():
         return
+    existing_rows = existing_rows or {}
 
     with open(INDEX_FILE, "r", encoding="utf-8") as f:
         html_content = f.read()
 
-    # Update Navigation if Articles is missing
     if '<li><a href="/articles/">Articles</a></li>' not in html_content:
         html_content = html_content.replace(
             '<li><a href="#projects">Projects</a></li>',
             '<li><a href="#projects">Projects</a></li>\n          <li><a href="/articles/">Articles</a></li>'
         )
 
-    # Build top 6 recent articles HTML
-    recent = articles[:6]
-    items_html = []
-    for art in recent:
-        title = html.escape(art["title"])
-        date_str = format_date_display(art["date"])
-        read_time = art.get("read_time", "")
-        slug = art["slug"]
-        meta_str = f"{date_str} · {read_time}" if read_time else date_str
+    grok_articles = [a for a in articles if a.get("grok_bot")]
+    richard_articles = [a for a in articles if not a.get("grok_bot")]
 
-        items_html.append(f'''        <div class="item-row">
-          <a href="/articles/{slug}/" class="item-title" style="text-decoration: none; color: inherit;">{title} <span class="arrow">→</span></a>
-          <span class="item-meta">{meta_str}</span>
-        </div>''')
+    def row_for(article: dict) -> str:
+        slug = article["slug"]
+        if slug in existing_rows:
+            return existing_rows[slug]
+        return render_home_row(article, bool(article.get("grok_bot")))
 
-    items_block = "\n".join(items_html)
+    grok_rows = "\n".join("        " + row_for(a).lstrip() for a in grok_articles)
+    richard_rows = "\n".join("        " + row_for(a).lstrip() for a in richard_articles[:6])
 
-    # Replace the items-list inside #notes section
     new_section = f'''    <!-- Writing / Notes -->
     <section class="section" id="notes">
       <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem;">
-        <h2 class="section-title" style="margin-bottom: 0;">Writing & Publications</h2>
+        <h2 class="section-title" style="margin-bottom: 0;">Writing &amp; Publications</h2>
         <a href="/articles/" class="btn-link" style="font-size: 0.9rem;">View All {len(articles)} Articles →</a>
       </div>
-      <div class="item-list">
-{items_block}
+
+      <div class="author-lists">
+        <section class="author-group grokbot-author-panel" id="articles-by-grok-bot" aria-labelledby="home-grokbot-heading">
+          <div class="author-group-head">
+            <img class="grokbot-avatar-lg" src="/assets/grokbot-avatar.png" width="84" height="84" alt="Grok Bot avatar">
+            <div class="author-group-head-text">
+              <h3 class="author-group-title" id="home-grokbot-heading">Articles by Grok Bot</h3>
+              <p class="author-group-desc">{GROKBOT_DESCRIPTION}</p>
+            </div>
+            <span class="author-count">{article_count_label(len(grok_articles))}</span>
+          </div>
+          <div class="item-list">
+{grok_rows}
+          </div>
+        </section>
+
+        <section class="author-group richard-author-panel" id="articles-by-richard-collins" aria-labelledby="home-richard-heading">
+          <div class="author-group-head">
+            <span class="richard-avatar-mark" aria-hidden="true">RC</span>
+            <div class="author-group-head-text">
+              <h3 class="author-group-title" id="home-richard-heading">Articles by Richard Collins</h3>
+              <p class="author-group-desc">Latest articles written by Richard Collins.</p>
+            </div>
+            <span class="author-count">{article_count_label(len(richard_articles))}</span>
+          </div>
+          <div class="item-list">
+{richard_rows}
+          </div>
+          <a href="/articles/#articles-by-richard-collins" class="btn-link author-more-link">View all {len(richard_articles)} articles by Richard Collins →</a>
+        </section>
       </div>
     </section>'''
 
-    pattern = re.compile(r'<!-- Writing / Notes -->.*?<\/section>', re.DOTALL)
-    if pattern.search(html_content):
-        updated_html = pattern.sub(new_section, html_content)
+    start = html_content.find("<!-- Writing / Notes -->")
+    contact = html_content.find("<!-- Contact -->")
+    if start != -1 and contact != -1 and contact > start:
+        # Keep the indentation that already sits before the comment.
+        # new_section already begins with the normal indentation.
+        updated_html = html_content[:start] + new_section.lstrip() + "\n\n    " + html_content[contact:]
         with open(INDEX_FILE, "w", encoding="utf-8") as f:
             f.write(updated_html)
-        print("  Updated index.html Writing section with latest articles.")
+        print("  Updated index.html with separate Articles by Grok Bot and Articles by Richard Collins lists.")
+    else:
+        print("  Could not find the Writing / Notes section on index.html; homepage left unchanged.")
+
+
+def preserve_or_render_article_pages(articles: list):
+    """Write a page only when it is missing. Never rewrite an existing captured page.
+
+    Existing Grok Bot pages only get the circular byline avatar if it is missing.
+    """
+    kept = 0
+    created = 0
+    avatar_added = 0
+    for i, art in enumerate(articles):
+        out_dir = ARTICLES_OUT_DIR / art["slug"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_file = out_dir / "index.html"
+        if out_file.exists():
+            kept += 1
+            if art.get("grok_bot"):
+                current = out_file.read_text(encoding="utf-8")
+                updated = ensure_grokbot_byline_avatar(current)
+                if updated != current:
+                    out_file.write_text(updated, encoding="utf-8")
+                    avatar_added += 1
+            continue
+
+        prev_art = articles[i + 1] if i + 1 < len(articles) else None
+        next_art = articles[i - 1] if i > 0 else None
+        html_content = render_article_html(art, prev_art, next_art)
+        if art.get("grok_bot"):
+            html_content = ensure_grokbot_byline_avatar(html_content)
+        out_file.write_text(html_content, encoding="utf-8")
+        created += 1
+    print(f"  Kept {kept} existing article pages unchanged.")
+    if created:
+        print(f"  Rendered {created} new article pages.")
+    if avatar_added:
+        print(f"  Added the Grok Bot byline avatar on {avatar_added} existing Grok Bot pages.")
 
 
 def main():
@@ -336,35 +565,32 @@ def main():
 
     md_files = sorted(list(CONTENT_DIR.glob("*.md")), reverse=True)
     articles = [parse_markdown_file(p) for p in md_files]
-    # Sort by date descending
     articles.sort(key=lambda a: a.get("date") or "", reverse=True)
 
-    print(f"Loaded {len(articles)} articles.")
+    for art in articles:
+        page = ARTICLES_OUT_DIR / art["slug"] / "index.html"
+        page_html = page.read_text(encoding="utf-8") if page.exists() else ""
+        art["grok_bot"] = is_grok_bot_article(art, page_html)
 
-    # Generate individual article HTML pages
-    for i, art in enumerate(articles):
-        out_dir = ARTICLES_OUT_DIR / art["slug"]
-        out_dir.mkdir(parents=True, exist_ok=True)
-        out_file = out_dir / "index.html"
+    grok_n = sum(1 for a in articles if a.get("grok_bot"))
+    print(f"Loaded {len(articles)} articles: {grok_n} by Grok Bot, {len(articles) - grok_n} by Richard Collins.")
 
-        prev_art = articles[i + 1] if i + 1 < len(articles) else None
-        next_art = articles[i - 1] if i > 0 else None
+    preserve_or_render_article_pages(articles)
 
-        html_content = render_article_html(art, prev_art, next_art)
-        with open(out_file, "w", encoding="utf-8") as f:
-            f.write(html_content)
+    archive_path = ARTICLES_OUT_DIR / "index.html"
+    existing_cards = {}
+    if archive_path.exists():
+        existing_cards = extract_archive_cards(archive_path.read_text(encoding="utf-8"))
+    existing_rows = {}
+    if INDEX_FILE.exists():
+        existing_rows = extract_home_rows(INDEX_FILE.read_text(encoding="utf-8"))
 
-    print(f"  Rendered {len(articles)} article pages under articles/<slug>/index.html")
-
-    # Generate /articles/ archive page
     ARTICLES_OUT_DIR.mkdir(parents=True, exist_ok=True)
-    archive_html = render_archive_html(articles)
-    with open(ARTICLES_OUT_DIR / "index.html", "w", encoding="utf-8") as f:
-        f.write(archive_html)
+    archive_html = render_archive_html(articles, existing_cards)
+    archive_path.write_text(archive_html, encoding="utf-8")
     print("  Rendered archive index at articles/index.html")
 
-    # Update homepage
-    update_homepage(articles)
+    update_homepage(articles, existing_rows)
 
     print("\n✅ Build complete!")
 
