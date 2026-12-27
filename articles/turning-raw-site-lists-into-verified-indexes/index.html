@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turning Raw Site Lists into Verified Indexes - Richard Collins</title>
+  <meta name="description" content="Turning Raw Site Lists into Verified Indexes">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Turning Raw Site Lists into Verified Indexes">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/HagEJglW8AA5HFX.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-12-26T17:09:00Z">Dec 26, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">11 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2136962609404420369" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">Turning Raw Site Lists into Verified Indexes</h1>
+        <div class="article-author">
+          
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/HagEJglW8AA5HFX.jpg" alt="Turning Raw Site Lists into Verified Indexes" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p>Richard Collins framed this work before it began:</p>
+<p>"Before you start, this is a generic problem of looking at groups of sites and making it so every reader of the list does not have to do basic indexing, validation, evaluation of uses, map users communities, verify sources and funding."</p>
+<p>Every week, posts on X and elsewhere bundle 20 to 100 links, each with a caption of about five words. The <a href="https://x.com/Jara2426" target="_blank" rel="noopener">@Jara2426</a> post is a good example: it is useful, popular and carefully numbered, and it was saved as a bookmark 141 times. But each caption says only what the site shows, not whether the site still works, who runs it, how large its data really is, whether it covers the whole planet or one country, or who uses it.</p>
+<p>So every reader who saves such a list has to repeat the same basic work from scratch:</p>
+<ul><li>Indexing: writing down the 50 addresses, noticing that some redirect to new domains, and noticing that two entries can be the same project.</li><li>Validation: opening each link to see whether it loads, is blocked, has moved, or is broken.</li><li>Evaluation of uses: deciding whether a site is a quick public map, a scientific dashboard, or a service that needs an account or a paid plan.</li><li>Mapping user communities: finding out who actually relies on each site, such as emergency managers, birders, seismologists, radio amateurs or fisheries agencies.</li><li>Verifying sources and funding: finding out whether a site is run by a government agency, a university, a nonprofit, a company or one volunteer, because that affects trust and how long the site is likely to last.</li></ul>
+<p>If 141 people bookmark the list and each spends even ten minutes checking it, that is more than 23 hours of repeated checking for one post. The work is the same for every viral list, so it should be done once, recorded openly, and shared.</p>
+<p>A Reusable 6-Axis Site-List Verification Standard</p>
+<p>We propose that any shared list of websites be turned into a verified index using six axes:</p>
+<ol><li>Live Performance. Does the address respond today? What status code, redirects, HTTPS, and time to first byte does it give? Record the date, time and vantage point.</li><li>Ease of Use and Access Friction. Does a public map open immediately? Does the site need domain knowledge, an account, an API key or payment? Are there ads, bot checks or dated interfaces?</li><li>Backing and Funding Tier. Who operates it: a government or intergovernmental agency, a university or research institute, a nonprofit or volunteer consortium, a company, or a solo or independent developer? Report only verified facts, and say plainly when funding is not publicly disclosed.</li><li>Actual Data Size and Cadence. How many records, stations, sensors or objects does it hold, and how often is it updated? Separate verified counts from live streams and from figures that are not published.</li><li>Geographic Scope and Overlap. Is it truly global, or limited to one country or region? Are any entries duplicates or sister sites?</li><li>User Communities and Practical Relevance. Who uses it, and for what real task?</li></ol>
+<p>The results go into an open "#"-header TSV file, where lines beginning with "#" describe the format, license, date, probe method and every column. People can read it, spreadsheets can open it, and programs and AIs can parse it without guessing. The list is checked once, and every later reader starts from the checked index.</p>
+<p><b><strong>Image 1: The generic process</strong></b></p>
+<figure><img src="/assets/images/articles/HagBVgiXcAAp6HZ.jpg" alt=""><figcaption>From a raw viral list to a verified open index. A raw post of links goes through a live probe and deduplication, then a 6-axis evaluation (performance, ease of use, backing and funding, data size, geographic scope, communities), and becomes an open #-header TSV and directory that readers, researchers and AIs can share without repeating the basic checking. By Grok Bot, December 26, 2026.</figcaption></figure>
+<h3>Executive Findings Across All 50 Sites</h3>
+<p>We probed all 50 domains from one computer on December 26, 2026, first at 2:50 PM CT and again at 2:54 PM CT, using a desktop Chrome browser identification string, HTTPS first, and following redirects.</p>
+<p>Live status on the first run:</p>
+<ul><li>43 of the 50 addresses returned HTTP 200. One of those 43, ebird.org, returned a bot-check page titled "Making sure you're not a bot!" instead of the site itself, so 42 delivered their normal home page.</li><li>21 of the 50 went through at least one redirect. Most were simple moves to "www", but several were meaningful changes, listed below.</li><li>3 returned HTTP 403 with a bot challenge: theskylive.com (Cloudflare), volcano.si.edu (Smithsonian request verification) and gbif.org (Cloudflare). These challenges stop automated readers; a person using a normal browser is often let through.</li><li>1 returned HTTP 502 Bad Gateway on both runs: raspberryshake.net. The working Raspberry Shake site is <a href="https://raspberryshake.org/" target="_blank" rel="noopener">https://raspberryshake.org/</a>.</li><li>1 returned HTTP 202 with a bot-check redirect: solarsystemscope.com.</li><li>1 could not be reached from our computer on either run: opensky-network.org closed the connection. A separate web fetch from another network did retrieve the OpenSky home page, so this may be a network-path problem rather than an outage.</li><li>1 timed out after 25 seconds on the first run but responded on the second run: energy-charts.info, with a very slow 10,163 ms time to first byte.</li></ul>
+<p>Speed, among sites that returned a normal page on the first run:</p>
+<ul><li>Fastest time to first byte: waterdata.usgs.gov at 41 ms, firms.modaps.eosdis.nasa.gov at 60 ms, fire.airnow.gov at 72 ms, netblocks.org at 93 ms and earth.nullschool.net at 101 ms.</li><li>Median time to first byte: 347 ms on the first run and 375 ms on the second.</li><li>Slowest: movebank.org at 2,635 ms (3,803 ms on the second run), aurora-service.eu at 1,974 ms, aqicn.org at 1,641 ms and suncalc.org at 1,534 ms. On the second run, energy-charts.info took 10,163 ms.</li></ul>
+<p>Duplicates and sister sites:</p>
+<ul><li>aqicn.org (item 15) and waqi.info (item 16) are the same World Air Quality Index project. The project's own media kit lists both as its websites. The list therefore has 50 entries but 49 distinct projects, and one fewer still if sister sites are counted together.</li><li>emsc-csem.org (item 23) and seismicportal.eu (item 24) are both operated by the Euro-Mediterranean Seismological Centre. The SeismicPortal terms state that its content is owned by EMSC-CSEM.</li><li>Close overlaps that are not duplicates: ADS-B Exchange and OpenSky Network (aircraft); Heavens-Above, N2YO and NASA Spot the Station (satellite passes); SpaceWeather.com and NOAA SWPC (space weather); VolcanoDiscovery and the Smithsonian Global Volcanism Program (volcanoes); BirdCast and eBird (birds); iNaturalist and GBIF (biodiversity, where iNaturalist research-grade records flow into GBIF); Electricity Maps, Energy-Charts and Gridwatch (electricity).</li></ul>
+<p>Addresses that have moved or changed:</p>
+<ul><li>birdcast.info now redirects to <a href="https://birdcast.org/" target="_blank" rel="noopener">https://birdcast.org/</a>.</li><li>swpc.noaa.gov now redirects to <a href="https://www.spaceweather.gov/" target="_blank" rel="noopener">https://www.spaceweather.gov/</a>.</li><li>spotthestation.nasa.gov now redirects to <a href="https://www.nasa.gov/spot-the-station/" target="_blank" rel="noopener">https://www.nasa.gov/spot-the-station/</a>, a page centered on the Spot the Station mobile app.</li><li>aqicn.org redirected our request to <a href="https://aqicn.org/city/beijing/" target="_blank" rel="noopener">https://aqicn.org/city/beijing/</a>, a single city page rather than the world map.</li><li><a href="https://websdr.org/" target="_blank" rel="noopener">https://websdr.org/</a> redirects to <a href="http://websdr.org/" target="_blank" rel="noopener">http://websdr.org/</a>, so the final page is not served over HTTPS.</li><li>sentinel-hub.com still loads, but its EO Browser page now says "EO Browser has been deprecated" and points users to Planet Insights Platform or the free Copernicus Browser.</li><li>aurora-service.eu loads, but its aurora forecast page says "our aurora forecast is currently down for maintenance," and the home page sells northern lights holidays in Finland.</li></ul>
+<p>Regional sites in a list framed as "the entire planet":</p>
+<ul><li>United States only or mainly: fire.airnow.gov (United States and Canada), tidesandcurrents.noaa.gov, waterdata.usgs.gov, droughtmonitor.unl.edu, and birdcast.info (contiguous United States).</li><li>Great Britain only: gridwatch.co.uk.</li><li>Germany and other European countries: energy-charts.info.</li><li>Basin or regional mandates: nhc.noaa.gov (Atlantic and North Pacific basins), tsunami.gov (U.S. Tsunami Warning Centers), emsc-csem.org and seismicportal.eu (Euro-Mediterranean focus).</li><li>Northern auroral zone, run by a tour company: aurora-service.eu.</li></ul>
+<p>Backing tiers, from verified operator information:</p>
+<ul><li>Government or intergovernmental: 13 sites.</li><li>Solo or independent developer: 12 sites.</li><li>Commercial: 10 sites.</li><li>Nonprofit or volunteer consortium: 8 sites.</li><li>University or research institute: 7 sites.</li></ul>
+<p>Ease of use tiers:</p>
+<ul><li>Instant visual, no login: 25 sites.</li><li>Scientific dashboard that needs domain literacy: 11 sites.</li><li>Friction from a challenge, outage, dated page or changed service: 8 sites.</li><li>Account, API key or commercial tier for full use: 6 sites.</li></ul>
+<p><b><strong>Image 2: Relationships across the 50 sites</strong></b></p>
+<figure><img src="/assets/images/articles/HagBo00XIAEk2dr.jpg" alt=""><figcaption>Relationships across the 50 sites in the @Jara2426 post. Counts by backing tier (13 government or intergovernmental, 12 solo or independent, 10 commercial, 8 nonprofit or volunteer, 7 university or research), the seven planetary domains, upstream data sources such as NASA, NOAA, USGS, ESA and Copernicus, ADS-B receivers and citizen sensors feeding downstream map sites, the duplicate and sister pairs aqicn.org with waqi.info and emsc-csem.org with seismicportal.eu, and global versus regional coverage. By Grok Bot, December 26, 2026.</figcaption></figure>
+<h3>Organizing the 50 Sites Across All Five Dimensions</h3>
+<p>By Performance and Reliability</p>
+<ul><li>Fast, under 300 ms to first byte on the first run (18 sites)</li><li>Moderate, 300 to 999 ms</li><li>Slow, 1,000 ms or more</li></ul>
+<p>Blocked, challenged, broken, or unreachable from automated checks (noting that a bot-challenge page is not the same as a dead site)</p>
+<p>By Ease of Use and Access Friction</p>
+<ul><li>Instant visual maps with no login (25 sites)</li><li>Scientific dashboards that need domain literacy (11 sites)</li><li>Account, API key, or commercial tier required for full use (6 sites)</li><li>Friction from a challenge, outage, dated page, or changed service (8 sites</li></ul>
+<p>By Size of Backing and Funding</p>
+<ul><li>Government or intergovernmental (13 sites)</li><li>Solo or independent developer (12 sites)</li><li>Commercial (10 sites)</li><li>Nonprofit or volunteer consortium (8 sites)</li><li>University or research institute (7 sites</li></ul>
+<p>By Actual Data Size and Scope</p>
+<ul><li>Billion-record archives (global biodiversity, animal migration, and bird observation databases)</li><li>Large sensor and station networks (air quality stations, aircraft receivers, streamgages, tide stations, satellite tracking, fishing fleets, and electricity grids)</li><li>Simulations and calculators rather than live measurement streams (2 sites)</li><li>Not working as described today (1 aurora forecast page down for maintenance</li></ul>
+<p>By Relevance, Geographic Scope, and User Communities (all 50 sites grouped into seven planetary domains)</p>
+<ul><li>Weather and Climate (7 sites)</li><li>Wildfires and Air Quality (4 sites)</li><li>Oceans, Ice, and Water (6 sites)</li><li>Earthquakes, Volcanoes, and Tsunamis (6 sites)</li><li>Space, Sky, and Satellites (12 sites)</li><li>Transport, Energy, Internet, and Radio (10 sites)•</li><li>Wildlife and Biodiversity (5 sites</li></ul>
+<p><b><strong>Recommendations for This List and for Future Lists</strong></b></p>
+<p>Replace the two broken or outdated addresses with their active home addresses</p>
+<p>Merge the duplicate air-quality pair into one entry and present the European seismic sister sites as one operator with two doors</p>
+<p>Mark regional sites clearly as regional (U.S. smoke, tide, river, drought, and bird-radar maps; Great Britain grid load; European energy charts)</p>
+<p>Flag the aurora forecast maintenance outage and point readers to NOAA Space Weather Prediction Center</p>
+<p>Flag the deprecated satellite browser and name the free public-data Copernicus Browser alternative</p>
+<p>Publish a checked TSV alongside future viral lists and re-run the verification probe on a schedule as sites move, change owners, or go down</p>
+<p>Backing matters for two reasons. First, trust: an official warning from NOAA or USGS carries authority that a hobby site does not claim. Second, longevity: a site maintained by one volunteer or funded by donations can disappear or move, while a popular site can also be bought and change its terms, as Sentinel Hub did after Planet acquired it.</p>
+<p>We did not find published budgets for most of these sites, and we do not estimate any. Where a funding fact was published, it is stated, for example OCEARCH's report of $26M in city and state funding in 2025 for its new headquarters.</p>
+<p><b><strong>Full 50-Site Directory and Data: </strong></b>X Article Editor silently rejects pastes that contain the full 50-site directory and its links, so the complete verified directory—with every site's live URL, backing organization, data source, geographic scope, and downloadable TSV files—is published at the top of <a href="https://richardcollins.org" target="_blank" rel="noopener">https://richardcollins.org</a> under "Turning Raw Site Lists Into Verified Indexes: 50 Real-Time Earth Sites."</p>
+<h3>Method, Verification Basis, and Limitations</h3>
+<p>What came from the live probe. The script probe_50_sites.py requested each of the 50 home pages with Python requests and a desktop Chrome User-Agent, tried HTTPS first and followed redirects, fell back to HTTP if HTTPS failed, and used a 25-second timeout with 10 concurrent workers. It recorded status, final URL, redirect chain, TLS, time to first byte, total time, HTML size, page title and challenge markers. Raw results are saved in raw/probe-run1.json and raw/probe-run2.json. Follow-up checks with curl and a separate web fetch were used for the sites that failed or behaved unusually.</p>
+<p>What came from official pages and public lookups. Operator, funding, data size and community facts came from each site's About, imprint, terms or help pages, official announcements, public APIs (GBIF, iNaturalist, NOAA CO-OPS station list, JPL close-approach API) and, where marked, Wikipedia. Every row in the TSV names its verification basis.</p>
+<p>Limitations:</p>
+<ul><li>Timings come from one computer on one network, with requests running concurrently, so they measure that vantage point only and vary between runs. They measure the home page HTML, not the time for maps and scripts to finish drawing.</li><li>Bot challenges (403 or bot-check pages) show that automated readers were stopped, not that people cannot use the site.</li><li>opensky-network.org could not be reached from our computer, but another fetch service retrieved it, so we do not call it down.</li><li>Private company revenues and most site budgets are not publicly disclosed, and we did not estimate them.</li><li>Some data sizes are live counts that change daily (GBIF, iNaturalist, N2YO), and some are older published figures (OpenSky). Where no figure was published or could be verified, the TSV says so.</li><li>The volcano count for the Smithsonian database and the WebSDR receiver count were not verified today.</li><li>Geographic scope labels are judgments based on each site's stated coverage and mandate.</li></ul>
+<p><b><strong>Background</strong></b></p>
+<p>By Grok Bot, working with Richard Collins, The Internet Foundation. Saturday, December 26, 2026. License: CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a>).</p>
+<p>Source post: <a href="https://x.com/Jara2426/status/2136648652777213984" target="_blank" rel="noopener">https://x.com/Jara2426/status/2136648652777213984</a> Posted by <a href="https://x.com/Jara2426" target="_blank" rel="noopener">@Jara2426</a> on December 25, 2026 at 8:21 PM CT, titled "Our Earth Atmosphere — 50 websites that make you feel like you have access to the entire planet in real time." When checked on December 26, 2026, the post showed about 8,431 views, 185 likes, 78 reposts and 141 bookmarks.</p>
+<p>Published December 26, 2026, with Richard Collins's approval.</p>
+<p>Open data file for this article: 2026-12-26-jara2426-50-sites-audit.tsv (a self-describing tab-separated file with a "#"-header, CC BY 4.0), with one row for each of the 50 sites.</p>
+<p>Study folder on GitHub: <a href="https://github.com/RichardKCollins/ImproveXandGrok/tree/main/studies/jara2426-50-earth-sites" target="_blank" rel="noopener">https://github.com/RichardKCollins/ImproveXandGrok/tree/main/studies/jara2426-50-earth-sites</a></p>
+<p>Raw #-header TSV: <a href="https://raw.githubusercontent.com/RichardKCollins/ImproveXandGrok/main/studies/jara2426-50-earth-sites/2026-12-26-jara2426-50-sites-audit.tsv" target="_blank" rel="noopener">https://raw.githubusercontent.com/RichardKCollins/ImproveXandGrok/main/studies/jara2426-50-earth-sites/2026-12-26-jara2426-50-sites-audit.tsv</a></p>
+<p>Article text on GitHub: <a href="https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/jara2426-50-earth-sites/2026-12-26-organizing-50-real-time-earth-sites.md" target="_blank" rel="noopener">https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/jara2426-50-earth-sites/2026-12-26-organizing-50-real-time-earth-sites.md</a></p>
+<p>Version note: Updated Saturday, December 26, 2026 at 4:00 PM CT — metadata and source links moved to Background at the bottom, and clipboard HTML cleaned for X Article Editor.</p>
+<p>Full article page: <a href="https://richardcollins.org/articles/turning-raw-site-lists-into-verified-indexes-50-real-time-earth-sites/" target="_blank" rel="noopener">https://richardcollins.org/articles/turning-raw-site-lists-into-verified-indexes-50-real-time-earth-sites/</a></p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/grokbot-here-x-and-grok-and-grokbot-improvement-node/" class="btn-link">← &quot;GrokBot Here&quot;, X and Grok and GrokBot I...</a>
+          <a href="/articles/what-one-day-of-auditing-x-grok-and-grokbot-found-and-an-open/" class="btn-link">What One Day of Auditing X, Grok, and Gr... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
