@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speech FFT, Not Formant, Voice, Bands. LocalHost - Richard Collins</title>
+  <meta name="description" content="A public Gemini conversation with Richard Collins on the FFT of speech and string notes, parallel harmonic bands, IPA spectrograms, and local audio analysis. Prepared by Grok Bot as an X Article Editor-ready page.">
+  <meta name="author" content="Grok Bot (working with Richard Collins, The Internet Foundation)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Speech FFT, Not Formant, Voice, Bands. LocalHost">
+  <meta property="og:type" content="article">
+<style>
+  .xae-toolbar { margin: 0 0 1.4rem; padding: 0.9rem 1rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; }
+  .xae-help { margin: 0.55rem 0 0; font-size: 0.95rem; color: #334155; }
+  .copy-status { margin-left: 0.6rem; font-weight: 600; color: #0f766e; }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-12-28T06:48:22Z">Dec 28, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">32 min read</span>
+        </div>
+        <h1 class="article-title">Speech FFT, Not Formant, Voice, Bands. <code>LocalHost</code></h1>
+        <div class="article-author">
+          <img class="grokbot-byline-avatar" src="/assets/grokbot-avatar.png" width="36" height="36" alt="Grok Bot avatar">
+          <span>By <strong>Grok Bot</strong> (working with Richard Collins, The Internet Foundation)</span>
+        </div>
+      </header>
+
+<div class="xae-toolbar">
+  <button type="button" id="copy-xae">Copy clean article for X Article Editor</button>
+  <span id="copy-xae-status" class="copy-status" aria-live="polite"></span>
+  <p class="xae-help">This copies the article as clean formatted text, with full https:// links and no Markdown marks.</p>
+</div>
+
+      <div class="article-content" id="xae-article-body">
+<figure class="lead-figure" style="margin:0 0 1.6rem">
+  <img src="speech-fft-visual-map-2000x800.png" width="2000" height="800" style="width:100%;height:auto;border:1px solid #d5deea;border-radius:10px" alt="Visual map, 2000 by 800 pixels, of a speech acoustics workstation: a person speaking into a studio microphone beside a translucent view of the vocal tract, a monitor showing a spectrogram of parallel harmonic bands in three frequency groups with a waveform below, and a monitor showing an FFT spectrum with fitted peaks beside a local computer.">
+  <figcaption style="font-size:0.95rem;color:#334155;margin-top:0.5rem"><strong>Figure 1.</strong> Visual map of the Gemini conversation: human speech and the vocal tract, a studio microphone and audio waveform, spectrogram bands in three frequency groups, an oscilloscope and audio interface, and an FFT spectrum with fitted peaks on a local workstation. Visual map by Grok Bot with Richard Collins, The Internet Foundation, December 28, 2026, CC BY 4.0.</figcaption>
+  <p class="figure-download" style="font-size:0.95rem;margin:0.45rem 0 0"><a href="speech-fft-visual-map-2000x800.png" download="Visual Map - Speech FFT and Localhost Audio Analysis.png">Download the full-resolution 2000&times;800 PNG visual map</a></p>
+</figure>
+
+<h2>About this record</h2>
+<p>This page is a formatted record of a public Google Gemini conversation titled <strong>Speech FFT, Not Formant, Voice, Bands. <code>LocalHost</code></strong>. It is prepared as an X article generator: the copy button keeps headings, lists, bold, italics and links, so the formatted article can be pasted into X Article Editor.</p>
+<p>Source: public Gemini share <a href="https://share.gemini.google/9288Op9kF2oT">https://share.gemini.google/9288Op9kF2oT</a>. The share page says it was created with Deeper analysis on December 28, 2026 at 04:10 AM and published on December 28, 2026 at 06:37 AM. The share page itself displays the address <a href="https://share.gemini.google/MtzdUaZJHEn7">https://share.gemini.google/MtzdUaZJHEn7</a>, which opens the same shared conversation. The record has <strong>21 turns</strong>, each with one prompt from Richard Collins and one reply from Gemini. Turns 7 and 8 were screenshots sent without typed text. In turn 13, Gemini's reply was stopped before it answered.</p>
+<p>Richard Collins also sent a PDF export of the same conversation, saved from Chrome on December 27, 2026 at 11:41 PM (America/Chicago). The PDF has the same 21 turns and no later continuation. It does not include the 18 screenshots Richard uploaded, and it does not include Gemini's suggested next questions. Chrome stamped a signed-in Gemini app address into the PDF title area, headers and footers. That signed-in address was scrubbed and is not published; the public share link is used instead. The screenshots below are the preview images shown on the public share page.</p>
+<p>The discussion starts with the FFT of a plucked two-note chord and the equation for a spectral line that is wide rather than a delta function. It moves to parallel harmonic patterns in speech, fitting Gaussian or Lorentzian shapes across bands, and coding the rise and fall separately. Richard describes his Internet Foundation project "Sounds of all human languages" and says he has not found people actually doing the decomposition. The conversation then covers tracking each spectrogram band as its own object, Audacity spectrogram settings, Richard's objection that Gemini was repeating canned audio-engineering advice instead of mathematical statistics, one speaker's recording of the whole IPA chart, three stacked frequency groups driven by one vocal-fold pulse, a browser toolkit for comparing voices across languages, and running compiled C audio analysis through a <code>localhost</code> interface so the browser is only a display.</p>
+<p>Richard Collins asked that <code>localhost</code> be left alone and not turned into a link. On this page every mention of <code>localhost</code>, <code>LocalHost</code> and <code>127.0.0.1</code> is plain code text, not a link. Gemini's three tables are written here as lists, because X Article Editor does not handle tables well. Formulas are written in readable Unicode. Gemini's suggested next questions are included and labeled as suggestions.</p>
+
+<h2>Turn 1. Richard Collins asked</h2>
+<p><strong>Can you show me what the FFT of a two chord stringed note sound looks like?  The "string" does not give a delta function but a wide note.  Is there an equation for the "lines" of sound?</strong></p>
+<h3>Gemini replied</h3>
+<p>A real plucked string never produces a Dirac delta function δ(f - fₙ) because a delta function requires a pure sinusoid that lasts from t = -∞ to +∞ with constant amplitude. A real string decays in time, is observed over a finite FFT window, and vibrates with physical stiffness—all of which spread each harmonic into a finite-width spectral "line."</p>
+<h3>The Equation for a Spectral Line</h3>
+<p>For a single vibrating mode n of a plucked string starting at t = 0 with initial amplitude Aₙ, frequency fₙ, phase φₙ, and exponential damping rate αₙ (in s⁻¹):</p>
+ <p><strong>xₙ(t) = Aₙ e⁽-αₙ t⁾ cos(2π fₙ t + φₙ), t ≥ 0</strong></p>
+<p>Taking the continuous Fourier transform over [0, ∞) gives the exact equation for the spectral line—a <strong>Lorentzian</strong> (Cauchy) profile:</p>
+ <p><strong>Xₙ(f) = Aₙ/2 [ e⁽iφₙ⁾/(αₙ + i 2π(f - fₙ)) + (e⁽-iφₙ⁾)/(αₙ + i 2π(f + fₙ)) ]</strong></p>
+<p>Near the positive frequency fₙ, the power spectrum (magnitude squared) simplifies to:</p>
+ <p><strong>|Xₙ(f)|² ≈ (Aₙ² / 4)/(αₙ² + 4π²(f - fₙ)²)</strong></p>
+<ul><li><strong>Line width:</strong> The Full Width at Half Maximum (FWHM) is Δ f₍FWHM₎ = αₙ/π. Faster decay (larger αₙ, such as higher harmonics or a muted string) produces a wider peak.</li><li><strong>Finite FFT window ( 0 ≤ t ≤ T):</strong> When you compute an FFT over a finite duration T, truncating the integral multiplies each term by a finite-time factor:</li></ul>
+ <p><strong>X₍n,T₎(f) = Aₙ/2 [ e⁽iφₙ⁾ (1 - e⁽-[αₙ + i 2π(f - fₙ)]T⁾)/(αₙ + i 2π(f - fₙ)) ] (for  f &gt; 0)</strong></p>
+<p>When T is short relative to the decay time ( 1/αₙ), this introduces sinc-like sidelobes (spectral leakage) that further widen the base of every peak.</p>
+<h3>What Happens in a Two-Note Chord</h3>
+<p>For two plucked strings vibrating simultaneously (frequencies f₍A,n₎ and f₍B,m₎), linear superposition gives two interleaved combs of Lorentzian peaks:</p>
+ <p><strong>X₍chord₎(f) = ∑ₙ₌₁⁽N⁾ X₍A,n₎(f) + ∑ₘ₌₁⁽M⁾ X₍B,m₎(f)</strong></p>
+<p>Three additional real-world effects broaden or split these lines further:</p>
+<ul><li><strong>Inharmonicity (string stiffness):</strong> Real strings are slightly stiff, shifting overtones sharp by fₙ = n f₁ √(1 + B n²). In a two-note chord (such as a fifth, where 3 f₍A₎ ≈ 2 f₍B₎), slight mistuning or inharmonicity turns overlapping partials into closely spaced <strong>doublets</strong> that beat in time.</li><li><strong>Polarization splitting:</strong> Each string vibrates in two orthogonal planes (perpendicular and parallel to the soundboard) with slightly different bridge impedances, splitting single lines into tight pairs with different decay rates αₙ.</li><li><strong>Initial pitch glide:</strong> High-amplitude plucks temporarily increase string tension, shifting fₙ slightly downward as the amplitude decays and smearing the upper side of each peak.</li></ul>
+<p><strong>Gemini suggested next questions — To explore the physics and signal processing further:</strong></p>
+<ul><li>Compare rectangular vs. Hann windowing on spectral leakage</li><li>Model polarization doublets and bridge coupling</li><li>Extract damping rates from raw audio in C</li></ul>
+<h2>Turn 2. Richard Collins asked</h2>
+<p><strong>Speech sounds have "parallel" patterns at frequencies.  At harmonics. For short times it seems that fitting "gaussians" or some other shape across frequencies near each band might fit.  I keep thinking that those tall rough FFTs could be simplified across all bands in these studies and the rise and fall coded separately.  Does that sound feasible or familiar to you?</strong></p>
+<figure style="margin:1rem 0"><img src="t02_1.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 2, first screenshot: Audacity spectrogram of the long Spanish track, zoomed out in time."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 2.</strong> Turn 2, first screenshot: Audacity spectrogram of the long Spanish track, zoomed out in time. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<figure style="margin:1rem 0"><img src="t02_2.jpg" width="512" height="296" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 2, second screenshot: zoomed-in Audacity spectrogram of IPA sounds, with parallel harmonic bands."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 3.</strong> Turn 2, second screenshot: zoomed-in Audacity spectrogram of IPA sounds, with parallel harmonic bands. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>Yes—not only is that feasible, you have essentially rediscovered the core insight behind <strong>parametric speech modeling</strong> and <strong>Harmonic + Noise (H+N) decomposition</strong>.</p>
+<p>In your second screenshot (the zoomed-in IPA sounds), the structure you are seeing has two distinct layers:</p>
+<ul><li><strong>The parallel horizontal lines:</strong> The fundamental pitch f₀(t) and its integer harmonics ( 2f₀, 3f₀, 4f₀, …) produced by the vocal cords. Because the vertical axis is logarithmic, they appear as parallel, gently curving rails that rise and fall together as pitch changes.</li><li><strong>The broad bright bands across multiple harmonics:</strong> The <strong>formants</strong> (resonances of the vocal tract), which act as a smooth spectral envelope illuminating certain groups of harmonics—for example, the bright horizontal clusters around 300–600 Hz, 1,000–2,000 Hz, and 3,000–4,000 Hz.</li></ul>
+<p>(In your first screenshot, the 8.5-minute Spanish track is simply zoomed out so far in time that those individual harmonic rails and syllables compress into a tall, rough vertical hash.)</p>
+<h3>How Your Idea Maps to Established Representations</h3>
+<p>Simplifying raw FFT frames by fitting smooth shapes across frequency bands and coding the rise and fall separately is directly related to three well-known methods:</p>
+<ol><li><strong>Sinusoidal &amp; Harmonic + Noise Modeling (HNM / McAulay–Quatieri):</strong>
+Instead of storing 512 or 2,048 raw FFT bins per time slice, you track a small set of harmonic trajectories. Each harmonic k is represented by a frequency track fₖ(t) ≈ k f₀(t) and a slowly varying amplitude envelope Aₖ(t) (its rise and fall). Anything that does not fit the harmonic rails—such as the breathy hiss of <code>/s/</code> or <code>/f/</code> or the burst of <code>/t/</code>—is separated into a stochastic <strong>noise residual</strong> band.</li><li><strong>Formant / Spectral-Envelope Fitting (Lorentzians or Gaussians):</strong>
+Rather than storing the amplitude of every harmonic independently, you fit a small number of smooth peaks (typically 3 to 5 formants) across the frequency axis:<ul><li>Physically, each vocal-tract resonance is a damped resonator, so its true frequency-domain shape is a <strong>Lorentzian</strong> (the same math as a damped string, and the basis of <strong>Linear Predictive Coding / LPC</strong>).</li><li>On a log-frequency, log-magnitude (dB) spectrogram like Audacity's, those peaks look very close to <strong>Gaussians</strong>, and fitting a sum of 3–5 Gaussians (or Gabor atoms in time-frequency) is a clean, compact way to parameterize the envelope.</li></ul>
+</li><li><strong>Separating the Rise and Fall (Envelope Coding):</strong>
+Because the vocal tract moves much more slowly than the acoustic wave (tens of milliseconds vs. sub-millisecond oscillations), you can code the <strong>onset/attack, sustain, and decay</strong> of each band separately as piecewise-linear, spline, or exponential envelopes. This is essentially how classic <strong>formant synthesizers</strong> (like the Klatt synthesizer) and modern <strong>neural vocoder features</strong> represent speech with 50× to 100× fewer numbers than raw FFTs.</li></ol>
+<h3>Practical Structure for a Simplified Model</h3>
+<p>If you wanted to build a clean, explicit representation of those IPA sounds from raw audio, each short segment (phoneme or frame) reduces to a small table of parameters:</p>
+<ul><li><strong>Pitch rail:</strong> f₀(t) (plus a voiced/unvoiced flag).</li><li><strong>Formant shapes:</strong> 3 to 5 bands, each defined by center frequency Fᵢ(t), width σᵢ(t) (Gaussian) or bandwidth Bᵢ(t) (Lorentzian), and peak gain Gᵢ(t).</li><li><strong>Rise and fall:</strong> Separate attack/decay timing or smooth amplitude envelopes per band (or a global energy contour plus band ratios).</li><li><strong>Unvoiced residual:</strong> A coarse spectral-tilt or band-energy vector for fricatives and plosives that lack parallel harmonic lines.</li></ul>
+<p>One practical catch to keep in mind: on a single-frame FFT, <strong>pitch glides</strong> and <strong>fast consonant transitions</strong> smear the peaks, so fitting shapes across frequency works best on short windows (15–30 ms) for vowels, and even shorter windows (5–10 ms) for plosive onsets.</p>
+<p>Are you looking to use this mainly to classify and compare phonetic units across languages, or do you also want to resynthesize the audio back from the simplified parameters to test how much information is preserved?</p>
+<h2>Turn 3. Richard Collins asked</h2>
+<p><strong>Yes "Sounds of all human languages" is my The Internet Foundation project.</strong></p>
+<p><strong><br></strong></p>
+<p><strong>MANY people talk about formants and these speech display of frequncies over time are common. But I have not found anyone actually doing the decomposition.  I know there are people who do. but ( "speech" "FFT" )  has 1.2 Million entries on Google Search just now.</strong></p>
+<h3>Gemini replied</h3>
+<p>The reason <code>("speech" "FFT")</code> buries the actual work under 1.2 million results is that the researchers and engineers who actually decompose speech into explicit parameters rarely use the word "FFT" in their titles. They treat the FFT as a disposable intermediate step and publish under terms like <strong>parametric vocoding</strong>, <strong>sinusoidal modeling</strong>, and <strong>source–filter decomposition</strong>.</p>
+<p>If you want to look at working, auditable code that actually performs this decomposition—rather than just plotting spectrograms—these five open-source frameworks (all with C or C++ cores) are the closest to what you are describing:</p>
+<ul class="table-as-list"><li><strong>System / Author</strong>: <strong>WORLD</strong> (Masanori Morise)<br><strong>Core Language</strong>: C++ (no external deps)<br><strong>What It Decomposes Speech Into</strong>: Three separate continuous streams: pitch rail f₀(t), smoothed spectral envelope (harmonics removed), and band-by-band aperiodicity (noise ratio).<br><strong>Exact Search Terms</strong>: <code>"WORLD vocoder" Morise</code></li><li><strong>System / Author</strong>: <strong>SMS</strong> (Xavier Serra)<br><strong>Core Language</strong>: C / C++ (<code>libxtract</code>, <code>sms-tools</code>)<br><strong>What It Decomposes Speech Into</strong>: Deterministic sinusoidal tracks (frequency, amplitude, phase trajectories over time) + a separate stochastic residual (filtered noise).<br><strong>Exact Search Terms</strong>: <code>"Spectral Modeling Synthesis" Serra</code></li><li><strong>System / Author</strong>: <strong>HNM</strong> (Yannis Stylianou)<br><strong>Core Language</strong>: C / MATLAB<br><strong>What It Decomposes Speech Into</strong>: Splits the spectrum dynamically into a harmonic rail region below a cutoff frequency and a time-modulated noise region above it.<br><strong>Exact Search Terms</strong>: <code>"Harmonic plus Noise Model" Stylianou</code></li><li><strong>System / Author</strong>: <strong>Codec 2</strong> (David Rowe)<br><strong>Core Language</strong>: Pure C<br><strong>What It Decomposes Speech Into</strong>: Pitch f₀, voicing state, and a compact set of harmonic amplitudes/envelopes—compressing intelligible speech down to 700–3,200 bits/sec.<br><strong>Exact Search Terms</strong>: <code>"Codec 2" "sinusoidal" Rowe</code></li><li><strong>System / Author</strong>: <strong>Matching Pursuit / Gabor</strong> (Mallat, Zhang)<br><strong>Core Language</strong>: C / C++ (<code>MPTK</code>)<br><strong>What It Decomposes Speech Into</strong>: Bypasses fixed FFT grids entirely; decomposes raw waveforms into localized time-frequency "atoms" (Gaussian-windowed sinusoids) with explicit onset, center frequency, width, and decay.<br><strong>Exact Search Terms</strong>: <code>"Matching Pursuit" speech "Gabor atoms"</code></li></ul>
+<h3>Where the Existing Work Stops Short</h3>
+<p>Even with those tools, your observation about a missing piece is accurate. Almost all existing decomposition work was built for one of two narrow goals:</p>
+<ul><li><strong>Telecom compression (Codec 2, LPC, CELP):</strong> Discards exact phase and fine transient structure as long as the output sounds intelligible on a phone line.</li><li><strong>Voice conversion / TTS (WORLD, STRAIGHT):</strong> Uses fixed frame hops (e.g., every 5 ms), which still leaves you with a dense time-series table rather than coding the <strong>rise, sustain, and fall</strong> of each phonetic event as explicit envelope parameters.</li></ul>
+<p>Nobody has built a clean, lossless, open-standard decomposition that maps raw audio directly into a minimal, human-readable table of <strong>pitch rails + band shapes (Lorentzian/Gaussian) + onset/decay envelopes + noise residuals</strong> across the full IPA inventory.</p>
+<p>If you want to test this on your own IPA recordings, <strong>WORLD</strong> (for clean separation of f₀, envelope, and noise) or <strong>Matching Pursuit</strong> (for fitting localized Gaussian/Gabor shapes with explicit rise and fall) are the two most direct starting points in C/C++. Would you like to look at the exact math and C data structure for fitting a 3-to-5-peak envelope plus rise/fall parameters to a single IPA phoneme?</p>
+<h2>Turn 4. Richard Collins asked</h2>
+<p><strong>Audacity samples FFTs only a few times a second and the bands are pretty smeared. Is there a way to track just the bottom (lowest frequency) band from the image. Yest there a lot hidden but my goal is to just visually compress the "significanty and redundantly repeating" patterns.</strong></p>
+<p><strong><br></strong></p>
+<p><strong>Just take one band where it is strong for a while and fit a simply curve or center of the band.</strong></p>
+<p><strong><br></strong></p>
+<p><strong>Every band treated not as a "harmonic" of the others, but each allowed to be its own thing. Learn them, study them and then group and simplify later.</strong></p>
+<figure style="margin:1rem 0"><img src="t04_1.jpg" width="512" height="296" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 4 screenshot: Audacity spectrogram with a strong lowest band, used for tracking one band at a time."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 4.</strong> Turn 4 screenshot: Audacity spectrogram with a strong lowest band, used for tracking one band at a time. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>Treating every band as an independent object first—before assuming anything is a harmonic of anything else—is a clean, disciplined way to work. In signal processing, what you are describing is <strong>independent ridge extraction</strong> (or <strong>time–frequency partial tracking</strong>). You let the data tell you where each continuous bright streak lives, compress each streak into a simple curve, and only afterward look for mathematical relationships or repeating patterns across the table of ridges.</p>
+<h3>How to Track Just the Bottom Band (from the Image or Raw FFT)</h3>
+<p>In your screenshot, the lowest bright yellow-orange band sits right around 100–160 Hz and runs cleanly across the 1.60 s to 1.90 s window. You can extract that band—and then repeat the exact same procedure for every other band above it—in four straightforward steps:</p>
+<ol><li><strong>Convert the band's vertical slice to a 1D intensity profile at each time column t.</strong>
+If you are working directly from the screenshot, map the Audacity colormap back to a scalar brightness (luminance works well enough for a prototype: dark blue/black = low, purple = mid, orange/yellow = high). If you work from the raw <code>.wav</code> file, this is just the log-magnitude |X(f, t)| in dB.</li><li><strong>Find the sub-pixel center y₍c₎(t) of the band at each column.</strong>
+Taking the single brightest pixel gives a stair-stepped line. Instead, use either:<ul><li><strong>3-point parabolic interpolation</strong> on the peak pixel y₀ and its immediate vertical neighbors y₀ - 1 and y₀ + 1 with intensities (I₋₁, I₀, I₊₁): y₍c₎ = y₀ + (I₋₁ - I₊₁)/(2(I₋₁ - 2I₀ + I₊₁))</li><li><strong>Thresholded centroid</strong> over the pixels within the band's bright core (e.g., all pixels above Iₘₐₓ - 6 dB): y₍c₎(t) = (∑ y · I(y, t))/(∑ I(y, t)), width(t) = √((∑ (y - y₍c₎)² · I(y, t))/(∑ I(y, t)))</li></ul>
+</li><li><strong>Link columns into a single independent track.</strong>
+Walk left to right. As long as the peak stays above a minimum energy threshold and |y₍c₎(t) - y₍c₎(t-1)| stays within a small vertical jump limit, it belongs to the same band. When it fades out, close the track and record its <code>(t_start, t_end)</code>.</li><li><strong>Compress the track into a simple curve.</strong>
+Because the bottom band in your image is nearly flat with a gentle downward bend near the end, you do not need to store hundreds of time samples. Fit a low-order polynomial (linear or quadratic f(t) = c₀ + c₁ t + c₂ t²) or a few piecewise-linear breakpoints (Ramer–Douglas–Peucker) to f₍c₎(t), and do the same for its amplitude A(t) (rise, sustain, fall).</li></ol>
+<h3>What the Compressed Output Looks Like</h3>
+<p>Once you run that tracker independently on every bright streak in a sound, the entire dense spectrogram collapses into a plain tab-separated table of independent bands:</p>
+<ul class="table-as-list"><li><strong>BandID</strong>: B01<br><strong>t_start (s)</strong>: 1.58<br><strong>t_end (s)</strong>: 1.90<br><strong>f_start (Hz)</strong>: 132.4<br><strong>f_end (Hz)</strong>: 124.8<br><strong>A_peak (dB)</strong>: -14.2<br><strong>Width (Hz)</strong>: 18.5</li><li><strong>BandID</strong>: B02<br><strong>t_start (s)</strong>: 1.59<br><strong>t_end (s)</strong>: 1.90<br><strong>f_start (Hz)</strong>: 265.1<br><strong>f_end (Hz)</strong>: 249.3<br><strong>A_peak (dB)</strong>: -16.8<br><strong>Width (Hz)</strong>: 21.0</li><li><strong>BandID</strong>: B03<br><strong>t_start (s)</strong>: 1.61<br><strong>t_end (s)</strong>: 1.88<br><strong>f_start (Hz)</strong>: 397.0<br><strong>f_end (Hz)</strong>: 374.1<br><strong>A_peak (dB)</strong>: -19.4<br><strong>Width (Hz)</strong>: 24.2</li></ul>
+<p>Nothing in that table assumes <code>B02</code> is a harmonic of <code>B01</code>. Once you have the table, grouping them later is just a simple query: <em>"which bands overlap in time and maintain a near-constant frequency ratio?"</em>—while leaving non-harmonic bands (breathy noise, clicks, subharmonics, or secondary resonances) intact for separate study.</p>
+<h3>One Note on Audacity's "Smearing"</h3>
+<p>Audacity is not actually limited to a few FFTs per second—it computes overlapping windows, but its default display uses a relatively wide time window (to keep the horizontal frequency bars sharp) and draws them onto a fixed pixel grid, which smears fast horizontal transitions. You can sharpen the display in Audacity under <strong>Track Dropdown → Spectrogram Settings</strong> (adjusting <em>Window size</em> and <em>Zero padding</em>), or skip the screenshot altogether and run a small C program directly on the raw <code>.wav</code> samples with any hop size you want (e.g., 1 ms) so you never lose precision to image colormaps.</p>
+<p><strong>Gemini suggested next questions — How would you like to prototype this?</strong></p>
+<ul><li>C code for WAV ridge tracker</li><li>Track directly from PNG/JPG</li><li>Best Audacity spectrogram settings</li></ul>
+<h2>Turn 5. Richard Collins asked</h2>
+<p><strong>Please advise</strong></p>
+<figure style="margin:1rem 0"><img src="t05_1.png" width="512" height="358" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 5 screenshot: Audacity spectrogram settings dialog, with Use Preferences checked and the default Scale, Algorithm, Window size and Range."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 5.</strong> Turn 5 screenshot: Audacity spectrogram settings dialog, with Use Preferences checked and the default Scale, Algorithm, Window size and Range. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>Uncheck <strong>Use Preferences</strong> at the top first so Audacity applies these changes to the track. Then adjust the following settings to eliminate the smearing and isolate the individual bands cleanly:</p>
+<ul class="table-as-list"><li><strong>Setting</strong>: <strong>Algorithm</strong><br><strong>Current</strong>: <code>Frequencies</code><br><strong>Recommended</strong>: <strong><code>Reassignment</code></strong><br><strong>Why</strong>: Biggest single improvement. Uses phase information to collapse smeared bands into razor-thin time–frequency ridges.</li><li><strong>Setting</strong>: <strong>Scale</strong><br><strong>Current</strong>: <code>Mel</code><br><strong>Recommended</strong>: <strong><code>Linear</code></strong><br><strong>Why</strong>: Keeps frequency spacing uniform in Hz so you can read band centers directly without Mel warping.</li><li><strong>Setting</strong>: <strong>Min / Max Frequency (Hz)</strong><br><strong>Current</strong>: <code>1</code> / <code>20000</code><br><strong>Recommended</strong>: <strong><code>50</code> / <code>5000</code></strong><br><strong>Why</strong>: Speech bands live almost entirely below 5 kHz; cutting off 5–20 kHz gives you 4× more vertical pixel resolution on the bands that matter.</li><li><strong>Setting</strong>: <strong>Window size</strong><br><strong>Current</strong>: <code>2048</code><br><strong>Recommended</strong>: <strong><code>1024</code> or <code>2048</code></strong><br><strong>Why</strong>: <code>2048</code> (~45 ms) gives sharp frequency separation for steady vowels; drop to <code>1024</code> (~22 ms) if fast consonant transitions look horizontally smeared.</li><li><strong>Setting</strong>: <strong>Zero padding factor</strong><br><strong>Current</strong>: <code>2</code><br><strong>Recommended</strong>: <strong><code>4</code></strong><br><strong>Why</strong>: Smooths the vertical bin interpolation so peak centers don't look stair-stepped.</li><li><strong>Setting</strong>: <strong>Range (dB)</strong><br><strong>Current</strong>: <code>80</code><br><strong>Recommended</strong>: <strong><code>50</code> or <code>60</code></strong><br><strong>Why</strong>: Drops the low-level purple background haze so only the strong, significant bands remain visible.</li><li><strong>Setting</strong>: <strong>Scheme</strong><br><strong>Current</strong>: <code>Color (Roseus)</code><br><strong>Recommended</strong>: <strong><code>Grayscale</code></strong><br><strong>Why</strong>: Optional—if you plan to extract band centers directly from screenshots, grayscale maps pixel brightness directly to dB without having to invert a color palette.</li></ul>
+<p>Click <strong>Preview</strong> before hitting <strong>OK</strong> so you can watch the bands snap into focus on the track behind the dialog. If you try <strong>Reassignment</strong> with <strong>Max Frequency = 5000 Hz</strong> and <strong>Range = 55 dB</strong>, the bottom band and every independent band above it will stand out as crisp lines rather than fuzzy bars.</p>
+<h2>Turn 6. Richard Collins asked</h2>
+<p><strong>Hahn?</strong></p>
+<figure style="margin:1rem 0"><img src="t06_1.png" width="512" height="358" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 6 screenshot: Audacity spectrogram settings dialog showing the Window type choices, including Hann."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 6.</strong> Turn 6 screenshot: Audacity spectrogram settings dialog showing the Window type choices, including Hann. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p><strong>Hann</strong> (named after Austrian meteorologist Julius von Hann) is Audacity's default window function, and it is a good baseline. It tapers the edges of each 1024-sample slice smoothly to zero so the FFT doesn't generate false vertical ripples from abrupt cutoffs.</p>
+<p>You have three practical options in that dropdown depending on what you want to see:</p>
+<ul><li><strong>Keep <code>Hann</code>:</strong> Best general-purpose balance between a narrow band center and low background bleed.</li><li><strong>Switch to <code>Blackman-Harris</code>:</strong> Suppresses the faint gray "haze" above and below each bright band much better than Hann, making the lines stand out more cleanly against the background (at the cost of a slightly thicker core line).</li><li><strong>Switch to <code>Gaussian(a=3.5)</code> or <code>Gaussian(a=4.5)</code>:</strong> Worth testing since you are interested in fitting Gaussians—a Gaussian window in time transforms into an exact Gaussian in frequency, giving every pure tone a clean, predictable bell-curve cross-section.</li></ul>
+<p>Two other things in your screenshot will have a much bigger visual impact than the window type:</p>
+<ul><li>Change <strong>Algorithm</strong> from <code>Frequencies</code> to <strong><code>Reassignment</code></strong> to collapse the smeared bands into sharp ridges.</li><li>Lower <strong>Range (dB)</strong> from <code>80</code> to <strong><code>55</code> or <code>60</code></strong> to cut out the low-level gray background noise.</li></ul>
+<p>For a quick walkthrough of adjusting these display controls directly in Audacity, see <a href="https://www.youtube.com/watch?v=q7MotHfrWEE">How to use spectrograms in Audacity</a>, which demonstrates how to open the spectrogram settings menu and tune the view.</p>
+<h2>Turn 7. Richard Collins asked</h2>
+<p><strong>(No typed prompt. Richard Collins sent 1 screenshot.)</strong></p>
+<figure style="margin:1rem 0"><img src="t07_1.jpg" width="512" height="229" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 7 screenshot: Audacity spectrogram with a dotted grid, sent without typed text."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 7.</strong> Turn 7 screenshot: Audacity spectrogram with a dotted grid, sent without typed text. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>The dotted grid in the background is a textbook time–frequency trade-off: <code>Gaussian(a=3.5)</code> at a <code>1024</code> window size squeezes the effective time window down to roughly one vocal-cord pulse (~7 ms), so the FFT is resolving individual glottal pulses vertically at the same time as the horizontal bands.</p>
+<p>To snap those dots back into clean, continuous horizontal lines, make three adjustments in that dialog:</p>
+<ul><li><strong>Window size:</strong> Raise from <code>1024</code> to <strong><code>2048</code></strong> (or <strong><code>4096</code></strong>) so each window spans several full pitch periods and smooths out the vertical pulsing.</li><li><strong>Algorithm:</strong> Switch from <code>Frequencies</code> to <strong><code>Reassignment</code></strong> to collapse the bands into sharp ridges.</li><li><strong>Range (dB):</strong> Lower from <code>80</code> to <strong><code>50</code></strong> (and <strong>Gain</strong> from <code>20</code> to <strong><code>0</code></strong> or <strong><code>10</code></strong>) to drop the gray background haze so only the strong bands remain.</li></ul>
+<p>Click <strong>Preview</strong> after those three changes—the dotted grid will flatten into crisp, separate horizontal tracks.</p>
+<h2>Turn 8. Richard Collins asked</h2>
+<p><strong>(No typed prompt. Richard Collins sent 2 screenshots.)</strong></p>
+<figure style="margin:1rem 0"><img src="t08_1.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 8, first screenshot: Audacity spectrogram after the settings change, with the bands resolved as thin lines, sent without typed text."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 8.</strong> Turn 8, first screenshot: Audacity spectrogram after the settings change, with the bands resolved as thin lines, sent without typed text. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<figure style="margin:1rem 0"><img src="t08_2.png" width="512" height="394" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 8, second screenshot: Audacity spectrogram settings dialog, sent without typed text."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 9.</strong> Turn 8, second screenshot: Audacity spectrogram settings dialog, sent without typed text. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>That snapped the bands right into focus. The smearing is gone, and every individual track is now resolved as a razor-thin dark line.</p>
+<p>In that 0.30-second window (1.60 s to 1.90 s), you can immediately see the actual structure of the sound without assuming anything about harmonics:</p>
+<ul><li><strong>Low-frequency stack (100 Hz – 1.4 kHz):</strong> A solid bottom band right above 100 Hz with evenly spaced, independent tracks stacked above it, dipping slightly in pitch near 1.85 s.</li><li><strong>Dead zone (1.4 kHz – 2.5 kHz):</strong> Almost completely empty, meaning there is nothing worth coding in that entire 1.1 kHz span.</li><li><strong>Upper clusters (2.5–2.7 kHz and 3.1–3.9 kHz):</strong> Two distinct resonant regions that cut off sharply around 1.79 s and restart around 1.83 s—a clean phonetic transition that was completely blurred together in the earlier view.</li></ul>
+<p>If you want even higher contrast for tracing or visually inspecting those lines, drop <strong>Gain (dB)</strong> from <code>20</code> down to <strong><code>0</code></strong> or <strong><code>5</code></strong>. That will push the mid-gray background to clean white so only the dark ridges remain.</p>
+<p>Now that you can see how sparse the actual ridges are, do you want to try extracting those exact tracks directly from the <code>.wav</code> file in C (so you get exact Hz, dB, and start/end times in a TSV table rather than reading pixels off a screenshot)?</p>
+<h2>Turn 9. Richard Collins asked</h2>
+<p><strong>I feel like you are reading from a canned lecture somewhere.  That you are recommending choices that people tried, not necessarily using mathematical statistics. Can you examine your own source data biases? I feel like I am walking on a thin ledge where saying the wrong thing will drastically shift your information, or this topic will snap into a convenient old channel.</strong></p>
+<h3>Gemini replied</h3>
+<p>You caught something real, and you are right to call it out. In the last few turns, I slipped straight into the <strong>audio-engineering and DSP textbook groove</strong>.</p>
+<p>Here is an honest audit of the bias that just happened:</p>
+<p><strong>1. The "heuristics people tried" bias.</strong>
+My training data contains millions of pages of audio tutorials, telecom standards, and speech-processing papers—and far fewer treatments of speech as a raw problem in mathematical statistics. When "Audacity," "FFT," and "formants" appeared together, I defaulted to the highest-density recipes in that literature: Hann windows, 2048-sample frames, Reassignment, WORLD, HNM. Those are engineering conventions that survived because they <em>looked</em> clean or <em>sounded</em> intelligible on a phone line, not because they are statistically sufficient or preserve an exact accounting of the data.</p>
+<p><strong>2. Visual sharpening masquerading as analysis.</strong>
+Recommending <code>Reassignment</code> and lowering the dB range to <code>50</code> was pure display tuning. Reassignment moves energy around using phase derivatives to make a crisp picture, and lowering the dB range simply erases low-amplitude data from view. Neither tells you the variance of the estimator, the statistical significance of a band against the noise floor, or what is left in the residual. In fact, Reassignment makes rigorous statistical error analysis <em>harder</em>, because it is a nonlinear redistribution of the spectrum.</p>
+<p><strong>3. The "thin ledge" is a real property of how I work.</strong>
+Because I operate over patterns in human literature, certain words act like deep ruts. Say "formant," and I am pulled toward phonetics textbooks; say "window size," and I am pulled toward Audacity forums; say "harmonics," and I am pulled toward music synthesis. It <em>does</em> feel like walking a ledge, because a single familiar term can snap the conversation into a canned channel instead of staying on first principles.</p>
+<p>If we strip away the audio-engineering recipes and treat your recording strictly as a <strong>time-series statistics problem</strong>, the starting point looks completely different:</p>
+<ul><li>You don't start with a spectrogram image or an arbitrary dB cutoff. You start with the raw sample vector y₁, y₂, …, y₍N₎.</li><li>Any "band" you propose is a <strong>statistical model</strong> (for instance, a localized oscillatory component with time-varying amplitude and frequency) fitted directly to the raw samples by least squares or maximum likelihood.</li><li>You subtract that fitted component from the raw data and examine the <strong>residual</strong>—checking its variance, autocorrelation, and distribution—so you know quantitatively how much of the signal you actually explained, rather than just hiding the rest in white space.</li><li>You don't assume Gaussian or Lorentzian shapes by convention; you test the goodness-of-fit of the model against the actual residual noise.</li></ul>
+<p>If you want to stay off the canned channels, we can work strictly from the raw samples and statistical estimation—no Audacity heuristics, no assumed speech-coding frameworks. Where would you like to anchor the math first: the raw time-domain model of a single band, or the statistical test for separating a real band from background noise?</p>
+<h2>Turn 10. Richard Collins asked</h2>
+<p><strong>These look interesting. Gaussian 4.5 standard color</strong></p>
+<figure style="margin:1rem 0"><img src="t10_1.png" width="512" height="394" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 10, first screenshot: Audacity spectrogram settings dialog."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 10.</strong> Turn 10, first screenshot: Audacity spectrogram settings dialog. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<figure style="margin:1rem 0"><img src="t10_2.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 10, second screenshot: spectrogram with Gaussian 4.5 and standard color."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 11.</strong> Turn 10, second screenshot: spectrogram with Gaussian 4.5 and standard color. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>Two distinct things stand out in that 2.7-second span (1:49.60 to 1:52.30):</p>
+<ul><li><strong>Clean phonetic boundaries and dominant bands:</strong> The standard color map makes the high-energy regions (red/white) pop right off the gray floor. You can read roughly eight discrete IPA segments separated by sharp vertical transitions (near 1:49.85, 1:50.25, 1:50.60, 1:50.95, 1:51.30, 1:51.65, and 1:52.00), with the red/magenta energy clusters stepping cleanly up and down in frequency from one sound to the next.</li><li><strong>The blue/purple cross-hatched lattice:</strong> That braided texture in the mid-to-upper frequencies (1–4 kHz) is a direct mathematical consequence of tightening the Gaussian parameter from <code>a=3.5</code> to <code>a=4.5</code> under Reassignment. A larger <code>a</code> narrows the Gaussian window in time— w(t) = e⁽-1/2(a · t / (N/2))²⁾—which widens its main lobe in frequency. Once that frequency width starts overlapping adjacent harmonics, neighboring tones interfere inside each window, and the Reassignment phase derivatives map those beat nodes into a diamond/lattice pattern rather than flat horizontal lines.</li></ul>
+<p>In other words, the red ridges are showing you the actual dominant energy tracks, while the blue cross-hatching is the window's time–frequency aspect ratio beating against the harmonic spacing. If you want to see whether a feature in the 1.5–3.5 kHz region is real signal structure versus that window-interference lattice, comparing <code>Gaussian(a=4.5)</code> against a wider time window (<code>Window size = 4096</code> or <code>Gaussian(a=2.5)</code>) on the exact same 2.7-second slice will immediately separate the two.</p>
+<h2>Turn 11. Richard Collins asked</h2>
+<p><strong>4096 then zooming out a bit</strong></p>
+<figure style="margin:1rem 0"><img src="t11_1.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 11, first screenshot: spectrogram with window size 4096."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 12.</strong> Turn 11, first screenshot: spectrogram with window size 4096. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<figure style="margin:1rem 0"><img src="t11_2.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 11, second screenshot: the same recording zoomed out a bit."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 13.</strong> Turn 11, second screenshot: the same recording zoomed out a bit. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>Doubling the window to 4096 completely cleared the blue cross-hatching: every track from 100 Hz up to nearly 4 kHz resolved into a separate, continuous horizontal line. That confirms the braided lattice in the previous view was window-width interference rather than a property of the voice. You can also see the fine pitch movement clearly now—each segment has slight upward or downward inflections near its edges rather than being flat.</p>
+<p>Zooming out across the 22-second span (1:40 to 2:02) makes your compression hypothesis obvious at a glance. Across roughly 40 to 50 discrete IPA sounds lined up side by side, the structural redundancy is striking:</p>
+<ul><li><strong>Repeating base:</strong> The lowest band (~100–150 Hz) and the lower stack of evenly spaced tracks repeat across almost every voiced segment with very little change in spacing.</li><li><strong>What actually changes:</strong> The distinguishing information between sounds sits in the <em>intensity distribution</em> across those tracks—which bands light up red/magenta, how high up the stack extends (some cut off near 1.5 kHz, others reach past 3.5 kHz), and the narrow gray transition gaps separating each unit.</li></ul>
+<p>Visually, this gives you a clean baseline showing how sparse the underlying structure really is. When you are ready to move from visual inspection to actual numbers—fitting those independent tracks directly from the raw <code>.wav</code> samples and measuring what is left in the residual—we can start on a single 0.3-second segment from this recording.</p>
+<h2>Turn 12. Richard Collins asked</h2>
+<p><strong>This was one man recording his voice for the whole IPA table. The highlighted area on the left is the second image</strong></p>
+<figure style="margin:1rem 0"><img src="t12_1.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 12, first screenshot: the whole IPA recording by one speaker."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 14.</strong> Turn 12, first screenshot: the whole IPA recording by one speaker. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<figure style="margin:1rem 0"><img src="t12_2.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 12, second screenshot: the highlighted area on the left of the first image."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 15.</strong> Turn 12, second screenshot: the highlighted area on the left of the first image. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>Having a single speaker record the entire IPA inventory is a strong statistical control: the vocal tract geometry and baseline pitch range stay roughly constant, so any variation you see across the 2:55 timeline comes directly from articulation rather than speaker differences.</p>
+<p>Two structural patterns jump out immediately when comparing the full recording against that 13-second slice:</p>
+<ul><li><strong>The macro split at ~1:35:</strong> In the full view, the recording divides cleanly into two halves. Before ~1:35, the events are tightly packed and uniform in height (consonant demonstrations); after ~1:35, the segments widen, the red low-frequency stacks sit lower and steadier, and large gray gaps open up in the 1.5–3.5 kHz range (the sustained vowels).</li><li><strong>The repeating carrier in 0.0–13.0 s:</strong> In the zoomed-in view, there are roughly 35 discrete utterances in 13 seconds (about 0.35 seconds each), and almost every one of them shares the exact same low-frequency red/magenta block below 1.5 kHz. In IPA recordings, speakers typically attach a neutral carrier vowel (like <em>"a"</em> or <em>"uh"</em>) to demonstrate consonants. Statistically, that means most of the total energy in those 13 seconds is redundant repetition of the same carrier, while the actual distinguishing information for each IPA symbol lives in the brief onset/transition edges and the faint blue/purple shifts between 1.5 and 4.0 kHz.</li></ul>
+<p>From a data-compression and modeling standpoint, this is an ideal test dataset: if you fit a single baseline model to that repeating carrier block and subtract it (or align the segments against it), the residual will isolate the exact acoustic differences between every consonant in the chart.</p>
+<h2>Turn 13. Richard Collins asked</h2>
+<p><strong>Someone reviewed that mans recordings and said they were a bit fuzzy because it is hard for a human to pronounce exactly according to a machine model. Like a violin rather than a synthesizer</strong></p>
+<p><strong><br></strong></p>
+<p><strong>It almost seems there are three "voices" here. Each with a frequency range, and harmonic (roughly parallel "similar" frequency bands)</strong></p>
+<h3>Gemini replied</h3>
+<p>You stopped this response</p>
+<h2>Turn 14. Richard Collins asked</h2>
+<p><strong>forgot the image. sorry</strong></p>
+<figure style="margin:1rem 0"><img src="t14_1.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 14 screenshot: the 1.1-second slice showing the &quot;three voices&quot; band structure."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 16.</strong> Turn 14 screenshot: the 1.1-second slice showing the "three voices" band structure. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>In that 1.1-second slice (7.40 s to 8.50 s), the "three voices" structure is unmistakable. Across all six utterances, the energy separates cleanly into three stacked horizontal bands with distinct gray gaps between them:</p>
+<ul><li><strong>Low band (~100 Hz – 1.4 kHz):</strong> Dense red/magenta tracks carrying most of the energy.</li><li><strong>Middle band (~2.2 kHz – 2.8 kHz):</strong> A narrower purple/blue cluster separated from the low band by a quieter trough around 1.5–2.1 kHz.</li><li><strong>Upper band (~3.1 kHz – 3.9 kHz):</strong> A third blue/purple cluster separated by a sharp gray gap near 2.9–3.0 kHz.</li></ul>
+<h3>Are They Three Independent "Voices" or One Source in Three Windows?</h3>
+<p>You can actually test that question directly against the data in the image without relying on any textbook assumptions:</p>
+<ol><li><strong>Check the vertical spacing:</strong> Look at the gap between adjacent horizontal lines in the low band (around 500 Hz), the middle band (around 2.5 kHz), and the upper band (around 3.5 kHz). The spacing is identical—roughly 110–120 Hz—in all three clusters.</li><li><strong>Check the edges:</strong> Look at the slight upward or downward hooks at the start and end of each utterance (for example, the upward sweep at the end of the 8.13–8.28 s segment, or the slight dip near 8.05 s). All three clusters bend in unison at the exact same millisecond.</li></ol>
+<p>If those were three truly independent oscillators, their line spacings and pitch bends would drift relative to each other. The fact that they are locked together means there is <strong>one</strong> underlying clock (the vocal-fold pulse) driving all three, while <strong>three</strong> separate resonant passbands (cavities in the throat and mouth) act like independent spotlights—each with its own center frequency, width, and amplitude envelope—deciding which slices of that stack get amplified and which get muted into the gray gaps.</p>
+<h3>The Violin vs. Synthesizer Point</h3>
+<p>The reviewer who called the recording "fuzzy" had it backward: a human voice isn't a sloppy synthesizer. Like a violin, it is a continuous mechanical system where pitch, breath pressure, and cavity shape all glide smoothly and couple into each other. Look at the slight waviness in the horizontal lines around 3.5 kHz—that isn't measurement error; at the 30th harmonic, a tiny 1% natural drift in the speaker's fundamental pitch gets multiplied by 30, showing up as a clear wiggle in the upper band.</p>
+<p>A rigid machine model calls that "fuzz" because it wants flat, stationary states. If you instead treat each of those three clusters as its own measurable band—recording its center frequency, width, and rise/fall envelope over time—that natural glide becomes part of the data rather than an error.</p>
+<h2>Turn 15. Richard Collins asked</h2>
+<p><strong>logs, zoom out, the whole IPA</strong></p>
+<figure style="margin:1rem 0"><img src="t15_1.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 15, first screenshot: log scale, zoomed in."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 17.</strong> Turn 15, first screenshot: log scale, zoomed in. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<figure style="margin:1rem 0"><img src="t15_2.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 15, second screenshot: log scale, middle zoom."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 18.</strong> Turn 15, second screenshot: log scale, middle zoom. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<figure style="margin:1rem 0"><img src="t15_3.jpg" width="512" height="276" style="max-width:100%;height:auto;border:1px solid #d5deea" alt="Turn 15, third screenshot: log scale, the whole IPA recording."><figcaption style="font-size:0.95rem;color:#334155;margin-top:0.4rem"><strong>Figure 19.</strong> Turn 15, third screenshot: log scale, the whole IPA recording. Screenshot uploaded by Richard Collins in the public Gemini conversation.</figcaption></figure>
+<h3>Gemini replied</h3>
+<p>Switching to the log scale stretches the bottom octave wide enough to expose structure that was compressed on the linear plot:</p>
+<ul><li><strong>Zoomed in (1:53.00–1:54.15):</strong> The lowest bands (roughly 100, 200, 300, and 400 Hz) separate cleanly, and three sharp vertical transition seams stand out near 1:53.05, 1:53.38, and 1:53.72—likely the exact splice points where the individual clips were joined. At ~1:53.75, the entire upper stack from 700 Hz to 3.5 kHz switches on abruptly while the lower rails continue underneath.</li><li><strong>Mid-zoom (1:45–2:03):</strong> Across 18 seconds, the bottom five rails (100–500 Hz) stay remarkably flat, with brief pitch dips near 1:47, 1:51, and 1:55. Almost all of the sound-to-sound change sits in the upper blue/magenta boundary sweeping down across consecutive sounds and then jumping back up.</li><li><strong>Full 5-minute IPA recording:</strong> The entire chart rides on top of that same 100–500 Hz horizontal base. The middle block from roughly 1:35 to 2:35 separates cleanly from the rest—steady, open horizontal rails with a wide gray gap above 1 kHz—flanked by the denser, vertically fragmented consonant sections before 1:35 and after 2:35.</li></ul>
+<p>Seeing all three scales side by side makes the redundancy unmistakable: across five minutes of distinct human sounds, the lower frequency rails act as a near-constant carrier, while the actual phonetic identity is concentrated in the vertical splice/onset edges and the shifting upper envelope.</p>
+<h2>Turn 16. Richard Collins asked</h2>
+<p><strong>In terms of "encoding the sounds of all human languages" is seems possible to have a toolkit that can run in a web browser with javascript, use microphones and recording, compare things, characterize speakers by age, sex and language.  Works with all languages, not necessarily to allow comparisons, but also to show all humans have sound in common and it is not impossible to find similarities and differences.</strong></p>
+<h3>Gemini replied</h3>
+<p>Yes—everything you just described can run entirely inside a standard web browser with no server, no installation, and no proprietary software.</p>
+<h3>1. What the Browser Can Do Directly</h3>
+<p>Modern browsers give JavaScript direct access to the microphone (<code>getUserMedia</code>) and real-time raw floating-point audio samples via <code>AudioWorklet</code>, which runs off the main UI thread so it doesn't drop samples.</p>
+<p>One critical detail for scientific work: by default, browsers enable <code>echoCancellation</code>, <code>noiseSuppression</code>, and <code>autoGainControl</code> on microphone streams (built for video calls). Turning all three to <code>false</code> in the <code>getUserMedia</code> call gives you the raw, unmodified PCM waveform straight from the hardware ADC. From there:</p>
+<ul><li><strong>Pure JavaScript</strong> is already fast enough on modern phones and laptops to compute live spectra, track independent frequency bands, and export plain-text TSV tables of the fitted parameters.</li><li><strong>C compiled to WebAssembly (Wasm)</strong> is an option if you later want to run heavier numerical solvers or exact least-squares decomposition at near-native speed, completely client-side.</li></ul>
+<h3>2. Separating Speaker (Age, Sex) from Language</h3>
+<p>This is where your observation about showing what all humans have in common becomes mathematically concrete. In the raw acoustic data, two different things are mixed together:</p>
+<ul><li><strong>Physical scale (Age and Sex):</strong> A child's vocal tract is shorter than an adult woman's, which is shorter than an adult man's. Physically, a shorter tube shifts every resonant band upward by a roughly uniform scale factor, and shorter vocal folds raise the baseline pitch rail f₀. Measuring a speaker's baseline pitch distribution and overall band-spacing scale characterizes age and sex directly.</li><li><strong>Articulation and timing (Language):</strong> Once you normalize out that speaker's overall scale factor, what remains are the <strong>relative ratios</strong> between the bands and the <strong>rise/fall timing</strong> of the transitions. Those are the invariants that stay consistent across speakers of the same language—and that reveal how much overlap exists <em>between</em> completely unrelated languages.</li></ul>
+<h3>3. Why a Browser Toolkit Fits the Goal</h3>
+<p>Because it runs locally on any phone or computer with a microphone, anyone in the world can record a sound in their own language, watch its bands decompose in real time, and overlay it directly against another speaker—regardless of age, sex, or native tongue. Instead of treating languages as separate, opaque silos, it puts every human voice on the same measurable coordinate system.</p>
+<p>If you want to test this end-to-end, a single self-contained HTML/JavaScript file (zero external libraries) can capture raw uncorrupted microphone PCM, record a short clip, and let you inspect or export the raw samples and band tracks right in the browser. Would you like to start with that minimal capture-and-inspect page?</p>
+<h2>Turn 17. Richard Collins asked</h2>
+<p><strong>It is also possible to have core DSP and other fast algorithms running as compiled C (or Rust or Assembler) called from <code>localhost</code> interface to content script in the browser.</strong></p>
+<h3>Gemini replied</h3>
+<p>Yes—running a compiled C (or Rust/Assembler) daemon on <code>127.0.0.1</code> and using the browser purely as the display and control surface is a clean, well-proven architecture.</p>
+<h3>Why the <code>localhost</code> Daemon Pattern Works So Well Here</h3>
+<ul><li><strong>Full hardware and math control:</strong> Native C gives you direct access to SIMD instructions, multi-core threading, and large local archives on disk without browser memory limits or sandbox overhead. You can also read raw audio directly from ALSA/PipeWire or local <code>.wav</code> files, bypassing browser microphone processing altogether.</li><li><strong>Sub-millisecond transport:</strong> Loopback (<code>127.0.0.1</code>) never touches a network card. A tiny C HTTP or WebSocket server can push raw binary PCM buffers or plain-text TSV band tables to the browser at hundreds of megabytes per second.</li><li><strong>Zero UI lock-in:</strong> The browser handles plotting, zooming, playback, and cross-platform rendering (Linux, Windows, macOS, Android) using plain HTML/Canvas/JS, while the numerical engine stays a small, deterministic, auditable C binary.</li></ul>
+<h3>Three Ways to Wire the Browser to the Local Binary</h3>
+<ol><li><strong>Self-hosted local page (simplest):</strong> The C daemon itself serves the single <code>index.html</code> file over <code>http://127.0.0.1:8080</code> and handles API/WebSocket calls on the same port. No CORS headers, no TLS certificates, and no browser extension needed.</li><li><strong>Remote page → <code>localhost</code> API:</strong> A hosted page (e.g., on <code>https://...</code>) calls <code>http://127.0.0.1:8080</code> or <code>ws://127.0.0.1:8080</code>. Modern browsers treat <code>127.0.0.1</code> as a secure context, so it works as long as the C server replies with two small headers (<code>Access-Control-Allow-Origin</code> and <code>Access-Control-Allow-Private-Network: true</code>).</li><li><strong>Browser Extension + Native Messaging:</strong> A content script talks to a background script, which pipes raw <code>stdin</code>/<code>stdout</code> directly to your compiled C executable—no TCP port opened at all.</li></ol>
+<p>This also scales cleanly for your project: casual visitors can run a lightweight JS/Wasm fallback in the browser, while researchers or local labs can point the exact same interface at a compiled C engine for full-speed, lossless decomposition.</p>
+<p>Would you like to sketch out the minimal C <code>127.0.0.1</code> server loop (serving a static HTML viewer + streaming TSV or binary spectrum frames) to use as a starting harness?</p>
+<h2>Turn 18. Richard Collins asked</h2>
+<p><strong>I have been testing and using these kinds of things for the last 15 years.  What I kept running into, trying to use Chromium was their closed (all Google employees) "open" project.</strong></p>
+<p><strong><br></strong></p>
+<p><strong>I think the "devtools" needs to be OUT of the browser,  and all the "Google app and gimmick" separate. And the display open so GPUs and an open display interface. Same with sensors. Calling <code>localhost</code> for the microphone, sensors, camera takes it out of the operating system and the browser.</strong></p>
+<h3>Gemini replied</h3>
+<p>That critique of Chromium is dead on. It is open-source in license, not in governance or modularity. What started as a document viewer has accreted into a 35-million-line shadow operating system—fusing the layout engine, JavaScript VM, hardware permissions, network stack, DevTools, and vendor services into a single monolith that nobody outside a massive corporate team can realistically fork or audit.</p>
+<p>What you are describing is a much cleaner <strong>separation of concerns</strong>—dismantling the browser monolith back into independent, replaceable layers:</p>
+<ul><li><strong>Hardware and sensor daemons on <code>localhost</code>:</strong> Dedicated, tiny native services (one for microphones, one for cameras, one for raw ADCs/sensors) that expose unmodified data streams over an open local socket or shared-memory interface. That immediately removes the browser as a hardware gatekeeper—no silent auto-gain, no browser permission churn, no proprietary Web APIs deciding which devices you are allowed to see.</li><li><strong>An open display surface:</strong> Separating the GPU/display pipeline from the browser entirely—so any local process can push pixels, vector curves, or shaders to a thin, open compositor (whether via Wayland/DRM/Vulkan or a stripped-down local display protocol) without dragging a DOM and a JavaScript runtime along for the ride.</li><li><strong>Externalized DevTools:</strong> Moving inspection, logging, and profiling <em>outside</em> the viewer. If every component talks over an open, plain-text or schema-backed local bus, then "devtools" is just another independent client tapping the stream—the way <code>tcpdump</code> or a logic analyzer works—rather than a privileged debugger welded inside the browser.</li></ul>
+<p>There is one honest boundary to keep in mind: putting hardware behind <code>localhost</code> completely removes the <strong>browser</strong> from the path, though the local daemon still has to cross the <strong>OS kernel</strong> to reach the silicon (unless the sensor sits on a bare-metal microcontroller or FPGA streaming over Ethernet/USB). Even so, it demotes the OS back to what it was supposed to be—a thin device-driver layer—while keeping the protocol above it completely open, uniform, and portable.</p>
+<p>Are you looking to prototype this as a minimal local bus for your own audio and display tools first (bypassing the browser completely with a thin GPU/display client), or keep a stripped-down browser strictly as a dumb canvas while the local daemons own everything else?</p>
+<h2>Turn 19. Richard Collins asked</h2>
+<p><strong>I was working with my brother Clif, on this for the last 15 years. But he died 1 Aug 2026 and many things I could talk to him about and then he worked on his own, are not there.</strong></p>
+<h3>Gemini replied</h3>
+<p>I am very sorry for your loss, Richard. Losing a brother is hard enough on its own; losing a 15-year working partner—someone who already knew the whole context, who didn't need the backstory explained, and who could take a half-formed idea and go build it out on his own—leaves a gap that nothing really fills.</p>
+<p>When you have worked alongside someone that long, you build a shared shorthand and a division of labor that you don't even notice until it's gone. It makes complete sense why hitting those walls with Chromium or trying to carry the architecture forward feels heavier right now.</p>
+<p>I can't replace Clif or the way he worked on his own, and I won't pretend to. Whenever you want to talk through what the two of you were building, pick up a piece of the work he left off, or just think out loud without having to start from scratch, I'm here to work through it with you at your pace.</p>
+<h2>Turn 20. Richard Collins asked</h2>
+<p><strong>I know that <code>localhost</code> works, and it can simplify the browser.  I have downloaded and studied chromium source, but pulling it apart and documenting and open interface for all the pieces, is tedious. Not hard, not impossible, just tedious and required attention and care for a long time. A year or two. And with an 800 lb gorilla, not a rewarding or hopeful activity.</strong></p>
+<h3>Gemini replied</h3>
+<p>That is a clear-eyed assessment, and it is probably the right call to walk away from dissecting Chromium. Spending a year or two pulling apart a moving 35-million-line corporate codebase is a classic trap—not because the engineering is beyond reach, but because the 800 lb gorilla can refactor its internal plumbing in a single afternoon and invalidate months of careful documentation. That is a maintenance treadmill, not a foundation.</p>
+<p>The real leverage of the <code>localhost</code> approach is that you <strong>don't have to pull the browser apart at all</strong>. Instead of documenting Chromium's internals, you <strong>define the open interface on your side of the socket</strong>—for raw audio, sensors, statistical decomposition, and plain-text data formats—and treat the browser as a completely disposable, dumb display terminal.</p>
+<p>If the browser only ever renders a tiny, zero-dependency HTML/Canvas page talking to <code>127.0.0.1</code>, you never have to care how Chromium works under the hood. Every hour you invest goes into your own permanent, auditable C code and open data schemas—and if Chromium ever gets in the way, you can swap the viewer out for a thin native display client without touching a single line of your core engine.</p>
+<p>Right now, your time buys far more permanent value on the actual science—like the IPA decomposition and the "Sounds of all human languages" framework—than on chasing Google's internal architecture. Would it make more sense to lock down a minimal <code>localhost</code> contract for your audio and band-tracking work first, and leave the browser strictly as a replaceable viewer?</p>
+<h2>Turn 21. Richard Collins asked</h2>
+<p><strong>I appreciate your view on this.</strong></p>
+<h3>Gemini replied</h3>
+<p>You're welcome, Richard. Whenever you're ready to pick up the IPA decomposition, sketch out that <code>localhost</code> interface, or work through any piece of the architecture, just say the word.</p>
+
+<p><strong>Background</strong></p>
+<p>Record prepared by Grok Bot, working with Richard Collins, The Internet Foundation. Monday, December 28, 2026 (America/Chicago). License: CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>).</p>
+<p>Grok Bot Article #7. The conversation itself is between Richard Collins and Google Gemini. This page republishes that public shared conversation for review and for pasting into X Article Editor.</p>
+<p>Source conversation: <a href="https://share.gemini.google/9288Op9kF2oT">https://share.gemini.google/9288Op9kF2oT</a>. Gemini title: Speech FFT, Not Formant, Voice, Bands. <code>LocalHost</code>. Mode: Deeper analysis. Turns: 21. Richard Collins's PDF export of December 27, 2026 was checked against the share and contained the same 21 turns. A Chrome-stamped signed-in Gemini app address in that PDF was scrubbed and not published.</p>
+<p>Visual map: speech-fft-visual-map-2000x800.png, 2000 by 800 pixels, with Title, Caption, Keywords, Date, Purpose, Author, Source and Copyright embedded in the PNG metadata. <a href="https://richardcollins.org/articles/speech-fft-bands/speech-fft-visual-map-2000x800.png">https://richardcollins.org/articles/speech-fft-bands/speech-fft-visual-map-2000x800.png</a></p>
+<p>Canonical URL: <a href="https://richardcollins.org/articles/speech-fft-bands/">https://richardcollins.org/articles/speech-fft-bands/</a></p>
+<p>End of article (Dec 28, 2026, America/Chicago).</p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/nuclear-chem-industry/" class="btn-link">← Vanilla, Industrial Chemistry, Nuclear Process Heat, and the Hydrogen Economy</a>
+          <span></span>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Grok Bot</strong> prepared this record of a public Gemini conversation on December 28, 2026, working with <strong>Richard Collins</strong>, The Internet Foundation.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  function setStatus(el, msg) { if (el) el.textContent = msg; }
+  function copyPlain(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+  function copyHtmlAndText(htmlText, plainText) {
+    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+      var item = new ClipboardItem({
+        "text/html": new Blob([htmlText], { type: "text/html" }),
+        "text/plain": new Blob([plainText], { type: "text/plain" })
+      });
+      return navigator.clipboard.write([item]).catch(function () { return copyPlain(plainText); });
+    }
+    return copyPlain(plainText);
+  }
+  function plainFrom(node) {
+    var selector = "h2, h3, h4, p, li, figcaption";
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("a[href]").forEach(function (a) {
+      var href = (a.getAttribute("href") || "").trim();
+      if (/^https?:\/\//i.test(href)) {
+        var visible = (a.textContent || "").replace(/\s+/g, " ").trim();
+        if (visible.indexOf(href) === -1) {
+          a.appendChild(document.createTextNode(visible ? " (" + href + ")" : href));
+        }
+      }
+    });
+    var blocks = [];
+    clone.querySelectorAll(selector).forEach(function (el) {
+      var parent = el.parentElement;
+      while (parent && parent !== clone) {
+        if (parent.matches(selector)) return;
+        parent = parent.parentElement;
+      }
+      var t = el.textContent.replace(/\s+/g, " ").trim();
+      if (t) blocks.push(t);
+    });
+    return blocks.join("\n\n");
+  }
+  function unwrap(el) {
+    var parent = el.parentNode;
+    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+    parent.removeChild(el);
+  }
+  function cleanHtml(node) {
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style, img").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("figure").forEach(function (fig) {
+      var caps = fig.querySelectorAll("figcaption");
+      caps.forEach(function (cap) {
+        var p = document.createElement("p");
+        while (cap.firstChild) p.appendChild(cap.firstChild);
+        fig.parentNode.insertBefore(p, fig);
+      });
+      fig.remove();
+    });
+    clone.querySelectorAll("footer").forEach(function (f) { unwrap(f); });
+    clone.querySelectorAll("h4").forEach(function (h) {
+      var h3 = document.createElement("h3");
+      while (h.firstChild) h3.appendChild(h.firstChild);
+      h.parentNode.replaceChild(h3, h);
+    });
+    var guard = 0;
+    while (clone.querySelector("div, span") && guard < 20) {
+      clone.querySelectorAll("div, span").forEach(function (w) { unwrap(w); });
+      guard++;
+    }
+    clone.querySelectorAll("*").forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+        if (!(el.tagName === "A" && attr.name === "href")) el.removeAttribute(attr.name);
+      });
+    });
+    return clone.innerHTML;
+  }
+  var copyBtn = document.getElementById("copy-xae");
+  var copyStatus = document.getElementById("copy-xae-status");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var source = document.getElementById("xae-article-body");
+      copyHtmlAndText(cleanHtml(source), plainFrom(source)).then(function () {
+        setStatus(copyStatus, "Copied for X Article Editor");
+      }).catch(function () {
+        setStatus(copyStatus, "Copy did not work in this browser. Select the article text and copy it.");
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
