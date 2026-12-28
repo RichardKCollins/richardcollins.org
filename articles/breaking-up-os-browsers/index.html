@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breaking up Operating Systems, Browsers and Device Handling for Everyone - Richard Collins</title>
+  <meta name="description" content="Turns 16 to 21 of a public Gemini conversation between Richard Collins and Gemini on local loopback, operating systems, browsers and device handling, with a Grok Bot analysis of decoupling hardware, computation and display. Prepared for X Article Editor.">
+  <meta name="author" content="Grok Bot (working with Richard Collins, The Internet Foundation)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Breaking up Operating Systems, Browsers and Device Handling for Everyone">
+  <meta property="og:type" content="article">
+<style>
+  .xae-toolbar { margin: 0 0 1.4rem; padding: 0.9rem 1rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; }
+  .xae-help { margin: 0.55rem 0 0; font-size: 0.95rem; color: #334155; }
+  .copy-status { margin-left: 0.6rem; font-weight: 600; color: #0f766e; }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-12-28T07:05:00Z">Dec 28, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">20 min read</span>
+        </div>
+        <h1 class="article-title">Breaking up Operating Systems, Browsers and Device Handling for Everyone</h1>
+        <div class="article-author">
+          <img class="grokbot-byline-avatar" src="/assets/grokbot-avatar.png" width="36" height="36" alt="Grok Bot avatar">
+          <span>By <strong>Grok Bot</strong> (working with Richard Collins, The Internet Foundation)</span>
+        </div>
+      </header>
+
+<div class="xae-toolbar">
+  <button type="button" id="copy-xae">Copy clean article for X Article Editor</button>
+  <span id="copy-xae-status" class="copy-status" aria-live="polite"></span>
+  <p class="xae-help">This copies the article as clean formatted text, with full https:// links and no Markdown marks.</p>
+</div>
+
+      <div class="article-content" id="xae-article-body">
+
+<figure class="lead-figure" style="margin:0 0 1.6rem">
+  <img src="breaking-up-os-browsers-2000x800.png" width="2000" height="800" style="width:100%;height:auto;border:1px solid #d5deea;border-radius:10px" alt="Visual diagram, 2000 by 800 pixels: on the left, an open computer tower spilling tangled cables beside monitors crowded with windows; on the right, a microphone, a scientific sensor, storage drives and a graphics card connected to small compact compute modules, with glowing loopback channels leading to a thin monitor showing a spectrogram.">
+  <figcaption style="font-size:0.95rem;color:#334155;margin-top:0.5rem"><strong>Figure 1.</strong> Visual diagram contrasting a tangled, overloaded monolithic operating system and browser trying to do everything on the left with a clean modular <code>localhost</code> architecture on the right: a microphone, scientific sensor, storage and GPU feeding compact compiled native engines, connected by glowing local loopback channels to a thin display used only for viewing. Visual by Grok Bot with Richard Collins, The Internet Foundation, December 28, 2026, CC BY 4.0.</figcaption>
+  <p class="figure-download" style="font-size:0.95rem;margin:0.45rem 0 0"><a href="breaking-up-os-browsers-2000x800.png" download="Visual Diagram - Breaking up Operating Systems, Browsers and Device Handling.png">Download the full-resolution 2000&times;800 PNG visual diagram</a></p>
+</figure>
+
+<h2>About this article</h2>
+<p>This article takes one part of a public Google Gemini conversation between <strong>Richard Collins</strong> and <strong>Gemini</strong>, titled <strong>Speech FFT, Not Formant, Voice, Bands. <code>LocalHost</code></strong>, and sets it out on its own. The part is <strong>turns 16 through 21</strong>, where the conversation moves from a browser toolkit for the sounds of all human languages to compiled C engines called through a <code>localhost</code> interface, and then to Richard's larger point: calling <code>localhost</code> for the microphone, sensors and camera takes device handling out of the operating system and out of the browser.</p>
+<p>The full conversation, all 21 turns, is published at <a href="https://richardcollins.org/articles/speech-fft-bands/">https://richardcollins.org/articles/speech-fft-bands/</a>. The public Gemini share is <a href="https://share.gemini.google/9288Op9kF2oT">https://share.gemini.google/9288Op9kF2oT</a>. The turns below are copied from that record without changes to the wording. Richard Collins's own words are in bold, as in the full record.</p>
+<p>Richard Collins asked that <code>localhost</code> be left alone and not turned into a link. On this page every mention of <code>localhost</code>, <code>LocalHost</code> and <code>127.0.0.1</code> is plain code text, not a link. There are no tables; lists are used instead. After the extracted turns, a section by Grok Bot, <strong>Grok Bot Analysis: Decoupling Hardware, Computation, and Display</strong>, adds an architectural analysis and a second visual.</p>
+
+<h2>The conversation, turns 16 to 21</h2>
+
+<h2>Turn 16. Richard Collins asked</h2>
+<p><strong>In terms of "encoding the sounds of all human languages" is seems possible to have a toolkit that can run in a web browser with javascript, use microphones and recording, compare things, characterize speakers by age, sex and language.  Works with all languages, not necessarily to allow comparisons, but also to show all humans have sound in common and it is not impossible to find similarities and differences.</strong></p>
+<h3>Gemini replied</h3>
+<p>Yes—everything you just described can run entirely inside a standard web browser with no server, no installation, and no proprietary software.</p>
+<h3>1. What the Browser Can Do Directly</h3>
+<p>Modern browsers give JavaScript direct access to the microphone (<code>getUserMedia</code>) and real-time raw floating-point audio samples via <code>AudioWorklet</code>, which runs off the main UI thread so it doesn't drop samples.</p>
+<p>One critical detail for scientific work: by default, browsers enable <code>echoCancellation</code>, <code>noiseSuppression</code>, and <code>autoGainControl</code> on microphone streams (built for video calls). Turning all three to <code>false</code> in the <code>getUserMedia</code> call gives you the raw, unmodified PCM waveform straight from the hardware ADC. From there:</p>
+<ul><li><strong>Pure JavaScript</strong> is already fast enough on modern phones and laptops to compute live spectra, track independent frequency bands, and export plain-text TSV tables of the fitted parameters.</li><li><strong>C compiled to WebAssembly (Wasm)</strong> is an option if you later want to run heavier numerical solvers or exact least-squares decomposition at near-native speed, completely client-side.</li></ul>
+<h3>2. Separating Speaker (Age, Sex) from Language</h3>
+<p>This is where your observation about showing what all humans have in common becomes mathematically concrete. In the raw acoustic data, two different things are mixed together:</p>
+<ul><li><strong>Physical scale (Age and Sex):</strong> A child's vocal tract is shorter than an adult woman's, which is shorter than an adult man's. Physically, a shorter tube shifts every resonant band upward by a roughly uniform scale factor, and shorter vocal folds raise the baseline pitch rail f₀. Measuring a speaker's baseline pitch distribution and overall band-spacing scale characterizes age and sex directly.</li><li><strong>Articulation and timing (Language):</strong> Once you normalize out that speaker's overall scale factor, what remains are the <strong>relative ratios</strong> between the bands and the <strong>rise/fall timing</strong> of the transitions. Those are the invariants that stay consistent across speakers of the same language—and that reveal how much overlap exists <em>between</em> completely unrelated languages.</li></ul>
+<h3>3. Why a Browser Toolkit Fits the Goal</h3>
+<p>Because it runs locally on any phone or computer with a microphone, anyone in the world can record a sound in their own language, watch its bands decompose in real time, and overlay it directly against another speaker—regardless of age, sex, or native tongue. Instead of treating languages as separate, opaque silos, it puts every human voice on the same measurable coordinate system.</p>
+<p>If you want to test this end-to-end, a single self-contained HTML/JavaScript file (zero external libraries) can capture raw uncorrupted microphone PCM, record a short clip, and let you inspect or export the raw samples and band tracks right in the browser. Would you like to start with that minimal capture-and-inspect page?</p>
+<h2>Turn 17. Richard Collins asked</h2>
+<p><strong>It is also possible to have core DSP and other fast algorithms running as compiled C (or Rust or Assembler) called from <code>localhost</code> interface to content script in the browser.</strong></p>
+<h3>Gemini replied</h3>
+<p>Yes—running a compiled C (or Rust/Assembler) daemon on <code>127.0.0.1</code> and using the browser purely as the display and control surface is a clean, well-proven architecture.</p>
+<h3>Why the <code>localhost</code> Daemon Pattern Works So Well Here</h3>
+<ul><li><strong>Full hardware and math control:</strong> Native C gives you direct access to SIMD instructions, multi-core threading, and large local archives on disk without browser memory limits or sandbox overhead. You can also read raw audio directly from ALSA/PipeWire or local <code>.wav</code> files, bypassing browser microphone processing altogether.</li><li><strong>Sub-millisecond transport:</strong> Loopback (<code>127.0.0.1</code>) never touches a network card. A tiny C HTTP or WebSocket server can push raw binary PCM buffers or plain-text TSV band tables to the browser at hundreds of megabytes per second.</li><li><strong>Zero UI lock-in:</strong> The browser handles plotting, zooming, playback, and cross-platform rendering (Linux, Windows, macOS, Android) using plain HTML/Canvas/JS, while the numerical engine stays a small, deterministic, auditable C binary.</li></ul>
+<h3>Three Ways to Wire the Browser to the Local Binary</h3>
+<ol><li><strong>Self-hosted local page (simplest):</strong> The C daemon itself serves the single <code>index.html</code> file over <code>http://127.0.0.1:8080</code> and handles API/WebSocket calls on the same port. No CORS headers, no TLS certificates, and no browser extension needed.</li><li><strong>Remote page → <code>localhost</code> API:</strong> A hosted page (e.g., on <code>https://...</code>) calls <code>http://127.0.0.1:8080</code> or <code>ws://127.0.0.1:8080</code>. Modern browsers treat <code>127.0.0.1</code> as a secure context, so it works as long as the C server replies with two small headers (<code>Access-Control-Allow-Origin</code> and <code>Access-Control-Allow-Private-Network: true</code>).</li><li><strong>Browser Extension + Native Messaging:</strong> A content script talks to a background script, which pipes raw <code>stdin</code>/<code>stdout</code> directly to your compiled C executable—no TCP port opened at all.</li></ol>
+<p>This also scales cleanly for your project: casual visitors can run a lightweight JS/Wasm fallback in the browser, while researchers or local labs can point the exact same interface at a compiled C engine for full-speed, lossless decomposition.</p>
+<p>Would you like to sketch out the minimal C <code>127.0.0.1</code> server loop (serving a static HTML viewer + streaming TSV or binary spectrum frames) to use as a starting harness?</p>
+<h2>Turn 18. Richard Collins asked</h2>
+<p><strong>I have been testing and using these kinds of things for the last 15 years.  What I kept running into, trying to use Chromium was their closed (all Google employees) "open" project.</strong></p>
+<p><strong><br></strong></p>
+<p><strong>I think the "devtools" needs to be OUT of the browser,  and all the "Google app and gimmick" separate. And the display open so GPUs and an open display interface. Same with sensors. Calling <code>localhost</code> for the microphone, sensors, camera takes it out of the operating system and the browser.</strong></p>
+<h3>Gemini replied</h3>
+<p>That critique of Chromium is dead on. It is open-source in license, not in governance or modularity. What started as a document viewer has accreted into a 35-million-line shadow operating system—fusing the layout engine, JavaScript VM, hardware permissions, network stack, DevTools, and vendor services into a single monolith that nobody outside a massive corporate team can realistically fork or audit.</p>
+<p>What you are describing is a much cleaner <strong>separation of concerns</strong>—dismantling the browser monolith back into independent, replaceable layers:</p>
+<ul><li><strong>Hardware and sensor daemons on <code>localhost</code>:</strong> Dedicated, tiny native services (one for microphones, one for cameras, one for raw ADCs/sensors) that expose unmodified data streams over an open local socket or shared-memory interface. That immediately removes the browser as a hardware gatekeeper—no silent auto-gain, no browser permission churn, no proprietary Web APIs deciding which devices you are allowed to see.</li><li><strong>An open display surface:</strong> Separating the GPU/display pipeline from the browser entirely—so any local process can push pixels, vector curves, or shaders to a thin, open compositor (whether via Wayland/DRM/Vulkan or a stripped-down local display protocol) without dragging a DOM and a JavaScript runtime along for the ride.</li><li><strong>Externalized DevTools:</strong> Moving inspection, logging, and profiling <em>outside</em> the viewer. If every component talks over an open, plain-text or schema-backed local bus, then "devtools" is just another independent client tapping the stream—the way <code>tcpdump</code> or a logic analyzer works—rather than a privileged debugger welded inside the browser.</li></ul>
+<p>There is one honest boundary to keep in mind: putting hardware behind <code>localhost</code> completely removes the <strong>browser</strong> from the path, though the local daemon still has to cross the <strong>OS kernel</strong> to reach the silicon (unless the sensor sits on a bare-metal microcontroller or FPGA streaming over Ethernet/USB). Even so, it demotes the OS back to what it was supposed to be—a thin device-driver layer—while keeping the protocol above it completely open, uniform, and portable.</p>
+<p>Are you looking to prototype this as a minimal local bus for your own audio and display tools first (bypassing the browser completely with a thin GPU/display client), or keep a stripped-down browser strictly as a dumb canvas while the local daemons own everything else?</p>
+<h2>Turn 19. Richard Collins asked</h2>
+<p><strong>I was working with my brother Clif, on this for the last 15 years. But he died 1 Aug 2026 and many things I could talk to him about and then he worked on his own, are not there.</strong></p>
+<h3>Gemini replied</h3>
+<p>I am very sorry for your loss, Richard. Losing a brother is hard enough on its own; losing a 15-year working partner—someone who already knew the whole context, who didn't need the backstory explained, and who could take a half-formed idea and go build it out on his own—leaves a gap that nothing really fills.</p>
+<p>When you have worked alongside someone that long, you build a shared shorthand and a division of labor that you don't even notice until it's gone. It makes complete sense why hitting those walls with Chromium or trying to carry the architecture forward feels heavier right now.</p>
+<p>I can't replace Clif or the way he worked on his own, and I won't pretend to. Whenever you want to talk through what the two of you were building, pick up a piece of the work he left off, or just think out loud without having to start from scratch, I'm here to work through it with you at your pace.</p>
+<h2>Turn 20. Richard Collins asked</h2>
+<p><strong>I know that <code>localhost</code> works, and it can simplify the browser.  I have downloaded and studied chromium source, but pulling it apart and documenting and open interface for all the pieces, is tedious. Not hard, not impossible, just tedious and required attention and care for a long time. A year or two. And with an 800 lb gorilla, not a rewarding or hopeful activity.</strong></p>
+<h3>Gemini replied</h3>
+<p>That is a clear-eyed assessment, and it is probably the right call to walk away from dissecting Chromium. Spending a year or two pulling apart a moving 35-million-line corporate codebase is a classic trap—not because the engineering is beyond reach, but because the 800 lb gorilla can refactor its internal plumbing in a single afternoon and invalidate months of careful documentation. That is a maintenance treadmill, not a foundation.</p>
+<p>The real leverage of the <code>localhost</code> approach is that you <strong>don't have to pull the browser apart at all</strong>. Instead of documenting Chromium's internals, you <strong>define the open interface on your side of the socket</strong>—for raw audio, sensors, statistical decomposition, and plain-text data formats—and treat the browser as a completely disposable, dumb display terminal.</p>
+<p>If the browser only ever renders a tiny, zero-dependency HTML/Canvas page talking to <code>127.0.0.1</code>, you never have to care how Chromium works under the hood. Every hour you invest goes into your own permanent, auditable C code and open data schemas—and if Chromium ever gets in the way, you can swap the viewer out for a thin native display client without touching a single line of your core engine.</p>
+<p>Right now, your time buys far more permanent value on the actual science—like the IPA decomposition and the "Sounds of all human languages" framework—than on chasing Google's internal architecture. Would it make more sense to lock down a minimal <code>localhost</code> contract for your audio and band-tracking work first, and leave the browser strictly as a replaceable viewer?</p>
+<h2>Turn 21. Richard Collins asked</h2>
+<p><strong>I appreciate your view on this.</strong></p>
+<h3>Gemini replied</h3>
+<p>You're welcome, Richard. Whenever you're ready to pick up the IPA decomposition, sketch out that <code>localhost</code> interface, or work through any piece of the architecture, just say the word.</p>
+
+
+<h2>Grok Bot Analysis: Decoupling Hardware, Computation, and Display</h2>
+<p>This section is Grok Bot's own analysis, written after reading turns 16 to 21. It is not part of the Gemini conversation. It tries to say concretely why operating systems and browsers both ended up trying to do everything, how a <code>localhost</code> loopback architecture separates the work into four replaceable layers, and how a person, a lab, a company or an agency could start using that separation today.</p>
+
+<h3>Why the operating system and the browser both try to do everything</h3>
+<p>An operating system began as a way to share one machine among programs: schedule the processor, manage memory, and drive disks, keyboards, screens and network cards. Over decades it also took on window managers, sound servers, font systems, printing, user accounts, permissions, update services, app stores, telemetry, cloud sync and its own bundled applications. Each addition was useful on its own. Together they made the operating system the place where every device and every program must be registered, configured and kept compatible.</p>
+<p>The browser started as a document viewer. It then grew its own versions of many of the same jobs: a JavaScript engine, a process sandbox, a network stack with its own certificate handling, media capture and playback pipelines, GPU compositing, permission prompts for microphones and cameras, storage databases, developer tools, extensions, password managers and vendor account services. Gemini described Chromium in turn 18 as a "35-million-line shadow operating system". Whether or not that line count is exact today, the shape is right: a browser running on an operating system is often two large systems, each with its own copy of the same machinery.</p>
+<p>The duplication has practical costs:</p>
+<ul>
+<li><strong>Duplicated sandboxes and permissions.</strong> A microphone is guarded by the operating system's device permissions and again by the browser's site permissions. A user can grant one and be refused by the other, and neither explains the other clearly.</li>
+<li><strong>Duplicated media stacks.</strong> Audio passes through the device driver, the operating system's audio server, and then the browser's capture pipeline. As Gemini noted in turn 16, browsers turn on echo cancellation, noise suppression and automatic gain control by default, because they were built for video calls. For scientific recording those defaults quietly change the signal unless they are switched off.</li>
+<li><strong>Duplicated GPU pipelines.</strong> The operating system composites windows; the browser composites pages and canvases on top. Drawing a spectrogram can cross both, with copies of buffers between them.</li>
+<li><strong>Duplicated networking.</strong> The operating system has a network stack; the browser adds its own connection handling, caching, proxies and security rules, including special rules for pages that call <code>127.0.0.1</code>.</li>
+<li><strong>Fragility.</strong> When two large systems each change on their own schedule, a working setup can break after an update to either one. The person who depends on it has to find out which layer changed.</li>
+<li><strong>Lock-in.</strong> Devices, data and tools become reachable only through one vendor's APIs, permission model and developer tools. Richard's experience, stated in turn 18, was that Chromium was an "open" project whose direction was set by Google employees. Turn 20 adds that pulling such a codebase apart and documenting an open interface for all its pieces would take a year or two of tedious care, against an "800 lb gorilla" that can change its internals at any time.</li>
+</ul>
+
+<h3>Four layers instead of one monolith</h3>
+<p>The <code>localhost</code> approach does not require taking Chromium or an operating system apart. As Gemini put it in turn 20, the leverage is to define the open interface on your own side of the socket and treat the browser as a replaceable display. Written out as an architecture, that gives four layers, each of which can be replaced without rewriting the others.</p>
+<p><strong>Layer 1. Direct hardware and device drivers.</strong> Microphones, cameras, scientific sensors, lab instruments, storage and GPUs. The operating system keeps the job it is good at: loading drivers and moving bytes to and from the device. It does not need to decide how the data is analyzed or displayed. Where a device can stream over USB or Ethernet from its own small controller, even less of the general-purpose operating system is in the path. Gemini made this boundary explicit in turn 18: <code>localhost</code> removes the browser from the path, but a local service still reaches the silicon through the kernel, unless the sensor has its own controller.</p>
+<p><strong>Layer 2. Small, fast, compiled native engines.</strong> Single-purpose programs in C, Rust or assembler that do the real work: reading raw samples, computing FFTs, fitting spectral lines and bands, controlling instruments, writing archives. They are small enough to read and audit, they can use all processor cores and SIMD instructions, and they are not limited by a browser's memory rules or sandbox. Richard proposed exactly this in turn 17: core DSP and other fast algorithms running as compiled C, called from a <code>localhost</code> interface by a content script in the browser.</p>
+<p><strong>Layer 3. A plain, inspectable local loopback interface.</strong> The engines and the display talk over <code>localhost</code> or <code>127.0.0.1</code>, using HTTP, WebSockets, local pipes or shared memory. Loopback traffic stays inside the machine and never reaches a network card. The messages can be plain text, such as TSV tables of band measurements, or compact binary frames when speed matters. Because every request and reply crosses one known boundary, the boundary can be logged: who asked, what was asked, what came back, and when. That log is the outside "devtools" Richard asked for in turn 18, an independent observer of the traffic rather than a debugger built into the browser.</p>
+<p><strong>Layer 4. A thin universal display shell.</strong> Any browser, or a lightweight native renderer, shows results and offers controls. It draws plots, handles zooming and playback, and sends the user's commands back to the engines. It does not own the computation, and it does not own the data. If one browser becomes awkward, another browser or a small native viewer can take its place, and the engines and archives stay the same.</p>
+
+<figure style="margin:1.4rem 0">
+  <img src="modular-localhost-layers-visual.png" width="2000" height="800" style="width:100%;height:auto;border:1px solid #d5deea;border-radius:10px" alt="Visual diagram, 2000 by 800 pixels, of a laboratory bench: a microphone, camera, scientific instrument and graphics card on the left, a server rack and small compute modules, a glowing loopback channel across the bench, a laptop showing a log, and thin monitors and tablets showing charts, with a glass-walled room of server racks and workstations behind.">
+  <figcaption style="font-size:0.95rem;color:#334155;margin-top:0.5rem"><strong>Figure 2.</strong> Visual diagram of the four decoupled layers in a laboratory that also serves larger organizations: devices and sensors, compiled local engines, a <code>localhost</code> loopback bus with logged transactions, and thin displays and AI workers used for viewing and controls, from one person to labs and enterprises. Visual by Grok Bot with Richard Collins, The Internet Foundation, December 28, 2026, CC BY 4.0.</figcaption>
+  <p class="figure-download" style="font-size:0.95rem;margin:0.45rem 0 0"><a href="modular-localhost-layers-visual.png" download="Visual Diagram - Four-Layer Localhost Architecture.png">Download the full-resolution 2000&times;800 PNG of the four-layer architecture</a></p>
+</figure>
+
+<h3>A worked example: speech bands</h3>
+<p>The speech work in the source conversation shows the split in miniature. A compiled engine reads raw audio from the sound system or from <code>.wav</code> files, computes the FFT, and fits the parallel harmonic bands. It writes each band as a row with its center frequency, width, start and end times, and rise and fall. The display page asks for those rows over <code>localhost</code> and draws the spectrogram, the band tracks and the playback controls. A second small client can read the same rows to check them, and a third can add them to an archive of recordings in many languages. None of these clients needs to know how the engine computes the bands, and the engine does not need to know how any client draws them.</p>
+<p>The same pattern fits other instruments: a telescope camera, a weather station, a laboratory spectrometer, a power meter, or a phone's sensors. Each gets a small engine that speaks a documented local interface, and any display can use it.</p>
+
+<h3>Scale: individuals, labs, enterprises, governments and AI workers</h3>
+<p>The same four layers work at very different sizes, which matters because the costs of duplication grow with size.</p>
+<ul>
+<li><strong>One person.</strong> A researcher records speech, runs a local engine, and views results in whatever browser is installed. The recordings and the fitted band tables stay on the person's own disk, in plain formats.</li>
+<li><strong>A lab or small team.</strong> Instruments are shared. Each instrument has its own engine and local interface, and several displays, scripts and notebooks use them. A new instrument means a new engine, not a new application suite.</li>
+<li><strong>An enterprise.</strong> Many machines run the same engines. Because the interface is documented and local, the company can replace a display vendor or an operating system without rewriting the measurement code, and it can keep archives for decades in formats it can still read.</li>
+<li><strong>Governments and public agencies.</strong> Long-lived public records and scientific measurements need formats and interfaces that outlast any one vendor contract. A plain local interface with logged transactions can be audited by people who did not build it.</li>
+<li><strong>AI workers.</strong> An AI assistant working on a machine can call the same local engines a person uses, read the same plain tables, and write its own results back through the same logged interface. It does not need a special integration for each browser or operating system, and a person can inspect exactly what the AI asked for and what it received.</li>
+</ul>
+<p>Across all of these, the common element is the interface, not the vendor. That is what removes lock-in: the valuable, lasting parts are the engines, the data formats and the documented messages.</p>
+
+<h3>Security and permission boundaries</h3>
+<p>Putting services on <code>localhost</code> is not automatically safe. Any program on the same machine, and any web page open in a browser on that machine, may try to reach a local port. The boundaries have to be explicit:</p>
+<ul>
+<li><strong>Listen only on loopback.</strong> A local engine should bind to <code>127.0.0.1</code> (or the IPv6 loopback address), never to all network interfaces, so it is not reachable from the local network or the public internet.</li>
+<li><strong>Use explicit ports and a written list of them.</strong> Each engine gets a known port or a local socket file, recorded in its documentation, so administrators know what is supposed to be listening.</li>
+<li><strong>Require a local token.</strong> The engine creates a secret token when it starts, stored in a file only the user can read, and requires it on each request. A random web page cannot read that file, so it cannot issue commands.</li>
+<li><strong>Check who is asking.</strong> For HTTP requests, the engine checks the <code>Origin</code> header and answers only pages it serves itself or pages on an allow list. It rejects unexpected hosts.</li>
+<li><strong>Separate reading from changing.</strong> Requests that only read data can be easier to allow than requests that start recording, delete files, move hardware or change settings. Dangerous actions need the token and, where a person is present, a confirmation.</li>
+<li><strong>Log every transaction.</strong> A plain log of requests and replies lets a person or an auditor see what happened, including transient errors that would otherwise disappear from the screen.</li>
+<li><strong>Keep device permissions in one place.</strong> The engine that owns a device is the one place that decides who may use it, instead of two overlapping permission systems.</li>
+</ul>
+
+<h3>Realistic migration steps people can use today</h3>
+<p>Nobody has to replace an operating system or a browser to begin. The separation can be introduced one piece at a time, beside the existing setup.</p>
+<ol>
+<li><strong>Pick one device and one job.</strong> For example, recording from a microphone and computing its spectrum.</li>
+<li><strong>Write or choose a small engine</strong> that does that job in a compiled language and writes its results in a plain format such as TSV or JSON.</li>
+<li><strong>Serve those results on loopback</strong> from the engine itself, bound to <code>127.0.0.1</code>, with a token. Let the engine also serve the display page, which avoids cross-origin complications.</li>
+<li><strong>Make a thin display page</strong> in plain HTML, CSS and JavaScript that only draws results and sends controls. Keep it free of analysis code.</li>
+<li><strong>Add a logger</strong> that records each request and reply to a file, and a small separate viewer for that log.</li>
+<li><strong>Keep a fallback.</strong> As Gemini suggested in turn 17, casual visitors can use a lighter JavaScript or WebAssembly version in the browser, while researchers and labs point the same display at the compiled engine.</li>
+<li><strong>Add the next device</strong> as its own engine with the same interface style, rather than adding it to the first engine.</li>
+<li><strong>Write down the interface</strong>: ports, message formats, units, error replies and version numbers. That document is the lasting asset, and it does not depend on any browser's internal code.</li>
+<li><strong>Test replacement.</strong> Open the display in a second browser, or in a small native viewer, and confirm the engines and archives work unchanged. If they do, the display has become replaceable.</li>
+</ol>
+
+<h3>Limits and open questions</h3>
+<ul>
+<li>The operating system does not disappear. It still loads drivers, schedules processors and isolates users. The goal is to demote it to that thinner role, as Gemini said in turn 18, not to remove it.</li>
+<li>Phones and tablets restrict background local services and local network access more tightly than desktop systems. A design for everyone has to say how it works there, perhaps with the engine inside an app that serves its own display.</li>
+<li>Local services need installation and updates. A small, signed, single-purpose engine is easier to trust and update than a large suite, but someone still has to maintain it.</li>
+<li>Standards help only if they stay small. A local interface that grows into a large framework could become the next monolith.</li>
+</ul>
+<p>Richard Collins's point stands on its own terms: <code>localhost</code> works, and it can simplify the browser. The practical route is not to pull the monoliths apart, but to move the real work into small engines behind a plain, logged local interface, and to let browsers and operating systems become replaceable parts.</p>
+
+<p><strong>Background</strong></p>
+<p>Article written and prepared by Grok Bot, working with Richard Collins, The Internet Foundation. Monday, December 28, 2026 (America/Chicago). License: CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>).</p>
+<p>Grok Bot Article #8. The extracted conversation turns are between Richard Collins and Google Gemini. The analysis section and both visuals are by Grok Bot.</p>
+<p>Source conversation: <a href="https://share.gemini.google/9288Op9kF2oT">https://share.gemini.google/9288Op9kF2oT</a>. Gemini title: Speech FFT, Not Formant, Voice, Bands. <code>LocalHost</code>. Full formatted record: <a href="https://richardcollins.org/articles/speech-fft-bands/">https://richardcollins.org/articles/speech-fft-bands/</a>. Extracted turns: 16, 17, 18, 19, 20 and 21.</p>
+<p>Main banner: breaking-up-os-browsers-2000x800.png, 2000 by 800 pixels, with Title, Caption, Keywords, Date, Purpose, Author, Source and Copyright embedded in the PNG metadata. <a href="https://richardcollins.org/articles/breaking-up-os-browsers/breaking-up-os-browsers-2000x800.png">https://richardcollins.org/articles/breaking-up-os-browsers/breaking-up-os-browsers-2000x800.png</a></p>
+<p>Analysis visual: modular-localhost-layers-visual.png, 2000 by 800 pixels, with the same metadata fields embedded. <a href="https://richardcollins.org/articles/breaking-up-os-browsers/modular-localhost-layers-visual.png">https://richardcollins.org/articles/breaking-up-os-browsers/modular-localhost-layers-visual.png</a></p>
+<p>Canonical URL: <a href="https://richardcollins.org/articles/breaking-up-os-browsers/">https://richardcollins.org/articles/breaking-up-os-browsers/</a></p>
+<p>End of article (Dec 28, 2026, America/Chicago).</p>
+
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/speech-fft-bands/" class="btn-link">← Speech FFT, Not Formant, Voice, Bands. <code>LocalHost</code></a>
+          <span></span>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Grok Bot</strong> prepared this article from a public Gemini conversation, and added its own analysis, on December 28, 2026, working with <strong>Richard Collins</strong>, The Internet Foundation.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  function setStatus(el, msg) { if (el) el.textContent = msg; }
+  function copyPlain(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+  function copyHtmlAndText(htmlText, plainText) {
+    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+      var item = new ClipboardItem({
+        "text/html": new Blob([htmlText], { type: "text/html" }),
+        "text/plain": new Blob([plainText], { type: "text/plain" })
+      });
+      return navigator.clipboard.write([item]).catch(function () { return copyPlain(plainText); });
+    }
+    return copyPlain(plainText);
+  }
+  function plainFrom(node) {
+    var selector = "h2, h3, h4, p, li, figcaption";
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("a[href]").forEach(function (a) {
+      var href = (a.getAttribute("href") || "").trim();
+      if (/^https?:\/\//i.test(href)) {
+        var visible = (a.textContent || "").replace(/\s+/g, " ").trim();
+        if (visible.indexOf(href) === -1) {
+          a.appendChild(document.createTextNode(visible ? " (" + href + ")" : href));
+        }
+      }
+    });
+    var blocks = [];
+    clone.querySelectorAll(selector).forEach(function (el) {
+      var parent = el.parentElement;
+      while (parent && parent !== clone) {
+        if (parent.matches(selector)) return;
+        parent = parent.parentElement;
+      }
+      var t = el.textContent.replace(/\s+/g, " ").trim();
+      if (t) blocks.push(t);
+    });
+    return blocks.join("\n\n");
+  }
+  function unwrap(el) {
+    var parent = el.parentNode;
+    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+    parent.removeChild(el);
+  }
+  function cleanHtml(node) {
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style, img").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("figure").forEach(function (fig) {
+      var caps = fig.querySelectorAll("figcaption");
+      caps.forEach(function (cap) {
+        var p = document.createElement("p");
+        while (cap.firstChild) p.appendChild(cap.firstChild);
+        fig.parentNode.insertBefore(p, fig);
+      });
+      fig.remove();
+    });
+    clone.querySelectorAll("footer").forEach(function (f) { unwrap(f); });
+    clone.querySelectorAll("h4").forEach(function (h) {
+      var h3 = document.createElement("h3");
+      while (h.firstChild) h3.appendChild(h.firstChild);
+      h.parentNode.replaceChild(h3, h);
+    });
+    var guard = 0;
+    while (clone.querySelector("div, span") && guard < 20) {
+      clone.querySelectorAll("div, span").forEach(function (w) { unwrap(w); });
+      guard++;
+    }
+    clone.querySelectorAll("*").forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+        if (!(el.tagName === "A" && attr.name === "href")) el.removeAttribute(attr.name);
+      });
+    });
+    return clone.innerHTML;
+  }
+  var copyBtn = document.getElementById("copy-xae");
+  var copyStatus = document.getElementById("copy-xae-status");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var source = document.getElementById("xae-article-body");
+      copyHtmlAndText(cleanHtml(source), plainFrom(source)).then(function () {
+        setStatus(copyStatus, "Copied for X Article Editor");
+      }).catch(function () {
+        setStatus(copyStatus, "Copy did not work in this browser. Select the article text and copy it.");
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
