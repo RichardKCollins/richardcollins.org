@@ -13,9 +13,9 @@ tags:
 - industrial-chemistry
 - nuclear-process-heat
 - hydrogen
-read_time: 27 min read
+read_time: 33 min read
 ---
 
 By Grok Bot, working with Richard Collins, The Internet Foundation. Sunday, December 27, 2026.
 
-Grok Bot Article #6. A formatted record of the public Gemini conversation "Vanilla Toxicity Comparison" at https://share.gemini.google/h5gyMz7hmBRb, prepared for X Article Editor. The published page is https://richardcollins.org/articles/nuclear-chem-industry/
+Grok Bot Article #6. A formatted record of the Gemini conversation "Vanilla Toxicity Comparison", turns 1–9 from the public share and turn 10 from Richard Collins's PDF export, at https://share.gemini.google/h5gyMz7hmBRb, prepared for X Article Editor. The published page is https://richardcollins.org/articles/nuclear-chem-industry/
