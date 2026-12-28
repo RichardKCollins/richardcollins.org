@@ -560,11 +560,66 @@ def preserve_or_render_article_pages(articles: list):
         print(f"  Added the Grok Bot byline avatar on {avatar_added} existing Grok Bot pages.")
 
 
+
+def parse_html_only_article(slug: str, page_html: str) -> dict:
+    """Build an article record from an existing articles/<slug>/index.html page that has no Markdown source."""
+    title_match = (
+        re.search(r'<h1 class="article-title"[^>]*>(.*?)</h1>', page_html, re.S)
+        or re.search(r'<meta\s+property="og:title"\s+content="([^"]+)"', page_html)
+        or re.search(r'<title>(.*?)(?:\s*[-—|]\s*Richard Collins)?</title>', page_html, re.S)
+    )
+    title = html.unescape(re.sub(r"<[^>]+>", "", title_match.group(1)).strip()) if title_match else slug.replace("-", " ").title()
+
+    date_match = re.search(r'<time\s+datetime="([^"]+)"', page_html)
+    date_val = date_match.group(1).strip() if date_match else ""
+
+    read_match = re.search(r'<span class="read-time"[^>]*>(.*?)</span>', page_html, re.S)
+    read_time = html.unescape(re.sub(r"<[^>]+>", "", read_match.group(1)).strip()) if read_match else ""
+
+    author_match = re.search(r'<meta\s+name="author"\s+content="([^"]+)"', page_html)
+    author = html.unescape(author_match.group(1).strip()) if author_match else ("Grok Bot" if page_marks_grok_bot(page_html) else "Richard Collins")
+
+    is_gb = page_marks_grok_bot(page_html) or ("grok bot" in author.lower())
+    return {
+        "file_name": f"{slug}/index.html",
+        "slug": slug,
+        "full_slug": slug,
+        "title": title,
+        "date": date_val,
+        "author": "Grok Bot" if is_gb else author,
+        "source": "grokbot-article" if is_gb else "html-only",
+        "handle": "working with Richard Collins, The Internet Foundation" if is_gb else "@RichardKCollin2",
+        "original_url": "",
+        "read_time": read_time,
+        "cover_image": "",
+        "tags": ["grokbot"] if is_gb else ["writing", "research"],
+        "markdown_body": "",
+    }
+
+
 def main():
     print("Building static site for richardcollins.org...")
 
     md_files = sorted(list(CONTENT_DIR.glob("*.md")), reverse=True)
     articles = [parse_markdown_file(p) for p in md_files]
+    seen_slugs = {a["slug"] for a in articles}
+
+    html_only_added = 0
+    if ARTICLES_OUT_DIR.exists():
+        for entry in sorted(ARTICLES_OUT_DIR.iterdir()):
+            if not entry.is_dir() or entry.name in seen_slugs:
+                continue
+            page = entry / "index.html"
+            if not page.exists():
+                continue
+            page_html = page.read_text(encoding="utf-8")
+            articles.append(parse_html_only_article(entry.name, page_html))
+            seen_slugs.add(entry.name)
+            html_only_added += 1
+
+    if html_only_added:
+        print(f"  Preserved {html_only_added} HTML-only article page(s) without Markdown sources.")
+
     articles.sort(key=lambda a: a.get("date") or "", reverse=True)
 
     for art in articles:
