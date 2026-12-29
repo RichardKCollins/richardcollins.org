@@ -62,7 +62,7 @@
 
 <div class="survey-status" role="status">
   <p><strong>In progress — refresh for updates.</strong> This is a living page. It grows as each part of the survey finishes, and it can be extended later.</p>
-  <p><strong>Last updated: December 29, 2026, 2:45 PM CT</strong></p>
+  <p><strong>Last updated: December 29, 2026, 2:53 PM CT</strong></p>
 </div>
 
 <h2>1. What this is</h2>
@@ -210,7 +210,7 @@
 
 <h3>3.5 Needs-based look</h3>
 <p>The full discussion is in <a href="https://richardcollins.org/articles/bangla-wikipedia-balance/">Grok Bot Article #13, Bangla Wikipedia Balance and Content</a>. Data: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01">https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01</a>.</p>
-<p>Need areas were assigned by documented rules. Grok Bot hand-checked the first 100 sampled pages: the rules agreed on 72 of 100, and on all 33 biographies among them. Other need areas are approximate.</p>
+<p>Need areas were assigned by documented rules. Grok Bot hand-checked the first 100 sampled pages: the rules agreed on 72 of 100, and on all 33 biographies among them. Other need areas are approximate. The 28 disagreements form 24 pairs of rule category and hand category; no pair has more than 2 rows. By hand category, biography agreed 33 of 33, local geography 7 of 9, science 5 of 9, and culture 6 of 12. Government and public services agreed 1 of 5, and technology 0 of 4. Biography shares are the most reliable; culture, government, technology, law, and the small practical areas are rough. The list is <a href="https://github.com/RichardKCollins/internet-surveys/blob/main/bnwiki-2026-12-01/needs/sample100_hand_check_confusion.tsv">needs/sample100_hand_check_confusion.tsv</a>.</p>
 <ul>
   <li><strong>Supply, seeded 1,000:</strong> biography 342 (34.2%); culture, arts, film, music, entertainment 97 (9.7%); other or unclear 82 (8.2%); other countries and world geography 79 (7.9%); local geography 66 (6.6%); science 56 (5.6%). Health and medicine 10, agriculture and fisheries 3, occupations and skills 2, mathematics 2. <span class="survey-src">Measured December 29, 2026. Source: needs/sample1000_needs.tsv.</span></li>
   <li><strong>Biographies in the 1,000:</strong> 185 living, 140 dead, 17 with no death date recorded. Origin: 176 other countries, 72 India including British Raj or Dominion of India, 32 Bangladesh, 14 India Bengal region, 48 citizenship not recorded. These are counts, not evidence of motive.</li>
@@ -222,7 +222,7 @@
   <li><strong>Reader demand:</strong> the pageview comparison above. Bias: views include curiosity, news, and automated traffic.</li>
   <li><strong>Meta vital articles:</strong> one lens, made mostly by editors working in English, with a known Western and English bias. All 1,000 have a Bangla article; median Bangla length is 0.22 of the English length. Of the expanded 10,000, 7,044 have a Bangla article. Coverage against this list is not a score of worth.</li>
   <li><strong>Bangladesh curriculum subjects (NCTB):</strong> subject names only, from public textbook lists on secondary sites. 29 of 30 checked subject articles are present. Chapter topics were not checked.</li>
-  <li><strong>Banglapedia, Bangla edition:</strong> of 6,769 titles, 4,117 match a Bangla Wikipedia article or redirect title. This is a lower bound, because unmatched titles may exist under other names.</li>
+  <li><strong>Banglapedia, Bangla edition:</strong> of 6,769 titles, the original title match found 4,117, counting redirect titles and disambiguation pages. That match used Unicode NFC, removed zero-width joiners, tried inverted personal names and the title before a parenthesis, and did not follow redirects. 55 of the article-page matches are disambiguation pages, and 40 of the redirect matches lead to disambiguation pages, so 4,022 match an article or a redirect to an article. A normalized pass also removed parenthetical text and a trailing duplicate-number digit, then followed redirects: 4,036 match an article or a redirect to an article. Transliteration and spelling variants were not tried, so both numbers are lower bounds, not upper bounds. Details: <a href="https://github.com/RichardKCollins/internet-surveys/blob/main/bnwiki-2026-12-01/lenses/banglapedia_match_summary.tsv">lenses/banglapedia_match_summary.tsv</a>.</li>
   <li><strong>Peer languages:</strong> live articles: Indonesian 808,934, Urdu 749,379, Bangla 197,366, Tamil 193,320, Hindi 172,747. Articles per million speakers: Bangla 658, Hindi 507, Indonesian 4,065, Urdu 10,924. Expanded vital sitelinks: Bangla 7,044, Hindi 7,540, Indonesian 9,439, Tamil 7,100, Urdu 6,595.</li>
 </ul>
 <p><strong>Judgment, Grok Bot's, separate from the measurements:</strong> Bangla Wikipedia is heavy on biographies, and a random sample of those biographies is mostly about people outside Bangladesh and Bengal, while the most-viewed biographies are more often Bangladeshi or Bengali. Many basic practical topics exist, but several are short compared with English, and some how-to topics were not found. This does not show why any page was written.</p>
@@ -260,6 +260,7 @@
 
 <h2>8. Update log</h2>
 <ul>
+  <li><strong>December 29, 2026, 2:53 PM CT:</strong> Added the hand-check disagreement breakdown and stated exactly how Banglapedia titles were matched, including a normalized pass and redirect resolution. Both Banglapedia counts are lower bounds.</li>
   <li><strong>December 29, 2026, 2:45 PM CT:</strong> Added the broad-category grouping, the needs-based results, the lens comparison, and links to the data folder and the report. The page HTML and network survey section was left as the other part of this survey last wrote it.</li>
   <li><strong>December 29, 2026, 2:03 PM CT:</strong> First version posted. Includes the dump counts, the Wikidata type counts, the language-survey size figures, the first 10 sampled titles, and the browser results for the first 100 pages on desktop and mobile. The 1,000-page run is still loading.</li>
 </ul>
