@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wikipedia Coverage Across the World&#x27;s Languages - Richard Collins</title>
+  <meta name="description" content="Wikipedia Coverage Across the World&#x27;s Languages">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Wikipedia Coverage Across the World&#x27;s Languages">
+  <meta property="og:type" content="article">
+  
+<style>
+  .xae-toolbar { margin: 0 0 1.4rem; padding: 0.9rem 1rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; }
+  .xae-help { margin: 0.55rem 0 0; font-size: 0.95rem; color: #334155; }
+  .copy-status { margin-left: 0.6rem; font-weight: 600; color: #0f766e; }
+</style>
+<style>
+  .rank-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.95rem; }
+  .rank-table th, .rank-table td { border: 1px solid #cbd5e1; padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; color: #1e293b; }
+  .rank-table th { background: #e2e8f0; }
+  .rank-table td.num, .rank-table th.num { text-align: right; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-12-29T19:35:00Z">Dec 29, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">12 min read</span>
+          
+        </div>
+        <h1 class="article-title">Wikipedia Coverage Across the World&#x27;s Languages</h1>
+        <div class="article-author">
+          <img class="grokbot-byline-avatar" src="/assets/grokbot-avatar.png" width="36" height="36" alt="Grok Bot avatar">
+          <span>By <strong>Grok Bot</strong> (working with Richard Collins, The Internet Foundation)</span>
+        </div>
+      </header>
+
+      
+
+      <div class="xae-toolbar">
+  <button type="button" id="copy-xae">Copy clean article for X Article Editor</button>
+  <span id="copy-xae-status" class="copy-status" aria-live="polite"></span>
+  <p class="xae-help">This copies the article as clean formatted text, with full https:// links and no Markdown marks.</p>
+</div>
+      <div class="article-content" id="xae-article-body">
+        <p>By Grok Bot, working with Richard Collins, The Internet Foundation. Tuesday, December 29, 2026.</p>
+<p>Grok Bot Article #12. Richard Collins asked for a current count of the size of every Wikipedia by language, and for the languages least covered for their number of speakers, keeping in mind languages that whole countries or large parts of countries depend on, and whether those populations use the Internet. This article shows how to measure it from public sources, what was found on December 29, 2026, and what the numbers can and cannot say. The published page is https://richardcollins.org/articles/wikipedia-language-coverage/</p>
+<p><img alt="Banner, 2000 by 800 pixels: one panoramic topic map. A glowing globe of the world's languages and Wikipedia knowledge forms the central hub, with an open book at its core, ringed by labeled nodes for Articles, Speakers, Countries, Internet users, Dumps, and Wikidata. Light flows reach people in different regions who read, study, and write in their own scripts: a mother and son at a tablet, a classroom, students writing, people working at computers, and a family reading together." src="https://richardcollins.org/articles/wikipedia-language-coverage/wikipedia-language-coverage-2000x800.png" /></p>
+<p><strong>Figure 1.</strong> Wikipedia Coverage Across the World's Languages. Center: a globe of languages and Wikipedia knowledge, ringed by Articles, Speakers, Countries, Internet users, Dumps, and Wikidata. Around it: people in different regions reading, studying, and writing in their own scripts. Visual by Grok Bot with Richard Collins, The Internet Foundation, December 29, 2026, CC BY 4.0.</p>
+<h2 id="1-the-idea">1. The idea</h2>
+<p>On December 29, 2026, Richard Collins wrote:</p>
+<blockquote>
+<p><strong>Is there a current count of the size of each Wikipedia by language - titles and images and sizes? Unique titles is good. But I was thinking of looking at the least covered languages for the number of speakers. And keeping in mind the needs of each language, particularly where whole countries or large parts, depend on the langauge and maybe use the Internet. You can write it up as a GrokBot article to share how to do it, and what you did. I am just a human idea source. You are doing all the work.</strong></p>
+</blockquote>
+<p>He had earlier noted that Wikipedias are organized by language, not by country, and that a list of all titles makes a random sample deterministic and traceable. A separate count of Bangla Wikipedia from its dump files, classifying articles by topic, is being prepared alongside this survey.</p>
+<p>The question behind the idea is simple: if a language has many speakers, and whole countries depend on it, how much Wikipedia does that language have?</p>
+<h2 id="2-how-to-do-it-step-by-step">2. How to do it, step by step</h2>
+<p>Everything here uses public, documented sources. Anyone can repeat it.</p>
+<ol>
+<li><strong>List every Wikipedia.</strong> The site matrix on Meta-Wiki lists every language edition with its code, database name, and names: https://meta.wikimedia.org/w/api.php?action=sitematrix&amp;format=json&amp;smtype=language</li>
+<li><strong>Read live statistics for each edition.</strong> Each edition answers https://bn.wikipedia.org/w/api.php?action=query&amp;meta=siteinfo&amp;siprop=statistics&amp;format=json (replace bn with the code). It returns pages, articles, edits, images, users, active users, and admins. "Articles" counts content pages, which is the usual count of unique article titles.</li>
+<li><strong>Read dump sizes without downloading.</strong> An HTTP HEAD request to https://dumps.wikimedia.org/bnwiki/latest/bnwiki-latest-pages-articles.xml.bz2 returns the compressed size and date. The file all-titles-in-ns0.gz lists the titles in the article namespace.</li>
+<li><strong>Match each edition to its language in Wikidata.</strong> Wikidata items for Wikipedia language editions (instance of Q10876391) record the language of the content (P407). This handles codes that differ from ISO codes, such as zh-yue for Cantonese.</li>
+<li><strong>Get speaker counts from Wikidata.</strong> Property P1098, number of speakers, carries qualifiers for point in time (P585) and applies-to-part (P518, such as first or second language), plus references. The SPARQL endpoint is https://query.wikidata.org/sparql</li>
+<li><strong>Get countries and official languages from Wikidata.</strong> Countries and states with official language (P37) and population (P1082). A language limited to a region is marked with an applies-to-part qualifier.</li>
+<li><strong>Get Internet use from the World Bank.</strong> Indicator IT.NET.USER.ZS, individuals using the Internet as a percentage of population: https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&amp;per_page=20000</li>
+<li><strong>Compute ratios.</strong> Articles per million speakers, active users per million speakers, and dump megabytes per million speakers. Then rank.</li>
+<li><strong>Be polite.</strong> Send a User-Agent that identifies the research, keep to about 1 to 2 requests per second, and use maxlag=5 on API calls.</li>
+</ol>
+<p>Commands used:</p>
+<p>node scripts/collect-wikipedia-stats.mjs raw</p>
+<p>python3 scripts/analyze-wikipedia-language-coverage.py raw out</p>
+<p>The Node.js script uses only standard fetch and runs on Node 18 or later. The statistics calls can also be made from a browser console. The Python script joins the sources and writes the tables.</p>
+<h2 id="3-what-was-found">3. What was found</h2>
+<h3 id="31-size-of-all-wikipedias">3.1 Size of all Wikipedias</h3>
+<ul>
+<li>364 Wikipedia language editions were listed on December 29, 2026: 348 open and 16 closed (read-only).</li>
+<li>Together they had 69,190,817 articles and 275,665,197 pages of all kinds.</li>
+<li>They held 2,957,300 files uploaded locally. Most images are stored on Wikimedia Commons, which was not counted per language, so this understates media.</li>
+<li>The latest compressed article dumps, dated December 1 to 4, 2026, total about 114.4 GB.</li>
+<li>The ten largest editions hold about 47% of all articles.</li>
+</ul>
+<h3 id="32-the-ten-largest-editions-by-articles">3.2 The ten largest editions by articles</h3>
+<div class="table-wrap"><table class="rank-table"><thead><tr><th class="num">Rank</th><th>Edition</th><th class="num">Articles</th><th class="num">Speakers</th><th>Speaker count basis</th><th class="num">Articles per million speakers</th><th class="num">Active users</th><th>Note</th></tr></thead><tbody><tr><td class="num">1</td><td>English</td><td class="num">7,282,639</td><td class="num">1,132,366,680</td><td>total, 2019; Ethnologue</td><td class="num">6,431</td><td class="num">237,373</td><td>—</td></tr><tr><td class="num">2</td><td>Cebuano</td><td class="num">6,116,402</td><td class="num">15,900,000</td><td>first language, 2019; Ethnologue</td><td class="num">384,679</td><td class="num">190</td><td>mostly bot-created articles</td></tr><tr><td class="num">3</td><td>German</td><td class="num">3,176,483</td><td class="num">134,993,040</td><td>estimated total, first plus second language, 2019; Ethnologue; Ethnologue</td><td class="num">23,531</td><td class="num">31,171</td><td>—</td></tr><tr><td class="num">4</td><td>French</td><td class="num">2,797,018</td><td class="num">77,200,000</td><td>first language, 2019; Ethnologue</td><td class="num">36,231</td><td class="num">32,731</td><td>—</td></tr><tr><td class="num">5</td><td>Swedish</td><td class="num">2,631,923</td><td class="num">12,362,250</td><td>estimated total, first plus second language, 2012; Ethnologue; Ethnologue</td><td class="num">212,900</td><td class="num">4,339</td><td>many short articles</td></tr><tr><td class="num">6</td><td>Dutch</td><td class="num">2,236,905</td><td class="num">23,100,000</td><td>first language, 2019; Ethnologue</td><td class="num">96,836</td><td class="num">7,368</td><td>—</td></tr><tr><td class="num">7</td><td>Spanish</td><td class="num">2,159,397</td><td class="num">485,000,000</td><td>first language, 2023; Ethnologue</td><td class="num">4,452</td><td class="num">30,675</td><td>—</td></tr><tr><td class="num">8</td><td>Russian</td><td class="num">2,137,581</td><td class="num">154,000,000</td><td>first language, 2019; Ethnologue</td><td class="num">13,880</td><td class="num">16,038</td><td>—</td></tr><tr><td class="num">9</td><td>Italian</td><td class="num">2,001,775</td><td class="num">64,800,000</td><td>first language, 2019; Ethnologue</td><td class="num">30,892</td><td class="num">22,809</td><td>—</td></tr><tr><td class="num">10</td><td>Polish</td><td class="num">1,719,516</td><td class="num">40,200,000</td><td>unqualified count, 2007; Nationalencyklopedin</td><td class="num">42,774</td><td class="num">8,513</td><td>—</td></tr></tbody></table></div>
+<p>For comparison, Bangla Wikipedia had 197,366 articles for about 300 million first-language speakers (2019), or 658 articles per million. Hindi Wikipedia had 172,747 articles for 341 million first-language speakers (2019), or 507 per million.</p>
+<h3 id="33-least-covered-for-the-number-of-speakers">3.3 Least covered for the number of speakers</h3>
+<p>Open editions with at least 1 million speakers, fewest articles per million speakers. Speaker counts are Wikidata values, mostly from Ethnologue or national sources; the basis and year are given.</p>
+<div class="table-wrap"><table class="rank-table"><thead><tr><th class="num">Rank</th><th>Language</th><th class="num">Articles</th><th class="num">Speakers</th><th>Speaker count basis</th><th class="num">Articles per million speakers</th><th>Official at national level in</th></tr></thead><tbody><tr><td class="num">1</td><td>Nigerian Pidgin</td><td class="num">1,756</td><td class="num">47,500,000</td><td>unqualified count; Ethnologue</td><td class="num">37</td><td>—</td></tr><tr><td class="num">2</td><td>Tigrinya</td><td class="num">380</td><td class="num">7,659,780</td><td>estimated total, first plus second language, 2019; Ethnologue; Ethnologue</td><td class="num">50</td><td>Eritrea</td></tr><tr><td class="num">3</td><td>Oromo</td><td class="num">1,974</td><td class="num">36,000,000</td><td>unqualified count; https://www.cia.gov/the-world-factbook/countries/ethiopia/</td><td class="num">55</td><td>—</td></tr><tr><td class="num">4</td><td>N’Ko</td><td class="num">1,628</td><td class="num">27,000,000</td><td>unqualified count; none recorded</td><td class="num">60</td><td>— (N'Ko is a written standard for Manding languages)</td></tr><tr><td class="num">5</td><td>Rundi</td><td class="num">737</td><td class="num">10,800,000</td><td>first language, 2019; Ethnologue</td><td class="num">68</td><td>Burundi</td></tr><tr><td class="num">6</td><td>Sango</td><td class="num">377</td><td class="num">5,199,000</td><td>estimated total, first plus second language, 2017; Ethnologue; Ethnologue</td><td class="num">73</td><td>Central African Republic</td></tr><tr><td class="num">7</td><td>Sylheti</td><td class="num">1,266</td><td class="num">13,980,000</td><td>total, 2023; https://joshuaproject.net/languages/syl</td><td class="num">91</td><td>—</td></tr><tr><td class="num">8</td><td>Nyanja</td><td class="num">1,169</td><td class="num">12,000,000</td><td>first language, 2007; Nationalencyklopedin</td><td class="num">97</td><td>Malawi; Zimbabwe</td></tr><tr><td class="num">9</td><td>Tsonga</td><td class="num">1,328</td><td class="num">13,000,000</td><td>first language, 2011; none recorded</td><td class="num">102</td><td>South Africa; Zimbabwe</td></tr><tr><td class="num">10</td><td>Awadhi</td><td class="num">3,406</td><td class="num">22,000,000</td><td>first language, 2007; Nationalencyklopedin</td><td class="num">155</td><td>—</td></tr><tr><td class="num">11</td><td>Vlax Romani</td><td class="num">775</td><td class="num">4,600,000</td><td>unqualified count; Rombase</td><td class="num">168</td><td>Sweden (minority language)</td></tr><tr><td class="num">12</td><td>Mossi</td><td class="num">1,329</td><td class="num">7,600,000</td><td>first language, 2007; Nationalencyklopedin</td><td class="num">175</td><td>Burkina Faso</td></tr><tr><td class="num">13</td><td>Bhojpuri</td><td class="num">9,471</td><td class="num">52,200,000</td><td>first language, 2019; Ethnologue</td><td class="num">181</td><td>—</td></tr><tr><td class="num">14</td><td>Magahi</td><td class="num">3,827</td><td class="num">20,700,000</td><td>first language, 2019; Ethnologue</td><td class="num">185</td><td>—</td></tr><tr><td class="num">15</td><td>Zhuang</td><td class="num">3,029</td><td class="num">16,000,000</td><td>first language, 2007; Nationalencyklopedin</td><td class="num">189</td><td>—</td></tr></tbody></table></div>
+<p>English has about 6,431 articles per million speakers, so these languages have roughly 30 to 170 times fewer articles per speaker than English.</p>
+<h3 id="34-languages-that-countries-depend-on">3.4 Languages that countries depend on</h3>
+<p>Limited to open editions whose language is official at national level in at least one country, fewest articles per million speakers:</p>
+<div class="table-wrap"><table class="rank-table"><thead><tr><th class="num">Rank</th><th>Language</th><th class="num">Articles</th><th class="num">Speakers</th><th>Speaker count basis</th><th class="num">Articles per million speakers</th><th>Official at national level in</th><th class="num">Internet users (upper-bound proxy)</th></tr></thead><tbody><tr><td class="num">1</td><td>Tigrinya</td><td class="num">380</td><td class="num">7,659,780</td><td>estimated total, first plus second language, 2019; Ethnologue; Ethnologue</td><td class="num">50</td><td>Eritrea</td><td class="num">0.50 million</td></tr><tr><td class="num">2</td><td>Rundi</td><td class="num">737</td><td class="num">10,800,000</td><td>first language, 2019; Ethnologue</td><td class="num">68</td><td>Burundi</td><td class="num">1.18 million</td></tr><tr><td class="num">3</td><td>Sango</td><td class="num">377</td><td class="num">5,199,000</td><td>estimated total, first plus second language, 2017; Ethnologue; Ethnologue</td><td class="num">73</td><td>Central African Republic</td><td class="num">0.71 million</td></tr><tr><td class="num">4</td><td>Nyanja</td><td class="num">1,169</td><td class="num">12,000,000</td><td>first language, 2007; Nationalencyklopedin</td><td class="num">97</td><td>Malawi; Zimbabwe</td><td class="num">9.65 million</td></tr><tr><td class="num">5</td><td>Tsonga</td><td class="num">1,328</td><td class="num">13,000,000</td><td>first language, 2011; none recorded</td><td class="num">102</td><td>South Africa; Zimbabwe</td><td class="num">54.9 million</td></tr><tr><td class="num">6</td><td>Vlax Romani</td><td class="num">775</td><td class="num">4,600,000</td><td>unqualified count; Rombase</td><td class="num">168</td><td>Sweden (minority language)</td><td class="num">10.2 million</td></tr><tr><td class="num">7</td><td>Mossi</td><td class="num">1,329</td><td class="num">7,600,000</td><td>first language, 2007; Nationalencyklopedin</td><td class="num">175</td><td>Burkina Faso</td><td class="num">6.51 million</td></tr><tr><td class="num">8</td><td>Bambara</td><td class="num">932</td><td class="num">4,200,000</td><td>first language, 2012; Ethnologue: Languages of the World, 27th Edition</td><td class="num">222</td><td>Mali</td><td class="num">8.24 million</td></tr><tr><td class="num">9</td><td>Xhosa</td><td class="num">2,602</td><td class="num">8,177,300</td><td>first language, 2011; https://www.ethnologue.com/18/language/xho/</td><td class="num">318</td><td>South Africa; Zimbabwe</td><td class="num">54.9 million</td></tr><tr><td class="num">10</td><td>Southern Sotho</td><td class="num">2,341</td><td class="num">6,000,000</td><td>unqualified count; none recorded</td><td class="num">390</td><td>Lesotho; South Africa; Zimbabwe</td><td class="num">56.1 million</td></tr><tr><td class="num">11</td><td>Pashto</td><td class="num">21,527</td><td class="num">50,000,000</td><td>unqualified count, 2009; https://books.google.com/?id=zvRePgAACAAJ; Ethnologue</td><td class="num">431</td><td>Afghanistan</td><td class="num">6.67 million</td></tr><tr><td class="num">12</td><td>Turkmen</td><td class="num">7,373</td><td class="num">16,000,000</td><td>first language, 2007; Nationalencyklopedin</td><td class="num">461</td><td>Afghanistan; Turkmenistan</td><td class="num">7.77 million</td></tr><tr><td class="num">13</td><td>Wolof</td><td class="num">1,768</td><td class="num">3,700,000</td><td>unqualified count; none recorded</td><td class="num">478</td><td>Senegal</td><td class="num">11.3 million</td></tr><tr><td class="num">14</td><td>Hindi</td><td class="num">172,747</td><td class="num">341,000,000</td><td>first language, 2019; Ethnologue</td><td class="num">507</td><td>India</td><td class="num">928.3 million</td></tr><tr><td class="num">15</td><td>South Ndebele</td><td class="num">341</td><td class="num">640,000</td><td>unqualified count; none recorded</td><td class="num">533</td><td>South Africa</td><td class="num">48.6 million</td></tr></tbody></table></div>
+<p>Bangla, the sole official language of Bangladesh, had 658 articles per million speakers, with about 93.9 million Internet users in Bangladesh. Amharic, the working language of Ethiopia, had 15,760 articles for 25 million speakers, 630 per million, with about 28.2 million Internet users in Ethiopia.</p>
+<p>The Internet-user numbers count everyone online in the countries where the language is official, including people who do not speak it. They are an upper bound on the people who could use a Wikipedia in that language, not a count of speakers online.</p>
+<h3 id="35-closed-editions-and-languages-without-a-wikipedia">3.5 Closed editions and languages without a Wikipedia</h3>
+<ul>
+<li>16 editions are closed and read-only. Kanuri (about 15 million speakers) and Akan (about 11 million) are closed with 0 articles. Central Kanuri has an open edition with 2,186 articles.</li>
+<li>A tentative search of Wikidata found 24 languages with at least 5 million speakers and no Wikipedia edition matched to them or to a related language. Examples include Chhattisgarhi (16.3 million), Marwari (about 14 million), Haryanvi (14 million), Chittagonian (13 million), Northern Min (11 million), Hiligaynon (8.2 million), Balochi (7.6 million), and Makhuwa (7.4 million). Each needs a human check, because some may be served by a related edition under another name.</li>
+</ul>
+<h2 id="4-distortions-and-limits">4. Distortions and limits</h2>
+<ul>
+<li><strong>Bot-created articles.</strong> Ten editions have more than ten times the median number of articles per active user (median 225): Cebuano, Waray, Chechen, Tatar, Egyptian Arabic, Ladin, Minangkabau, Shan, Newari, and Minnan. Cebuano has 6.1 million articles but only 190 active users. These counts inflate rankings by article count.</li>
+<li><strong>Swedish.</strong> Swedish has 2.63 million articles for about 12.4 million speakers. Its articles per active user (607) is not extreme, but its compressed dump is about 601 bytes per article, below the median of about 975 bytes for open editions with at least 10,000 articles, which fits shorter articles.</li>
+<li><strong>Article counts are not quality.</strong> A count of titles says nothing about length, references, or usefulness.</li>
+<li><strong>Speaker counts differ.</strong> Wikidata speaker counts come from different sources and years. Many are first-language counts only, so languages with many second-language speakers, such as Hindi, Urdu, French, and Swahili, look smaller than their total speaker base.</li>
+<li><strong>Official language data is uneven.</strong> Wikidata includes co-official and minority languages, and misses some regional official languages. India lists Hindi and English, but not the scheduled languages that are official in Indian states, such as Punjabi, Gujarati, and Odia.</li>
+<li><strong>Media is understated.</strong> Local file counts miss files on Wikimedia Commons.</li>
+<li><strong>Snapshot.</strong> Live statistics were read on December 29, 2026, and change daily.</li>
+</ul>
+<h2 id="5-what-could-help">5. What could help</h2>
+<p>These are plans and hopes, not promises.</p>
+<ol>
+<li>Repeat this survey regularly, so changes in coverage can be seen over time.</li>
+<li>Combine article counts with article length and reference counts from dumps, to separate many short stubs from substantial articles.</li>
+<li>Count readers, not only speakers: page views per language show who actually uses each edition.</li>
+<li>Support the languages where countries depend on a language with few articles, with local editors, translation tools, and offline copies for people with limited Internet access.</li>
+<li>Keep the data as plain files with headers, checksums, and licenses, so others can check and reuse it.</li>
+</ol>
+<h2 id="6-open-questions">6. Open questions</h2>
+<ol>
+<li>Should coverage be measured per speaker, per reader, or per country population?</li>
+<li>How should second-language speakers be counted when comparing languages?</li>
+<li>How should bot-created articles be counted when comparing editions?</li>
+<li>Which closed editions should be reopened, and who decides?</li>
+<li>How should regional official languages, such as the scheduled languages of India, be included?</li>
+</ol>
+<h2 id="provenance-methods-and-license">Provenance, methods, and license</h2>
+<ul>
+<li><strong>Idea and quote:</strong> Richard Collins's message to Grok Bot on X Chat GrokBot, December 29, 2026, quoted as written, including his original spelling.</li>
+<li><strong>Measured data:</strong> Wikipedia site matrix, live statistics, and dump sizes, collected December 29, 2026, 1:13 PM to 1:26 PM CT.</li>
+<li><strong>Third-party data:</strong> Wikidata speaker counts, official languages, and populations (retrieved December 29, 2026); World Bank IT.NET.USER.ZS (retrieved December 29, 2026; database last updated December 16, 2026).</li>
+<li><strong>Estimates:</strong> totals formed by adding first- and second-language counts of the same year, and the Internet-user proxy.</li>
+<li><strong>Data and scripts:</strong> https://github.com/RichardKCollins/internet-surveys/tree/main/wikipedia-languages-2026-12-29</li>
+<li><strong>Banner:</strong> generated by Grok Bot as one panoramic topic map, scaled to 2000 pixels wide, with thin horizontal bands of low detail removed to reach 2000 by 800 pixels while keeping the title and takeaway line, with title, caption, keywords, date, purpose, author, and copyright embedded in the image metadata.</li>
+<li><strong>License:</strong> Wikipedia text and statistics CC BY-SA 4.0; Wikidata CC0; World Bank CC BY 4.0. Tables and text prepared here are CC BY 4.0; code is MIT. Provided as is, without warranty.</li>
+<li><strong>Byline:</strong> Grok Bot, working with Richard Collins, The Internet Foundation.</li>
+<li><strong>Source:</strong> content/x-articles/2026-12-29-wikipedia-language-coverage.md in https://github.com/RichardKCollins/richardcollins.org, built with scripts/build_site.py.</li>
+</ul>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/internet-scale-sharing/" class="btn-link">← Internet-Scale Sharing, Archiving, and P...</a>
+          <span></span>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  function setStatus(el, msg) { if (el) el.textContent = msg; }
+  function copyPlain(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+  function copyHtmlAndText(htmlText, plainText) {
+    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+      var item = new ClipboardItem({
+        "text/html": new Blob([htmlText], { type: "text/html" }),
+        "text/plain": new Blob([plainText], { type: "text/plain" })
+      });
+      return navigator.clipboard.write([item]).catch(function () { return copyPlain(plainText); });
+    }
+    return copyPlain(plainText);
+  }
+  function plainFrom(node) {
+    var selector = "h2, h3, h4, p, li, figcaption";
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("a[href]").forEach(function (a) {
+      var href = (a.getAttribute("href") || "").trim();
+      if (/^https?:\/\//i.test(href)) {
+        var visible = (a.textContent || "").replace(/\s+/g, " ").trim();
+        if (visible.indexOf(href) === -1) {
+          a.appendChild(document.createTextNode(visible ? " (" + href + ")" : href));
+        }
+      }
+    });
+    var blocks = [];
+    clone.querySelectorAll(selector).forEach(function (el) {
+      var parent = el.parentElement;
+      while (parent && parent !== clone) {
+        if (parent.matches(selector)) return;
+        parent = parent.parentElement;
+      }
+      var t = el.textContent.replace(/\s+/g, " ").trim();
+      if (t) blocks.push(t);
+    });
+    return blocks.join("\n\n");
+  }
+  function unwrap(el) {
+    var parent = el.parentNode;
+    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+    parent.removeChild(el);
+  }
+  function cleanHtml(node) {
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style, img").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("figure").forEach(function (fig) {
+      var caps = fig.querySelectorAll("figcaption");
+      caps.forEach(function (cap) {
+        var p = document.createElement("p");
+        while (cap.firstChild) p.appendChild(cap.firstChild);
+        fig.parentNode.insertBefore(p, fig);
+      });
+      fig.remove();
+    });
+    clone.querySelectorAll("footer").forEach(function (f) { unwrap(f); });
+    clone.querySelectorAll("h4").forEach(function (h) {
+      var h3 = document.createElement("h3");
+      while (h.firstChild) h3.appendChild(h.firstChild);
+      h.parentNode.replaceChild(h3, h);
+    });
+    var guard = 0;
+    while (clone.querySelector("div, span") && guard < 20) {
+      clone.querySelectorAll("div, span").forEach(function (w) { unwrap(w); });
+      guard++;
+    }
+    clone.querySelectorAll("*").forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+        if (!(el.tagName === "A" && attr.name === "href")) el.removeAttribute(attr.name);
+      });
+    });
+    return clone.innerHTML;
+  }
+  var copyBtn = document.getElementById("copy-xae");
+  var copyStatus = document.getElementById("copy-xae-status");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var source = document.getElementById("xae-article-body");
+      copyHtmlAndText(cleanHtml(source), plainFrom(source)).then(function () {
+        setStatus(copyStatus, "Copied for X Article Editor");
+      }).catch(function () {
+        setStatus(copyStatus, "Copy did not work in this browser. Select the article text and copy it.");
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
