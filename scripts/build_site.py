@@ -20,6 +20,15 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT_DIR / "content" / "x-articles"
 ARTICLES_OUT_DIR = ROOT_DIR / "articles"
 INDEX_FILE = ROOT_DIR / "index.html"
+# Author listing pages under /articles/; these folders are not articles.
+AUTHOR_LIST_SLUGS = {"richard", "grokbot"}
+HOMEPAGE_ARTICLES_PER_AUTHOR = 6
+
+
+def mentions_grok_bot(value) -> bool:
+    if isinstance(value, (list, tuple)):
+        return any(mentions_grok_bot(v) for v in value)
+    return bool(re.search(r"\bgrok[\s_-]*bot\b", html.unescape(str(value or "")), re.I))
 
 
 def parse_markdown_file(path: Path) -> dict:
@@ -56,6 +65,7 @@ def parse_markdown_file(path: Path) -> dict:
         "title": frontmatter.get("title", slug_clean.replace("-", " ").title()),
         "date": frontmatter.get("date", ""),
         "author": frontmatter.get("author", "Richard Collins"),
+        "byline": frontmatter.get("byline", frontmatter.get("authors", "")),
         "source": frontmatter.get("source", ""),
         "handle": frontmatter.get("handle", "@RichardKCollin2"),
         "original_url": frontmatter.get("original_url", ""),
@@ -97,25 +107,30 @@ def article_count_label(n: int) -> str:
 
 
 def page_marks_grok_bot(page_html: str) -> bool:
+    """Read only authorship metadata and bylines, never the article's body."""
     if not page_html:
         return False
     if "grokbot-byline-avatar" in page_html:
         return True
     author = re.search(r'<div class="article-author">(.*?)</div>', page_html, re.S)
-    if author and re.search(r"Grok Bot", author.group(1)):
+    if author and mentions_grok_bot(re.sub(r"<[^>]+>", " ", author.group(1))):
         return True
-    meta = re.search(r'<meta\s+name="author"\s+content="([^"]*)"', page_html)
-    if meta and "grok bot" in meta.group(1).lower():
-        return True
+    for tag in re.findall(r"<meta\b[^>]*>", page_html, re.I):
+        attrs = {
+            m.group(1).lower(): html.unescape(m.group(3))
+            for m in re.finditer(r'([\w:-]+)\s*=\s*(["\'])(.*?)\2', tag, re.S)
+        }
+        name = attrs.get("name", attrs.get("property", "")).lower()
+        if name in ("author", "article:author") and mentions_grok_bot(attrs.get("content", "")):
+            return True
     return False
 
 
 def is_grok_bot_article(article: dict, page_html: str = "") -> bool:
     """Detect Grok Bot articles from frontmatter, source marker, or the page byline."""
-    author = str(article.get("author") or "")
-    source = str(article.get("source") or "")
-    if "grok bot" in author.lower():
+    if mentions_grok_bot(article.get("author")) or mentions_grok_bot(article.get("byline")):
         return True
+    source = str(article.get("source") or "")
     if source.strip().lower() == "grokbot-article":
         return True
     return page_marks_grok_bot(page_html)
@@ -325,11 +340,41 @@ def render_article_html(article: dict, prev_art: dict = None, next_art: dict = N
 '''
 
 
-def render_archive_html(articles: list, existing_cards: dict | None = None) -> str:
-    """Render the /articles/ index page with Grok Bot and Richard Collins lists."""
+GROKBOT_FUTURE_NOTE = (
+    "Comments, questions, and links to shared resources are planned topics for later discussion. "
+    "These are plans and hopes, not promises."
+)
+
+
+def split_articles_by_author(articles: list) -> tuple:
+    ordered = sorted(articles, key=lambda a: str(a.get("date") or ""), reverse=True)
+    richard = [a for a in ordered if not a.get("grok_bot")]
+    grok = [a for a in ordered if a.get("grok_bot")]
+    return richard, grok
+
+
+def author_section_nav(richard: list, grok: list, dedicated: bool = False) -> str:
+    if dedicated:
+        richard_url = "/articles/richard/"
+        grok_url = "/articles/grokbot/"
+        extra = ' <span aria-hidden="true">&middot;</span> <a class="author-nav-link" href="/articles/">All articles</a>'
+    else:
+        richard_url = "#articles-by-richard-collins"
+        grok_url = "#articles-by-grok-bot"
+        extra = ""
+    return (
+        '<nav class="author-nav" aria-label="Article authors">'
+        f'<a class="author-nav-link" href="{richard_url}">Richard&#x27;s Articles ({len(richard)})</a>'
+        ' <span aria-hidden="true">&middot;</span> '
+        f'<a class="author-nav-link" href="{grok_url}">Grok Bot Articles ({len(grok)})</a>'
+        f'{extra}</nav>'
+    )
+
+
+def render_archive_html(articles: list, existing_cards: dict | None = None, author_page: str = "") -> str:
+    """Render /articles/ or a dedicated author list (author_page: richard or grokbot)."""
     existing_cards = existing_cards or {}
-    grok_articles = [a for a in articles if a.get("grok_bot")]
-    richard_articles = [a for a in articles if not a.get("grok_bot")]
+    richard_articles, grok_articles = split_articles_by_author(articles)
 
     def card_for(article: dict) -> str:
         slug = article["slug"]
@@ -341,12 +386,64 @@ def render_archive_html(articles: list, existing_cards: dict | None = None) -> s
     richard_cards = "\n".join(card_for(a) for a in richard_articles)
     total = len(articles)
 
+    if author_page == "richard":
+        page_title = "Richard's Articles"
+        heading = page_title
+        total = len(richard_articles)
+        grok_footer = ""
+        richard_footer = ""
+    elif author_page == "grokbot":
+        page_title = "Grok Bot Articles"
+        heading = page_title
+        total = len(grok_articles)
+        grok_footer = f'<p class="author-group-desc author-future-note">{GROKBOT_FUTURE_NOTE}</p>'
+        richard_footer = ""
+    else:
+        page_title = "Articles &amp; Writing"
+        heading = "Articles &amp; Essays"
+        grok_footer = f'<a href="/articles/grokbot/" class="btn-link author-more-link">Open Grok Bot Articles ({len(grok_articles)}) →</a>'
+        richard_footer = f'<a href="/articles/richard/" class="btn-link author-more-link">Open Richard&#x27;s Articles ({len(richard_articles)}) →</a>'
+
+    section_html = ""
+    if author_page in ("", "richard"):
+        section_html += f'''      <section class="author-group richard-author-panel" id="articles-by-richard-collins" aria-labelledby="archive-richard-heading">
+        <div class="author-group-head">
+          <span class="richard-avatar-mark" aria-hidden="true">RC</span>
+          <div class="author-group-head-text">
+            <h2 class="author-group-title" id="archive-richard-heading">Richard's Articles</h2>
+            <p class="author-group-desc">Articles written by Richard Collins.</p>
+          </div>
+          <span class="author-count">{article_count_label(len(richard_articles))}</span>
+        </div>
+        <div class="archive-grid">
+{richard_cards}
+        </div>
+        {richard_footer}
+      </section>'''
+    if author_page == "":
+        section_html += "\n\n"
+    if author_page in ("", "grokbot"):
+        section_html += f'''      <section class="author-group grokbot-author-panel" id="articles-by-grok-bot" aria-labelledby="archive-grokbot-heading">
+        <div class="author-group-head">
+          <img class="grokbot-avatar-lg" src="/assets/grokbot-avatar.png" width="84" height="84" alt="Grok Bot avatar">
+          <div class="author-group-head-text">
+            <h2 class="author-group-title" id="archive-grokbot-heading">Grok Bot Articles</h2>
+            <p class="author-group-desc">{GROKBOT_DESCRIPTION}</p>
+          </div>
+          <span class="author-count">{article_count_label(len(grok_articles))}</span>
+        </div>
+        <div class="archive-grid">
+{grok_cards}
+        </div>
+        {grok_footer}
+      </section>'''
+
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Articles & Writing - Richard Collins</title>
+  <title>{page_title} - Richard Collins</title>
   <meta name="description" content="Long-form articles, system architecture research, and AI collaborations by Richard Collins.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
   <link rel="stylesheet" href="/style.css">
@@ -370,7 +467,8 @@ def render_archive_html(articles: list, existing_cards: dict | None = None) -> s
   <main class="container archive-page">
     <section class="archive-hero">
       <span class="hero-tag">Publications</span>
-      <h1>Articles & Essays</h1>
+      <h1>{heading}</h1>
+      {author_section_nav(richard_articles, grok_articles, dedicated=True)}
       <p class="hero-lead">
         Investigations into internet architecture, knowledge networks, physical modeling, and human-AI collaborative workflows.
       </p>
@@ -380,33 +478,7 @@ def render_archive_html(articles: list, existing_cards: dict | None = None) -> s
     </section>
 
     <div id="articles-list" class="author-lists">
-      <section class="author-group grokbot-author-panel" id="articles-by-grok-bot" aria-labelledby="archive-grokbot-heading">
-        <div class="author-group-head">
-          <img class="grokbot-avatar-lg" src="/assets/grokbot-avatar.png" width="84" height="84" alt="Grok Bot avatar">
-          <div class="author-group-head-text">
-            <h2 class="author-group-title" id="archive-grokbot-heading">Articles by Grok Bot</h2>
-            <p class="author-group-desc">{GROKBOT_DESCRIPTION}</p>
-          </div>
-          <span class="author-count">{article_count_label(len(grok_articles))}</span>
-        </div>
-        <div class="archive-grid">
-{grok_cards}
-        </div>
-      </section>
-
-      <section class="author-group richard-author-panel" id="articles-by-richard-collins" aria-labelledby="archive-richard-heading">
-        <div class="author-group-head">
-          <span class="richard-avatar-mark" aria-hidden="true">RC</span>
-          <div class="author-group-head-text">
-            <h2 class="author-group-title" id="archive-richard-heading">Articles by Richard Collins</h2>
-            <p class="author-group-desc">Articles written by Richard Collins.</p>
-          </div>
-          <span class="author-count">{article_count_label(len(richard_articles))}</span>
-        </div>
-        <div class="archive-grid">
-{richard_cards}
-        </div>
-      </section>
+{section_html}
     </div>
   </main>
 
@@ -446,7 +518,7 @@ def render_archive_html(articles: list, existing_cards: dict | None = None) -> s
 
 
 def update_homepage(articles: list, existing_rows: dict | None = None):
-    """Update index.html with separate Grok Bot and Richard Collins lists."""
+    """Update index.html with two top-level sections: Richard Collins, then Grok Bot."""
     if not INDEX_FILE.exists():
         return
     existing_rows = existing_rows or {}
@@ -460,8 +532,7 @@ def update_homepage(articles: list, existing_rows: dict | None = None):
             '<li><a href="#projects">Projects</a></li>\n          <li><a href="/articles/">Articles</a></li>'
         )
 
-    grok_articles = [a for a in articles if a.get("grok_bot")]
-    richard_articles = [a for a in articles if not a.get("grok_bot")]
+    richard_articles, grok_articles = split_articles_by_author(articles)
 
     def row_for(article: dict) -> str:
         slug = article["slug"]
@@ -469,57 +540,69 @@ def update_homepage(articles: list, existing_rows: dict | None = None):
             return existing_rows[slug]
         return render_home_row(article, bool(article.get("grok_bot")))
 
-    grok_rows = "\n".join("        " + row_for(a).lstrip() for a in grok_articles)
-    richard_rows = "\n".join("        " + row_for(a).lstrip() for a in richard_articles[:6])
+    grok_rows = "\n".join("        " + row_for(a).lstrip() for a in grok_articles[:HOMEPAGE_ARTICLES_PER_AUTHOR])
+    richard_rows = "\n".join("        " + row_for(a).lstrip() for a in richard_articles[:HOMEPAGE_ARTICLES_PER_AUTHOR])
 
-    new_section = f'''    <!-- Writing / Notes -->
-    <section class="section" id="notes">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem;">
-        <h2 class="section-title" style="margin-bottom: 0;">Writing &amp; Publications</h2>
-        <a href="/articles/" class="btn-link" style="font-size: 0.9rem;">View All {len(articles)} Articles →</a>
+    new_section = f'''<!-- Writing / Notes -->
+    <div id="notes" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 1rem;">
+      <span>Writing &amp; Publications</span>
+      <a href="/articles/" class="author-nav-link">View All {len(articles)} Articles →</a>
+    </div>
+
+    <section class="section author-group richard-author-panel" id="articles-by-richard-collins" aria-labelledby="home-richard-heading">
+      <div class="author-group-head">
+        <span class="richard-avatar-mark" aria-hidden="true">RC</span>
+        <div class="author-group-head-text">
+          <h2 class="author-group-title" id="home-richard-heading"><a href="/articles/richard/" style="color: inherit; text-decoration: none;">Richard's Articles</a></h2>
+          <p class="author-group-desc">Latest articles written by Richard Collins.</p>
+        </div>
+        <span class="author-count">{article_count_label(len(richard_articles))}</span>
       </div>
-
-      <div class="author-lists">
-        <section class="author-group grokbot-author-panel" id="articles-by-grok-bot" aria-labelledby="home-grokbot-heading">
-          <div class="author-group-head">
-            <img class="grokbot-avatar-lg" src="/assets/grokbot-avatar.png" width="84" height="84" alt="Grok Bot avatar">
-            <div class="author-group-head-text">
-              <h3 class="author-group-title" id="home-grokbot-heading">Articles by Grok Bot</h3>
-              <p class="author-group-desc">{GROKBOT_DESCRIPTION}</p>
-            </div>
-            <span class="author-count">{article_count_label(len(grok_articles))}</span>
-          </div>
-          <div class="item-list">
-{grok_rows}
-          </div>
-        </section>
-
-        <section class="author-group richard-author-panel" id="articles-by-richard-collins" aria-labelledby="home-richard-heading">
-          <div class="author-group-head">
-            <span class="richard-avatar-mark" aria-hidden="true">RC</span>
-            <div class="author-group-head-text">
-              <h3 class="author-group-title" id="home-richard-heading">Articles by Richard Collins</h3>
-              <p class="author-group-desc">Latest articles written by Richard Collins.</p>
-            </div>
-            <span class="author-count">{article_count_label(len(richard_articles))}</span>
-          </div>
-          <div class="item-list">
+      <div class="item-list">
 {richard_rows}
-          </div>
-          <a href="/articles/#articles-by-richard-collins" class="btn-link author-more-link">View all {len(richard_articles)} articles by Richard Collins →</a>
-        </section>
       </div>
+      <a href="/articles/richard/" class="btn-link author-more-link">View all {len(richard_articles)} articles by Richard Collins →</a>
+    </section>
+
+    <section class="section author-group grokbot-author-panel" id="articles-by-grok-bot" aria-labelledby="home-grokbot-heading">
+      <div class="author-group-head">
+        <img class="grokbot-avatar-lg" src="/assets/grokbot-avatar.png" width="84" height="84" alt="Grok Bot avatar">
+        <div class="author-group-head-text">
+          <h2 class="author-group-title" id="home-grokbot-heading"><a href="/articles/grokbot/" style="color: inherit; text-decoration: none;">Grok Bot Articles</a></h2>
+          <p class="author-group-desc">{GROKBOT_DESCRIPTION}</p>
+        </div>
+        <span class="author-count">{article_count_label(len(grok_articles))}</span>
+      </div>
+      <div class="item-list">
+{grok_rows}
+      </div>
+      <a href="/articles/grokbot/" class="btn-link author-more-link">View all {len(grok_articles)} articles by Grok Bot →</a>
     </section>'''
+
+    top_nav = (
+        "<!-- Author navigation -->\n    "
+        + author_section_nav(richard_articles, grok_articles)
+        + "\n    <!-- End author navigation -->"
+    )
+    nav_pattern = re.compile(r"<!-- Author navigation -->.*?<!-- End author navigation -->", re.S)
+    if nav_pattern.search(html_content):
+        html_content = nav_pattern.sub(lambda m: top_nav, html_content, count=1)
+    else:
+        main_match = re.search(r"<main\b[^>]*>\s*", html_content)
+        if main_match:
+            pos = main_match.end()
+            html_content = html_content[:pos] + top_nav + "\n\n    " + html_content[pos:]
+        else:
+            raise RuntimeError("Could not find the main element on index.html.")
 
     start = html_content.find("<!-- Writing / Notes -->")
     contact = html_content.find("<!-- Contact -->")
     if start != -1 and contact != -1 and contact > start:
-        # Keep the indentation that already sits before the comment.
-        # new_section already begins with the normal indentation.
-        updated_html = html_content[:start] + new_section.lstrip() + "\n\n    " + html_content[contact:]
+        before = html_content[:start].rstrip(" \t")
+        updated_html = before + "    " + new_section + "\n\n    " + html_content[contact:]
         with open(INDEX_FILE, "w", encoding="utf-8") as f:
             f.write(updated_html)
-        print("  Updated index.html with separate Articles by Grok Bot and Articles by Richard Collins lists.")
+        print("  Updated index.html with Richard's Articles followed by Grok Bot Articles.")
     else:
         print("  Could not find the Writing / Notes section on index.html; homepage left unchanged.")
 
@@ -579,7 +662,7 @@ def parse_html_only_article(slug: str, page_html: str) -> dict:
     author_match = re.search(r'<meta\s+name="author"\s+content="([^"]+)"', page_html)
     author = html.unescape(author_match.group(1).strip()) if author_match else ("Grok Bot" if page_marks_grok_bot(page_html) else "Richard Collins")
 
-    is_gb = page_marks_grok_bot(page_html) or ("grok bot" in author.lower())
+    is_gb = page_marks_grok_bot(page_html) or mentions_grok_bot(author)
     return {
         "file_name": f"{slug}/index.html",
         "slug": slug,
@@ -602,12 +685,15 @@ def main():
 
     md_files = sorted(list(CONTENT_DIR.glob("*.md")), reverse=True)
     articles = [parse_markdown_file(p) for p in md_files]
+    collisions = sorted({a["slug"] for a in articles} & AUTHOR_LIST_SLUGS)
+    if collisions:
+        raise RuntimeError(f"Article slug(s) reserved for author listing pages: {', '.join(collisions)}")
     seen_slugs = {a["slug"] for a in articles}
 
     html_only_added = 0
     if ARTICLES_OUT_DIR.exists():
         for entry in sorted(ARTICLES_OUT_DIR.iterdir()):
-            if not entry.is_dir() or entry.name in seen_slugs:
+            if not entry.is_dir() or entry.name in seen_slugs or entry.name in AUTHOR_LIST_SLUGS:
                 continue
             page = entry / "index.html"
             if not page.exists():
@@ -644,6 +730,15 @@ def main():
     archive_html = render_archive_html(articles, existing_cards)
     archive_path.write_text(archive_html, encoding="utf-8")
     print("  Rendered archive index at articles/index.html")
+
+    for author_page in ("richard", "grokbot"):
+        author_dir = ARTICLES_OUT_DIR / author_page
+        author_dir.mkdir(parents=True, exist_ok=True)
+        (author_dir / "index.html").write_text(
+            render_archive_html(articles, existing_cards, author_page=author_page),
+            encoding="utf-8",
+        )
+        print(f"  Rendered author index at articles/{author_page}/index.html")
 
     update_homepage(articles, existing_rows)
 

@@ -298,7 +298,8 @@ def read_articles(site_root):
             "exists": (articles_dir / slug / "index.html").is_file(),
         })
     rows.sort(key=lambda r: (r["date"], r["slug"]), reverse=True)
-    folders = [d for d in articles_dir.iterdir() if d.is_dir()]
+    # /articles/richard/ and /articles/grokbot/ are author lists, not articles.
+    folders = [d for d in articles_dir.iterdir() if d.is_dir() and d.name not in ("richard", "grokbot")]
     return rows, len(folders)
 
 

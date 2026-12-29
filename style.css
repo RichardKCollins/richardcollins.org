@@ -826,3 +826,25 @@ main {
     margin-left: 0;
   }
 }
+
+/* Navigation between Richard's Articles and Grok Bot Articles (Dec 29, 2026) */
+.author-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.author-nav-link {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.author-group .author-future-note {
+  margin-bottom: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--card-border);
+}
