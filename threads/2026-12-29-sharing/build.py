@@ -103,12 +103,14 @@ def round_trip(path=TSV):
 
 
 def inline(text):
-    parts = re.split(r"(`[^`\n]+`)", text)
+    codes = []
+    def stash(m):
+        codes.append("<code>" + html.escape(m.group(1), quote=False) + "</code>")
+        return "\x01%d\x01" % (len(codes) - 1)
+    text = re.sub(r"`([^`\n]+)`", stash, text)
+    parts = [text]
     out = []
     for p in parts:
-        if len(p) >= 2 and p.startswith("`") and p.endswith("`"):
-            out.append("<code>" + html.escape(p[1:-1], quote=False) + "</code>")
-            continue
         t = html.escape(p, quote=False)
         links = []
 
@@ -133,6 +135,7 @@ def inline(text):
         t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
         t = re.sub(r"(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
         t = re.sub(r"\x00(\d+)\x00", lambda m: links[int(m.group(1))], t)
+        t = re.sub(r"\x01(\d+)\x01", lambda m: codes[int(m.group(1))], t)
         out.append(t)
     return "".join(out)
 
@@ -220,11 +223,17 @@ def markdown(text):
     return "\n".join(out)
 
 
-def ct_time(utc):
+APPROX = set()
+
+
+def ct_time(utc, tid=None):
     if utc in ("", "unknown"):
         return "time not recorded"
     dt = datetime.strptime(utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-    return dt.astimezone(ZoneInfo("America/Chicago")).strftime("%-I:%M %p CT")
+    t = dt.astimezone(ZoneInfo("America/Chicago")).strftime("%-I:%M %p CT")
+    if tid in APPROX:
+        t += " (approximate)"
+    return t
 
 
 def meta_value(meta, key):
@@ -239,6 +248,8 @@ SPEAKER_CLASS = {"Richard": "sp-richard", "GrokBot": "sp-grokbot", "Gemini": "sp
 
 def render(meta, rows):
     updated = meta_value(meta, "last_updated_ct") or "unknown"
+    APPROX.clear()
+    APPROX.update(x.strip() for x in meta_value(meta, "approximate_turns").split(",") if x.strip())
     turns_html = []
     for r in rows:
         tid = html.escape(r["turn_id"])
@@ -247,7 +258,7 @@ def render(meta, rows):
         reply_html = ('<a href="#%s">%s</a>' % (html.escape(reply), html.escape(reply))) if reply else "none (opening turn)"
         src = r["source_url_or_snapshot"]
         src_html = ('<a href="%s">%s</a>' % (html.escape(src, quote=True), html.escape(src))) if src else "none"
-        t = ct_time(r["utc_timestamp"])
+        t = ct_time(r["utc_timestamp"], r["turn_id"])
         if r["utc_timestamp"] not in ("", "unknown") and r["model_or_source"].startswith("Gemini"):
             t += " (time stored by Gemini)"
         utc_note = "" if r["utc_timestamp"] in ("", "unknown") else " (" + html.escape(r["utc_timestamp"]) + ")"
@@ -374,7 +385,7 @@ TEMPLATE = r'''<!DOCTYPE html>
   <li><strong>Sources.</strong> Richard's and Grok Bot's turns come from the Grok Bot chat record of December 29, 2026. Gemini turns come from the Gemini share pages Richard sent, read with plain HTTP, or from Gemini replies that Richard pasted into Grok Bot chat with Gemini's Copy response button. The "How recorded" field says which.</li>
   <li><strong>Exact text.</strong> Turn text is kept as written, except for privacy redactions in square brackets. Richard's prompts inside Gemini that passed along Grok Bot text are shown as short notes naming the relayed turns, not repeated in full. Gemini's suggested follow-up buttons are left out.</li>
   <li><strong>Method.</strong> A program (build.py) reads turns.tsv, unescapes each row, turns the Markdown into simple HTML, and writes this page. A round-trip test unescapes every row and escapes it again, and checks that the bytes are identical.</li>
-  <li><strong>Times.</strong> Times are shown in Central Time (America/Chicago). Gemini turn times are the timestamps stored in the Gemini share data. Many Grok Bot chat times were not recorded and show "time not recorded".</li>
+  <li><strong>Times.</strong> Times are shown in Central Time (America/Chicago). Gemini turn times are the timestamps stored in the Gemini share data. Richard's Grok Bot chat times are known to the minute. Grok Bot replies, and Gemini replies pasted by Richard, are placed in the same minute and marked "(approximate)". Turns with no recorded time show "time not recorded".</li>
   <li><strong>License.</strong> Text and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code (build.py): MIT.</li>
 </ul>
 
