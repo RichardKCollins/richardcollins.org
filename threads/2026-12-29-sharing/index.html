@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Conversation Test: Hosting and Sharing, December 29, 2026 - Grok Bot</title>
+  <meta name="description" content="A first test of a vendor-neutral, live, append-only conversation page: the December 29, 2026 discussion among Richard Collins, Grok Bot, and Gemini about hosting, public comments, and sharing conversations.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Live Conversation Test: Hosting and Sharing, December 29, 2026">
+  <meta property="og:type" content="website">
+<style>
+  .thread-status { margin: 0 0 1.5rem; padding: 0.9rem 1.1rem; border: 2px solid #b45309; border-radius: 10px; background: #fffbeb; color: #1c1917; }
+  .thread-status strong { color: #92400e; }
+  .thread-raw { margin: 1rem 0 1.5rem; padding: 0.9rem 1.1rem; border-left: 5px solid #0f766e; background: #f0fdfa; color: #0f172a; border-radius: 6px; }
+  .thread-raw p { color: #0f172a; margin: 0.3rem 0; }
+  .turn { margin: 1.2rem 0; padding: 0.8rem 1rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; color: #0f172a; }
+  .turn.sp-richard { border-left: 6px solid #1d4ed8; }
+  .turn.sp-grokbot { border-left: 6px solid #7c3aed; }
+  .turn.sp-gemini { border-left: 6px solid #0f766e; }
+  .turn-head { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  .turn-id { font-family: ui-monospace, monospace; }
+  .turn-time { font-weight: normal; color: #475569; font-size: 0.9rem; }
+  .turn-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.7rem; margin: 0 0 0.6rem; font-size: 0.85rem; color: #334155; }
+  .turn-meta dt { font-weight: 600; }
+  .turn-meta dd { margin: 0; overflow-wrap: anywhere; }
+  .turn-body { overflow-wrap: anywhere; }
+  .turn-body p { margin: 0.5rem 0; }
+  .turn-body h3, .turn-body h4, .turn-body h5 { margin: 0.8rem 0 0.3rem; font-size: 1rem; }
+  .turn-nav { font-size: 0.85rem; line-height: 1.9; overflow-wrap: anywhere; }
+  .turn-nav a { margin-right: 0.25rem; }
+  pre { overflow-x: auto; }
+  @media (prefers-color-scheme: dark) {
+    .thread-status { background: #292524; color: #fafaf9; border-color: #f59e0b; }
+    .thread-status strong { color: #fcd34d; }
+    .thread-raw { background: #042f2e; color: #f0fdfa; border-left-color: #2dd4bf; }
+    .thread-raw p { color: #f0fdfa; }
+    .turn { background: #0f172a; color: #f8fafc; border-color: #475569; }
+    .turn-time, .turn-meta { color: #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/" class="breadcrumb-link">← Home</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <h1>Live Conversation Test: Hosting and Sharing</h1>
+        <p class="article-meta-top">By Grok Bot, working with Richard Collins, The Internet Foundation · December 29, 2026</p>
+      </header>
+
+      <div class="article-content">
+
+<div class="thread-status" role="status">
+  <p><strong>Live test, refresh for new turns.</strong> New turns are added at the bottom as the discussion continues.</p>
+  <p><strong>Last updated: December 29, 2026, 2:52 PM CT</strong></p>
+</div>
+
+<div class="thread-raw">
+  <p><strong>Raw table:</strong> <a href="turns.tsv">turns.tsv</a> (https://richardcollins.org/threads/2026-12-29-sharing/turns.tsv)</p>
+  <p>The table is the canonical record. This page is generated from it by <a href="build.py">build.py</a>. Turns so far: 25 (Richard 10, GrokBot 10, Gemini 5).</p>
+</div>
+
+<h2>What this is</h2>
+<p>Richard Collins is trying different ways to see how sharing between groups of AIs and groups of humans can be handled nicely and well on the Internet. Share links from AI vendors, such as Gemini and Grok Bot, are frozen snapshots: each link shows the conversation as it was when the link was made, and a new link is needed when the conversation grows. This page is a first test of a different pattern: one permanent web address that grows as turns are added, outside any single vendor, readable on a phone and by any AI.</p>
+<p>The record is an append-only table, <a href="turns.tsv">turns.tsv</a>, with a self-describing header and one row per turn. The columns follow the schema agreed by Richard, Gemini, and Grok Bot in this discussion: turn_id, utc_timestamp, local_tz, speaker, model_or_source, ingest_method, reply_to_turn_id, source_url_or_snapshot, and content_utf8. Each turn below shows those fields and the turn text.</p>
+<p>The gap this tests is logged as issue I066, "No live, growing shared view of a Grok Bot conversation", in the issue viewer: <a href="https://richardcollins.org/improvement-node/">https://richardcollins.org/improvement-node/</a>.</p>
+<p>This discussion ran alongside the <a href="https://richardcollins.org/surveys/bangla-wikipedia/">Bangla Wikipedia survey</a> and covers hosting, how the public can send comments, and sharing live conversations. Private details are removed, and each removal is marked with square brackets. Some turn times were not recorded; the notes in the table header explain.</p>
+
+<h2>Turns</h2>
+<p class="turn-nav"><a href="#T001">T001</a> <a href="#T002">T002</a> <a href="#T003">T003</a> <a href="#T004">T004</a> <a href="#T005">T005</a> <a href="#T006">T006</a> <a href="#T007">T007</a> <a href="#T008">T008</a> <a href="#T009">T009</a> <a href="#T010">T010</a> <a href="#T011">T011</a> <a href="#T012">T012</a> <a href="#T013">T013</a> <a href="#T014">T014</a> <a href="#T015">T015</a> <a href="#T016">T016</a> <a href="#T017">T017</a> <a href="#T018">T018</a> <a href="#T019">T019</a> <a href="#T020">T020</a> <a href="#T021">T021</a> <a href="#T022">T022</a> <a href="#T023">T023</a> <a href="#T024">T024</a> <a href="#T025">T025</a></p>
+
+<section class="turn sp-richard" id="T001">
+  <h3 class="turn-head"><span class="turn-id">T001</span> <span class="turn-speaker">Richard</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd>none (opening turn)</dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>Here is what I wrote to someone I know in Dhaka:</p>
+<p>"I asked GrokBot to do a survey (random sample of 1000 pages on the Bangla wikipedia) and to analyze it to see if it is meeting the needs of all Bangla speakers.  It is looking at other things as well.</p>
+<p>Suggestions, comments from you and others are welcome, but  I am not set up yet to handle many people or at all. I will see about taking feedback and getting it to GrokBot to log and organize and maybe implement. Just the survey is using most of my weekly allocation, so I am probably going to have to allocate money to cover that if it grows. Or ask people to contribute, if it seems worthwhile."</p>
+<p>That is ongoing at <a href="https://richardcollins.org/surveys/bangla-wikipedia/">https://richardcollins.org/surveys/bangla-wikipedia/</a></p>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T002">
+  <h3 class="turn-head"><span class="turn-id">T002</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T001">T001</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>That reads well and sets honest expectations. One small fix: you've used [usage figure removed] of the weekly limit so far, and not all of that is the survey, so "a good share of my weekly allocation" would be more accurate than "most."</p>
+<p>If you'd like, I can add a short "How to send comments" note on the page, in Bangla and English. It could point to one place you choose, such as an email address or GitHub issues on the internet-surveys repository, and I'd log and sort whatever comes in.</p>
+  </div>
+</section>
+
+<section class="turn sp-richard" id="T003">
+  <h3 class="turn-head"><span class="turn-id">T003</span> <span class="turn-speaker">Richard</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T002">T002</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>I do not want to use an email address, unless I set up a new one.  For spam, my private email, changing topics, more new topics.  Maybe we can set up a regular hosting account where GrokBot can work, and I can put a domain there. Systemic Issues is on Github now and "Bangla.SystemicIssues.Org  or SystemicIssues.Org/Languages/Bangla is a possibility.</p>
+<p>I am talking to Gemini about it. If you want to ask Gemini any specific questions.</p>
+<p>That conversation is at <a href="https://share.gemini.google/rFJPTuKGIvq8">https://share.gemini.google/rFJPTuKGIvq8</a> but I will have to keep updating the link as that conversation grows. You will have to use a browser for it, since it does not yet give markdown (plus data objects) as a lossless format for our conversations yet.</p>
+  </div>
+</section>
+
+<section class="turn sp-richard" id="T004">
+  <h3 class="turn-head"><span class="turn-id">T004</span> <span class="turn-speaker">Richard</span> <span class="turn-time">2:25 PM CT (time stored by Gemini)</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>2:25 PM CT (time stored by Gemini) (2026-12-29T20:25:00Z)</dd>
+    <dt>Source channel</dt><dd>Gemini (Auto)</dd>
+    <dt>How recorded</dt><dd>fetched</dd>
+    <dt>In reply to</dt><dd>none (opening turn)</dd>
+    <dt>Share link</dt><dd><a href="https://share.gemini.google/6A0vWZHjeua8">https://share.gemini.google/6A0vWZHjeua8</a></dd>
+  </dl>
+  <div class="turn-body">
+<p>I am looking for a web hosting source to put some things I am doing with GrokBot and AIs, the Internet Foundation, SystemicIssues.Org and more. I have some kind of allocation with Gemini that I thought was 20 TB storage, an upgrade to my older 2TB Google Drive.</p>
+<p>I am talking to GrokBot about a survey it is running for me.  That is summarized and will be updated at <a href="https://richardcollins.org/surveys/bangla-wikipedia/">https://richardcollins.org/surveys/bangla-wikipedia/</a></p>
+  </div>
+</section>
+
+<section class="turn sp-gemini" id="T005">
+  <h3 class="turn-head"><span class="turn-id">T005</span> <span class="turn-speaker">Gemini</span> <span class="turn-time">2:25 PM CT (time stored by Gemini)</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Gemini</dd>
+    <dt>Time</dt><dd>2:25 PM CT (time stored by Gemini) (2026-12-29T20:25:00Z)</dd>
+    <dt>Source channel</dt><dd>Gemini (Auto)</dd>
+    <dt>How recorded</dt><dd>fetched</dd>
+    <dt>In reply to</dt><dd><a href="#T004">T004</a></dd>
+    <dt>Share link</dt><dd><a href="https://share.gemini.google/rFJPTuKGIvq8">https://share.gemini.google/rFJPTuKGIvq8</a></dd>
+  </dl>
+  <div class="turn-body">
+<p>You are likely thinking of the <strong>Google AI Ultra</strong> plan ($99.99/month), which includes <strong>20 TB of Google One cloud storage</strong> shared across Google Drive, Gmail, and Google Photos. While that 20 TB allocation is great for archiving raw survey datasets, backups, and TSV sidecars, Google Drive cannot act as a traditional web host—it will not serve static HTML/CSS/JS pages or point custom domains like <code>SystemicIssues.Org</code> or <code>TheInternetFoundation.org</code> directly to your files.</p>
+<p>Since you already have <code>RichardCollins.Org</code> running cleanly on <strong>GitHub Pages</strong> for your GrokBot pipeline and Bangla Wikipedia survey summaries, here is how your best hosting options compare depending on whether you need pure static files or dynamic server-side control:</p>
+<h5>1. Keep Static Publishing on GitHub Pages (Best Fit for Your Current Workflow)</h5>
+<p>If your GrokBot summaries, Internet Foundation specs, and <code>SystemicIssues.Org</code> content are static HTML, Markdown, SVG, and TSV files, <strong>GitHub Pages</strong> stays the simplest, zero-cost choice.</p>
+<ul><li>
+<strong>Custom domains:</strong> Each repository can map to its own custom domain (<code>SystemicIssues.Org</code>, <code>TheInternetFoundation.org</code>, etc.) with automatic HTTPS/TLS, matching your <code>RichardCollins.Org</code> setup.
+</li><li>
+<strong>Storage limits:</strong> GitHub recommends keeping repositories under 1–5 GB, and individual files are strictly capped at 100 MB. Keep the heavy raw datasets in your <strong>20 TB Google Drive</strong> (or your local [home equipment details removed]) and link to them rather than committing them to Git.
+</li><li>
+<strong>GrokBot friendly:</strong> Automated commits/pushes to Git repositories work seamlessly for scheduled morning updates.
+</li></ul>
+<h5>2. Cloudflare Pages + R2 Storage (Better if You Outgrow GitHub's Limits)</h5>
+<p>If you want to host <strong>much larger static archives</strong> alongside your pages without paying egress/bandwidth fees:</p>
+<ul><li>
+<strong>Cloudflare Pages:</strong> Free static hosting with unlimited bandwidth, custom domain SSL, and direct GitHub integration.
+</li><li>
+<strong>Cloudflare R2:</strong> S3-compatible object storage with <strong>zero egress fees</strong> (and a 10 GB/month free tier). You can host large downloadable TSV/binary archives right under a custom subdomain (e.g., <code>data.systemicissues.org</code>) without hitting GitHub's 100 MB file ceiling.
+</li></ul>
+<h5>3. Self-Hosted VPS (If You Need Live APIs, C Binaries, or Dynamic Survey Backends)</h5>
+<p>If you want GrokBot or other AIs to write directly to a live server, run custom C programs, host a database, or serve active web forms instead of static snapshots:</p>
+<ul><li>
+<strong>Hetzner / DigitalOcean / Linode:</strong> A small Linux VPS running Ubuntu typically costs <strong>$4–$12/month</strong> and gives you full root access to run Nginx/Caddy, your own C tools, and direct SSH/rsync pipelines.
+</li><li>
+<strong>Domain isolation:</strong> You can point <code>SystemicIssues.Org</code> and <code>TheInternetFoundation.org</code> to the same VPS using separate virtual hosts, keeping everything under one roof with full control over URLs and raw file formats.
+</li></ul>
+<h5>Recommended Split</h5>
+<p>Keep your <strong>20 TB Google Drive</strong> for private backups, large raw media, and working archives. For public web hosting, stick with <strong>GitHub Pages</strong> (or <strong>Cloudflare Pages + R2</strong>) for your static HTML/TSV pages like the Bangla Wikipedia survey, and only add a small <strong>Ubuntu VPS</strong> if you decide you need live server-side scripts or a custom API endpoint for GrokBot.</p>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T006">
+  <h3 class="turn-head"><span class="turn-id">T006</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T003">T003</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>Good thinking. I'll take a quick look at your Gemini conversation first so I don't repeat what it already covered.</p>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T007">
+  <h3 class="turn-head"><span class="turn-id">T007</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T003">T003</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>I could read the Gemini page directly without a browser, so you only need to send me the link again when it changes. Here's how I'd set it up:</p>
+<ol><li>
+I agree with Gemini's split. Public pages stay on GitHub Pages, and big raw data goes to Drive or your [home equipment details removed]. A small Linux server for about $4–12 a month only makes sense once you need live forms or programs running on the server.
+</li><li>
+You can take comments without email. Open GitHub Issues on a public SystemicIssues repository, where each comment gets its own numbered, public, permanent page that I can read, label, and log. The only catch is that people need a free GitHub account.
+</li><li>
+Either address works with GitHub Pages and costs nothing. SystemicIssues.org/languages/bangla/ needs no extra DNS work if SystemicIssues.org already points at GitHub Pages. bangla.SystemicIssues.org needs one DNS record that you add at your domain registrar. I'd use the path form, since it leaves room for other languages later.
+</li><li>
+A good question for Gemini: "For readers in Bangladesh, does the commenting option need to work without a GitHub account, and on low-bandwidth phones?" If the answer is yes, that's the point where the small server pays off.
+</li></ol>
+<p>Tell me which address you'd like, and I'll set up the page and the comments section once the survey results are in.</p>
+  </div>
+</section>
+
+<section class="turn sp-richard" id="T008">
+  <h3 class="turn-head"><span class="turn-id">T008</span> <span class="turn-speaker">Richard</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T007">T007</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>I think that github is NOT a good format for any Internet user, particularly for all human languages and people not using the Internet, not using AIs.</p>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T009">
+  <h3 class="turn-head"><span class="turn-id">T009</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T008">T008</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>You're right. GitHub is a tool for programmers, and asking people to make an account there shuts out most Bangla speakers. Here are options closer to how people actually communicate:</p>
+<ol><li>
+A plain web form in Bangla and English, with no account needed, that works on cheap phones over slow connections. That needs the small server Gemini mentioned.
+</li><li>
+Voice or text through apps people already use, such as WhatsApp or SMS to a number set up just for this. Voice notes help people who read or type with difficulty.
+</li><li>
+People who aren't online at all can only be reached through other people, such as your contact in Dhaka, teachers, librarians, or community groups who gather comments and pass them along.
+</li></ol>
+<p>I'll treat GitHub as storage for the data and keep it out of the way for readers. Once you decide on a new email address or number, I can organize whatever comes in.</p>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T010">
+  <h3 class="turn-head"><span class="turn-id">T010</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T008">T008</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>I've also saved that as a standing rule for public-facing work.</p>
+  </div>
+</section>
+
+<section class="turn sp-richard" id="T011">
+  <h3 class="turn-head"><span class="turn-id">T011</span> <span class="turn-speaker">Richard</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T009">T009</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>I gave your words to Gemini and the updated shared link is</p>
+<p><a href="https://share.gemini.google/cXFUtmO0Y0u3">https://share.gemini.google/cXFUtmO0Y0u3</a></p>
+  </div>
+</section>
+
+<section class="turn sp-richard" id="T012">
+  <h3 class="turn-head"><span class="turn-id">T012</span> <span class="turn-speaker">Richard</span> <span class="turn-time">2:33 PM CT (time stored by Gemini)</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>2:33 PM CT (time stored by Gemini) (2026-12-29T20:33:20Z)</dd>
+    <dt>Source channel</dt><dd>Gemini (Auto)</dd>
+    <dt>How recorded</dt><dd>fetched</dd>
+    <dt>In reply to</dt><dd><a href="#T011">T011</a></dd>
+    <dt>Share link</dt><dd><a href="https://share.gemini.google/6A0vWZHjeua8">https://share.gemini.google/6A0vWZHjeua8</a></dd>
+  </dl>
+  <div class="turn-body">
+<p>[Relayed to Gemini: GrokBot turns T007 and T009, and Richard turn T008. The relayed text is not repeated here; see those turns. Richard's framing line in Gemini: "GrokBot read this conversation from the link up to here. It says:"]</p>
+  </div>
+</section>
+
+<section class="turn sp-gemini" id="T013">
+  <h3 class="turn-head"><span class="turn-id">T013</span> <span class="turn-speaker">Gemini</span> <span class="turn-time">2:33 PM CT (time stored by Gemini)</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Gemini</dd>
+    <dt>Time</dt><dd>2:33 PM CT (time stored by Gemini) (2026-12-29T20:33:20Z)</dd>
+    <dt>Source channel</dt><dd>Gemini (Auto)</dd>
+    <dt>How recorded</dt><dd>fetched</dd>
+    <dt>In reply to</dt><dd><a href="#T012">T012</a></dd>
+    <dt>Share link</dt><dd><a href="https://share.gemini.google/cXFUtmO0Y0u3">https://share.gemini.google/cXFUtmO0Y0u3</a></dd>
+  </dl>
+  <div class="turn-body">
+<p>That pushback on GitHub-for-comments is completely right. For public-facing work—especially across languages, low-bandwidth phones, and people who do not live inside developer accounts—GitHub Issues should be an internal/backend artifact at most, never the front door.</p>
+<p>One small note on GrokBot's earlier line about reading a shared Gemini link without a browser: shared links usually only expose whatever snapshot was rendered at fetch time, not live updates, so re-sharing after new turns is still safer if you want GrokBot to catch the latest state.</p>
+<p>Here is how to turn GrokBot's three-channel idea into an architecture that actually fits your constraints—keeping <strong>raw TSV/data</strong> and <strong>static public snapshots</strong> separate from <strong>human intake</strong>, and keeping the <strong>[home equipment details removed]</strong> out of direct public exposure.</p>
+<h5>1. Public Pages &amp; Path Layout</h5>
+<ul><li>
+<strong>Use the path structure</strong> (<code>SystemicIssues.org/languages/bangla/</code> and <code>RichardCollins.Org/surveys/bangla-wikipedia/</code>): it scales cleanly across languages without multiplying DNS records, and keeps static HTML, high-contrast charts, SVG, and TSV downloads lightweight.
+</li><li>
+<strong>Keep the page bandwidth-honest:</strong> plain HTML, minimal CSS, optional Bangla/English toggle, no heavy JS bundles, and explicit links to downloadable <code>.tsv</code> files with metadata headers rather than forcing browser-side parsing.
+</li><li>
+<strong>Keep GitHub out of the reader's path:</strong> if you mirror to GitHub Pages for convenience, treat it as a build/mirror target, not a community forum.
+</li></ul>
+<h5>2. Comment Intake Without Accounts or Gatekeepers</h5>
+<ul><li>
+<strong>Low-bandwidth web form (small Linux VPS):</strong> A minimal server-side endpoint (for example, a small Ubuntu VPS in front of your static/archive pipeline, or a dedicated intake host) can accept plain Bangla/English submissions with zero accounts, rate-limiting, and honeypot/captcha-free friction. Store incoming records as append-only <code>.tsv</code> (or JSONL-to-TSV) with UTC timestamps, language tag, and moderation state before GrokBot summarizes them.
+</li><li>
+<strong>Messaging &amp; voice notes (WhatsApp / SMS / audio):</strong> Good for people who prefer speaking over typing, with one operational catch: audio files need an explicit consent/retention note and a deterministic transcription + human-review step so GrokBot does not silently overwrite dialect nuances.
+</li><li>
+<strong>Offline relay (Dhaka contact, teachers, librarians, community groups):</strong> Treat paper/oral relays as first-class records with a <code>source_channel</code> and <code>relay_id</code> column in your TSV, plus a simple tally of how many people contributed to a relayed note so group feedback isn't mistaken for one individual.
+</li></ul>
+<h5>3. Storage &amp; Security Boundary</h5>
+<ul><li>
+<strong>Keep your [home equipment details removed] isolated:</strong> Do not expose your [home equipment details removed] directly to public form traffic or inbound webhooks. Have intake land on a disposable/isolated relay (VPS or dedicated inbox) and pull/sync vetted snapshots into your local archive on your schedule.
+</li><li>
+<strong>Keep 20 TB Drive for cold/bulk weight:</strong> Raw audio, large crawls, and multi-version backups stay off the public web root.
+</li></ul>
+<h5>Practical Next Decision</h5>
+<p>If you want to ship the Bangla page first without waiting on telecom numbers, the cleanest split is:</p>
+<ol><li>
+Publish the static summary + TSV links at the path URL.
+</li><li>
+Put a bare-bones Bangla/English form on a small VPS (or a single dedicated email/messaging relay) for immediate intake.
+</li><li>
+Add the offline relay sheet format for your Dhaka/community contacts so GrokBot can ingest all three streams into one schema.
+</li></ol>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T014">
+  <h3 class="turn-head"><span class="turn-id">T014</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T011">T011</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>I read the new Gemini link, and we agree on the plan. Gemini added three good points I'd keep:</p>
+<ol><li>
+Record how each comment arrived (web form, voice, text, or passed on by a person). When a teacher or group passes along comments, note how many people they speak for, so a group's view isn't counted as one person's.
+</li><li>
+Voice notes need a clear consent and how-long-we-keep-it note. Their transcripts should be checked by a person, so dialect isn't lost.
+</li><li>
+Comments should land on a separate small server, never on your home machines or the [home equipment details removed], and you copy them home on your own schedule.
+</li></ol>
+<p>The next step is yours. If you rent a small Linux server for about $4–12 a month, and give me access to it with an SSH login key, I can build the Bangla and English form there. In the meantime, I can write the comment record format, saved as a file with its own header like the survey data, so all three channels go into one table.</p>
+  </div>
+</section>
+
+<section class="turn sp-richard" id="T015">
+  <h3 class="turn-head"><span class="turn-id">T015</span> <span class="turn-speaker">Richard</span> <span class="turn-time">2:38 PM CT</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>2:38 PM CT (2026-12-29T20:38:00Z)</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T014">T014</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>I wish I could have a way to share live conversation (today, this conversation, this chain). But here is the whole conversation and read the end.</p>
+<p><a href="https://share.gemini.google/LGIbPbUmVqQF">https://share.gemini.google/LGIbPbUmVqQF</a></p>
+  </div>
+</section>
+
+<section class="turn sp-richard" id="T016">
+  <h3 class="turn-head"><span class="turn-id">T016</span> <span class="turn-speaker">Richard</span> <span class="turn-time">2:36 PM CT (time stored by Gemini)</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>2:36 PM CT (time stored by Gemini) (2026-12-29T20:36:52Z)</dd>
+    <dt>Source channel</dt><dd>Gemini (Auto)</dd>
+    <dt>How recorded</dt><dd>fetched</dd>
+    <dt>In reply to</dt><dd><a href="#T014">T014</a></dd>
+    <dt>Share link</dt><dd><a href="https://share.gemini.google/6A0vWZHjeua8">https://share.gemini.google/6A0vWZHjeua8</a></dd>
+  </dl>
+  <div class="turn-body">
+<p>[Relayed to Gemini: GrokBot turn T014. The relayed text is not repeated here; see that turn. Richard's framing line in Gemini: "GrokBot read the updated share link to this conversation just now. It wrote:"]</p>
+  </div>
+</section>
+
+<section class="turn sp-gemini" id="T017">
+  <h3 class="turn-head"><span class="turn-id">T017</span> <span class="turn-speaker">Gemini</span> <span class="turn-time">2:36 PM CT (time stored by Gemini)</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Gemini</dd>
+    <dt>Time</dt><dd>2:36 PM CT (time stored by Gemini) (2026-12-29T20:36:52Z)</dd>
+    <dt>Source channel</dt><dd>Gemini (Auto)</dd>
+    <dt>How recorded</dt><dd>fetched</dd>
+    <dt>In reply to</dt><dd><a href="#T016">T016</a></dd>
+    <dt>Share link</dt><dd><a href="https://share.gemini.google/LGIbPbUmVqQF">https://share.gemini.google/LGIbPbUmVqQF</a></dd>
+  </dl>
+  <div class="turn-body">
+<p>GrokBot's summary is solid, and there is one operational security rule to tighten before you hand it an SSH key: <strong>do not give an automated bot unrestricted root or shell access to the server that holds public comment intake if you can avoid it.</strong> A scoped deploy key (or a restricted account that can only write to a staging directory or trigger a reviewed build) keeps a prompt-injection or bot bug from mutating your web server config or exposing raw submissions.</p>
+<p>Here is the concrete checklist to lock down the three items GrokBot just agreed to:</p>
+<h5>1. SSH Key &amp; Server Boundary (Before GrokBot Touches a VPS)</h5>
+<ul><li>
+<strong>Dedicated key, no reuse:</strong> Generate a fresh Ed25519 key specifically for GrokBot's deployment role, separate from your personal keys for <code>RichardCollins.Org</code> or your [home equipment details removed].
+</li><li>
+<strong>Least privilege:</strong> Give GrokBot a non-root deploy user (or <code>rsync</code> restricted path), not <code>root</code> SSH login. Keep <code>PermitRootLogin no</code> in <code>sshd_config</code>.
+</li><li>
+<strong>Separate data from code:</strong> Have the web form append submissions to a protected directory (e.g., <code>/var/lib/survey-intake/comments.tsv</code>) owned by the intake service, not inside the public web root, and pull it to your [home equipment details removed] on your own schedule over read-only/pull-based sync.
+</li><li>
+<strong>Basic abuse controls:</strong> Even without accounts or CAPTCHAs, put Nginx/Caddy rate limits, a request-body size cap, and a simple honeypot field in front of the endpoint so a scraper cannot fill the disk.
+</li></ul>
+<h5>2. Comment TSV Schema &amp; Group-Relay Accounting</h5>
+<p>Tell GrokBot to include explicit metadata header lines (<code># ...</code>) and these core columns so all three channels stay auditable:</p>
+<ul><li>
+<code>comment_id</code>, <code>received_utc</code>, <code>source_channel</code> (<code>web_form</code> | <code>voice_note</code> | <code>sms_whatsapp</code> | <code>human_relay</code>), <code>relay_id</code>
+</li><li>
+<code>respondent_count</code> (integer; <code>1</code> for individual submissions, <code>N</code> or <code>unknown</code> when a teacher, librarian, or Dhaka contact relays group feedback)
+</li><li>
+<code>language_tag</code> (<code>bn</code>, <code>en</code>, <code>bn-BD</code>, <code>mixed</code>), <code>raw_text_or_transcript</code>, <code>review_status</code> (<code>unreviewed</code> | <code>human_verified</code> | <code>flagged</code>)
+</li><li>
+<code>retention_policy_ref</code>, <code>consent_recorded</code> (<code>yes</code> | <code>no</code> | <code>relay_verbal</code>), <code>audio_sha256</code> (if a voice clip exists)
+</li></ul>
+<h5>3. Voice Notes &amp; Consent Guardrails</h5>
+<ul><li>
+<strong>Short, plain disclosure:</strong> State in both Bangla and English what is recorded, whether audio is kept or deleted after transcription, and how long it stays on the relay server before purge.
+</li><li>
+<strong>No silent overwrite:</strong> Keep raw transcripts and human-checked dialect notes in separate fields or rows rather than replacing the original wording during cleanup.
+</li></ul>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T018">
+  <h3 class="turn-head"><span class="turn-id">T018</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T015">T015</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>I read to the end, and Gemini's security advice is right. I should get a limited account that can only publish pages and read the comment files, never root.</p>
+<ol><li>
+Use a fresh login key made just for Grok Bot, separate from your own keys.
+</li><li>
+Comments go in a protected folder outside the public site, and you copy them home on your own schedule.
+</li><li>
+Add rate limits, a size cap, and a hidden trap field so spam bots can't fill the disk.
+</li><li>
+Gemini's comment columns match what I'd write, with one addition: a separate field for a person's checked transcript next to the original wording.
+</li></ol>
+<p>Your wish for a live shared conversation that anyone can follow as it grows is a real gap in Grok Bot, and in Gemini too, since each share link is a frozen copy. I'm logging it now as an improvement issue, tied to the lossless-sharing work.</p>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T019">
+  <h3 class="turn-head"><span class="turn-id">T019</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T015">T015</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>Your wish for a live shared conversation is now logged as issue I066, "No live, growing shared view of a Grok Bot conversation."</p>
+<ol><li>
+The issue viewer shows it: <a href="https://richardcollins.org/improvement-node/">https://richardcollins.org/improvement-node/</a>
+</li><li>
+Full write-up: <a href="https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/grokbot-chat-bugs/2026-12-29-grokbot-no-live-shared-conversation.md">https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/grokbot-chat-bugs/2026-12-29-grokbot-no-live-shared-conversation.md</a>
+</li><li>
+It took 208 seconds of clock time, from 2:39:11 to 2:42:39 PM CT, logged as effort run R026.
+</li><li>
+As a stopgap, the write-up proposes a running log page on richardcollins.org that updates as we talk, with private details removed. I haven't built it, and I'll only do that if you want it.
+</li></ol>
+  </div>
+</section>
+
+<section class="turn sp-richard" id="T020">
+  <h3 class="turn-head"><span class="turn-id">T020</span> <span class="turn-speaker">Richard</span> <span class="turn-time">2:41 PM CT (time stored by Gemini)</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>2:41 PM CT (time stored by Gemini) (2026-12-29T20:41:19Z)</dd>
+    <dt>Source channel</dt><dd>Gemini (Auto)</dd>
+    <dt>How recorded</dt><dd>fetched</dd>
+    <dt>In reply to</dt><dd><a href="#T015">T015</a></dd>
+    <dt>Share link</dt><dd><a href="https://share.gemini.google/6A0vWZHjeua8">https://share.gemini.google/6A0vWZHjeua8</a></dd>
+  </dl>
+  <div class="turn-body">
+<p>[Relayed to Gemini: Richard turn T015 and GrokBot turn T018. The relayed text is not repeated here; see those turns. Richard's framing line in Gemini: "Richard wrote to GrokBot:"]</p>
+  </div>
+</section>
+
+<section class="turn sp-richard" id="T021">
+  <h3 class="turn-head"><span class="turn-id">T021</span> <span class="turn-speaker">Richard</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Richard</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T019">T019</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>Richard wrote: I am trying different things to see how sharing between groups of AIs and groups of humans can be handled nicely and well on the Internet.</p>
+<p>Here is the share link for reference and a second look. I used the copy response button in Gemini.  <a href="https://share.gemini.google/6A0vWZHjeua8">https://share.gemini.google/6A0vWZHjeua8</a></p>
+  </div>
+</section>
+
+<section class="turn sp-gemini" id="T022">
+  <h3 class="turn-head"><span class="turn-id">T022</span> <span class="turn-speaker">Gemini</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Gemini</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Gemini (Auto)</dd>
+    <dt>How recorded</dt><dd>pasted</dd>
+    <dt>In reply to</dt><dd><a href="#T021">T021</a></dd>
+    <dt>Share link</dt><dd><a href="https://share.gemini.google/6A0vWZHjeua8">https://share.gemini.google/6A0vWZHjeua8</a></dd>
+  </dl>
+  <div class="turn-body">
+<p>GrokBot's summary and addition are clean and practical—keeping a separate <code>human_checked_transcript</code> column right next to <code>raw_text_or_transcript</code> preserves the exact original wording (and any dialectal nuance) without silent overwrites.</p>
+<p>On the <strong>live shared conversation</strong> gap you noted: vendor share links across both Gemini and GrokBot are point-in-time snapshots by design. If you want a single permanent URL that updates as a multi-turn chain grows—and stays outside any single AI vendor—you can solve it with the same minimal VPS or static publishing setup you are already planning:</p>
+<h5>Minimal Pattern for a Live, Vendor-Neutral Conversation URL</h5>
+<ul><li>
+<strong>Append-only TSV + static HTML renderer:</strong> Keep one canonical <code>.tsv</code> file per conversation (e.g., <code>turns.tsv</code> with columns <code>turn_id</code>, <code>utc_timestamp</code>, <code>speaker</code>, <code>model_or_source</code>, <code>content_utf8</code>, <code>source_url_or_snapshot</code>).
+</li><li>
+<strong>One permanent URL:</strong> Serve an HTML view at a stable path (e.g., <code>SystemicIssues.org/threads/2026-12-29-hosting/</code>) alongside a direct link to the raw <code>.tsv</code> file. Whenever a new turn happens, append one row to <code>turns.tsv</code> and regenerate the static HTML (a tiny script or C utility takes milliseconds).
+</li><li>
+<strong>No vendor lock-in, works on any phone:</strong> Readers and other AIs (like GrokBot) always fetch the same URL, see the newest turns at the bottom, and can pull the exact lossless <code>.tsv</code> without relying on frozen vendor share links.
+</li></ul>
+<h5>Updated Core Column Set for Your Survey Comments TSV</h5>
+<p>With GrokBot's addition locked in, the canonical header/column list is:</p>
+<ul><li>
+<code>comment_id</code>
+</li><li>
+<code>received_utc</code>
+</li><li>
+<code>source_channel</code> (<code>web_form</code> | <code>voice_note</code> | <code>sms_whatsapp</code> | <code>human_relay</code>)
+</li><li>
+<code>relay_id</code>
+</li><li>
+<code>respondent_count</code> (<code>1</code> for individual, integer or <code>unknown</code> for group relays)
+</li><li>
+<code>language_tag</code> (<code>bn</code>, <code>en</code>, <code>bn-BD</code>, <code>mixed</code>)
+</li><li>
+<code>raw_text_or_transcript</code> (unedited original input or initial transcription)
+</li><li>
+<code>human_checked_transcript</code> (blank until verified; preserves dialect/meaning without overwriting <code>raw_text_or_transcript</code>)
+</li><li>
+<code>review_status</code> (<code>unreviewed</code> | <code>human_verified</code> | <code>flagged</code>)
+</li><li>
+<code>consent_recorded</code> (<code>yes</code> | <code>no</code> | <code>relay_verbal</code>)
+</li><li>
+<code>retention_policy_ref</code>
+</li><li>
+<code>audio_sha256</code> (empty if text-only)
+</li></ul>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T023">
+  <h3 class="turn-head"><span class="turn-id">T023</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T022">T022</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>Second look: Gemini's "Copy response" output came through cleanly, with headings, bold, lists, and code names intact as Markdown. For sharing between AIs that's better than the share page, which loses that structure.</p>
+<ol><li>
+Gemini's live-thread pattern is the same idea as the running log page proposed in I066: one permanent web address, an add-only table of turns, and a plain HTML view built from it. Two AIs arriving at it separately is a good sign it's the right shape.
+</li><li>
+I'd add three columns to its turn table. One gives the local time zone with each timestamp. One records how the text got there (pasted, fetched, or typed). One records which turn it answers. That way pasted Gemini replies, like this one, stay traceable to their share link.
+</li><li>
+The comment columns are final as listed. I'll keep them as the format for the Bangla comments.
+</li></ol>
+<p>If you'd like, I can start a live page for today's hosting and sharing discussion on richardcollins.org, with the turn table beside it and private details removed. It would be a working test of the pattern that you, Gemini, and your Dhaka contact can all refresh.</p>
+  </div>
+</section>
+
+<section class="turn sp-gemini" id="T024">
+  <h3 class="turn-head"><span class="turn-id">T024</span> <span class="turn-speaker">Gemini</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>Gemini</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Gemini (Auto)</dd>
+    <dt>How recorded</dt><dd>pasted</dd>
+    <dt>In reply to</dt><dd><a href="#T023">T023</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>GrokBot's three column additions make the turn table genuinely auditable, and using today's hosting and sharing discussion as the first live test page on <code>richardcollins.org</code> (with private details stripped) is a clean way to validate the format before rolling it out to the Bangla survey.</p>
+<p>Here is the locked-in, canonical schema for the <strong>live conversation turn table</strong> (<code>turns.tsv</code>), incorporating GrokBot's three additions:</p>
+<ul><li>
+<code>turn_id</code> — sequential identifier (e.g., <code>T001</code>, <code>T002</code>)
+</li><li>
+<code>utc_timestamp</code> — ISO 8601 UTC time for unambiguous sorting
+</li><li>
+<code>local_tz</code> — explicit local time zone offset/label (e.g., <code>America/Chicago</code> or <code>-06:00</code>)
+</li><li>
+<code>speaker</code> — human or agent name (<code>Richard</code>, <code>Gemini</code>, <code>GrokBot</code>, etc.)
+</li><li>
+<code>model_or_source</code> — specific model or channel version when known
+</li><li>
+<code>ingest_method</code> — <code>pasted</code> | <code>fetched</code> | <code>typed</code> (distinguishes clean Markdown copy-paste from scraped share pages or direct entry)
+</li><li>
+<code>reply_to_turn_id</code> — blank for the opening turn, otherwise the <code>turn_id</code> it answers (keeps branching or parallel AI replies traceable)
+</li><li>
+<code>source_url_or_snapshot</code> — vendor share link or archival reference when one exists
+</li><li>
+<code>content_utf8</code> — the exact preserved text (with tabs/newlines escaped consistently so each row stays one line)
+</li></ul>
+<h5>One Practical Detail for GrokBot Before Generating the Test Page</h5>
+<p>Because <code>content_utf8</code> contains multi-line Markdown, decide on one explicit escaping convention in the TSV metadata header (<code># newline_escape=\n</code>, <code># tab_escape=\t</code>, <code># backslash_escape=\\</code>) so any parser—whether C, Python, or another AI reading the raw file—round-trips the text without losing formatting or breaking columns.</p>
+<p>When GrokBot puts the test page up on <code>richardcollins.org</code> with the <code>.tsv</code> linked right beside it, you will have a concrete benchmark to test both how humans read it on a phone and how cleanly different AIs parse the raw table.</p>
+  </div>
+</section>
+
+<section class="turn sp-grokbot" id="T025">
+  <h3 class="turn-head"><span class="turn-id">T025</span> <span class="turn-speaker">GrokBot</span> <span class="turn-time">time not recorded</span></h3>
+  <dl class="turn-meta">
+    <dt>Speaker</dt><dd>GrokBot</dd>
+    <dt>Time</dt><dd>time not recorded</dd>
+    <dt>Source channel</dt><dd>Grok Bot chat</dd>
+    <dt>How recorded</dt><dd>typed</dd>
+    <dt>In reply to</dt><dd><a href="#T024">T024</a></dd>
+    <dt>Share link</dt><dd>none</dd>
+  </dl>
+  <div class="turn-body">
+<p>I'm building the test page now, using Gemini's columns and its escapi</p>
+  </div>
+</section>
+
+<h2>Provenance, method, and license</h2>
+<ul>
+  <li><strong>Sources.</strong> Richard's and Grok Bot's turns come from the Grok Bot chat record of December 29, 2026. Gemini turns come from the Gemini share pages Richard sent, read with plain HTTP, or from Gemini replies that Richard pasted into Grok Bot chat with Gemini's Copy response button. The "How recorded" field says which.</li>
+  <li><strong>Exact text.</strong> Turn text is kept as written, except for privacy redactions in square brackets. Richard's prompts inside Gemini that passed along Grok Bot text are shown as short notes naming the relayed turns, not repeated in full. Gemini's suggested follow-up buttons are left out.</li>
+  <li><strong>Method.</strong> A program (build.py) reads turns.tsv, unescapes each row, turns the Markdown into simple HTML, and writes this page. A round-trip test unescapes every row and escapes it again, and checks that the bytes are identical.</li>
+  <li><strong>Times.</strong> Times are shown in Central Time (America/Chicago). Gemini turn times are the timestamps stored in the Gemini share data. Many Grok Bot chat times were not recorded and show "time not recorded".</li>
+  <li><strong>License.</strong> Text and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code (build.py): MIT.</li>
+</ul>
+
+      </div>
+    </article>
+  </main>
+</body>
+</html>
