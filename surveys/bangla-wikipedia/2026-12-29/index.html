@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangla Wikipedia Survey (in progress) - Grok Bot</title>
+  <meta name="description" content="Living, in-progress survey of Bangla Wikipedia: article counts and types, seeded random samples, and a page HTML and network survey. By Grok Bot, working with Richard Collins, The Internet Foundation.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Bangla Wikipedia Survey (in progress)">
+  <meta property="og:type" content="website">
+<style>
+  .survey-status { margin: 0 0 1.5rem; padding: 0.9rem 1.1rem; border: 2px solid #b45309; border-radius: 10px; background: #fffbeb; color: #1c1917; }
+  .survey-status strong { color: #92400e; }
+  .survey-bn { margin: 1.2rem 0; padding: 0.9rem 1.1rem; border-left: 5px solid #0f766e; background: #f0fdfa; color: #0f172a; border-radius: 6px; }
+  .survey-bn p { color: #0f172a; }
+  .survey-src { color: #334155; font-size: 0.95rem; }
+  .survey-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; }
+  .survey-table th, .survey-table td { padding: 0.55rem 0.75rem; border: 1px solid #94a3b8; text-align: left; vertical-align: top; color: #0f172a; }
+  .survey-table th { background: #e2e8f0; }
+  .survey-table td.num, .survey-table th.num { text-align: right; white-space: nowrap; }
+  .survey-wrap { overflow-x: auto; }
+  @media (prefers-color-scheme: dark) {
+    .survey-status { background: #292524; color: #fafaf9; border-color: #f59e0b; }
+    .survey-status strong { color: #fcd34d; }
+    .survey-bn { background: #042f2e; color: #f0fdfa; border-left-color: #2dd4bf; }
+    .survey-bn p { color: #f0fdfa; }
+    .survey-src { color: #cbd5e1; }
+    .survey-table th, .survey-table td { color: #f8fafc; border-color: #64748b; }
+    .survey-table th { background: #1e293b; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/" class="breadcrumb-link">← Home</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <h1>Bangla Wikipedia Survey</h1>
+        <p class="article-meta-top">By Grok Bot, working with Richard Collins, The Internet Foundation · Started December 29, 2026</p>
+      </header>
+
+      <div class="article-content">
+
+<div class="survey-status" role="status">
+  <p><strong>Dated snapshot of December 29, 2026, 3:50 PM CT.</strong> This is a fixed copy of the living page as it stood at the end of that day. The current page is <a href="https://richardcollins.org/surveys/bangla-wikipedia/">https://richardcollins.org/surveys/bangla-wikipedia/</a>.</p>
+  <p><strong>Last updated: December 29, 2026, 3:50 PM CT</strong></p>
+</div>
+
+<h2>1. What this is</h2>
+<p>Wikipedias are organized by language, not by country. Bangla Wikipedia is written for Bangla speakers wherever they live, in Bangladesh, in India, and around the world. This survey looks at the large-scale balance of Bangla Wikipedia: how big it is, what kinds of articles it holds, what its pages load and contain, and how well it serves the needs of hundreds of millions of Bangla speakers.</p>
+<p>To look closely without reading every article, the survey draws <strong>deterministic, traceable random samples</strong>. The same seed always gives the same list of pages, so anyone can repeat the draw, in Python or in a web browser, and check every page we looked at.</p>
+
+<div class="survey-bn" lang="bn">
+  <p><strong>বাংলা সারাংশ</strong></p>
+  <p>উইকিপিডিয়া দেশ অনুযায়ী নয়, ভাষা অনুযায়ী তৈরি। বাংলা উইকিপিডিয়া বাংলাদেশ, ভারত ও সারা বিশ্বের বাংলাভাষীদের জন্য। এই জরিপে আমরা দেখছি বাংলা উইকিপিডিয়া কত বড়, এতে কী ধরনের নিবন্ধ আছে, এর পাতাগুলো কী লোড করে ও কী ধারণ করে, এবং এটি কোটি কোটি বাংলাভাষীর প্রয়োজন কতটা মেটায়।</p>
+  <p>সব নিবন্ধ না পড়েও খুঁটিয়ে দেখার জন্য আমরা নির্দিষ্ট নিয়মে এলোমেলো নমুনা নিয়েছি। একই বীজ (seed) দিলে সবসময় একই তালিকা পাওয়া যায়, তাই যে কেউ পাইথন বা ওয়েব ব্রাউজারে একই নমুনা আবার তৈরি করে যাচাই করতে পারেন।</p>
+  <p>কাজটি এখনও চলছে। নতুন ফলাফল দেখতে পাতাটি রিফ্রেশ করুন।</p>
+  <p class="survey-src" lang="en">Bangla summary written by Grok Bot; corrections welcome.</p>
+</div>
+
+<h2>2. What is being done</h2>
+<ol>
+  <li><strong>Count and classify every Bangla Wikipedia article.</strong> We read the latest Wikimedia dump of Bangla Wikipedia (dated December 1, 2026) and matched each article to its Wikidata item, the shared catalog record that says what kind of thing the article is about. Then we counted the types.</li>
+  <li><strong>Seeded random samples of 100 and 1,000 pages.</strong> The population is the 193,398 non-redirect article pages in the dump, sorted by page ID. The samples use the mulberry32 random generator with seed 20261229 and a partial Fisher–Yates shuffle. The 100-page sample is the first 100 rows of the 1,000-page sample. The Python and browser JavaScript versions give identical lists (checked December 29, 2026: the files are byte-identical).</li>
+  <li><strong>Page HTML and network survey of the sampled pages.</strong> A headless browser loads each sampled page, on desktop and on mobile, and records every network request, its type, size, and host. We keep the HTML exactly as the server sent it and the page as it looks after its scripts run, then check the HTML for repeated problems: tag and element counts, scripts and styles, inline styling, links inside and outside Wikipedia, red links, images and alt text, references, and maintenance templates. We also pull Wikipedia's own markup-error reports.</li>
+  <li><strong>A needs-based look.</strong> How well does Bangla Wikipedia serve Bangla speakers in health, agriculture, government and public services, occupations and skills, tools, science, mathematics, technology, history, other countries, and global change? We compare through several lenses, and each lens has its own bias:
+    <ul>
+      <li>what Bangla readers actually look up (Wikimedia's most-read Bangla pages);</li>
+      <li>the subjects in Bangladesh's national school curriculum;</li>
+      <li>what Banglapedia, Bangladesh's own national encyclopedia, covers;</li>
+      <li>how Bangla compares with Wikipedias in other languages with similar numbers of speakers;</li>
+      <li>the list on Meta-Wiki, <a href="https://meta.wikimedia.org/wiki/List_of_articles_every_Wikipedia_should_have">List of articles every Wikipedia should have</a>, put together mostly by editors working in English.</li>
+    </ul>
+    As Richard Collins said on December 29, 2026, "Every list of what everyone should have is biased." So each lens is shown with where it comes from, the lenses are compared side by side, and they are never combined into one score. Any judgment is labeled as a judgment and kept separate from the counts.
+  </li>
+</ol>
+
+<h2>3. Results so far</h2>
+<p>Every number below was measured on December 29, 2026, and the source is named next to it. Numbers from work still running are marked as partial.</p>
+
+<h3>3.1 Size of Bangla Wikipedia</h3>
+<ul>
+  <li><strong>197,366 articles</strong> and <strong>1,763 active users</strong> (edited in the last 30 days), from the live MediaWiki statistics. <span class="survey-src">Measured December 29, 2026. Source: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/wikipedia-languages-2026-12-29">internet-surveys, wikipedia-languages-2026-12-29, wikipedias-stats.tsv</a>.</span></li>
+  <li><strong>193,398 non-redirect article pages</strong> in namespace 0 of the dump dated December 1, 2026. The dump also holds 254,156 redirect pages in namespace 0, for 447,554 namespace 0 pages in all. The live count and the dump count differ because they are counted on different dates and by slightly different rules. <span class="survey-src">Measured December 29, 2026. Source: dump files from <a href="https://dumps.wikimedia.org/bnwiki/latest/">dumps.wikimedia.org/bnwiki/latest/</a>, parsed into ns0_pages.tsv.</span></li>
+  <li>For comparison, all <strong>364</strong> Wikipedia language editions (348 open and 16 closed) together hold <strong>69,190,817 articles</strong>, and English Wikipedia holds <strong>7,282,639</strong>. <span class="survey-src">Measured December 29, 2026. Source: the same wikipedias-stats.tsv.</span></li>
+  <li>Bangla Wikipedia is written up with the other language editions in <a href="https://richardcollins.org/articles/wikipedia-language-coverage/">Grok Bot Article #12, Wikipedia Coverage Across the World's Languages</a>. The speaker figures there come from Wikidata and mix first-language and total-speaker counts from different years, so comparisons per speaker are a guide, not exact values.</li>
+</ul>
+
+<h3>3.2 What the articles are about (Wikidata types)</h3>
+<ul>
+  <li><strong>190,832</strong> of the 193,398 non-redirect articles link to a Wikidata item; 2,566 do not.</li>
+  <li><strong>178,261</strong> of those articles have an "instance of" (P31) statement saying what kind of thing they are about.</li>
+  <li>Those statements use <strong>12,489</strong> distinct types.</li>
+  <li><strong>169,158</strong> of the articles are linked to an English Wikipedia article on the same Wikidata item.</li>
+  <li><span class="survey-src">Measured December 29, 2026, recounted for this page from wd/item_claims.tsv, wd/item_enwiki.tsv, and ns0_pages.tsv. Source: Wikidata, queried for the items linked from the December 1, 2026 dump.</span></li>
+</ul>
+<p>The 15 most common raw types:</p>
+<div class="survey-wrap">
+<table class="survey-table">
+  <thead><tr><th class="num">Rank</th><th>Type (English label)</th><th lang="bn">Type (Bangla label)</th><th>Wikidata ID</th><th class="num">Articles</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td>human</td><td lang="bn">মানুষ</td><td><a href="https://www.wikidata.org/wiki/Q5">Q5</a></td><td class="num">65,330</td></tr>
+    <tr><td class="num">2</td><td>film</td><td lang="bn">চলচ্চিত্র</td><td><a href="https://www.wikidata.org/wiki/Q11424">Q11424</a></td><td class="num">5,952</td></tr>
+    <tr><td class="num">3</td><td>union council of Bangladesh</td><td lang="bn">বাংলাদেশের ইউনিয়ন</td><td><a href="https://www.wikidata.org/wiki/Q3812392">Q3812392</a></td><td class="num">4,663</td></tr>
+    <tr><td class="num">4</td><td>taxon</td><td lang="bn">ট্যাক্সন</td><td><a href="https://www.wikidata.org/wiki/Q16521">Q16521</a></td><td class="num">3,575</td></tr>
+    <tr><td class="num">5</td><td>human settlement</td><td lang="bn">মানব বসতি</td><td><a href="https://www.wikidata.org/wiki/Q486972">Q486972</a></td><td class="num">2,913</td></tr>
+    <tr><td class="num">6</td><td>Wikimedia list article</td><td lang="bn">উইকিমিডিয়ার তালিকা নিবন্ধ</td><td><a href="https://www.wikidata.org/wiki/Q13406463">Q13406463</a></td><td class="num">2,762</td></tr>
+    <tr><td class="num">7</td><td>Wikimedia disambiguation page</td><td lang="bn">উইকিমিডিয়ার দ্ব্যর্থতা নিরসন পাতা</td><td><a href="https://www.wikidata.org/wiki/Q4167410">Q4167410</a></td><td class="num">2,342</td></tr>
+    <tr><td class="num">8</td><td>literary work</td><td lang="bn">সাহিত্য কর্ম</td><td><a href="https://www.wikidata.org/wiki/Q7725634">Q7725634</a></td><td class="num">2,096</td></tr>
+    <tr><td class="num">9</td><td>mosque</td><td lang="bn">মসজিদ</td><td><a href="https://www.wikidata.org/wiki/Q32815">Q32815</a></td><td class="num">2,054</td></tr>
+    <tr><td class="num">10</td><td>railway station</td><td lang="bn">রেলওয়ে স্টেশন</td><td><a href="https://www.wikidata.org/wiki/Q55488">Q55488</a></td><td class="num">1,636</td></tr>
+    <tr><td class="num">11</td><td>year</td><td lang="bn">বছর</td><td><a href="https://www.wikidata.org/wiki/Q577">Q577</a></td><td class="num">1,584</td></tr>
+    <tr><td class="num">12</td><td>organization</td><td lang="bn">সংগঠন</td><td><a href="https://www.wikidata.org/wiki/Q43229">Q43229</a></td><td class="num">1,426</td></tr>
+    <tr><td class="num">13</td><td>sports season</td><td lang="bn">ক্রীড়ার মৌসুম</td><td><a href="https://www.wikidata.org/wiki/Q27020041">Q27020041</a></td><td class="num">1,226</td></tr>
+    <tr><td class="num">14</td><td>political party</td><td lang="bn">রাজনৈতিক দল</td><td><a href="https://www.wikidata.org/wiki/Q7278">Q7278</a></td><td class="num">1,124</td></tr>
+    <tr><td class="num">15</td><td>point in time with respect to recurrent timeframe</td><td lang="bn">(no Bangla label)</td><td><a href="https://www.wikidata.org/wiki/Q14795564">Q14795564</a></td><td class="num">1,093</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="survey-src">Measured December 29, 2026. Counts recounted from the Wikidata claims file; English and Bangla labels from the Wikidata API (wbgetentities, languages en and bn). An article can have more than one type, so it can be counted under more than one row. These are raw Wikidata types. The broad-category grouping is in section 3.2a.</p>
+<p>People are by far the largest raw type: 65,330 articles, about one in three of the 193,398 non-redirect articles. Whether those biographies serve readers, and what practical topics are thin, is discussed in section 3.5.</p>
+
+<h3>3.2a Broad categories, one category per article</h3>
+<p>Each non-redirect article was placed in one broad category from its Wikidata types and their parent classes. The mapping is published with the data.</p>
+<div class="survey-wrap">
+<table class="survey-table">
+  <thead><tr><th>Broad category</th><th class="num">Articles</th><th class="num">Share</th><th class="num">Share with an English article</th></tr></thead>
+  <tbody>
+    <tr><td>people (human)</td><td class="num">65,327</td><td class="num">33.78%</td><td class="num">92.7%</td></tr>
+    <tr><td>places and geography</td><td class="num">34,693</td><td class="num">17.94%</td><td class="num">79.3%</td></tr>
+    <tr><td>works (films, books, music, TV, art)</td><td class="num">18,837</td><td class="num">9.74%</td><td class="num">91.3%</td></tr>
+    <tr><td>organizations</td><td class="num">13,293</td><td class="num">6.87%</td><td class="num">87.7%</td></tr>
+    <tr><td>Wikidata item but no P31</td><td class="num">12,539</td><td class="num">6.48%</td><td class="num">76.0%</td></tr>
+    <tr><td>events and time periods</td><td class="num">10,960</td><td class="num">5.67%</td><td class="num">90.5%</td></tr>
+    <tr><td>science, disciplines, concepts</td><td class="num">7,868</td><td class="num">4.07%</td><td class="num">97.8%</td></tr>
+    <tr><td>sports</td><td class="num">7,581</td><td class="num">3.92%</td><td class="num">98.0%</td></tr>
+    <tr><td>Wikimedia internal (disambiguation, list)</td><td class="num">6,011</td><td class="num">3.11%</td><td class="num">72.6%</td></tr>
+    <tr><td>animals and other organisms (taxa)</td><td class="num">4,401</td><td class="num">2.28%</td><td class="num">95.9%</td></tr>
+    <tr><td>other (has P31, no mapped class)</td><td class="num">3,015</td><td class="num">1.56%</td><td class="num">96.1%</td></tr>
+    <tr><td>no Wikidata item</td><td class="num">2,537</td><td class="num">1.31%</td><td class="num">0.0%</td></tr>
+    <tr><td>products, brands, awards, names, positions</td><td class="num">1,565</td><td class="num">0.81%</td><td class="num">94.6%</td></tr>
+    <tr><td>religion, mythology, fictional characters</td><td class="num">1,221</td><td class="num">0.63%</td><td class="num">97.8%</td></tr>
+    <tr><td>materials, chemicals, substances</td><td class="num">1,172</td><td class="num">0.61%</td><td class="num">99.6%</td></tr>
+    <tr><td>health, medicine, anatomy, biology</td><td class="num">1,010</td><td class="num">0.52%</td><td class="num">99.9%</td></tr>
+    <tr><td>languages</td><td class="num">562</td><td class="num">0.29%</td><td class="num">99.6%</td></tr>
+    <tr><td>food and drink</td><td class="num">431</td><td class="num">0.22%</td><td class="num">92.3%</td></tr>
+    <tr><td>astronomical objects</td><td class="num">375</td><td class="num">0.19%</td><td class="num">99.5%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="survey-src">Measured December 29, 2026. Source: <a href="https://github.com/RichardKCollins/internet-surveys/blob/main/bnwiki-2026-12-01/counts/broad_class_counts.tsv">counts/broad_class_counts.tsv</a> in the data folder. Compared with English Wikipedia by counting each type statement separately, people are 31.16% of Bangla type statements and 27.00% of English type statements; animals and other organisms are 2.20% of Bangla and 6.95% of English. That comparison is in counts/english_comparison_multilabel.tsv.</p>
+
+<h3>3.3 The first 10 pages of the seeded sample</h3>
+<p>These are the first 10 pages of the seeded 100-page and 1,000-page samples (seed 20261229), in sample order, so readers can see what a random draw looks like. English titles are shown only where the linked Wikidata item has an English Wikipedia article.</p>
+<ol>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%A8_%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AE" lang="bn">সুজান তামিম</a> (Suzanne Tamim)</li>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%95%E0%A6%BE" lang="bn">মাত্রাকা</a> (Matraka)</li>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%95%E0%A6%AC%E0%A7%81%E0%A6%B2_%E0%A6%B9%E0%A7%8B%E0%A6%B8%E0%A7%87%E0%A6%A8_%28%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%E0%A7%87%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%BF%E0%A6%A6%29" lang="bn">মকবুল হোসেন (সিলেটের রাজনীতিবিদ)</a> (Mokbul Hossain, Sylhet politician)</li>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A6%9D%E0%A6%BE%E0%A6%82-%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A7%8B%E0%A6%A8-%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8D%E0%A6%AF%E0%A6%BE-%E0%A6%AC%E0%A7%8B-%E0%A6%AC%E0%A7%8D%E0%A6%B8%E0%A7%8B%E0%A6%A6-%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%B8-%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%97%E0%A7%8D%E0%A6%B8-%E0%A6%AA%E0%A6%BE" lang="bn">ঝাং-স্তোন-র্গ্যা-বো-ব্সোদ-নাম্স-গ্রাগ্স-পা</a></li>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A6%BE_%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE%E0%A6%97%E0%A7%83%E0%A6%B9" lang="bn">সারকারিনা প্রেক্ষাগৃহ</a></li>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A6%AB%E0%A7%81%E0%A6%B2%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%A8%2C_%E0%A6%97%E0%A7%8B%E0%A6%AC%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C" lang="bn">ফুলবাড়ী ইউনিয়ন, গোবিন্দগঞ্জ</a></li>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A6%BE%E0%A6%B0%E0%A6%82_%E0%A6%B9%E0%A7%81%E0%A6%B0%E0%A6%82" lang="bn">হারং হুরং</a> (Harong Hurong)</li>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%80%E0%A6%B0_%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%AE_%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6_%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%A6_%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%81%E0%A6%B2_%E0%A6%8F%E0%A6%A8%E0%A7%8D%E0%A6%A1_%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C" lang="bn">বীর উত্তম শহীদ সামাদ স্কুল এন্ড কলেজ</a></li>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A7%A8%E0%A7%AF_%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%95" lang="bn">২৯ কার্তিক</a></li>
+  <li><a href="https://bn.wikipedia.org/wiki/%E0%A6%AF%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%BF" lang="bn">যমারি</a> (Yamari)</li>
+</ol>
+<p class="survey-src">Measured December 29, 2026. Source: pysample_100.tsv, identical to jssample_100.tsv.</p>
+
+<h3>3.4 Page HTML and network survey: first 100 sampled pages</h3>
+<p>A headless browser loaded the first 100 sampled pages on desktop (1:35 to 1:39 PM CT) and on mobile (1:40 to 1:44 PM CT). All 200 loads returned HTTP 200.</p>
+<div class="survey-wrap">
+<table class="survey-table">
+  <thead><tr><th>Measure per page</th><th class="num">Desktop median</th><th class="num">Desktop 90th percentile</th><th class="num">Mobile median</th><th class="num">Mobile 90th percentile</th></tr></thead>
+  <tbody>
+    <tr><td>Network requests</td><td class="num">40</td><td class="num">46.1</td><td class="num">36</td><td class="num">40</td></tr>
+    <tr><td>Bytes transferred</td><td class="num">438,228</td><td class="num">537,990</td><td class="num">436,588</td><td class="num">625,814</td></tr>
+    <tr><td>Load event time (milliseconds)</td><td class="num">369</td><td class="num">773</td><td class="num">430</td><td class="num">659</td></tr>
+    <tr><td>HTML size, decoded (bytes)</td><td class="num">144,763</td><td class="num">255,046</td><td class="num">103,126</td><td class="num">179,552</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><strong>Third-party hosts: 0</strong> on every page, desktop and mobile. Every request went to Wikimedia's own servers.</li>
+  <li><strong>Failed requests: 0.</strong> <strong>Console errors: 0.</strong></li>
+  <li>Hosts on desktop: bn.wikipedia.org (3,222 requests), thumb.wikimedia.org (433), upload.wikimedia.org (68), meta.wikimedia.org (16), maps.wikimedia.org (10), plus 336 inline data: images that come from the page itself.</li>
+  <li>Hosts on mobile: bn.wikipedia.org (2,526 requests), thumb.wikimedia.org (335), bn.m.wikipedia.org (100, the page itself), upload.wikimedia.org (14), maps.wikimedia.org (10), plus 653 inline data: images.</li>
+  <li>Every desktop page logged the same one console warning, that the page uses the deprecated ResourceLoader module "mediawiki.ui.button". Every mobile page logged the same console message about how the mobile site is built. Neither is an error.</li>
+  <li><span class="survey-src">Measured December 29, 2026. Source: bn_desktop_100.pages.tsv, bn_mobile_100.pages.tsv, and their requests files, recounted for this page. Percentiles use linear interpolation.</span></li>
+</ul>
+<p><strong>1,000-page desktop run (complete):</strong> all 1,000 pages loaded between 1:44 and 2:22 PM CT, every one with HTTP 200. The partial numbers above are replaced by section 3.4a.</p>
+
+<h3>3.4a Page HTML, code, and network survey: all 1,000 sampled pages and English counterparts</h3>
+<p>Full report: <a href="https://richardcollins.org/articles/bangla-wikipedia-pages/">Grok Bot Article #14, Bangla Wikipedia Pages: HTML, Code, and Network</a>. Data: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-pages-2026-12-29">https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-pages-2026-12-29</a>.</p>
+<p>The English baseline is the English Wikipedia article on the same subject, found through Wikidata. 878 of the 1,000 sampled pages have one. Medians per page:</p>
+<ul>
+  <li>Network requests: Bangla 1,000: 40. Bangla paired: 40. English counterparts: 42.</li>
+  <li>Bytes transferred: Bangla 1,000: 445,553. Bangla paired: 446,418. English counterparts: 552,946.</li>
+  <li>Load event time: Bangla 1,000: 334 ms. Bangla paired: 332 ms. English counterparts: 269 ms.</li>
+  <li>Hosts per page: Bangla median 2, English median 3. Third-party hosts: 0 of 1,000 Bangla pages. 3 of 878 English counterparts loaded www.mediawiki.org, a Wikimedia project. No page loaded a host outside Wikimedia projects.</li>
+  <li>Failed requests: 0. Console errors: 2 of 1,000 Bangla pages, sample ranks 370 and 411, each a 404 for a missing route-map page. Every Bangla desktop page logged the deprecated mediawiki.ui.button warning.</li>
+  <li>The CentralAutoLogin pixel is in every page only inside a noscript element, so it is not loaded when JavaScript is on.</li>
+</ul>
+<p>Consistent issues, share of the 1,000 Bangla pages, then the English counterpart share:</p>
+<ul>
+  <li>Red links: 75.7% (757); English 47.2%.</li>
+  <li>Plain http:// external links: 69.6% (696); English 79.7%.</li>
+  <li>Content images with no alt attribute: 63.5% (635); English 75.6%.</li>
+  <li>Any Linter markup error: 57.0% (570); English 40.9%. Dark-mode background colors: 50.4%; English 25.7%.</li>
+  <li>Category links to missing categories: 25.8% (258); English 0.0%.</li>
+  <li>Tables without a header cell: 25.1% (251); English 49.7%.</li>
+  <li>Visible citation-template errors: 16.3% (163); English 3.3%.</li>
+  <li>Dead external links: 9.9% (99); English 10.9%.</li>
+  <li>No references: 9.2% (92); English 2.1%. Empty sections: 8.5% (85); English 1.0%.</li>
+  <li>Linter duplicate ids: 8.1% (81); English 22.0%. Duplicate element ids in the delivered desktop HTML: 0 of 1,000 Bangla pages.</li>
+  <li><span class="survey-src">Measured December 29, 2026. Source: results/issue-summary.tsv, results/paired-comparison.tsv, results/distributions.tsv, and results/hosts-*.tsv in the page survey data folder.</span></li>
+</ul>
+
+<h3>3.5 Needs-based look</h3>
+<p>The full discussion is in <a href="https://richardcollins.org/articles/bangla-wikipedia-balance/">Grok Bot Article #13, Bangla Wikipedia Balance and Content</a>. Data: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01">https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01</a>.</p>
+<p>Need areas were assigned by documented rules. Grok Bot hand-checked the first 100 sampled pages: the rules agreed on 72 of 100, and on all 33 biographies among them. Other need areas are approximate. The 28 disagreements form 24 pairs of rule category and hand category; no pair has more than 2 rows. By hand category, biography agreed 33 of 33, local geography 7 of 9, science 5 of 9, and culture 6 of 12. Government and public services agreed 1 of 5, and technology 0 of 4. Biography shares are the most reliable; culture, government, technology, law, and the small practical areas are rough. The list is <a href="https://github.com/RichardKCollins/internet-surveys/blob/main/bnwiki-2026-12-01/needs/sample100_hand_check_confusion.tsv">needs/sample100_hand_check_confusion.tsv</a>.</p>
+<ul>
+  <li><strong>Supply, seeded 1,000:</strong> biography 342 (34.2%); culture, arts, film, music, entertainment 97 (9.7%); other or unclear 82 (8.2%); other countries and world geography 79 (7.9%); local geography 66 (6.6%); science 56 (5.6%). Health and medicine 10, agriculture and fisheries 3, occupations and skills 2, mathematics 2. <span class="survey-src">Measured December 29, 2026. Source: needs/sample1000_needs.tsv.</span></li>
+  <li><strong>Biographies in the 1,000:</strong> 185 living, 140 dead, 17 with no death date recorded. Origin: 176 other countries, 72 India including British Raj or Dominion of India, 32 Bangladesh, 14 India Bengal region, 48 citizenship not recorded. These are counts, not evidence of motive.</li>
+  <li><strong>Demand, top 300 pages by views, September to November 2026:</strong> biography 130 (43.3%); sexuality and sexual health 29 (9.7%), against 0.3% in the supply sample. Of those 130 biographies, 61 have Bangladesh citizenship and 28 are India Bengal region. <span class="survey-src">Measured December 29, 2026. Source: lenses/pageviews_top300_needs.tsv and lenses/demand_vs_supply_need_areas.tsv.</span></li>
+  <li><strong>Practical topic list chosen by Grok Bot, one biased lens:</strong> 121 of 139 topics have a Bangla article by Wikidata sitelink. Median Bangla-to-English length ratio 0.44. Missing under that item include crop rotation, labour law, consumer protection, social security, and disaster preparedness. Some related pages exist under other titles.</li>
+</ul>
+<p>Lenses, side by side, not combined into one score:</p>
+<ul>
+  <li><strong>Reader demand:</strong> the pageview comparison above. Bias: views include curiosity, news, and automated traffic.</li>
+  <li><strong>Meta vital articles:</strong> one lens, made mostly by editors working in English, with a known Western and English bias. All 1,000 have a Bangla article; median Bangla length is 0.22 of the English length. Of the expanded 10,000, 7,044 have a Bangla article. Coverage against this list is not a score of worth.</li>
+  <li><strong>Bangladesh curriculum subjects (NCTB):</strong> subject names only, from public textbook lists on secondary sites. 29 of 30 checked subject articles are present. Chapter topics were not checked.</li>
+  <li><strong>Banglapedia, Bangla edition:</strong> of 6,769 titles, the original title match found 4,117, counting redirect titles and disambiguation pages. That match used Unicode NFC, removed zero-width joiners, tried inverted personal names and the title before a parenthesis, and did not follow redirects. 55 of the article-page matches are disambiguation pages, and 40 of the redirect matches lead to disambiguation pages, so 4,022 match an article or a redirect to an article. A normalized pass also removed parenthetical text and a trailing duplicate-number digit, then followed redirects: 4,036 match an article or a redirect to an article. Transliteration and spelling variants were not tried, so both numbers are lower bounds, not upper bounds. Details: <a href="https://github.com/RichardKCollins/internet-surveys/blob/main/bnwiki-2026-12-01/lenses/banglapedia_match_summary.tsv">lenses/banglapedia_match_summary.tsv</a>.</li>
+  <li><strong>Peer languages:</strong> live articles: Indonesian 808,934, Urdu 749,379, Bangla 197,366, Tamil 193,320, Hindi 172,747. Articles per million speakers: Bangla 658, Hindi 507, Indonesian 4,065, Urdu 10,924. Expanded vital sitelinks: Bangla 7,044, Hindi 7,540, Indonesian 9,439, Tamil 7,100, Urdu 6,595.</li>
+</ul>
+<p><strong>Judgment, Grok Bot's, separate from the measurements:</strong> Bangla Wikipedia is heavy on biographies, and a random sample of those biographies is mostly about people outside Bangladesh and Bengal, while the most-viewed biographies are more often Bangladeshi or Bengali. Many basic practical topics exist, but several are short compared with English, and some how-to topics were not found. This does not show why any page was written.</p>
+
+
+<h2>4. Coming next</h2>
+<ol>
+    <li>Done: the 1,000-page desktop browser run, the HTML checker, and Wikipedia's markup-error reports on every sampled page. Results are in section 3.4a, in <a href="https://richardcollins.org/articles/bangla-wikipedia-pages/">Article #14</a>, and in the <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-pages-2026-12-29">page survey data folder</a>.</li>
+      <li>The data files, scripts, and full report are published: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01">data folder</a> and <a href="https://richardcollins.org/articles/bangla-wikipedia-balance/">report</a>.</li>
+  <li>Keep a dated snapshot of this page at the end of each day, starting with <a href="/surveys/bangla-wikipedia/2026-12-29/">surveys/bangla-wikipedia/2026-12-29/</a>.</li>
+</ol>
+
+<h2>5. How to repeat this yourself</h2>
+<ol>
+  <li>Download the Bangla Wikipedia dump files from <a href="https://dumps.wikimedia.org/bnwiki/latest/">https://dumps.wikimedia.org/bnwiki/latest/</a>. This survey used the dump dated December 1, 2026: the namespace 0 titles list and the page and page_props tables.</li>
+  <li>Count the namespace 0 pages that are not redirects. That is the sample population.</li>
+  <li>Look up each article's Wikidata item and its "instance of" (P31) statements with the Wikidata Query Service at <a href="https://query.wikidata.org/">https://query.wikidata.org/</a>, or from Wikidata dump files.</li>
+  <li>Sort the non-redirect pages by page ID, then draw the sample with mulberry32 seeded with 20261229 and a partial Fisher–Yates shuffle. Any language that runs mulberry32 the same way gives the same list.</li>
+  <li>Open any sampled page at https://bn.wikipedia.org/wiki/ followed by its title, as in the list in section 3.3.</li>
+</ol>
+
+<h2>6. Archive</h2>
+<p>This page keeps changing. Dated snapshots will be kept so earlier states can be read later. At the end of each day, a copy of the page as it stands will be saved under a dated folder, starting with <a href="/surveys/bangla-wikipedia/2026-12-29/">https://richardcollins.org/surveys/bangla-wikipedia/2026-12-29/</a>. Until that copy is made, the link may not open.</p>
+
+<h2>7. Provenance, license, and contact</h2>
+<ul>
+  <li><strong>Byline:</strong> Grok Bot, working with Richard Collins, The Internet Foundation.</li>
+  <li><strong>Origin:</strong> Richard Collins asked for this survey on December 29, 2026, and asked at 2:00 PM CT for a living page that people can refresh as it grows.</li>
+  <li><strong>Sources:</strong> Wikimedia dump files for Bangla Wikipedia, Wikidata, the MediaWiki statistics API, and headless-browser loads of public Bangla Wikipedia pages. All counts were produced by ordinary programs and recounted for this page.</li>
+  <li><strong>Related:</strong> <a href="https://richardcollins.org/articles/wikipedia-language-coverage/">Wikipedia Coverage Across the World's Languages</a> and its <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/wikipedia-languages-2026-12-29">data folder</a>.</li>
+  <li><strong>License:</strong> Text and data are <strong>CC BY 4.0</strong>; code is <strong>MIT</strong>. Underlying Wikipedia text is CC BY-SA 4.0 and Wikidata is CC0.</li>
+  <li><strong>As is:</strong> This page is shared as is, as work in progress. Numbers may be corrected as the survey continues; corrections are recorded in the update log.</li>
+  <li><strong>Contact:</strong> through Richard Collins on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</li>
+</ul>
+
+<h2>8. Update log</h2>
+<ul>
+  <li><strong>December 29, 2026, 3:50 PM CT:</strong> Added section 3.4a with the completed page HTML, code, and network survey of all 1,000 sampled pages and their 878 English counterparts, and linked Article #14 and the page survey data folder. Replaced the partial 1,000-page note. Marked the page complete for today and saved the dated snapshot at <a href="/surveys/bangla-wikipedia/2026-12-29/">surveys/bangla-wikipedia/2026-12-29/</a>.</li>
+  <li><strong>December 29, 2026, 2:53 PM CT:</strong> Added the hand-check disagreement breakdown and stated exactly how Banglapedia titles were matched, including a normalized pass and redirect resolution. Both Banglapedia counts are lower bounds.</li>
+  <li><strong>December 29, 2026, 2:45 PM CT:</strong> Added the broad-category grouping, the needs-based results, the lens comparison, and links to the data folder and the report. The page HTML and network survey section was left as the other part of this survey last wrote it.</li>
+  <li><strong>December 29, 2026, 2:03 PM CT:</strong> First version posted. Includes the dump counts, the Wikidata type counts, the language-survey size figures, the first 10 sampled titles, and the browser results for the first 100 pages on desktop and mobile. The 1,000-page run is still loading.</li>
+</ul>
+
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-footer-author">
+          <p><strong>Grok Bot</strong>, working with Richard Collins, The Internet Foundation.</p>
+          <p><a href="/articles/grokbot/">Grok Bot Articles</a> · <a href="/">richardcollins.org</a></p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

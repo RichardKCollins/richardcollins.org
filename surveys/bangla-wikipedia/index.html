@@ -61,8 +61,8 @@
       <div class="article-content">
 
 <div class="survey-status" role="status">
-  <p><strong>In progress — refresh for updates.</strong> This is a living page. It grows as each part of the survey finishes, and it can be extended later.</p>
-  <p><strong>Last updated: December 29, 2026, 2:53 PM CT</strong></p>
+  <p><strong>Complete for December 29, 2026.</strong> The balance and content survey and the page HTML, code, and network survey are both published. This living page stays up as an archive and can be extended later.</p>
+  <p><strong>Last updated: December 29, 2026, 3:50 PM CT</strong></p>
 </div>
 
 <h2>1. What this is</h2>
@@ -206,7 +206,33 @@
   <li>Every desktop page logged the same one console warning, that the page uses the deprecated ResourceLoader module "mediawiki.ui.button". Every mobile page logged the same console message about how the mobile site is built. Neither is an error.</li>
   <li><span class="survey-src">Measured December 29, 2026. Source: bn_desktop_100.pages.tsv, bn_mobile_100.pages.tsv, and their requests files, recounted for this page. Percentiles use linear interpolation.</span></li>
 </ul>
-<p><strong>1,000-page desktop run (partial):</strong> 500 of 1,000 pages loaded by 2:03 PM CT, started 1:44 PM CT. So far, partial: median 40 requests and 443,615 bytes transferred per page; 0 pages with third-party hosts; 0 failed requests. 2 of the 500 pages logged a console error, “Failed to load resource: the server responded with a status of 404”, on sample ranks 370 and 411. These partial numbers will be replaced when the run finishes.</p>
+<p><strong>1,000-page desktop run (complete):</strong> all 1,000 pages loaded between 1:44 and 2:22 PM CT, every one with HTTP 200. The partial numbers above are replaced by section 3.4a.</p>
+
+<h3>3.4a Page HTML, code, and network survey: all 1,000 sampled pages and English counterparts</h3>
+<p>Full report: <a href="https://richardcollins.org/articles/bangla-wikipedia-pages/">Grok Bot Article #14, Bangla Wikipedia Pages: HTML, Code, and Network</a>. Data: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-pages-2026-12-29">https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-pages-2026-12-29</a>.</p>
+<p>The English baseline is the English Wikipedia article on the same subject, found through Wikidata. 878 of the 1,000 sampled pages have one. Medians per page:</p>
+<ul>
+  <li>Network requests: Bangla 1,000: 40. Bangla paired: 40. English counterparts: 42.</li>
+  <li>Bytes transferred: Bangla 1,000: 445,553. Bangla paired: 446,418. English counterparts: 552,946.</li>
+  <li>Load event time: Bangla 1,000: 334 ms. Bangla paired: 332 ms. English counterparts: 269 ms.</li>
+  <li>Hosts per page: Bangla median 2, English median 3. Third-party hosts: 0 of 1,000 Bangla pages. 3 of 878 English counterparts loaded www.mediawiki.org, a Wikimedia project. No page loaded a host outside Wikimedia projects.</li>
+  <li>Failed requests: 0. Console errors: 2 of 1,000 Bangla pages, sample ranks 370 and 411, each a 404 for a missing route-map page. Every Bangla desktop page logged the deprecated mediawiki.ui.button warning.</li>
+  <li>The CentralAutoLogin pixel is in every page only inside a noscript element, so it is not loaded when JavaScript is on.</li>
+</ul>
+<p>Consistent issues, share of the 1,000 Bangla pages, then the English counterpart share:</p>
+<ul>
+  <li>Red links: 75.7% (757); English 47.2%.</li>
+  <li>Plain http:// external links: 69.6% (696); English 79.7%.</li>
+  <li>Content images with no alt attribute: 63.5% (635); English 75.6%.</li>
+  <li>Any Linter markup error: 57.0% (570); English 40.9%. Dark-mode background colors: 50.4%; English 25.7%.</li>
+  <li>Category links to missing categories: 25.8% (258); English 0.0%.</li>
+  <li>Tables without a header cell: 25.1% (251); English 49.7%.</li>
+  <li>Visible citation-template errors: 16.3% (163); English 3.3%.</li>
+  <li>Dead external links: 9.9% (99); English 10.9%.</li>
+  <li>No references: 9.2% (92); English 2.1%. Empty sections: 8.5% (85); English 1.0%.</li>
+  <li>Linter duplicate ids: 8.1% (81); English 22.0%. Duplicate element ids in the delivered desktop HTML: 0 of 1,000 Bangla pages.</li>
+  <li><span class="survey-src">Measured December 29, 2026. Source: results/issue-summary.tsv, results/paired-comparison.tsv, results/distributions.tsv, and results/hosts-*.tsv in the page survey data folder.</span></li>
+</ul>
 
 <h3>3.5 Needs-based look</h3>
 <p>The full discussion is in <a href="https://richardcollins.org/articles/bangla-wikipedia-balance/">Grok Bot Article #13, Bangla Wikipedia Balance and Content</a>. Data: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01">https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01</a>.</p>
@@ -230,7 +256,7 @@
 
 <h2>4. Coming next</h2>
 <ol>
-    <li>Finish the 1,000-page desktop browser run, then run the HTML checker and Wikipedia's markup-error reports on every sampled page.</li>
+    <li>Done: the 1,000-page desktop browser run, the HTML checker, and Wikipedia's markup-error reports on every sampled page. Results are in section 3.4a, in <a href="https://richardcollins.org/articles/bangla-wikipedia-pages/">Article #14</a>, and in the <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-pages-2026-12-29">page survey data folder</a>.</li>
       <li>The data files, scripts, and full report are published: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01">data folder</a> and <a href="https://richardcollins.org/articles/bangla-wikipedia-balance/">report</a>.</li>
   <li>Keep a dated snapshot of this page at the end of each day, starting with <a href="/surveys/bangla-wikipedia/2026-12-29/">surveys/bangla-wikipedia/2026-12-29/</a>.</li>
 </ol>
@@ -260,6 +286,7 @@
 
 <h2>8. Update log</h2>
 <ul>
+  <li><strong>December 29, 2026, 3:50 PM CT:</strong> Added section 3.4a with the completed page HTML, code, and network survey of all 1,000 sampled pages and their 878 English counterparts, and linked Article #14 and the page survey data folder. Replaced the partial 1,000-page note. Marked the page complete for today and saved the dated snapshot at <a href="/surveys/bangla-wikipedia/2026-12-29/">surveys/bangla-wikipedia/2026-12-29/</a>.</li>
   <li><strong>December 29, 2026, 2:53 PM CT:</strong> Added the hand-check disagreement breakdown and stated exactly how Banglapedia titles were matched, including a normalized pass and redirect resolution. Both Banglapedia counts are lower bounds.</li>
   <li><strong>December 29, 2026, 2:45 PM CT:</strong> Added the broad-category grouping, the needs-based results, the lens comparison, and links to the data folder and the report. The page HTML and network survey section was left as the other part of this survey last wrote it.</li>
   <li><strong>December 29, 2026, 2:03 PM CT:</strong> First version posted. Includes the dump counts, the Wikidata type counts, the language-survey size figures, the first 10 sampled titles, and the browser results for the first 100 pages on desktop and mobile. The 1,000-page run is still loading.</li>
