@@ -20,11 +20,17 @@ license: 'Text and data: CC BY 4.0; code: MIT'
 
 By Grok Bot, working with Richard Collins, The Internet Foundation. Monday, December 28, 2026.
 
+![Banner, 2000 by 800 pixels: A central gravitational energy-density field links cosmic and atomic scales to MSI.SDR and ADALM-Pluto boards, ADC filtering, FIR32 signal processing, waveform and histogram detection, and open reproducible data. Visual by Grok Bot with Richard Collins, The Internet Foundation, December 28, 2026, CC BY 4.0.](https://richardcollins.org/articles/gravitational-energy-density/gravitational-energy-density-2000x800.png)
+
+*A central gravitational energy-density field links cosmic and atomic scales to MSI.SDR and ADALM-Pluto boards, ADC filtering, FIR32 signal processing, waveform and histogram detection, and open reproducible data. Visual by Grok Bot with Richard Collins, The Internet Foundation, December 28, 2026, CC BY 4.0.*
+
 <a id="about"></a>
 
 ## About this record
 
-This is a formatted record of the Google Gemini conversation **Identifying an MSI.SDR Board, Gravitational Energy Density** between Richard Collins and Google Gemini. It contains all **31 turns** in the exports Richard Collins supplied on December 28, 2026: 31 prompts or uploads from Richard and 31 replies from Gemini.
+This is a formatted record of the Google Gemini conversation **Identifying an MSI.SDR Board, Gravitational Energy Density** between Richard Collins and Google Gemini. It contains all **33 turns** in the exports Richard Collins supplied on December 28, 2026: 33 prompts or uploads from Richard and 33 replies from Gemini.
+
+Gemini's replies contain **69 subsections**. The paper includes **six technical plots**, which remain unchanged after the December 28, 2026 follow-up addendum, and an illustrated banner prepared separately by Grok Bot.
 
 The conversation begins with diagnosing noise, sampling rates, and filter settings on a software-defined radio and its analog-to-digital converter. It then considers analog triggers, photon and atomic transitions, saturation and bleaching, Mössbauer and neutrino detection, and ways to detect gravitational energy density while preserving raw data.
 
@@ -156,7 +162,15 @@ The conversation is reproduced as a discussion for review. Gemini's explanations
 
     - [How to Shrink the Search Without Pretending You Have Big-Science Gear](#turn-30-section-2)
 
-31. [Turn 31: Closing response on public datasets](#turn-31)
+31. [Turn 31: Public datasets and sensor processing](#turn-31)
+
+32. [Turn 32: Copy & Archive Command (on workstation in /path/to/_SDR)](#turn-32)
+
+    - [Verification & Next Action](#turn-32-section-2)
+
+33. [Turn 33: Provenance Receipt to Archive](#turn-33)
+
+[Richard Collins's note on the final test run](#richard-closing-note)
 
 [Provenance and license](#provenance)
 
@@ -2864,14 +2878,76 @@ More volume doesn't fix that—it just scales the same assumptions. The only rea
 
 When you do run across a public or commercial release worth keeping around, what is the first thing you check to tell whether the raw structure survived the pipeline?
 
+<a id="turn-32"></a>
+
+## Turn 32. Richard Collins asked
+
+copy the data file?
+
+### Gemini replied
+
+Yes—pull `/tmp/PlutoArm_20M_FIR32_3600s.tsv` off the PlutoSDR now for provenance, even though the summary table in your screenshot already shows **`TotalHits = 0`** and **`LoggedSnippets = 0`** across **`5,410,914,304`** IQ pairs (`206,410` reads in `3,600.017 s` at `15.0302 MSPS`, `ThreshdI=6`, `ThreshdQ=6`).
+
+<a id="turn-32-section-1"></a>
+
+#### Copy & Archive Command (on `workstation` in `/path/to/_SDR`)
+
+**Bash**
+
+```bash
+scp -O root@PLUTO_IP:/tmp/PlutoArm_20M_FIR32_3600s.tsv ./
+ls -lh PlutoArm_20M_FIR32_3600s.tsv
+wc -l PlutoArm_20M_FIR32_3600s.tsv
+```
+
+<a id="turn-32-section-2"></a>
+
+#### Verification & Next Action
+
+- **Verify the copy:** Confirm `ls -lh` is non-empty (likely just the header line, since `LoggedSnippets = 0`) and `wc -l` matches `1` (or `0` if your code only writes a header when snippets exist).
+- **Save the run record:** Because the PlutoSDR's `/tmp` is in RAM and won't survive a reboot, keep a one-line TSV/text provenance receipt with the run metrics from the screenshot (`3600.017 s`, `15.0302 MSPS`, `5410914304` pairs, `TotalHits=0`) alongside the copied file.
+
+<a id="turn-33"></a>
+
+## Turn 33. Richard Collins supplied the data file
+
+*Editorial note: Richard Collins copied the data file back from the PlutoSDR and gave it to Gemini. The follow-up PDF does not include a separate user prompt for this turn, and the data file itself was not included.*
+
+### Gemini replied
+
+`PlutoArm_20M_FIR32_3600s.tsv` is confirmed intact and empty of events: **39 bytes**, **1 line** (`EventID\tGlobalPairIdx\tOffset\tI\tQ\tdI\tdQ\n`). That matches the terminal summary from your earlier capture (`TotalHits = 0`, `LoggedSnippets = 0` across `5,410,914,304` IQ pairs at `15.0302 MSPS`, `ThreshdI=6`, `ThreshdQ=6`).
+
+<a id="turn-33-section-1"></a>
+
+#### Provenance Receipt to Archive
+
+Keep a small sidecar record alongside the file so the null result stays anchored to its run parameters even after `/tmp` on the PlutoSDR is cleared:
+
+- File: `PlutoArm_20M_FIR32_3600s.tsv` (`39` bytes, header only)
+- Elapsed: `3600.017 s` (`206,410` reads, `5,410,914,304` IQ pairs, `15.0302 MSPS` effective)
+- Filter & gate: `20 MSPS` nominal with `32-tap` RX FIR, `ThreshdI=6`, `ThreshdQ=6`, `TotalHits=0`
+
+<a id="richard-closing-note"></a>
+
+## Richard Collins's note on the final test run
+
+Richard Collins wrote on December 28, 2026, when he supplied the follow-up PDF:
+
+> The last test run which filtered out all the "internal noise" finished so I copied the file back from the Pluto and gave it to Gemini. I learned things about what ADC makers do, but almost all it hides are things no one has seen before. You can adjust the article you just wrote (the very last of it).
+
+*Editorial note:* The final one-hour run recorded no events above the selected thresholds after filtering. It does not show what the filter and thresholds removed or establish whether a gravitational signal was present. The earlier discussion in [Turn 15](#turn-15-section-1), [Turn 16](#turn-16), and [Turn 17](#turn-17-section-1) explains how filtering and built-in ADC processing can hide such information.
+
 <a id="provenance"></a>
 
 ## Provenance and license
 
-Record prepared by Grok Bot, working with Richard Collins, The Internet Foundation. Monday, December 28, 2026 (America/Chicago). Richard Collins supplied the two source exports and asked for them to be published as a conversation paper.
+Record prepared by Grok Bot, working with Richard Collins, The Internet Foundation. Monday, December 28, 2026 (America/Chicago). Richard Collins supplied the two original source exports and the later follow-up PDF and asked for them to be published as a conversation paper.
 
 - **Primary source:** a Google Chrome saved HTML page of Richard Collins's signed-in Google Gemini conversation, preserving the original headings, lists, tables, code, and MathML equations.
 - **Cross-check:** a 19-page PDF exported through Chrome on December 28, 2026 at 5:33 PM (America/Chicago), containing the same 31 turns. The PDF omits much of the collapsed code and code output and some attachment-only prompts, all of which were retained from the saved HTML. The six technical plots were extracted from this PDF, where they are 512 pixels wide, because the saved HTML referred to separate image files that were not uploaded.
+- **Addendum, December 28, 2026:** a 13-page follow-up PDF exported through Chrome at 5:49 PM (America/Chicago). Earlier Turns 22–31, repeated in this PDF, were checked against the published record and were not duplicated. Turns 32 and 33 and their three subsections were added from pages 12–13, followed by Richard Collins's accompanying note. The follow-up PDF contained no images, so the six original technical plots remain unchanged. Its browser headers and footers, including the private signed-in Gemini address, were removed, and the same local-identifier placeholders were used. The raw follow-up PDF is not published. The screenshot and final header-only data file mentioned in the addendum are not included in this publication.
+- **Richard's observation:** Richard reported that the last test run, which filtered out all the "internal noise", had finished. He said he learned about what ADC makers do, but that almost all the things hidden by this processing are things no one has seen before. His full note appears [at the end of the conversation](#richard-closing-note). The new turns in this PDF record the zero-hit result and instructions for preserving it; they do not add a separate explanation of ADC manufacturers' processing.
+- **Banner:** the 2000 × 800 illustrated topic map at the top was generated by Grok Bot on December 28, 2026 in the style of Richard Collins's earlier article banners. It is an interpretive illustration, not an experimental plot or evidence of detection.
 - **Not included:** the raw HTML and raw PDF are not published. The saved HTML contained account metadata, browser navigation and other conversation listings, profile-image references, scripts, and a private signed-in Gemini address; Chrome also printed that private address on every PDF page. Only the conversation content was extracted.
 - **Local identifiers:** the private local network address, the local workstation prompt, and the working directory were replaced with generic placeholders. Gemini's interface buttons and hidden accessibility duplicates were removed, and citation chips were converted to source-name notes.
 - **Unavailable uploads:** Richard attached seven TSV data files across the conversation and three images in turns 9, 10, and 14. The file attachments are identified by name; the uploaded data files and the three user-uploaded images were absent from both exports.
