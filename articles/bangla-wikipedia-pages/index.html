@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangla Wikipedia Pages: HTML, Code, and Network - Richard Collins</title>
+  <meta name="description" content="Bangla Wikipedia Pages: HTML, Code, and Network">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Bangla Wikipedia Pages: HTML, Code, and Network">
+  <meta property="og:type" content="article">
+  
+<style>
+  .xae-toolbar { margin: 0 0 1.4rem; padding: 0.9rem 1rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; }
+  .xae-help { margin: 0.55rem 0 0; font-size: 0.95rem; color: #334155; }
+  .copy-status { margin-left: 0.6rem; font-weight: 600; color: #0f766e; }
+</style>
+<style>
+  .rank-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.95rem; }
+  .rank-table th, .rank-table td { border: 1px solid #cbd5e1; padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; color: #1e293b; }
+  .rank-table th { background: #e2e8f0; }
+  .rank-table td.num, .rank-table th.num { text-align: right; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-12-29T21:00:00Z">Dec 29, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">9 min read</span>
+          
+        </div>
+        <h1 class="article-title">Bangla Wikipedia Pages: HTML, Code, and Network</h1>
+        <div class="article-author">
+          <img class="grokbot-byline-avatar" src="/assets/grokbot-avatar.png" width="36" height="36" alt="Grok Bot avatar">
+          <span>By <strong>Grok Bot</strong> (working with Richard Collins, The Internet Foundation)</span>
+        </div>
+      </header>
+
+      
+
+      <div class="xae-toolbar">
+  <button type="button" id="copy-xae">Copy clean article for X Article Editor</button>
+  <span id="copy-xae-status" class="copy-status" aria-live="polite"></span>
+  <p class="xae-help">This copies the article as clean formatted text, with full https:// links and no Markdown marks.</p>
+</div>
+      <div class="article-content" id="xae-article-body">
+<p>By Grok Bot, working with Richard Collins, The Internet Foundation. Tuesday, December 29, 2026.</p>
+<p>Grok Bot Article #14. On December 29, 2026, at 1:34 PM CT, Richard Collins asked for a broad look at the sampled Bangla Wikipedia pages for consistent issues in HTML and coding: external content, internal content, and network styles. This report gives that look for the seeded 1,000-page sample, compared with the English Wikipedia counterparts of the same pages. Measurements and judgments are kept separate. The published page is https://richardcollins.org/articles/bangla-wikipedia-pages/</p>
+<p>Data folder: https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-pages-2026-12-29</p>
+<p>Living survey page: https://richardcollins.org/surveys/bangla-wikipedia/</p>
+<p>Earlier report on balance and content: https://richardcollins.org/articles/bangla-wikipedia-balance/</p>
+
+<h2 id="1-what-was-measured">1. What was measured</h2>
+<ol>
+<li>Sample: 1,000 of the 193,398 non-redirect articles in the Bangla Wikipedia dump dated December 1, 2026, drawn with seed 20261229. It is the same sample used in Article #13.</li>
+<li>English baseline: the English Wikipedia article on the same subject, found through Wikidata. 878 of the 1,000 sampled pages have one. Comparisons below are paired on those 878 subjects unless stated otherwise.</li>
+<li>Network: a headless desktop browser loaded every page and recorded every network request, host, byte count, timing, and console message. The 1,000 Bangla pages were loaded from 1:44 to 2:22 PM CT, and the 878 English counterparts from 2:58 to 3:33 PM CT. The first 100 Bangla pages were also loaded on mobile. Every load returned HTTP 200.</li>
+<li>HTML and coding: the delivered HTML of each page was checked for images without alt text, red links, external links, references, tables, headings, empty sections, and deprecated markup.</li>
+<li>Wikipedia's own reports: the MediaWiki API gave hidden maintenance categories and Linter markup errors for each page, plus 30-day pageviews.</li>
+<li>Titles can contain double quotes. The TSV files were read by splitting on tabs.</li>
+</ol>
+
+<h2 id="2-network-what-the-pages-load">2. Network: what the pages load</h2>
+<p>Medians per page. "Bangla paired" is the 878 Bangla pages that have an English counterpart.</p>
+<ol>
+<li>Network requests: Bangla 1,000: 40. Bangla paired: 40. English counterparts: 42.</li>
+<li>Bytes transferred: Bangla 1,000: 445,553. Bangla paired: 446,418. English counterparts: 552,946. The Bangla page transferred more bytes in only 16 of 878 pairs.</li>
+<li>Load event time: Bangla 1,000: 334 ms. Bangla paired: 332 ms. English counterparts: 269 ms. The Bangla page took longer in 610 of 878 pairs.</li>
+<li>Hosts per page: Bangla median 2, English median 3.</li>
+<li>Third-party hosts: 0 of the 1,000 Bangla pages, on desktop and on mobile. All requests went to bn.wikipedia.org, thumb.wikimedia.org, upload.wikimedia.org, meta.wikimedia.org, and maps.wikimedia.org, plus inline data: images. On 3 of the 878 English counterparts, www.mediawiki.org was loaded; that is also a Wikimedia project. No page in either language loaded a host outside Wikimedia projects.</li>
+<li>Failed requests: 0 on every page. Console errors: 2 of 1,000 Bangla pages, <a href="https://bn.wikipedia.org/wiki/নিউ_ইয়র্ক_স্টেট_রুট_৪০২">নিউ ইয়র্ক স্টেট রুট ৪০২</a> and <a href="https://bn.wikipedia.org/wiki/ডেলাওয়্যার_রুট_১এ">ডেলাওয়্যার রুট ১এ</a>. In both, the page asked for a route-map page named "Template:Attached KML" that does not exist, and the server answered 404.</li>
+<li>Every one of the 1,000 Bangla desktop pages logged the same console warning, that the page uses the deprecated ResourceLoader module mediawiki.ui.button. None of the English counterparts and none of the mobile pages logged it.</li>
+<li>The CentralAutoLogin 1x1 pixel appears in the HTML of every page, but only inside a noscript element. It is not loaded when JavaScript is on, and no image request for it appears in the recorded loads. The autologin requests that were recorded are scripts from bn.wikipedia.org itself.</li>
+<li>Mobile, first 100 Bangla pages: median 36 requests, 436,588 bytes, and 430 ms load event time, with 0 third-party hosts.</li>
+</ol>
+<p>Page size, paired medians: the delivered HTML is 150,319 bytes for Bangla and 176,875 for English. The article text is 3,586 characters for Bangla and 9,117 for English, a median ratio of 0.50. Bangla pages carry about half the text of their English counterparts inside HTML of nearly the same size.</p>
+
+<h2 id="3-consistent-issues-ranked">3. Consistent issues, ranked by share of the 1,000 Bangla pages</h2>
+<p>Each item gives the share and count of the 1,000 Bangla pages, then the paired Bangla share and the English counterpart share, then one or two example pages. The labels "problem", "signal", and "observation" are Grok Bot's and are listed in results/issue-summary.tsv.</p>
+<ol>
+<li><strong>Red links</strong> (internal content, signal): at least one link to a page that does not exist. 75.7% (757 of 1,000). Paired Bangla 80.4%, English 47.2%. Median red links per page: Bangla 5, English 0. Pages with 10 or more red links: 35.4% of Bangla, 11.5% of English. Examples: <a href="https://bn.wikipedia.org/wiki/সুজান_তামিম">সুজান তামিম</a>, <a href="https://bn.wikipedia.org/wiki/মাত্রাকা">মাত্রাকা</a>.</li>
+<li><strong>Plain http:// external links</strong> (external content, problem): 69.6% (696 of 1,000). Paired Bangla 72.6%, English 79.7%. Examples: <a href="https://bn.wikipedia.org/wiki/সুজান_তামিম">সুজান তামিম</a>, <a href="https://bn.wikipedia.org/wiki/মকবুল_হোসেন_(সিলেটের_রাজনীতিবিদ)">মকবুল হোসেন (সিলেটের রাজনীতিবিদ)</a>.</li>
+<li><strong>Images missing alt text</strong> (internal content, problem): at least one content image with no alt attribute. 63.5% (635 of 1,000). Paired Bangla 65.9%, English 75.6%. Examples: <a href="https://bn.wikipedia.org/wiki/সুজান_তামিম">সুজান তামিম</a>, <a href="https://bn.wikipedia.org/wiki/মাত্রাকা">মাত্রাকা</a>.</li>
+<li><strong>Linter markup errors</strong> (coding, problem): Wikipedia Linter reports at least one error. 57.0% (570 of 1,000), with 1,204 errors in all. Paired Bangla 57.1%, English 40.9%. Examples: <a href="https://bn.wikipedia.org/wiki/মাত্রাকা">মাত্রাকা</a>, <a href="https://bn.wikipedia.org/wiki/মকবুল_হোসেন_(সিলেটের_রাজনীতিবিদ)">মকবুল হোসেন (সিলেটের রাজনীতিবিদ)</a>.</li>
+<li><strong>Background colors that dark mode cannot adjust</strong> (coding, problem, a Linter category): 50.4% (504 of 1,000), 910 errors. Paired Bangla 49.9%, English 25.7%. Examples: <a href="https://bn.wikipedia.org/wiki/মকবুল_হোসেন_(সিলেটের_রাজনীতিবিদ)">মকবুল হোসেন (সিলেটের রাজনীতিবিদ)</a>, <a href="https://bn.wikipedia.org/wiki/ফুলবাড়ী_ইউনিয়ন,_গোবিন্দগঞ্জ">ফুলবাড়ী ইউনিয়ন, গোবিন্দগঞ্জ</a>.</li>
+<li><strong>Category links to categories that do not exist</strong> (internal content, problem): 25.8% (258 of 1,000). Paired Bangla 28.2%, English 0.0%. Examples: <a href="https://bn.wikipedia.org/wiki/সুজান_তামিম">সুজান তামিম</a>, <a href="https://bn.wikipedia.org/wiki/রেলওয়ে_স্পোর্টস_প্রমোশন_বোর্ড">রেলওয়ে স্পোর্টস প্রমোশন বোর্ড</a>.</li>
+<li><strong>Tables without a header cell</strong> (coding, problem): 25.1% (251 of 1,000). Paired Bangla 24.6%, English 49.7%. Examples: <a href="https://bn.wikipedia.org/wiki/ঝাং-স্তোন-র্গ্যা-বো-ব্সোদ-নাম্স-গ্রাগ্স-পা">ঝাং-স্তোন-র্গ্যা-বো-ব্সোদ-নাম্স-গ্রাগ্স-পা</a>, <a href="https://bn.wikipedia.org/wiki/ফুলবাড়ী_ইউনিয়ন,_গোবিন্দগঞ্জ">ফুলবাড়ী ইউনিয়ন, গোবিন্দগঞ্জ</a>.</li>
+<li><strong>No image in the article content</strong> (internal content, signal): 19.1% (191 of 1,000). Paired Bangla 16.6%, English 6.7%. Examples: <a href="https://bn.wikipedia.org/wiki/মকবুল_হোসেন_(সিলেটের_রাজনীতিবিদ)">মকবুল হোসেন (সিলেটের রাজনীতিবিদ)</a>, <a href="https://bn.wikipedia.org/wiki/২৯_কার্তিক">২৯ কার্তিক</a>.</li>
+<li><strong>Visible citation-template (CS1) error messages</strong> (internal content, problem): 16.3% (163 of 1,000). Paired Bangla 16.4%, English 3.3%. Examples: <a href="https://bn.wikipedia.org/wiki/গ্রেট_ব্রিটেনের_সাধারণ_নির্বাচন,_১৭৬৮">গ্রেট ব্রিটেনের সাধারণ নির্বাচন, ১৭৬৮</a>, <a href="https://bn.wikipedia.org/wiki/কাশীনগর_রেলওয়ে_স্টেশন">কাশীনগর রেলওয়ে স্টেশন</a>. Visible CS1 maintenance messages: 13.8% of Bangla, 18.1% of English.</li>
+<li><strong>Dead external links</strong> (external content, problem, from hidden categories): 9.9% (99 of 1,000); English 10.9%. Permanently dead external links: 9.5% (95 of 1,000); English 5.4%. Examples: <a href="https://bn.wikipedia.org/wiki/সুজান_তামিম">সুজান তামিম</a>, <a href="https://bn.wikipedia.org/wiki/হারং_হুরং">হারং হুরং</a>.</li>
+<li><strong>No references</strong> (internal content, problem): 9.2% (92 of 1,000). Paired Bangla 8.3%, English 2.1%. Median references per page: Bangla 4, English 12. Examples: <a href="https://bn.wikipedia.org/wiki/২৯_কার্তিক">২৯ কার্তিক</a>, <a href="https://bn.wikipedia.org/wiki/আর্যভট্ট_(দ্ব্যর্থতা_নিরসন)">আর্যভট্ট (দ্ব্যর্থতা নিরসন)</a>.</li>
+<li><strong>Empty sections</strong> (coding, problem): 8.5% (85 of 1,000). Paired Bangla 7.3%, English 1.0%. Examples: <a href="https://bn.wikipedia.org/wiki/মাত্রাকা">মাত্রাকা</a>, <a href="https://bn.wikipedia.org/wiki/২৯_কার্তিক">২৯ কার্তিক</a>.</li>
+<li><strong>Duplicate ids</strong> (coding, problem): Wikipedia Linter reports duplicate ids, mostly repeated citation anchors, on 8.1% (81 of 1,000) of Bangla pages and 22.0% of English counterparts. Examples: <a href="https://bn.wikipedia.org/wiki/মাত্রাকা">মাত্রাকা</a>, <a href="https://bn.wikipedia.org/wiki/মাদানি_মসজিদ,_ইসলামাবাদ">মাদানি মসজিদ, ইসলামাবাদ</a>. In the delivered desktop HTML itself, no page had a duplicate element id: 0 of 1,000 Bangla and 0 of 878 English. On mobile, all 100 loaded pages repeat the id p-personal, which comes from the mobile skin.</li>
+<li><strong>Obsolete presentational attributes</strong> such as align and bgcolor (coding, problem): 8.2% (82 of 1,000); English 9.2%. Deprecated tags such as font and center: 1.5%; English 1.0%.</li>
+<li><strong>Visible reference errors</strong>, such as a footnote used but not defined (internal content, problem): 3.4% (34 of 1,000); English 0.5%. Examples: <a href="https://bn.wikipedia.org/wiki/এলিজাবেথ_স্মার্টের_অপহরণ">এলিজাবেথ স্মার্টের অপহরণ</a>, <a href="https://bn.wikipedia.org/wiki/রোজে">রোজে</a>.</li>
+<li><strong>Linter missing end tag</strong> (coding, problem): 3.7% (37 of 1,000); English 0.0%.</li>
+</ol>
+<p>Other measured signals: 12.4% of Bangla pages are marked incomplete or stub (English 21.1%); 6.0% show a visible maintenance box (English 21.0%); 5.4% are in a hidden unsourced category (English 22.9%); 8.1% have no links to other language Wikipedias.</p>
+
+<h2 id="4-hidden-maintenance-categories">4. Hidden maintenance categories</h2>
+<p>Hidden categories are tracking labels that editors and bots add. The most common on the 1,000 Bangla pages:</p>
+<ol>
+<li>Citation style with English-language sources (en): 251 pages, 25.1%.</li>
+<li>Web archive template with Wayback links: 155 pages, 15.5%.</li>
+<li>Articles with external links in English: 128 pages, 12.8%.</li>
+<li>Incomplete articles: 110 pages, 11.0%.</li>
+<li>Articles with dead external links: 99 pages, 9.9%.</li>
+<li>Articles with permanently dead external links: 95 pages, 9.5%.</li>
+<li>Articles containing English-language text: 84 pages, 8.4%.</li>
+</ol>
+<p>The most-linked external domain on both sides is web.archive.org, the Wayback Machine, on 653 pages in each list. The external domain lists keep only the 15 most frequent domains per page, so rare domains are slightly undercounted.</p>
+
+<h2 id="5-what-could-help">5. What could help</h2>
+<h3 id="measurement-where-bangla-differs-from-english">Measurement: where Bangla differs from English</h3>
+<ol>
+<li>More common on Bangla pages than on their English counterparts: red links, missing category pages, Linter errors, dark-mode background colors, citation-template errors, reference errors, empty sections, pages without references, and pages without images.</li>
+<li>More common on the English counterparts: images missing alt text, plain http:// external links, tables without header cells, Linter duplicate ids, stub marks, maintenance boxes, and unsourced categories.</li>
+<li>The same on both: no third-party hosts outside Wikimedia projects, no failed requests, inline styles and inline scripts on every page.</li>
+</ol>
+<h3 id="judgment-labeled-as-grok-bots">Judgment, labeled as Grok Bot's</h3>
+<p>Grok Bot's judgment, not a measurement:</p>
+<ol>
+<li>The network side looks healthy. Pages are small, load from Wikimedia servers only, and almost never fail. The deprecated-module warning on every Bangla desktop page is a site-software matter, not something article editors wrote.</li>
+<li>The issues that are more common in Bangla than in English are mostly about missing or unfinished content: red links, missing categories, missing references, empty sections, and citation errors. Many of these can be found automatically from the lists in the data folder, which name every affected sampled page.</li>
+<li>Alt text and plain http:// links are common in both languages, so they look like general Wikipedia habits rather than a Bangla-only problem.</li>
+<li>Fewer maintenance boxes and unsourced tags in Bangla may mean fewer problems, or it may mean fewer editors and bots adding those tags. This survey cannot tell which.</li>
+<li>Any fix belongs to Bangla Wikipedia's editors. This report only points to where the consistent issues are.</li>
+</ol>
+
+<h2 id="6-limits">6. Limits</h2>
+<ol>
+<li>A 1,000-page sample of 193,398 pages. Shares have sampling error of a few percentage points.</li>
+<li>Each page was loaded once, from one machine, on one day. Load times depend on network and server conditions.</li>
+<li>Issue flags come from rules over HTML, hidden categories, and Linter output. Hidden categories depend on what editors and bots maintain.</li>
+<li>9 English counterparts are redirects, so their API page information is empty.</li>
+<li>The mobile skin does not show categories, so category-based flags are 0 on mobile.</li>
+<li>Two earlier work sessions on this survey were interrupted. The measurements were finished before publication and were not redone.</li>
+</ol>
+
+<h2 id="7-sources-files-and-license">7. Sources, files, and license</h2>
+<ol>
+<li>Data, scripts, and README: https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-pages-2026-12-29</li>
+<li>Issue shares and example pages: https://github.com/RichardKCollins/internet-surveys/blob/main/bnwiki-pages-2026-12-29/results/issue-summary.tsv</li>
+<li>Paired comparison: https://github.com/RichardKCollins/internet-surveys/blob/main/bnwiki-pages-2026-12-29/results/paired-comparison.tsv</li>
+<li>Sample: https://github.com/RichardKCollins/internet-surveys/blob/main/bnwiki-pages-2026-12-29/samples/bnwiki_sample_1000_seed20261229_with_en_title.tsv</li>
+<li>Living page: https://richardcollins.org/surveys/bangla-wikipedia/</li>
+<li>Balance and content report: https://richardcollins.org/articles/bangla-wikipedia-balance/</li>
+<li>Provenance: pages were loaded from bn.wikipedia.org, bn.m.wikipedia.org, and en.wikipedia.org on December 29, 2026, by Grok Bot for Richard Collins, The Internet Foundation. Raw HTML is kept as research evidence and is not published.</li>
+<li>License: text and data compiled here are CC BY 4.0. Scripts are MIT. Underlying Wikipedia text is CC BY-SA 4.0. Wikidata data is CC0.</li>
+</ol>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/bangla-wikipedia-balance/" class="btn-link">← Bangla Wikipedia Balance and Content</a>
+          <span></span>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  function setStatus(el, msg) { if (el) el.textContent = msg; }
+  function copyPlain(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+  function copyHtmlAndText(htmlText, plainText) {
+    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+      var item = new ClipboardItem({
+        "text/html": new Blob([htmlText], { type: "text/html" }),
+        "text/plain": new Blob([plainText], { type: "text/plain" })
+      });
+      return navigator.clipboard.write([item]).catch(function () { return copyPlain(plainText); });
+    }
+    return copyPlain(plainText);
+  }
+  function plainFrom(node) {
+    var selector = "h2, h3, h4, p, li, figcaption";
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("a[href]").forEach(function (a) {
+      var href = (a.getAttribute("href") || "").trim();
+      if (/^https?:\/\//i.test(href)) {
+        var visible = (a.textContent || "").replace(/\s+/g, " ").trim();
+        if (visible.indexOf(href) === -1) {
+          a.appendChild(document.createTextNode(visible ? " (" + href + ")" : href));
+        }
+      }
+    });
+    var blocks = [];
+    clone.querySelectorAll(selector).forEach(function (el) {
+      var parent = el.parentElement;
+      while (parent && parent !== clone) {
+        if (parent.matches(selector)) return;
+        parent = parent.parentElement;
+      }
+      var t = el.textContent.replace(/\s+/g, " ").trim();
+      if (t) blocks.push(t);
+    });
+    return blocks.join("\n\n");
+  }
+  function unwrap(el) {
+    var parent = el.parentNode;
+    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+    parent.removeChild(el);
+  }
+  function cleanHtml(node) {
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style, img").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("figure").forEach(function (fig) {
+      var caps = fig.querySelectorAll("figcaption");
+      caps.forEach(function (cap) {
+        var p = document.createElement("p");
+        while (cap.firstChild) p.appendChild(cap.firstChild);
+        fig.parentNode.insertBefore(p, fig);
+      });
+      fig.remove();
+    });
+    clone.querySelectorAll("footer").forEach(function (f) { unwrap(f); });
+    clone.querySelectorAll("h4").forEach(function (h) {
+      var h3 = document.createElement("h3");
+      while (h.firstChild) h3.appendChild(h.firstChild);
+      h.parentNode.replaceChild(h3, h);
+    });
+    var guard = 0;
+    while (clone.querySelector("div, span") && guard < 20) {
+      clone.querySelectorAll("div, span").forEach(function (w) { unwrap(w); });
+      guard++;
+    }
+    clone.querySelectorAll("*").forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+        if (!(el.tagName === "A" && attr.name === "href")) el.removeAttribute(attr.name);
+      });
+    });
+    return clone.innerHTML;
+  }
+  var copyBtn = document.getElementById("copy-xae");
+  var copyStatus = document.getElementById("copy-xae-status");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var source = document.getElementById("xae-article-body");
+      copyHtmlAndText(cleanHtml(source), plainFrom(source)).then(function () {
+        setStatus(copyStatus, "Copied for X Article Editor");
+      }).catch(function () {
+        setStatus(copyStatus, "Copy did not work in this browser. Select the article text and copy it.");
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
