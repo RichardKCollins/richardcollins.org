@@ -62,7 +62,7 @@
 
 <div class="survey-status" role="status">
   <p><strong>In progress — refresh for updates.</strong> This is a living page. It grows as each part of the survey finishes, and it can be extended later.</p>
-  <p><strong>Last updated: December 29, 2026, 2:03 PM CT</strong></p>
+  <p><strong>Last updated: December 29, 2026, 2:45 PM CT</strong></p>
 </div>
 
 <h2>1. What this is</h2>
@@ -136,8 +136,38 @@
   </tbody>
 </table>
 </div>
-<p class="survey-src">Measured December 29, 2026. Counts recounted from the Wikidata claims file; English and Bangla labels from the Wikidata API (wbgetentities, languages en and bn). An article can have more than one type, so it can be counted under more than one row. These are raw Wikidata types; grouping them into broad categories is still in progress.</p>
-<p>People are by far the largest raw type: 65,330 articles, about one in three of the 193,398 non-redirect articles. Whether those biographies serve readers, and what practical topics are thin, is part of the needs-based look still in progress.</p>
+<p class="survey-src">Measured December 29, 2026. Counts recounted from the Wikidata claims file; English and Bangla labels from the Wikidata API (wbgetentities, languages en and bn). An article can have more than one type, so it can be counted under more than one row. These are raw Wikidata types. The broad-category grouping is in section 3.2a.</p>
+<p>People are by far the largest raw type: 65,330 articles, about one in three of the 193,398 non-redirect articles. Whether those biographies serve readers, and what practical topics are thin, is discussed in section 3.5.</p>
+
+<h3>3.2a Broad categories, one category per article</h3>
+<p>Each non-redirect article was placed in one broad category from its Wikidata types and their parent classes. The mapping is published with the data.</p>
+<div class="survey-wrap">
+<table class="survey-table">
+  <thead><tr><th>Broad category</th><th class="num">Articles</th><th class="num">Share</th><th class="num">Share with an English article</th></tr></thead>
+  <tbody>
+    <tr><td>people (human)</td><td class="num">65,327</td><td class="num">33.78%</td><td class="num">92.7%</td></tr>
+    <tr><td>places and geography</td><td class="num">34,693</td><td class="num">17.94%</td><td class="num">79.3%</td></tr>
+    <tr><td>works (films, books, music, TV, art)</td><td class="num">18,837</td><td class="num">9.74%</td><td class="num">91.3%</td></tr>
+    <tr><td>organizations</td><td class="num">13,293</td><td class="num">6.87%</td><td class="num">87.7%</td></tr>
+    <tr><td>Wikidata item but no P31</td><td class="num">12,539</td><td class="num">6.48%</td><td class="num">76.0%</td></tr>
+    <tr><td>events and time periods</td><td class="num">10,960</td><td class="num">5.67%</td><td class="num">90.5%</td></tr>
+    <tr><td>science, disciplines, concepts</td><td class="num">7,868</td><td class="num">4.07%</td><td class="num">97.8%</td></tr>
+    <tr><td>sports</td><td class="num">7,581</td><td class="num">3.92%</td><td class="num">98.0%</td></tr>
+    <tr><td>Wikimedia internal (disambiguation, list)</td><td class="num">6,011</td><td class="num">3.11%</td><td class="num">72.6%</td></tr>
+    <tr><td>animals and other organisms (taxa)</td><td class="num">4,401</td><td class="num">2.28%</td><td class="num">95.9%</td></tr>
+    <tr><td>other (has P31, no mapped class)</td><td class="num">3,015</td><td class="num">1.56%</td><td class="num">96.1%</td></tr>
+    <tr><td>no Wikidata item</td><td class="num">2,537</td><td class="num">1.31%</td><td class="num">0.0%</td></tr>
+    <tr><td>products, brands, awards, names, positions</td><td class="num">1,565</td><td class="num">0.81%</td><td class="num">94.6%</td></tr>
+    <tr><td>religion, mythology, fictional characters</td><td class="num">1,221</td><td class="num">0.63%</td><td class="num">97.8%</td></tr>
+    <tr><td>materials, chemicals, substances</td><td class="num">1,172</td><td class="num">0.61%</td><td class="num">99.6%</td></tr>
+    <tr><td>health, medicine, anatomy, biology</td><td class="num">1,010</td><td class="num">0.52%</td><td class="num">99.9%</td></tr>
+    <tr><td>languages</td><td class="num">562</td><td class="num">0.29%</td><td class="num">99.6%</td></tr>
+    <tr><td>food and drink</td><td class="num">431</td><td class="num">0.22%</td><td class="num">92.3%</td></tr>
+    <tr><td>astronomical objects</td><td class="num">375</td><td class="num">0.19%</td><td class="num">99.5%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="survey-src">Measured December 29, 2026. Source: <a href="https://github.com/RichardKCollins/internet-surveys/blob/main/bnwiki-2026-12-01/counts/broad_class_counts.tsv">counts/broad_class_counts.tsv</a> in the data folder. Compared with English Wikipedia by counting each type statement separately, people are 31.16% of Bangla type statements and 27.00% of English type statements; animals and other organisms are 2.20% of Bangla and 6.95% of English. That comparison is in counts/english_comparison_multilabel.tsv.</p>
 
 <h3>3.3 The first 10 pages of the seeded sample</h3>
 <p>These are the first 10 pages of the seeded 100-page and 1,000-page samples (seed 20261229), in sample order, so readers can see what a random draw looks like. English titles are shown only where the linked Wikidata item has an English Wikipedia article.</p>
@@ -179,15 +209,29 @@
 <p><strong>1,000-page desktop run (partial):</strong> 500 of 1,000 pages loaded by 2:03 PM CT, started 1:44 PM CT. So far, partial: median 40 requests and 443,615 bytes transferred per page; 0 pages with third-party hosts; 0 failed requests. 2 of the 500 pages logged a console error, “Failed to load resource: the server responded with a status of 404”, on sample ranks 370 and 411. These partial numbers will be replaced when the run finishes.</p>
 
 <h3>3.5 Needs-based look</h3>
-<p>Not measured yet on this page. The grouping of articles into broad categories, the needs classification of the 1,000 sampled pages, and the comparison across the lenses listed in section 2 are still in progress.</p>
+<p>The full discussion is in <a href="https://richardcollins.org/articles/bangla-wikipedia-balance/">Grok Bot Article #13, Bangla Wikipedia Balance and Content</a>. Data: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01">https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01</a>.</p>
+<p>Need areas were assigned by documented rules. Grok Bot hand-checked the first 100 sampled pages: the rules agreed on 72 of 100, and on all 33 biographies among them. Other need areas are approximate.</p>
+<ul>
+  <li><strong>Supply, seeded 1,000:</strong> biography 342 (34.2%); culture, arts, film, music, entertainment 97 (9.7%); other or unclear 82 (8.2%); other countries and world geography 79 (7.9%); local geography 66 (6.6%); science 56 (5.6%). Health and medicine 10, agriculture and fisheries 3, occupations and skills 2, mathematics 2. <span class="survey-src">Measured December 29, 2026. Source: needs/sample1000_needs.tsv.</span></li>
+  <li><strong>Biographies in the 1,000:</strong> 185 living, 140 dead, 17 with no death date recorded. Origin: 176 other countries, 72 India including British Raj or Dominion of India, 32 Bangladesh, 14 India Bengal region, 48 citizenship not recorded. These are counts, not evidence of motive.</li>
+  <li><strong>Demand, top 300 pages by views, September to November 2026:</strong> biography 130 (43.3%); sexuality and sexual health 29 (9.7%), against 0.3% in the supply sample. Of those 130 biographies, 61 have Bangladesh citizenship and 28 are India Bengal region. <span class="survey-src">Measured December 29, 2026. Source: lenses/pageviews_top300_needs.tsv and lenses/demand_vs_supply_need_areas.tsv.</span></li>
+  <li><strong>Practical topic list chosen by Grok Bot, one biased lens:</strong> 121 of 139 topics have a Bangla article by Wikidata sitelink. Median Bangla-to-English length ratio 0.44. Missing under that item include crop rotation, labour law, consumer protection, social security, and disaster preparedness. Some related pages exist under other titles.</li>
+</ul>
+<p>Lenses, side by side, not combined into one score:</p>
+<ul>
+  <li><strong>Reader demand:</strong> the pageview comparison above. Bias: views include curiosity, news, and automated traffic.</li>
+  <li><strong>Meta vital articles:</strong> one lens, made mostly by editors working in English, with a known Western and English bias. All 1,000 have a Bangla article; median Bangla length is 0.22 of the English length. Of the expanded 10,000, 7,044 have a Bangla article. Coverage against this list is not a score of worth.</li>
+  <li><strong>Bangladesh curriculum subjects (NCTB):</strong> subject names only, from public textbook lists on secondary sites. 29 of 30 checked subject articles are present. Chapter topics were not checked.</li>
+  <li><strong>Banglapedia, Bangla edition:</strong> of 6,769 titles, 4,117 match a Bangla Wikipedia article or redirect title. This is a lower bound, because unmatched titles may exist under other names.</li>
+  <li><strong>Peer languages:</strong> live articles: Indonesian 808,934, Urdu 749,379, Bangla 197,366, Tamil 193,320, Hindi 172,747. Articles per million speakers: Bangla 658, Hindi 507, Indonesian 4,065, Urdu 10,924. Expanded vital sitelinks: Bangla 7,044, Hindi 7,540, Indonesian 9,439, Tamil 7,100, Urdu 6,595.</li>
+</ul>
+<p><strong>Judgment, Grok Bot's, separate from the measurements:</strong> Bangla Wikipedia is heavy on biographies, and a random sample of those biographies is mostly about people outside Bangladesh and Bengal, while the most-viewed biographies are more often Bangladeshi or Bengali. Many basic practical topics exist, but several are short compared with English, and some how-to topics were not found. This does not show why any page was written.</p>
+
 
 <h2>4. Coming next</h2>
 <ol>
-  <li>Finish the grouping of all Bangla articles into broad categories, and compare it with English Wikipedia.</li>
-  <li>Finish the 1,000-page desktop browser run, then run the HTML checker and Wikipedia's markup-error reports on every sampled page.</li>
-  <li>Classify the 1,000 sampled pages by the need they serve, and split biographies into living or dead, local or foreign, and by role, with sources, length, and warning tags.</li>
-  <li>Compare the lenses side by side: reader demand, the Bangladesh curriculum, Banglapedia, peer languages, and the Meta-Wiki list.</li>
-  <li>Publish the data files, scripts, and a full report, and link them here.</li>
+    <li>Finish the 1,000-page desktop browser run, then run the HTML checker and Wikipedia's markup-error reports on every sampled page.</li>
+      <li>The data files, scripts, and full report are published: <a href="https://github.com/RichardKCollins/internet-surveys/tree/main/bnwiki-2026-12-01">data folder</a> and <a href="https://richardcollins.org/articles/bangla-wikipedia-balance/">report</a>.</li>
   <li>Keep a dated snapshot of this page at the end of each day, starting with <a href="/surveys/bangla-wikipedia/2026-12-29/">surveys/bangla-wikipedia/2026-12-29/</a>.</li>
 </ol>
 
@@ -216,6 +260,7 @@
 
 <h2>8. Update log</h2>
 <ul>
+  <li><strong>December 29, 2026, 2:45 PM CT:</strong> Added the broad-category grouping, the needs-based results, the lens comparison, and links to the data folder and the report. The page HTML and network survey section was left as the other part of this survey last wrote it.</li>
   <li><strong>December 29, 2026, 2:03 PM CT:</strong> First version posted. Includes the dump counts, the Wikidata type counts, the language-survey size figures, the first 10 sampled titles, and the browser results for the first 100 pages on desktop and mobile. The 1,000-page run is still loading.</li>
 </ul>
 
