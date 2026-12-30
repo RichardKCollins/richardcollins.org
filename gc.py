@@ -970,6 +970,10 @@ def write_readme(root, src_info, msgs, convs, through, fts, media_folder, media,
     A('   link), or the conversation starts with Grok, the name is the opening of Grok\'s first answer, with')
     A('   Markdown removed. The column name_basis says which. It is derived here; it is not a title from Grok.')
     A('   The archive has no titles.')
+    A('5. Times are shown in UTC and in America/Chicago (CST or CDT).')
+    A('6. Referenced posts are linked as https://x.com/i/status/<post id>.')
+    A('7. chatId in the X archive is a number. Conversations on grok.com use different ids (UUIDs), so the')
+    A('   two cannot be matched by id alone; match by date, time and opening words.')
     A('8. data/tweets.js and data/note-tweet.js are read if present. note-tweet.js has no post id, so each long')
     A('   text is matched to tweets.js by time (within 3 seconds) and opening text. Your posts that contain a')
     A('   Grok share link (x.com/i/grok/share, twitter.com/i/grok/share, grok.com/share) are listed.')
@@ -980,10 +984,6 @@ def write_readme(root, src_info, msgs, convs, through, fts, media_folder, media,
     A('   possible: the handle of the poster appears in the chat, within 1 day after it.')
     A('   If more than one chat fits, the post is left unmatched as ambiguous. These links are derived by this')
     A('   program; X does not record which conversation a share link belongs to.')
-    A('5. Times are shown in UTC and in America/Chicago (CST or CDT).')
-    A('6. Referenced posts are linked as https://x.com/i/status/<post id>.')
-    A('7. chatId in the X archive is a number. Conversations on grok.com use different ids (UUIDs), so the')
-    A('   two cannot be matched by id alone; match by date, time and opening words.')
     A('')
     A('Counts')
     A('------')
@@ -1527,6 +1527,15 @@ def leading_handle(text):
     return m.group(1) if m else ''
 
 
+def norm_match(text):
+    """Text prepared for comparison: HTML entities unescaped, links (including t.co) removed,
+    leading @handles removed, whitespace normalized, lower case."""
+    t = html.unescape(text or '')
+    t = ANY_URL_RE.sub(' ', t)
+    t = re.sub(r'^\s*(@\w+\s*)+', ' ', t)
+    return clean_ws(t).lower()
+
+
 def reply_body(text):
     s = text or ''
     s = ANY_URL_RE.sub(' ', s)
@@ -1594,7 +1603,7 @@ def link_posts_and_chats(convs, msgs):
 
     def lowtext(c):
         if c['lowtext'] is None:
-            c['lowtext'] = '\n'.join(m['text'] for m in c['msgs']).lower()
+            c['lowtext'] = '\n'.join(norm_match(m['text']) for m in c['msgs'])
         return c['lowtext']
 
     def follows(c, s):
@@ -1629,7 +1638,7 @@ def link_posts_and_chats(convs, msgs):
                 continue
         body = s['body']
         if len(body) >= 25:
-            needle = body[:120].lower()
+            needle = norm_match(body)[:120]
             cands = [c for c in convs if within(c, s, 3) and needle in lowtext(c)]
             if len(cands) == 1:
                 s.update(chat=cands[0], method='the text of your reply appears in the chat, and the reply came within 3 days after the chat',
