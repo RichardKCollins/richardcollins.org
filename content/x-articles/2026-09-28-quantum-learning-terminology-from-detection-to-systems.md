@@ -249,10 +249,10 @@ There is a genuinely nontrivial result underneath the terminology: near the vacu
 
 <p class="x-unstyled"><strong>Quantum learning terminology - From Detection to Systems</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HTSiTcgWEAApiUx.jpg"><img src="/assets/images/articles/HTSiTcgWEAApiUx.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTSiTcgWEAApiUx.jpg"><img src="/assets/images/articles/HTSiTcgWEAApiUx.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Quantum learning terminology - From Detection to Systems</figcaption></figure>
 
 <p class="x-unstyled"><strong>Quantum learning terminology - Where this Paper Fits</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HTSi3I0XAAA3PFP.jpg"><img src="/assets/images/articles/HTSi3I0XAAA3PFP.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTSi3I0XAAA3PFP.jpg"><img src="/assets/images/articles/HTSi3I0XAAA3PFP.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Quantum learning terminology - Where this Paper Fits</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>

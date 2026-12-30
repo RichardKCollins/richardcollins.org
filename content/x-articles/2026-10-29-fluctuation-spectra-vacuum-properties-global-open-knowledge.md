@@ -678,7 +678,7 @@ Research paper: <a href="https://arxiv.org/abs/2610.37541" target="_blank" rel="
 
 <p class="x-unstyled"><strong>OpenAI GPT produced: </strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HVyqDCJXQAEEmm0.jpg"><img src="/assets/images/articles/HVyqDCJXQAEEmm0.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HVyqDCJXQAEEmm0.jpg"><img src="/assets/images/articles/HVyqDCJXQAEEmm0.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">A Global Open Knowledge System for the Internet</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT:  </strong>I am using this for the article, but I would leave out the word &quot;scientific&quot;.  I used this one example to explain some things, but the fragmentation and lack of common global knowledge is a failing of publishing and sharing, not any one science or physics or profession or subject or discipline or topic.</p>
 

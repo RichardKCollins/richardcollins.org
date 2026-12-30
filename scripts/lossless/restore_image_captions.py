@@ -10,8 +10,9 @@ Only that text is inserted; nothing else changes.
 
 A caption is skipped (and listed) when:
 - it is already a <figcaption> under that image,
-- its text already appears in the article body (content file or built page),
 - the image's figure is not found exactly once in the content file or the built page.
+A caption is still inserted when the same text also appears in the article body, because
+X shows both the body text and the caption.
 Writes a JSON report; prints only the report file name.
 """
 import html, json, re, sys
@@ -28,10 +29,7 @@ def find(o, k):
             r = find(v, k)
             if r is not None: return r
 
-def norm(s):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
-
-def body_of_md(t):
+def body_start(t):
     return t.split("---", 2)[2] if t.startswith("---") else t
 
 def body_of_page(t):
@@ -80,11 +78,9 @@ def main():
                 report["skipped"].append({**entry, "reason": f"figure found {len(mf)} times in content and {len(pf)} times in page"}); continue
             if "<figcaption" in mf[0] or "<figcaption" in pf[0]:
                 report["skipped"].append({**entry, "reason": "caption already present as <figcaption>"}); continue
-            nc = norm(c)
-            in_md = nc in norm(body_of_md(mt)); pb = body_of_page(pt)
-            in_pg = pb is None or nc in norm(pb)
-            if in_md or in_pg:
-                report["skipped"].append({**entry, "reason": "caption text already appears in the body" + (" (content file)" if in_md else "") + (" (built page)" if in_pg else "")}); continue
+            pb = body_of_page(pt)
+            if pb is None or pb.count(pf[0]) != 1 or body_start(mt).count(mf[0]) != 1:
+                report["skipped"].append({**entry, "reason": "image figure is not exactly once inside the article body"}); continue
             cap_html = f'<figcaption class="x-caption">{html.escape(c, quote=False)}</figcaption>'
             new_mf = mf[0][:-len("</figure>")] + cap_html + "</figure>"
             new_pf = pf[0][:-len("</figure>")] + cap_html + "</figure>"

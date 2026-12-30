@@ -409,7 +409,7 @@ published_at_utc: '2026-10-29T18:48:55.000Z'
 
 <p class="x-unstyled">and I’ll regenerate it in that richer style: keeping the engaging 3D flux tube, the lattice-QCD panel, the related-phenomena panel, and a more faithful potential-energy panel.</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HV0Gy80WgAAf3SZ.jpg"><img src="/assets/images/articles/HV0Gy80WgAAf3SZ.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HV0Gy80WgAAf3SZ.jpg"><img src="/assets/images/articles/HV0Gy80WgAAf3SZ.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">QCD Flux Tubes: Geometry and Energy</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>
 

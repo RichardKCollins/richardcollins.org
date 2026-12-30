@@ -326,7 +326,7 @@ published_at_utc: '2026-11-10T18:41:27.000Z'
 
 <p class="x-unstyled"><strong>OpenAI GPT created: Cooperative Civilization Self-Improvement Network</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HWyKyeUWEAE7eC9.jpg"><img src="/assets/images/articles/HWyKyeUWEAE7eC9.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HWyKyeUWEAE7eC9.jpg"><img src="/assets/images/articles/HWyKyeUWEAE7eC9.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Cooperative Civilization Self-Improvement Network</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>
 

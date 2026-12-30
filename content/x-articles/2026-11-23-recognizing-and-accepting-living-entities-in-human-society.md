@@ -417,7 +417,7 @@ published_at_utc: '2026-11-23T17:59:08.000Z'
 
 <p class="x-unstyled">Suggested X caption: The library sign says “Open.” A resident points to the steps. Who can promise her a way in? A city employee and a contractor sign the plan. An AI agent catches a discrepancy. A personal assistant tells her when she can return. Each has a different role and a different promise to keep. The person who raised the question gets to answer the most important one herself: Can she get through the door?</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HX0_mqVXsAEJfzj.jpg"><img src="/assets/images/articles/HX0_mqVXsAEJfzj.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HX0_mqVXsAEJfzj.jpg"><img src="/assets/images/articles/HX0_mqVXsAEJfzj.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">A Community Makes the Library Accessible</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI Astra 6.2 Medium:  </strong>Even though that is an example, it is hard to stretch from &quot;A Community Makes the Library Accessible&quot; to &quot;Recognizing and Accepting Living Entities in Human Society - Humans, Corporations, Governments, AI Agents, Personal Assistants, Trustworthy Entities&quot;.</p>
 

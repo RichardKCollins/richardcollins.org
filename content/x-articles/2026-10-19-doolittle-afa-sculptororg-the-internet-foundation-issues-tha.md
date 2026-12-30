@@ -175,7 +175,7 @@ Given your foundational roots in AI from the 1960s, how do you see today&#x27;s 
 
 <p class="x-unstyled"><strong>OpenAI GPT produced:  </strong>The first rendered draft introduced questions that were never asked and confused the Tomb of the Unknown Soldier with a Doolittle memorial. I’m discarding that draft and rebuilding the image from the actual transcript, with the wording and chronology under tighter control.</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HVAosohWoAASvno.jpg"><img src="/assets/images/articles/HVAosohWoAASvno.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HVAosohWoAASvno.jpg"><img src="/assets/images/articles/HVAosohWoAASvno.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">The first rendered draft introduced questions that were never asked and confused the Tomb of the Unknown Soldier with a Doolittle memorial. I’m discarding that draft and rebuilding the image from the actual transcript, with the wording and chronology under tighter control.</figcaption></figure>
 
 <p class="x-unstyled"><strong>[ several problems creating an image ]<br>
 <br>

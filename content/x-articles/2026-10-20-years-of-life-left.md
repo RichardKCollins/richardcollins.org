@@ -523,10 +523,10 @@ published_at_utc: '2026-10-20T11:00:19.000Z'
 
 <p class="x-unstyled">Open Shared Lossless Formats for All Content</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HVEZL5pWEAAHop3.jpg"><img src="/assets/images/articles/HVEZL5pWEAAHop3.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HVEZL5pWEAAHop3.jpg"><img src="/assets/images/articles/HVEZL5pWEAAHop3.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Open Shared Lossless Formats for All Content</figcaption></figure>
 
 <p class="x-unstyled">Sharing AI Sessions and AI Generated Materials</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HVEZtAZW8AAxE39.jpg"><img src="/assets/images/articles/HVEZtAZW8AAxE39.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HVEZtAZW8AAxE39.jpg"><img src="/assets/images/articles/HVEZtAZW8AAxE39.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Sharing AI Sessions and AI Generated Materials</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>

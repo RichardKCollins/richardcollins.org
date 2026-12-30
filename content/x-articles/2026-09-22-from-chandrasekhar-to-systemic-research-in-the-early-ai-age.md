@@ -727,6 +727,6 @@ published_at_utc: '2026-09-23T01:31:34.000Z'
 <br>
 <strong>OpenAI GPT created:</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HS3VDqvW4AA4R57.jpg"><img src="/assets/images/articles/HS3VDqvW4AA4R57.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HS3VDqvW4AA4R57.jpg"><img src="/assets/images/articles/HS3VDqvW4AA4R57.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">From Academic Paths to Solar-System Builders</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>

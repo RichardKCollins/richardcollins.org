@@ -492,7 +492,7 @@ published_at_utc: '2026-10-04T00:25:33.000Z'
 
 <p class="x-unstyled"><strong>OpenAI GPT created:  </strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HTvojuIXMAAf7DD.jpg"><img src="/assets/images/articles/HTvojuIXMAAf7DD.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTvojuIXMAAf7DD.jpg"><img src="/assets/images/articles/HTvojuIXMAAf7DD.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Time Dependent Gravity and Magnetic Response</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote: </strong>Your explanation in writing disappeared and only the image remained. It was there, I could read it, but when you combined the image and writing in one step it failed.  The copy response button only got the image and the screen refreshed here and erased the writing. Please give your reasoning related to this &quot;Time Dependent Gravity and Magnetic Response&quot; graphic.</p>
 
