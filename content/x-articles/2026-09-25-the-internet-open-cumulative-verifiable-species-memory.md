@@ -532,13 +532,13 @@ AI₃ knowledge;</p>
 
 <p class="x-unstyled"><strong>OpenAI GPT created :</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HTFtyQAWkAARCH0.jpg"><img src="/assets/images/articles/HTFtyQAWkAARCH0.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTFtyQAWkAARCH0.jpg"><img src="/assets/images/articles/HTFtyQAWkAARCH0.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Foreign Policy, Find Global Development Transcript, Internet Footprint</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT :  </strong>Can you make a 2000x800 png image that shows the real global issues that the UN ought to be solving.  And, where they should be improving and helping all countries and humans (and AIs) improve.</p>
 
 <p class="x-unstyled"><strong>OpenAI GPT created :  </strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HTFvQcZW4AAEh_5.jpg"><img src="/assets/images/articles/HTFvQcZW4AAEh_5.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTFvQcZW4AAEh_5.jpg"><img src="/assets/images/articles/HTFvQcZW4AAEh_5.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Global Issues the UN ought to Help Solve, What the UN Should Help Improve.</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT : </strong>For the Internet Foundation, since it looks at all knowledge, and all humans, some things take effort, but are fairly simple to ask of AIs that would never stop improving, gathering, verifying, sharing, guiding, answering, finding things that need doing.  Looking at the whole conversation can you make a 2000x800 png image that shows this Internet Foundation goal, and how every group can use AIs to improve the human and AI memory?  The species memory that is supposed to help all people live lives with dignity and purpose.</p>
 

@@ -403,13 +403,13 @@ published_at_utc: '2026-11-23T17:59:08.000Z'
 
 <p class="x-unstyled"><strong>OpenAI Astra 6.2 Medium created: Suggested X caption:</strong> A reader steps into an alien’s world. Two people trace <em>x</em> back to the stretch of a real spring. An AI says, “I’ll remember,” and follows through. Each scene asks what lets someone follow a connection that another person already understands. In the last scene, that question becomes an everyday act of belonging: someone shows a newcomer how to make a cup of coffee.</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HX065MAWYAAmTzB.jpg"><img src="/assets/images/articles/HX065MAWYAAmTzB.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HX065MAWYAAmTzB.jpg"><img src="/assets/images/articles/HX065MAWYAAmTzB.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">How AIs might learn to belong.  How Might AIs Live and Work Among us?</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI Astra 6.2 Medium:  </strong>How about where the entity only lives as a voice or as an AI text interaction? Not a stylized humanoid toy robot. Or as a real human looking robot, or as a dog or cat or toy?</p>
 
 <p class="x-unstyled"><strong>OpenAI Astra 6.2 Medium created:  </strong>An AI might spend its entire life with someone as a voice in an earbud or as words on a screen. “Did the seeds come up?” means something between them because of what happened on Sunday. A lifelike human body, a dog, a cat, or a cloth rabbit would each invite a different kind of interaction. What would make the AI familiar in any of those forms? Perhaps you would recognize it by what it remembered to ask.</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HX08RS6XkAAqdnm.jpg"><img src="/assets/images/articles/HX08RS6XkAAqdnm.jpg" width="2000" height="800" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HX08RS6XkAAqdnm.jpg"><img src="/assets/images/articles/HX08RS6XkAAqdnm.jpg" width="2000" height="800" alt="" loading="lazy"></a><figcaption class="x-caption">How would you recognize the same AI? The same person, and organization representative?</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI Astra 6.2 Medium:  </strong>Recognizing and Accepting Living Entities in Human Society - Humans, Corporations, Governments, AI Agents, Personal Assistants, Trustworthy Entities</p>
 
@@ -421,7 +421,7 @@ published_at_utc: '2026-11-23T17:59:08.000Z'
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI Astra 6.2 Medium:  </strong>Even though that is an example, it is hard to stretch from &quot;A Community Makes the Library Accessible&quot; to &quot;Recognizing and Accepting Living Entities in Human Society - Humans, Corporations, Governments, AI Agents, Personal Assistants, Trustworthy Entities&quot;.</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HX0_ToKXEAA_8eQ.jpg"><img src="/assets/images/articles/HX0_ToKXEAA_8eQ.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HX0_ToKXEAA_8eQ.jpg"><img src="/assets/images/articles/HX0_ToKXEAA_8eQ.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">We recognize a friend across decades, a corporation after its founder retires, and a government as officeholders change. What would let us recognize an AI we know when our only contact is a voice or a line of text? Perhaps it remembers where our work left off. Acceptance asks something further: Is there a place for it to speak, ask questions, and take responsibility? Trust grows more specific still. I may rely on a personal assistant to remember a promise while reserving for myself the decision to make it.</figcaption></figure>
 
 <p class="x-unstyled"><strong>Conversation with OpenAI Astra 6.2 Medium at </strong><a href="https://chatgpt.com/share/6b047ecd-abb8-83ea-ae68-de862ae2e84c" target="_blank" rel="noopener">https://chatgpt.com/share/6b047ecd-abb8-83ea-ae68-de862ae2e84c</a></p>
 

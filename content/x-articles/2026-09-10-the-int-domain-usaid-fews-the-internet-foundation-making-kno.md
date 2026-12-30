@@ -465,7 +465,7 @@ Instead of using the Internet to make those underlying objects permanently avail
 
 <p class="x-unstyled"><strong>OpenAI GPT created an image.</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HR5ktV4WIAA55ir.jpg"><img src="/assets/images/articles/HR5ktV4WIAA55ir.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HR5ktV4WIAA55ir.jpg"><img src="/assets/images/articles/HR5ktV4WIAA55ir.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Persistent Accessible Knowledge</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT: </strong>I chose a title that is a bit long but seems to capture most of the discussion in the X article: &quot;The Int Domain, USAID, FEWS, Making Knowledge Accessible, Systemic Issues, Lossless Formats&quot;</p>
 
@@ -595,7 +595,7 @@ Instead of using the Internet to make those underlying objects permanently avail
 
 <p class="x-unstyled"><strong>OpenAI GPT made an image:</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HR5nqiUXYAEaACT.jpg"><img src="/assets/images/articles/HR5nqiUXYAEaACT.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HR5nqiUXYAEaACT.jpg"><img src="/assets/images/articles/HR5nqiUXYAEaACT.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">From Fragmented Data to Shared Knowledge</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT: </strong>Since USAID and  FEWS are part of my resume, perhaps you should make that &quot;today&quot; refer to my 28 years with the Internet Foundation.</p>
 

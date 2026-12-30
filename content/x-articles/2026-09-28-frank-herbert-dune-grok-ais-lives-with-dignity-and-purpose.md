@@ -366,7 +366,7 @@ Isolated Scripts:</strong> Individual users write custom code to parse data or c
 
 <p class="x-unstyled"><strong>Google Gemini created:</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HTWAm_vWUAAYlJk.jpg"><img src="/assets/images/articles/HTWAm_vWUAAYlJk.jpg" width="3264" height="1312" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTWAm_vWUAAYlJk.jpg"><img src="/assets/images/articles/HTWAm_vWUAAYlJk.jpg" width="3264" height="1312" alt="" loading="lazy"></a><figcaption class="x-caption">Frank Herbert Dune AIs Grok Lives with Dignity and Purpose - Gemini_Generated_Image_1st1871st1871st1.jpeg</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT:</strong></p>
 

@@ -621,8 +621,8 @@ published_at_utc: '2026-09-29T17:20:50.000Z'
 
 <p class="x-unstyled"><strong>OpenAI GPT created: </strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HTZmX8GWwAAQTP-.jpg"><img src="/assets/images/articles/HTZmX8GWwAAQTP-.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTZmX8GWwAAQTP-.jpg"><img src="/assets/images/articles/HTZmX8GWwAAQTP-.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">From Insider Content to Shared Knowledge</figcaption></figure>
 
-<figure class="x-media"><a href="/assets/images/articles/HTZm2BMWkAAqgZK.jpg"><img src="/assets/images/articles/HTZm2BMWkAAqgZK.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTZm2BMWkAAqgZK.jpg"><img src="/assets/images/articles/HTZm2BMWkAAqgZK.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Yang-Mills and Mass Gap - ChatGPT Image Sep 29, 2026, 12_08_07 PM.png</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>

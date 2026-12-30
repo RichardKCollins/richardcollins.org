@@ -449,7 +449,7 @@ published_at_utc: '2026-10-04T07:54:36.000Z'
 
 <p class="x-unstyled"><strong>OpenAI GPT created:</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HTxUcziXkAAge5b.jpg"><img src="/assets/images/articles/HTxUcziXkAAge5b.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTxUcziXkAAge5b.jpg"><img src="/assets/images/articles/HTxUcziXkAAge5b.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Universe Inside a Black Hole</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote:</strong> Can you make a 2000x800 png image that expands on &quot;Dense cores inside a black hole region, each with their own orbits - interacting&quot;. And then detectors looking for gravitational events inside the regions. It is just barely possible to focus large solar system wide one day) arrays of atom interferometers and quantum gravitational detectors onto regions of the universe to look at and inside the sun, inside black holes.</p>
 

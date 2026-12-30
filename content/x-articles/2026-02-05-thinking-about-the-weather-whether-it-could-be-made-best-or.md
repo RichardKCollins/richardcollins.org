@@ -406,7 +406,7 @@ Sub-grid wind intermittency</li>
 
 <p class="x-unstyled"><strong>X Grok created two jpg images after it wrote more text with a diagram, then I had to ask it to make a png image. But it made two lossy jpg, and called them both &quot;image.jpg&quot; on the download.  Here is a screen shot in context.</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HAcTUPUXYAEL6Ng.jpg"><img src="/assets/images/articles/HAcTUPUXYAEL6Ng.jpg" width="1920" height="1080" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HAcTUPUXYAEL6Ng.jpg"><img src="/assets/images/articles/HAcTUPUXYAEL6Ng.jpg" width="1920" height="1080" alt="" loading="lazy"></a><figcaption class="x-caption">Thinking About the Weather Article 5 Feb 2026  - Grok effort Screenshot From 2026-02-05 20-41-17</figcaption></figure>
 
 <p class="x-unstyled"><strong>OpenAI GPT 5.2 Instant politely offered svg and png.  I chose png.</strong></p>
 

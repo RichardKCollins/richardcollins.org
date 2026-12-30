@@ -567,7 +567,7 @@ and entirely new branches inspired by some small part of it.</p>
 
 <p class="x-unstyled"><strong>OpenAI GPT created :</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HTPQhzuW0AAqQgK.jpg"><img src="/assets/images/articles/HTPQhzuW0AAqQgK.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HTPQhzuW0AAqQgK.jpg"><img src="/assets/images/articles/HTPQhzuW0AAqQgK.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Movies, Stories, and Topic Nodes as Living Communities</figcaption></figure>
 
 <figure class="x-media"><a href="/assets/images/articles/HTPQ0HVWIAAq6OC.jpg"><img src="/assets/images/articles/HTPQ0HVWIAAq6OC.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
 

@@ -272,6 +272,6 @@ published_at_utc: '2026-10-19T11:40:40.000Z'
 
 <p class="x-unstyled"><strong>OpenAI GPT produced:</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HU_ZwwFW8AAirZG.jpg"><img src="/assets/images/articles/HU_ZwwFW8AAirZG.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HU_ZwwFW8AAirZG.jpg"><img src="/assets/images/articles/HU_ZwwFW8AAirZG.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">SDR Conversation - Low-Cost SDRs, Open Hardware, and Real Measurement Tools</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>

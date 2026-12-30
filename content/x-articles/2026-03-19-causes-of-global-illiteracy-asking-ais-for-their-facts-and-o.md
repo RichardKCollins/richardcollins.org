@@ -267,13 +267,13 @@ Richard wrote: </strong>Can you make a picture (png) that shows in detail the ma
 
 <p class="x-unstyled"><strong>OpenAI GPT 5.4 created:</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HDyXUG9XgAQyDGz.jpg"><img src="/assets/images/articles/HDyXUG9XgAQyDGz.jpg" width="1024" height="1536" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HDyXUG9XgAQyDGz.jpg"><img src="/assets/images/articles/HDyXUG9XgAQyDGz.jpg" width="1024" height="1536" alt="" loading="lazy"></a><figcaption class="x-caption">The causes of global illiteracy</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote:</strong> Can you make another picture that more fits what happens in the United States?</p>
 
 <p class="x-unstyled"><strong>OpenAI GPT 6.4 created:</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HDyY_7iXgAQwaAz.jpg"><img src="/assets/images/articles/HDyY_7iXgAQwaAz.jpg" width="1536" height="1024" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HDyY_7iXgAQwaAz.jpg"><img src="/assets/images/articles/HDyY_7iXgAQwaAz.jpg" width="1536" height="1024" alt="" loading="lazy"></a><figcaption class="x-caption">Society's Struggles in Urban America</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote:</strong> That seems rather dire.  Most people in the United State or India, and many countries, live decent lives but all are affected by systemic problem stemming from the actions and decisions of a few. Can you try again for the United States and focus on illiteracy, if it is systemic neglect or imposed.</p>
 
@@ -281,7 +281,7 @@ Richard wrote: </strong>Can you make a picture (png) that shows in detail the ma
 
 <p class="x-unstyled">I’ll make this one less apocalyptic and more systemic: ordinary daily American life in the foreground, with the quieter mechanisms that produce weak literacy in the background.</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HDyZuwxXgAQ12tL.jpg"><img src="/assets/images/articles/HDyZuwxXgAQ12tL.jpg" width="1024" height="1536" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HDyZuwxXgAQ12tL.jpg"><img src="/assets/images/articles/HDyZuwxXgAQ12tL.jpg" width="1024" height="1536" alt="" loading="lazy"></a><figcaption class="x-caption">Systemic neglect of education in America</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>
 

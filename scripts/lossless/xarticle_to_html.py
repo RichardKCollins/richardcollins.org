@@ -44,7 +44,7 @@ class Converter:
         # "src" (video file used in the page, or None to show only the poster linked to X),
         # "poster" (poster image used in the page) and "x_url" (the article on X).
         self.video_src = None
-        self.keep_captions = False          # see caption note in atomic()
+        self.keep_captions = True           # captions kept by default since Dec 30, 2026; --no-captions turns them off
         self.report = Counter()
         self.used_media = []
 
@@ -114,10 +114,10 @@ class Converter:
         return "\n".join(parts)
 
     def caption_html(self, caption):
-        # Captions are kept only when keep_captions is set. The 271 articles rebuilt on
-        # Dec 15, 2026 were converted without their image captions; leaving the default
-        # off keeps re-conversions of those articles byte-identical. The browser path
-        # used by the daily publisher keeps <figcaption> already.
+        # X image captions are kept by default (Dec 30, 2026). The 271 articles rebuilt on
+        # Dec 15, 2026 were converted without them; the missing ones were restored in place
+        # by restore_image_captions.py. The browser path used by the daily publisher keeps
+        # <figcaption> already.
         if caption and self.keep_captions:
             self.report["caption"] += 1
             return f'<figcaption class="x-caption">{html.escape(caption)}</figcaption>'

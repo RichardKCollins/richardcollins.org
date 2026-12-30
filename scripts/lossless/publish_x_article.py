@@ -60,7 +60,7 @@ def main(status_id, repo):
         return out
     conv = Converter(rec, src)
     conv.video_src = video_src
-    conv.keep_captions = "--keep-captions" in sys.argv   # keep X image captions as <figcaption>
+    conv.keep_captions = "--no-captions" not in sys.argv   # X image captions kept by default (Dec 30, 2026)
     body = conv.convert()                      # raises on anything unknown -> nothing written
     cover = ""
     cm = find(rec, "cover_media_results")

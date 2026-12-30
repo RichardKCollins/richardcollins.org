@@ -872,7 +872,7 @@ print(f&quot;Electron wavelength: {lambda_electron} meters&quot;)</p>
 
 <p class="x-unstyled"><strong>OpenAI GPT created: </strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HSie830aQAAynV6.jpg"><img src="/assets/images/articles/HSie830aQAAynV6.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HSie830aQAAynV6.jpg"><img src="/assets/images/articles/HSie830aQAAynV6.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Relativistic de Broglie Wavelength NOT the whole conversation</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT: </strong>That is NOT the entire conversation which gets to photon photon creation of particle antiparticle pairs. And closer to my interest which is a consistent way to handle all particles and fields as dynamic 3D energy density fields with precise provenance for all dependencies and data and links and people and models. Try again. And read the whole conversation.</p>
 

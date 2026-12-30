@@ -859,6 +859,6 @@ Richard wrote to GPT 6: </strong>If I have a mole of electrons in a cubic meter,
 
 <p class="x-unstyled"><strong>OpenAI GPT 6 produced: </strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HUy_iGqWgAAXWbS.jpg"><img src="/assets/images/articles/HUy_iGqWgAAXWbS.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HUy_iGqWgAAXWbS.jpg"><img src="/assets/images/articles/HUy_iGqWgAAXWbS.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Wordless Learning: Explore Everything - Can you make a 2000x800 png image that shows "wordless learning" completely, clearly and in an engaging way?</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>

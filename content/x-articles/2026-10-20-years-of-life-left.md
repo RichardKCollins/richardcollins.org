@@ -519,7 +519,7 @@ published_at_utc: '2026-10-20T11:00:19.000Z'
 
 <p class="x-blank">&nbsp;</p>
 
-<figure class="x-media"><a href="/assets/images/articles/HVEYnesWUAA6Aiq.jpg"><img src="/assets/images/articles/HVEYnesWUAA6Aiq.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HVEYnesWUAA6Aiq.jpg"><img src="/assets/images/articles/HVEYnesWUAA6Aiq.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Years of Life Left, Causes of Dearth 2025</figcaption></figure>
 
 <p class="x-unstyled">Open Shared Lossless Formats for All Content</p>
 

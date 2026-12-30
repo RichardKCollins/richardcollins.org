@@ -476,7 +476,7 @@ An Internet Foundation agent audits an algorithm and finds that maximizing <stro
 
 <p class="x-unstyled"><strong>OpenAI GPT created: </strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HSc4141XwAAhS-c.jpg"><img src="/assets/images/articles/HSc4141XwAAhS-c.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HSc4141XwAAhS-c.jpg"><img src="/assets/images/articles/HSc4141XwAAhS-c.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Moral Wisdom to AI Stewardship</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT :  </strong>You read the conversation text. Do you want to say anything that might be missing, that you would emphasize, or change?  Would you frame it differently?</p>
 

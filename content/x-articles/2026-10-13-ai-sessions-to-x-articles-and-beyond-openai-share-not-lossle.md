@@ -187,7 +187,7 @@ Richard wrote to OpenAI GPT 6.0 (plus): </strong>Try again. Make a 2000x800 png 
 
 <p class="x-unstyled"><strong>OpenAI GPT 6.0 (plus) created:</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HUhRSljXIAAOruk.jpg"><img src="/assets/images/articles/HUhRSljXIAAOruk.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HUhRSljXIAAOruk.jpg"><img src="/assets/images/articles/HUhRSljXIAAOruk.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">V4 Solved "Presentation", Not "Preservation"</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT 6.0 (plus): </strong>When I open the share link it does NOT give me the public links, it forces me back into me logged in session again. I have no way easily without logging out to simply preview what others see when the go to the share link created.</p>
 
@@ -391,7 +391,7 @@ The files that are a critical output of this session are not available at all.</
 
 <p class="x-unstyled"><strong>OpenAI GPT 6.0 (plus) created:  </strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HUhW83DWcAAW7h8.jpg"><img src="/assets/images/articles/HUhW83DWcAAW7h8.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HUhW83DWcAAW7h8.jpg"><img src="/assets/images/articles/HUhW83DWcAAW7h8.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Public ChatGPT Shares: Readable, Not Lossless</figcaption></figure>
 
 <p class="x-unstyled"><strong>Richard wrote to OpenAI GPT 6.0 (plus):  </strong>This is supposed to be a link to the article, <strong>AI Sessions to X Articles, and Beyond, OpenAI &quot;share&quot; not Lossless, on X that I just published.</strong></p>
 
@@ -479,6 +479,6 @@ The files that are a critical output of this session are not available at all.</
 
 <p class="x-unstyled"><strong>OpenAI GPT 6.0 (plus) created:</strong></p>
 
-<figure class="x-media"><a href="/assets/images/articles/HUhaaESXIAEc8J0.jpg"><img src="/assets/images/articles/HUhaaESXIAEc8J0.jpg" width="1983" height="793" alt="" loading="lazy"></a></figure>
+<figure class="x-media"><a href="/assets/images/articles/HUhaaESXIAEc8J0.jpg"><img src="/assets/images/articles/HUhaaESXIAEc8J0.jpg" width="1983" height="793" alt="" loading="lazy"></a><figcaption class="x-caption">Long Articles Need Independent AI Verification</figcaption></figure>
 
 <p class="x-blank">&nbsp;</p>
