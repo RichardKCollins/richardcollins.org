@@ -67,6 +67,7 @@ def parse_markdown_file(path: Path) -> dict:
         "author": frontmatter.get("author", "Richard Collins"),
         "byline": frontmatter.get("byline", frontmatter.get("authors", "")),
         "source": frontmatter.get("source", ""),
+        "platform": frontmatter.get("platform", ""),
         "handle": frontmatter.get("handle", "@RichardKCollin2"),
         "original_url": frontmatter.get("original_url", ""),
         "read_time": frontmatter.get("read_time", ""),
@@ -235,6 +236,38 @@ def format_date_display(iso_date: str) -> str:
         return iso_date[:10]
 
 
+# Names shown in the "Originally published on ..." link, by the front matter "platform".
+SOURCE_PLATFORM_NAMES = {
+    "x": "X",
+    "twitter": "X",
+    "gemini": "Gemini",
+    "chatgpt": "ChatGPT",
+    "grok": "Grok",
+}
+
+
+def original_source_name(article: dict) -> str:
+    """Name the platform an article was first published on.
+
+    Uses the front matter "platform" (and "source"), then the host of original_url.
+    Only an article with no platform information at all falls back to X, which is
+    where nearly all of the older articles came from.
+    """
+    platform = str(article.get("platform") or "").strip().lower()
+    source = str(article.get("source") or "").strip().lower()
+    url = str(article.get("original_url") or "").strip().lower()
+    if platform:
+        if platform in SOURCE_PLATFORM_NAMES:
+            return SOURCE_PLATFORM_NAMES[platform]
+        if platform not in ("richardcollins.org",):
+            return platform
+    if source.startswith("gemini") or "gemini.google" in url:
+        return "Gemini"
+    if source.startswith("chatgpt") or "chatgpt.com" in url:
+        return "ChatGPT"
+    return "X"
+
+
 def render_article_html(article: dict, prev_art: dict = None, next_art: dict = None) -> str:
     """Render a full HTML document for a single article."""
     # Convert body to HTML
@@ -256,7 +289,7 @@ def render_article_html(article: dict, prev_art: dict = None, next_art: dict = N
     if article.get("original_url"):
         orig_link_html = f'''
         <a href="{article['original_url']}" class="original-link" target="_blank" rel="noopener">
-          Originally published on X ↗
+          Originally published on {html.escape(original_source_name(article))} ↗
         </a>'''
 
     prev_link = f'<a href="/articles/{prev_art["slug"]}/" class="btn-link">← {html.escape(prev_art["title"][:40])}...</a>' if prev_art else '<span></span>'

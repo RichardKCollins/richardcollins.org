@@ -1,0 +1,5 @@
+# richardcollins.org: open to people, search engines, archives and AIs.
+User-agent: *
+Allow: /
+
+Sitemap: https://richardcollins.org/sitemap.xml
