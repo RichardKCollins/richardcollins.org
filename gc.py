@@ -21,6 +21,17 @@
 #
 # If something goes wrong, a dated error file is written in the current folder
 # and the terminal shows only its name.
+#
+# Time zone: times are always shown in UTC and in America/Chicago. To show a third
+# time in another zone, set GC_TZ to its name (Python 3.9 or newer), for example:
+#     GC_TZ=Europe/London python3 gc.py
+# On Windows:  set GC_TZ=Europe/London   then   python gc.py
+#
+# Version 1.2 (December 30, 2026): the post link that opens a chat is recorded as the
+# explained post, with the poster's handle from that link; postIds on Grok's messages are
+# labeled as posts Grok cited; cited posts are no longer strong evidence when matching
+# your replies that contain a Grok share link; files you added to the library folder are
+# kept when the library is rebuilt; optional time zone GC_TZ.
 import datetime
 import glob
 import hashlib
@@ -56,10 +67,14 @@ import unicodedata
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-VERSION = '1.1'
+VERSION = '1.2'
 PROGRAM = 'gc.py'
 LIB_PREFIX = 'grok-library-through-'
 MARKER = 'grok-library-info.json'
+GENERATED_NAMES = {'README.txt', 'conversations', 'grok-conversations.tsv', 'grok-library-info.json',
+                   'grok-library.sqlite', 'grok-messages-order.tsv', 'grok-messages.jsonl',
+                   'grok-share-link-posts.tsv', 'index.html', 'media-files.tsv', 'outside-links.tsv',
+                   'post-references.tsv', 'search', 'kept-from-previous-build.txt'}
 MAX_RESULTS = 500
 SHARD_CHARS = 1500000
 
@@ -149,6 +164,40 @@ def chicago_parts(dt):
 def fmt_chicago(dt):
     c, ab = chicago_parts(dt)
     return (c + ' ' + ab) if c else ''
+
+
+LOCAL_TZ = ''          # optional extra zone from GC_TZ
+_LOCAL_ZONE = None
+
+
+def setup_local_tz():
+    global LOCAL_TZ, _LOCAL_ZONE
+    name = (os.environ.get('GC_TZ') or '').strip()
+    if not name or name in ('America/Chicago', 'US/Central'):
+        LOCAL_TZ = ''
+        return
+    try:
+        from zoneinfo import ZoneInfo
+    except ImportError:
+        raise LibraryError('GC_TZ needs Python 3.9 or newer. Without it, times are shown in UTC and America/Chicago.')
+    try:
+        _LOCAL_ZONE = ZoneInfo(name)
+    except Exception:
+        raise LibraryError('GC_TZ is set to "' + name + '", which is not a known time zone name. '
+                           'Use a name such as Europe/London, Asia/Dhaka or UTC.')
+    LOCAL_TZ = name
+
+
+def fmt_local(dt):
+    if not dt or not LOCAL_TZ:
+        return ''
+    d = dt.replace(tzinfo=datetime.timezone.utc).astimezone(_LOCAL_ZONE)
+    return d.strftime('%Y-%m-%d %H:%M:%S ') + (d.tzname() or LOCAL_TZ)
+
+
+def local_suffix(dt):
+    """Extra text for conversation files when GC_TZ is set."""
+    return (', ' + fmt_local(dt) + ' ' + LOCAL_TZ) if (LOCAL_TZ and dt) else ''
 
 
 # ---------------------------------------------------------------- loading
@@ -478,11 +527,14 @@ def write_conversation_files(root, c, media_by_id, prev, nxt):
     L.append('Provisional name, derived from the opening words of the ' + c['basis'] + '. Not a title given by Grok; the X archive has no titles.')
     L.append('')
     L.append('- Chat id: ' + c['chat'])
-    L.append('- Start: ' + (fmt_utc(c['start']) + ' UTC, ' + fmt_chicago(c['start']) + ' America/Chicago' if c['start'] else 'unknown'))
-    L.append('- End: ' + (fmt_utc(c['end']) + ' UTC, ' + fmt_chicago(c['end']) + ' America/Chicago' if c['end'] else 'unknown'))
+    L.append('- Start: ' + (fmt_utc(c['start']) + ' UTC, ' + fmt_chicago(c['start']) + ' America/Chicago' + local_suffix(c['start']) if c['start'] else 'unknown'))
+    L.append('- End: ' + (fmt_utc(c['end']) + ' UTC, ' + fmt_chicago(c['end']) + ' America/Chicago' + local_suffix(c['end']) if c['end'] else 'unknown'))
+    if c.get('opening_post'):
+        L.append('- Explained post: ' + post_url(c['opening_post']) + ' (the post link that opens this conversation)' +
+                 (' | poster @' + c['opening_handle'] if c.get('opening_handle') else ''))
     L.append('- Messages: %d (user %d, Grok %d); characters: %d' % (c['n'], c['n_user'], c['n_grok'], c['chars']))
     if c['posts']:
-        L.append('- Referenced X posts: ' + ' '.join(post_url(p) for p in c['posts']))
+        L.append('- X posts listed in postIds (mostly posts cited by Grok): ' + ' '.join(post_url(p) for p in c['posts']))
     if c.get('text_posts'):
         L.append('- X posts linked in the message text: ' + ' '.join(post_url(p) for p in c['text_posts']))
     for sh in c.get('shares', []):
@@ -501,7 +553,7 @@ def write_conversation_files(root, c, media_by_id, prev, nxt):
         L.append('[%d] %s | %s UTC | %s%s' % (m['seq'], who, fmt_utc(m['dt']) or m['created_raw'] or 'unknown time',
                                              fmt_chicago(m['dt']), (' | mode ' + m['mode']) if m['mode'] else ''))
         if m['posts']:
-            L.append('Referenced X posts: ' + ' '.join(post_url(p) for p in m['posts']))
+            L.append(('X posts listed in postIds, cited by Grok: ' if m['sender'].lower() in ('agent', 'grok') else 'X posts listed in postIds of your message: ') + ' '.join(post_url(p) for p in m['posts']))
         for a in m['atts']:
             L.append('Attachment: ' + ' | '.join(x for x in (a['fileName'], a['mimeType'], a['mediaId'], a['url']) if x))
             for f in media_by_id.get(a['mediaId'], []):
@@ -529,10 +581,13 @@ def write_conversation_files(root, c, media_by_id, prev, nxt):
     B.append('<p class="note">Provisional name, derived from the opening words of the ' + e(c['basis']) +
              '. Not a title given by Grok; the X archive has no titles.</p>')
     B.append('<p class="meta">Chat id: ' + e(c['chat']) + '<br>Start: ' + e(fmt_utc(c['start'])) + ' UTC, ' + e(fmt_chicago(c['start'])) +
-             ' America/Chicago<br>End: ' + e(fmt_utc(c['end'])) + ' UTC, ' + e(fmt_chicago(c['end'])) + ' America/Chicago<br>'
+             ' America/Chicago' + e(local_suffix(c['start'])) + '<br>End: ' + e(fmt_utc(c['end'])) + ' UTC, ' + e(fmt_chicago(c['end'])) + ' America/Chicago' + e(local_suffix(c['end'])) + '<br>'
              'Messages: %d (you %d, Grok %d); characters: %d</p>' % (c['n'], c['n_user'], c['n_grok'], c['chars']))
+    if c.get('opening_post'):
+        B.append('<p class="note">Explained post: <a href="' + e(post_url(c['opening_post'])) + '">' + e(post_url(c['opening_post'])) +
+                 '</a> (the post link that opens this conversation)' + (' | poster @' + e(c['opening_handle']) if c.get('opening_handle') else '') + '</p>')
     if c['posts']:
-        B.append('<p>Referenced X posts: ' + ' '.join('<a href="' + e(post_url(p)) + '">' + e(p) + '</a>' for p in c['posts']) + '</p>')
+        B.append('<p>X posts listed in postIds (mostly posts cited by Grok): ' + ' '.join('<a href="' + e(post_url(p)) + '">' + e(p) + '</a>' for p in c['posts']) + '</p>')
     if c.get('text_posts'):
         B.append('<p>X posts linked in the message text: ' + ' '.join('<a href="' + e(post_url(p)) + '">' + e(p) + '</a>' for p in c['text_posts']) + '</p>')
     for sh in c.get('shares', []):
@@ -553,7 +608,7 @@ def write_conversation_files(root, c, media_by_id, prev, nxt):
             m['seq'], e(who), e(fmt_utc(m['dt']) or m['created_raw'] or 'unknown time'), e(fmt_chicago(m['dt'])),
             e((' | mode ' + m['mode']) if m['mode'] else '')))
         if m['posts']:
-            B.append('<div class="small">Referenced X posts: ' + ' '.join('<a href="' + e(post_url(p)) + '">' + e(p) + '</a>' for p in m['posts']) + '</div>')
+            B.append('<div class="small">' + ('X posts listed in postIds, cited by Grok: ' if m['sender'].lower() in ('agent', 'grok') else 'X posts listed in postIds of your message: ') + ' '.join('<a href="' + e(post_url(p)) + '">' + e(p) + '</a>' for p in m['posts']) + '</div>')
         for a in m['atts']:
             s = 'Attachment: ' + e(' | '.join(x for x in (a['fileName'], a['mimeType'], a['mediaId']) if x))
             if a['url'].startswith('http'):
@@ -596,6 +651,13 @@ TSV_FIELDS = [
     ('your_reply_url', 'your post that contains the Grok share link'),
     ('share_link', 'Grok share link in your post'),
     ('match_method', 'how your reply was linked to this chat, with confidence: strong, likely, possible'),
+    ('opening_post_url', 'the post this conversation explains: the bare post link that is your first message, if it is one'),
+    ('opening_post_handle', 'handle of the poster, taken from that opening post link'),
+    ('explained_post_url_best', 'opening_post_url if present, otherwise the explained post from a matched reply of yours'),
+    ('explained_post_basis', 'where explained_post_url_best comes from'),
+    ('posts_cited_by_grok', 'number of distinct X posts listed in postIds on messages written by Grok (posts Grok cited)'),
+    ('start_local', 'time of the first message in the zone named by GC_TZ (only when GC_TZ is set)'),
+    ('end_local', 'time of the last message in the zone named by GC_TZ (only when GC_TZ is set)'),
     ('outside_links', 'links to sites other than X found in the message text, separated by spaces'),
 ]
 
@@ -632,6 +694,12 @@ def write_tsv(root, convs, src_info, through):
             'share_link': ' | '.join(' '.join(sh['links']) for sh in c.get('shares', [])),
             'match_method': ' | '.join(sh['confidence'] + ': ' + sh['method'] for sh in c.get('shares', [])),
             'outside_links': ' '.join(u for u, _ in c.get('outside', [])),
+            'opening_post_url': post_url(c['opening_post']) if c.get('opening_post') else '',
+            'opening_post_handle': c.get('opening_handle', ''),
+            'explained_post_url_best': best_explained(c)[0],
+            'explained_post_basis': best_explained(c)[1],
+            'posts_cited_by_grok': len(c.get('cited', [])),
+            'start_local': fmt_local(c['start']), 'end_local': fmt_local(c['end']),
         }
         L.append('\t'.join(tsv_cell(row[k]) for k, _ in TSV_FIELDS))
     with open(os.path.join(root, 'grok-conversations.tsv'), 'w', encoding='utf-8') as f:
@@ -970,7 +1038,10 @@ def write_readme(root, src_info, msgs, convs, through, fts, media_folder, media,
     A('   link), or the conversation starts with Grok, the name is the opening of Grok\'s first answer, with')
     A('   Markdown removed. The column name_basis says which. It is derived here; it is not a title from Grok.')
     A('   The archive has no titles.')
-    A('5. Times are shown in UTC and in America/Chicago (CST or CDT).')
+    A('5. Times are shown in UTC and in America/Chicago (CST or CDT).' +
+      (' GC_TZ=' + LOCAL_TZ + ' adds times in ' + LOCAL_TZ + '.' if LOCAL_TZ else
+       ' To add times in another zone, set GC_TZ, for example GC_TZ=Europe/London (Python 3.9 or newer).'))
+    A('   Folder and file names use the UTC date and time.')
     A('6. Referenced posts are linked as https://x.com/i/status/<post id>.')
     A('7. chatId in the X archive is a number. Conversations on grok.com use different ids (UUIDs), so the')
     A('   two cannot be matched by id alone; match by date, time and opening words.')
@@ -978,9 +1049,12 @@ def write_readme(root, src_info, msgs, convs, through, fts, media_folder, media,
     A('   text is matched to tweets.js by time (within 3 seconds) and opening text. Your posts that contain a')
     A('   Grok share link (x.com/i/grok/share, twitter.com/i/grok/share, grok.com/share) are listed.')
     A('9. Each such post is linked to a conversation only by these rules, strongest first:')
-    A('   strong: your post is a reply to a post that the chat lists in postIds, or links in its text, and your')
-    A('           post comes after the chat started;')
-    A('   likely: the text of your post (at least 25 characters) appears in the chat, within 3 days after it;')
+    A('   strong: your post is a reply to the post whose link opens the chat (your first message is that link),')
+    A('           and your post comes after the chat started;')
+    A('   likely: your post is a reply to a post whose link appears in a message you wrote in the chat; or the')
+    A('           text of your post (at least 25 characters) appears in the chat, within 3 days after it;')
+    A('   possible: your post is a reply to a post that Grok cited (postIds on a Grok message) or linked in its')
+    A('           text. Cited posts are weak evidence of which post a chat explains, so they are never strong;')
     A('   possible: the handle of the poster appears in the chat, within 1 day after it.')
     A('   If more than one chat fits, the post is left unmatched as ambiguous. These links are derived by this')
     A('   program; X does not record which conversation a share link belongs to.')
@@ -1041,7 +1115,16 @@ def write_readme(root, src_info, msgs, convs, through, fts, media_folder, media,
     A('Rebuilding')
     A('----------')
     A('Running  python3 gc.py  again builds this folder anew from the archive. Search result files from')
-    A('earlier searches are kept. Nothing in the archive is changed.')
+    A('earlier searches are kept, and so are files you added to the library folder: they are copied into the')
+    A('rebuilt folder, and kept-from-previous-build.txt lists them. Keep your own notes outside the folder')
+    A('anyway, as a second copy. Nothing in the archive is changed.')
+    A('')
+    A('Explained posts')
+    A('---------------')
+    A('In many conversations the first message you wrote is only a link to an X post: the "Explain this post"')
+    A('button sends that link. Version 1.2 records it as the explained post, and takes the poster handle from')
+    A('the link. The columns opening_post_url and opening_post_handle in grok-conversations.tsv hold it.')
+    A('postIds on messages written by Grok are mostly posts that Grok cited in its answer, not the explained post.')
     with open(os.path.join(root, 'README.txt'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
 
@@ -1092,6 +1175,7 @@ def build():
     os.makedirs(tmp)
     try:
         media_folder, media = index_media()
+        mark_opening_posts(convs)
         links = link_posts_and_chats(convs, msgs)
         for c in convs:
             tp = []
@@ -1115,7 +1199,7 @@ def build():
         fts = write_db(tmp, convs, msgs, media)
         write_media_tsv(tmp, media_folder, media)
         counts_name = write_share_files(tmp, links, convs, msgs, through)
-        add_extra_db(tmp, links)
+        add_extra_db(tmp, links, convs)
         nsh = write_index(tmp, convs, through, fts)
         ok, res = verify(tmp, src_info, msgs, convs)
         db_info(tmp, [('program', PROGRAM), ('version', VERSION), ('through_utc', through),
@@ -1126,11 +1210,35 @@ def build():
         with open(os.path.join(tmp, MARKER), 'w', encoding='utf-8') as f:
             json.dump({'program': PROGRAM, 'version': VERSION, 'through_utc': through,
                        'conversations': len(convs), 'messages': len(msgs), 'verification_passed': ok}, f, indent=1)
-        # keep earlier search results
+        # keep earlier search results and any files you added to the library folder
+        kept_user = []
         if os.path.isdir(final):
-            for n in os.listdir(final):
+            for n in sorted(os.listdir(final)):
+                src = os.path.join(final, n)
                 if n.startswith('grok-search-') and n.endswith('.txt'):
-                    shutil.copy2(os.path.join(final, n), os.path.join(tmp, n))
+                    shutil.copy2(src, os.path.join(tmp, n))
+                elif n in GENERATED_NAMES or (n.startswith('grok-library-counts-through-') and n.endswith('.txt')):
+                    # a generated folder may itself hold files you added; keep those
+                    if os.path.isdir(src):
+                        for r_, ds, fs in os.walk(src):
+                            for fn in fs:
+                                full = os.path.join(r_, fn)
+                                rel = os.path.relpath(full, final)
+                                if not os.path.exists(os.path.join(tmp, rel)):
+                                    os.makedirs(os.path.dirname(os.path.join(tmp, rel)), exist_ok=True)
+                                    shutil.copy2(full, os.path.join(tmp, rel))
+                                    kept_user.append(rel)
+                else:
+                    if os.path.isdir(src) and not os.path.islink(src):
+                        shutil.copytree(src, os.path.join(tmp, n))
+                    else:
+                        shutil.copy2(src, os.path.join(tmp, n))
+                    kept_user.append(n)
+        if kept_user:
+            with open(os.path.join(tmp, 'kept-from-previous-build.txt'), 'w', encoding='utf-8') as f:
+                f.write('Files found in the previous library folder that this program did not write.\n')
+                f.write('They were copied into this rebuilt library unchanged.\n\n')
+                f.write('\n'.join(kept_user) + '\n')
         old = None
         if os.path.isdir(final):
             old = '.' + final + '.previous'
@@ -1269,6 +1377,7 @@ def write_error(text):
 
 def main(argv):
     try:
+        setup_local_tz()
         if len(argv) > 1 and argv[1] in ('-h', '--help', 'help'):
             # help goes to a file too, to keep the terminal quiet
             name = 'grok-library-help.txt'
@@ -1392,6 +1501,61 @@ def start_kind(msgs):
     if is_generic_user_text(fu['text']):
         return 'your first message is generic'
     return 'your first message has its own text'
+
+
+# ---------------------------------------------------------------- opening post link (version 1.2)
+
+OPENING_RE = re.compile(r'^\s*https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/(?:#!/)?([A-Za-z0-9_]{1,20})/status/(\d{1,25})(?:[/?#]\S*)?\s*$', re.I)
+OPENING_I_RE = re.compile(r'^\s*https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/(?:#!/)?i/(?:web/)?status/(\d{1,25})(?:[/?#]\S*)?\s*$', re.I)
+
+
+def opening_post_of(msgs):
+    """If the first message is from you and is only a link to an X post, return (post id, handle).
+    That link is the post the conversation explains ("Explain this post")."""
+    if not msgs:
+        return '', ''
+    first = msgs[0]
+    if first['sender'].lower() != 'user':
+        return '', ''
+    t = first['text'] or ''
+    m = OPENING_RE.match(t)
+    if m:
+        h = m.group(1)
+        return m.group(2), ('' if h.lower() == 'i' else h)
+    m = OPENING_I_RE.match(t)
+    if m:
+        return m.group(1), ''
+    return '', ''
+
+
+def mark_opening_posts(convs):
+    for c in convs:
+        pid, h = opening_post_of(c['msgs'])
+        c['opening_post'] = pid
+        c['opening_handle'] = h
+        cited = []
+        for m in c['msgs']:
+            if m['sender'].lower() in ('agent', 'grok'):
+                for p in m['posts']:
+                    if p not in cited:
+                        cited.append(p)
+        c['cited'] = cited
+        user_ids = []
+        for m in c['msgs']:
+            if m['sender'].lower() == 'user':
+                for p in m['posts']:
+                    if p not in user_ids:
+                        user_ids.append(p)
+        c['user_postids'] = user_ids
+
+
+def best_explained(c):
+    if c.get('opening_post'):
+        return post_url(c['opening_post']), 'the post link that opens the conversation'
+    ex = [sh['explained'] for sh in c.get('shares', []) if sh['explained']]
+    if ex:
+        return ' | '.join(post_url(x) for x in ex), 'the post your matched reply answers (' + ' | '.join(sh['confidence'] for sh in c.get('shares', []) if sh['explained']) + ')'
+    return '', ''
 
 
 # ---------------------------------------------------------------- posts and share links
@@ -1617,24 +1781,42 @@ def link_posts_and_chats(convs, msgs):
         end = c['end'] or c['start']
         return follows(c, s) and pdt <= end + datetime.timedelta(days=days)
 
+    chat_by_opening = {}
+    chat_by_user_text = {}
+    chat_by_grok_text = {}
+    chat_by_cited = {}
+    for c in convs:
+        if c.get('opening_post'):
+            chat_by_opening.setdefault(c['opening_post'], []).append(c)
+        for m in c['msgs']:
+            tgt = chat_by_user_text if m['sender'].lower() == 'user' else chat_by_grok_text
+            for pid in m.get('text_posts', []):
+                lst = tgt.setdefault(pid, [])
+                if c not in lst:
+                    lst.append(c)
+        for pid in c.get('cited', []):
+            chat_by_cited.setdefault(pid, []).append(c)
+
+    def pick(s, table, conf, why):
+        """Try one rule. Returns True if the share was decided (matched or ambiguous)."""
+        cands = [c for c in table.get(s['explained'], []) if follows(c, s)]
+        if len(cands) == 1:
+            s.update(chat=cands[0], method=why, confidence=conf)
+            return True
+        if len(cands) > 1:
+            s.update(method='unmatched: ' + why.split(',')[0] + ', but several chats fit', confidence='ambiguous')
+            return True
+        return False
+
     for s in shares:
-        target = s['explained']
-        if target:
-            cands = [c for c in chat_by_postid.get(target, []) if follows(c, s)]
-            if len(cands) == 1:
-                s.update(chat=cands[0], method='your reply answers a post listed in postIds of the chat, and the reply comes after the chat started',
-                         confidence='strong')
+        if s['explained']:
+            # strong: the post your reply answers is the post link that opens the chat
+            if pick(s, chat_by_opening, 'strong',
+                    'your reply answers the post whose link opens the chat, and the reply comes after the chat started'):
                 continue
-            if len(cands) > 1:
-                s.update(method='unmatched: several chats list that post in postIds', confidence='ambiguous')
-                continue
-            cands = [c for c in chat_by_textid.get(target, []) if follows(c, s)]
-            if len(cands) == 1:
-                s.update(chat=cands[0], method='your reply answers a post whose link appears in the chat text, and the reply comes after the chat started',
-                         confidence='strong')
-                continue
-            if len(cands) > 1:
-                s.update(method='unmatched: several chats contain a link to that post', confidence='ambiguous')
+            # likely: the post your reply answers is linked in a message you wrote in the chat
+            if pick(s, chat_by_user_text, 'likely',
+                    'your reply answers a post whose link appears in a message you wrote in the chat, and the reply comes after the chat started'):
                 continue
         body = s['body']
         if len(body) >= 25:
@@ -1646,6 +1828,14 @@ def link_posts_and_chats(convs, msgs):
                 continue
             if len(cands) > 1:
                 s.update(method='unmatched: the text of your reply appears in several chats', confidence='ambiguous')
+                continue
+        if s['explained']:
+            # possible only: a post Grok cited, or a link in Grok's text, is weak evidence of which post the chat explains
+            if pick(s, chat_by_cited, 'possible',
+                    'your reply answers a post that Grok cited in the chat (postIds on a Grok message), which is weak evidence, and the reply comes after the chat started'):
+                continue
+            if pick(s, chat_by_grok_text, 'possible',
+                    'your reply answers a post whose link appears in a message written by Grok, which is weak evidence, and the reply comes after the chat started'):
                 continue
         if s['handle']:
             h = '@' + s['handle'].lower()
@@ -1674,8 +1864,10 @@ def write_share_files(root, links, convs, msgs, through):
          '# Long posts: note-tweet.js has no post id, so each long text was matched to tweets.js by time (within 3 seconds) and opening text.',
          '# Long texts matched: %d ; not matched: %d ; ambiguous: %d' % (pinfo['notes_matched'], pinfo['notes_unmatched'], pinfo['notes_ambiguous']),
          '# Matches are derived by this program. X does not record which conversation a share link belongs to.',
-         '# confidence: strong = your reply answers a post that the chat references; likely = the text of your reply appears in the chat;',
-         '#             possible = the poster handle appears in the chat near in time; ambiguous = several chats fit, left unmatched; none = no rule fit.',
+         '# confidence: strong = your reply answers the post whose link opens the chat;',
+         '#             likely = your reply answers a post whose link appears in a message you wrote in the chat, or the text of your reply appears in the chat;',
+         '#             possible = your reply answers a post Grok cited or linked (weak evidence), or the poster handle appears in the chat near in time;',
+         '#             ambiguous = several chats fit, left unmatched; none = no rule fit.',
          '# fields:',
          '#   n = row number',
          '#   reply_utc = time of your post, UTC',
@@ -1711,13 +1903,23 @@ def write_share_files(root, links, convs, msgs, through):
         f.write('\n'.join(L) + '\n')
 
     L = ['# X posts referenced by your Grok conversations, with where the reference was found.',
-         '# source: postIds = the postIds field of a message; message text = a status URL written in the message text.',
-         '# chat_id\tmessage position\tsource\tpost_id\tpost_url']
+         '# source: opening post link = the bare post link that is your first message; that is the post the chat explains.',
+         '#         postIds on Grok message = a post Grok cited (the archive README describes postIds as posts in the Grok response).',
+         '#         postIds on your message = the postIds field of a message you wrote.',
+         '#         message text = a status URL written in the message text.',
+         '# chat_id\tmessage position\tsource\tpost_id\tpost_url\twriter']
+    opening_first = {}
+    for c in convs:
+        if c.get('opening_post') and c['msgs']:
+            opening_first[id(c['msgs'][0])] = c['opening_post']
     for m in msgs:
         for pid in m['posts']:
-            L.append('\t'.join(tsv_cell(x) for x in (m['chat'], m['seq'], 'postIds', pid, post_url(pid))))
+            src = 'postIds on Grok message (cited post)' if m['sender'].lower() in ('agent', 'grok') else 'postIds on your message'
+            L.append('\t'.join(tsv_cell(x) for x in (m['chat'], m['seq'], src, pid, post_url(pid), m['sender'])))
     for t in links['text_refs']:
-        L.append('\t'.join(tsv_cell(x) for x in (t['chat'], t['msg']['seq'], 'message text', t['post_id'], post_url(t['post_id']))))
+        m = t['msg']
+        src = 'opening post link (explained post)' if opening_first.get(id(m)) == t['post_id'] else 'message text'
+        L.append('\t'.join(tsv_cell(x) for x in (t['chat'], m['seq'], src, t['post_id'], post_url(t['post_id']), m['sender'])))
     with open(os.path.join(root, 'post-references.tsv'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
 
@@ -1744,6 +1946,15 @@ def write_share_files(root, links, convs, msgs, through):
         L.append('  %s: %d' % (k, kinds[k]))
     L.append('  conversations starting with Grok, or whose first message from you is empty or generic: %d' %
              sum(v for k, v in kinds.items() if k != 'your first message has its own text'))
+    op = [c for c in convs if c.get('opening_post')]
+    L.append('')
+    L.append('conversations opened by a bare link to a post (the explained post): %d' % len(op))
+    L.append('  of which the opening link names the poster handle: %d' % sum(1 for c in op if c.get('opening_handle')))
+    L.append('  of which you wrote at least one later message: %d' % sum(1 for c in op if c['n_user'] > 1))
+    L.append('  distinct explained posts: %d' % len(set(c['opening_post'] for c in op)))
+    L.append('conversations in which Grok cited posts (postIds on Grok messages): %d' % sum(1 for c in convs if c.get('cited')))
+    L.append('  of the opened-by-link conversations, those where Grok cited the explained post: %d' %
+             sum(1 for c in op if c['opening_post'] in c.get('cited', [])))
     L.append('')
     L.append('posts file (tweets.js): ' + pinfo['tweets'])
     L.append('long posts file (note-tweet.js): ' + pinfo['notes'])
@@ -1763,13 +1974,15 @@ def write_share_files(root, links, convs, msgs, through):
     return name
 
 
-def add_extra_db(root, links):
+def add_extra_db(root, links, convs):
     db = sqlite3.connect(os.path.join(root, 'grok-library.sqlite'))
     db.executescript('''
     CREATE TABLE share_link_posts(reply_id TEXT, reply_utc TEXT, share_links TEXT, poster_handle TEXT,
       explained_post_id TEXT, matched_chat_id TEXT, confidence TEXT, match_method TEXT);
     CREATE TABLE outside_links(chat_id TEXT, url TEXT, host TEXT, times INTEGER, first_message_position INTEGER);
     CREATE TABLE text_post_references(chat_id TEXT, position INTEGER, post_id TEXT, post_url TEXT, source TEXT);
+    CREATE TABLE explained_posts(chat_id TEXT, opening_post_id TEXT, opening_post_url TEXT, opening_post_handle TEXT,
+      explained_post_url_best TEXT, explained_post_basis TEXT);
     ''')
     for s in links['shares']:
         p = s['post']
@@ -1780,6 +1993,11 @@ def add_extra_db(root, links):
         db.execute('INSERT INTO outside_links VALUES (?,?,?,?,?)', (o['chat'], o['url'], o['host'], o['count'], o['seq']))
     for t in links['text_refs']:
         db.execute('INSERT INTO text_post_references VALUES (?,?,?,?,?)', (t['chat'], t['msg']['seq'], t['post_id'], post_url(t['post_id']), t['source']))
+    for c in convs:
+        b = best_explained(c)
+        db.execute('INSERT INTO explained_posts VALUES (?,?,?,?,?,?)', (
+            c['chat'], c.get('opening_post', ''), post_url(c['opening_post']) if c.get('opening_post') else '',
+            c.get('opening_handle', ''), b[0], b[1]))
     db.commit()
     db.close()
 
