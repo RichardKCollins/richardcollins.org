@@ -848,3 +848,41 @@ main {
   padding-top: 0.8rem;
   border-top: 1px solid var(--card-border);
 }
+
+/* X Article divider, embedded video and image captions (added Dec 30, 2026) */
+.article-content hr.x-divider {
+  border: none;
+  border-top: none;
+  margin: 2.5rem 0;
+  height: 1.25rem;
+  text-align: center;
+  line-height: 1.25rem;
+  color: var(--text-muted, #555);
+}
+
+.article-content hr.x-divider::before {
+  content: "\00b7\00b7\00b7";
+  letter-spacing: 0.6em;
+  padding-left: 0.6em;
+  font-size: 1.25rem;
+}
+
+.article-content video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 2rem auto 0.5rem;
+  background: #000;
+  border-radius: 0.5rem;
+}
+
+.article-content figure.x-video {
+  margin: 2rem 0;
+}
+
+.article-content figcaption.x-caption,
+.article-content figcaption.x-video-link {
+  text-align: center;
+  font-size: 0.95rem;
+  margin: 0.4rem 0 1.5rem;
+}

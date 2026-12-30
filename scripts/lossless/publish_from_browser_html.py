@@ -29,6 +29,17 @@ ALLOWED_INLINE_TAGS = {
 }
 VOID_TAGS = {"br", "hr", "img"}
 
+# Tags that only wrap or decorate content; they are dropped but their contents are kept.
+WRAPPER_TAGS = {"div", "span", "b", "i", "section", "article", "template", "main", "header", "footer", "nav", "time", "small", "mark"}
+# Tags whose contents are skipped entirely (see skip_depth).
+SKIPPED_TAGS = {"style", "script", "svg", "button"}
+VIDEO_LIMIT_BYTES = 50 * 1024 * 1024
+
+
+def fail(msg: str):
+    """Stop without writing the article, so nothing is silently dropped."""
+    sys.exit(f"Error: {msg}. Nothing written; this article needs a converter change before it can be published losslessly.")
+
 
 def slugify(text: str) -> str:
     text = re.sub(r"[^\w\s-]", "", text.lower())
@@ -73,10 +84,17 @@ def extract_element_by_attr(raw: str, attr_name: str, attr_value: str) -> str:
 class BodyCleaner(HTMLParser):
     """Strip Tailwind/wrapper noise and <style>/<script>, preserve semantic HTML + images."""
 
-    def __init__(self, html_dir: Path, img_dest: Path):
+    def __init__(self, html_dir: Path, img_dest: Path, video_dest: Path | None = None, status_id: str = ""):
         super().__init__(convert_charrefs=False)
         self.html_dir = html_dir
         self.img_dest = img_dest
+        self.video_dest = video_dest
+        self.status_id = status_id
+        self.copied_videos = []
+        self.in_video = 0
+        self.in_figcaption = 0
+        self.video_figure_depth = 0   # >0 while inside the <figure> that holds a <video> we already wrapped
+        self.figure_depth = 0
         self.out = []
         self.skip_depth = 0
         self.copied_images = []
@@ -97,15 +115,73 @@ class BodyCleaner(HTMLParser):
         self.copied_images.append(dest_name)
         return f"/assets/images/articles/{dest_name}"
 
+    def _local_file(self, src: str) -> Path | None:
+        if not src or re.match(r"^(https?:)?//|^data:|^blob:", src):
+            return None
+        cand = self.html_dir / src.lstrip("./").split("?")[0].split("#")[0]
+        return cand if cand.is_file() else None
+
+    def _video(self, ad: dict):
+        """Embedded video (added Dec 30, 2026). Keep a local copy when the capture saved one
+        and it is at most 50 MB; otherwise keep the poster image linked to the article on X."""
+        x_url = f"https://x.com/RichardKCollin2/status/{self.status_id}"
+        poster_html = ""
+        poster_local = None
+        poster = ad.get("poster", "")
+        if poster:
+            cand = self._local_file(poster)
+            if cand is None:
+                fail(f"video poster {poster} was not saved locally by the capture")
+            poster_local = self._copy_image("." + str(cand.relative_to(self.html_dir)) if not poster.startswith("./") else poster)
+        src = ad.get("src", "")
+        vid = self._local_file(src) if src else None
+        self.pending_video_src = src
+        if vid is not None and vid.stat().st_size <= VIDEO_LIMIT_BYTES and self.video_dest is not None:
+            self.video_dest.mkdir(parents=True, exist_ok=True)
+            dest = self.video_dest / (vid.stem + ".mp4")
+            if not dest.exists():
+                shutil.copy2(vid, dest)
+            self.copied_videos.append(dest.name)
+            poster_attr = f' poster="{poster_local}"' if poster_local else ""
+            open_fig, close_fig = ("", "") if self.figure_depth > 0 else ('<figure class="x-media x-video">', "</figure>")
+            self.video_close_fig = close_fig
+            self.out.append(f'{open_fig}<video controls playsinline preload="metadata"{poster_attr}>'
+                            f'<source src="/assets/videos/articles/{dest.name}" type="video/mp4"></video>'
+                            f'<figcaption class="x-video-link"><a href="{x_url}" target="_blank" rel="noopener">Video on X</a></figcaption>{close_fig}')
+            self.video_mode = "local"
+        else:
+            if not poster_local:
+                fail(f"video {src or '(no src)'} has no local copy and no saved poster image")
+            open_fig, close_fig = ("", "") if self.figure_depth > 0 else ('<figure class="x-media x-video">', "</figure>")
+            self.out.append(f'{open_fig}<a href="{x_url}" target="_blank" rel="noopener">'
+                            f'<img src="{poster_local}" alt="Video poster"></a>'
+                            f'<figcaption class="x-video-link"><a href="{x_url}" target="_blank" rel="noopener">Watch this video on X</a></figcaption>{close_fig}')
+            self.video_mode = "poster-link"
+        self.tag_counts["video"] = self.tag_counts.get("video", 0) + 1
+
     def handle_starttag(self, tag, attrs):
         t = tag.lower()
-        if t in {"style", "script", "svg", "button"}:
+        if t in SKIPPED_TAGS:
             self.skip_depth += 1
             return
         if self.skip_depth > 0:
             return
 
         ad = dict(attrs)
+        if t == "figure":
+            self.figure_depth += 1
+        if t == "video":
+            self.in_video += 1
+            if self.figure_depth > 0:
+                self.video_figure_depth = self.figure_depth
+            self._video(ad)
+            return
+        if self.in_video:
+            if t == "source":
+                return
+            fail(f"unexpected <{t}> inside <video>")
+        if t == "figcaption":
+            self.in_figcaption += 1
         if t == "img":
             src = ad.get("src", "")
             if "profile_images" in src:
@@ -131,15 +207,27 @@ class BodyCleaner(HTMLParser):
             out_tag = "h2" if t == "h1" else t
             self.out.append(f"<{out_tag}>")
             self.tag_counts[out_tag] = self.tag_counts.get(out_tag, 0) + 1
+            return
+        if t in WRAPPER_TAGS:
+            return
+        # Unknown block or inline element: stop instead of dropping it silently (Dec 30, 2026).
+        fail(f"unknown element <{t}> in the article body")
 
     def handle_endtag(self, tag):
         t = tag.lower()
-        if t in {"style", "script", "svg", "button"}:
+        if t in SKIPPED_TAGS:
             if self.skip_depth > 0:
                 self.skip_depth -= 1
             return
         if self.skip_depth > 0:
             return
+        if t == "video":
+            self.in_video = max(0, self.in_video - 1)
+            return
+        if self.in_video:
+            return
+        if t == "figcaption":
+            self.in_figcaption = max(0, self.in_figcaption - 1)
         if t in VOID_TAGS:
             return
         if t == "a":
@@ -150,6 +238,8 @@ class BodyCleaner(HTMLParser):
                 if joined.count("<a ") > joined.count("</a>"):
                     self.out.append("</a>")
             return
+        if t == "figure":
+            self.figure_depth = max(0, self.figure_depth - 1)
         if t in ALLOWED_BLOCK_TAGS or t in ALLOWED_INLINE_TAGS:
             out_tag = "h2" if t == "h1" else t
             self.out.append(f"</{out_tag}>")
@@ -201,7 +291,7 @@ def publish_one(status_id: str, html_path: Path, repo: Path, published_utc: str 
                 shutil.copy2(cand, dest)
             cover_rel = f"/assets/images/articles/{dest_name}"
 
-    cleaner = BodyCleaner(html_path.parent, img_dest)
+    cleaner = BodyCleaner(html_path.parent, img_dest, repo / "assets" / "videos" / "articles", status_id)
     cleaner.feed(body_raw)
     body_html = "".join(cleaner.out).strip()
     # Clean excessive blank lines
@@ -246,7 +336,7 @@ def publish_one(status_id: str, html_path: Path, repo: Path, published_utc: str 
     fm_lines.append("---")
 
     out_md.write_text("\n".join(fm_lines) + "\n\n" + body_html + "\n", encoding="utf-8")
-    print(f"OK {status_id} -> {out_md.name} | words={plain_words} | cover={cover_rel} | inline_imgs={cleaner.copied_images} | tags={cleaner.tag_counts}")
+    print(f"OK {status_id} -> {out_md.name} | words={plain_words} | cover={cover_rel} | inline_imgs={cleaner.copied_images} | videos={cleaner.copied_videos} | tags={cleaner.tag_counts}")
     return out_md
 
 

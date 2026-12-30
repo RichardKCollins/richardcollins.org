@@ -69,9 +69,59 @@ for (const s of srcs) {
   }
   saved.push(`${base} ${buf.length} bytes`);
 }
+// Embedded videos (added Dec 30, 2026): save each <video> file (MP4, up to 50 MB) and its
+// poster image locally and point the saved HTML at those local files. If a video cannot be
+// saved, its poster is still saved so the publisher can link to the video on X; if neither
+// can be saved, stop with an error.
+const videos = [];
+const decode = (s) => s.replace(/&amp;/g, "&");
+for (const vm of [...html.matchAll(/<video\b[^>]*>/g)]) {
+  const tag = vm[0];
+  const srcM = tag.match(/\ssrc="([^"]+)"/);
+  const posterM = tag.match(/\sposter="([^"]+)"/);
+  let posterLocal = null;
+  if (posterM) {
+    const pu = new URL(decode(posterM[1]), url);
+    const pbase = path.basename(pu.pathname) + (path.extname(pu.pathname) ? "" : ".jpg");
+    pu.searchParams.set("name", "orig");
+    const pr = await fetch(pu);
+    if (pr.ok) {
+      fs.writeFileSync(path.join(filesDir, pbase), Buffer.from(await pr.arrayBuffer()));
+      posterLocal = `./${statusId}_files/${pbase}`;
+      html = html.split(posterM[0]).join(` poster="${posterLocal}"`);
+    }
+  }
+  let videoLocal = null;
+  if (srcM && /^https?:/.test(decode(srcM[1]))) {
+    const vu = new URL(decode(srcM[1]));
+    if (/\.mp4$/i.test(vu.pathname)) {
+      const vr = await fetch(vu);
+      if (vr.ok) {
+        const buf = Buffer.from(await vr.arrayBuffer());
+        if (buf.length <= 50 * 1024 * 1024) {
+          const vbase = path.basename(vu.pathname);
+          fs.writeFileSync(path.join(filesDir, vbase), buf);
+          videoLocal = `./${statusId}_files/${vbase}`;
+          html = html.split(srcM[0]).join(` src="${videoLocal}"`);
+        }
+      }
+    }
+  }
+  if (!videoLocal && !posterLocal) {
+    console.error(`Error: an embedded video could not be saved, and its poster image could not be saved either (${srcM ? srcM[1] : "no src"}).`);
+    process.exit(1);
+  }
+  videos.push(`video ${videoLocal || "(not saved; poster kept)"} poster ${posterLocal || "(none)"}`);
+}
+// Videos that use blob: sources or only streaming playlists cannot be saved from the tag.
+const blobVideos = [...html.matchAll(/<video\b[^>]*\ssrc="blob:/g)].length;
+if (blobVideos) console.error(`Note: ${blobVideos} video(s) use blob: sources; the publisher keeps the poster with a link to X if the poster was saved, otherwise it stops.`);
+
 const outHtml = path.join(outDir, `${statusId}.html`);
 fs.writeFileSync(outHtml, "<!DOCTYPE html>\n" + html, "utf8");
 console.log(`OK captured ${url}`);
 console.log(`html: ${outHtml} (${fs.statSync(outHtml).size} bytes)`);
 console.log(`images: ${saved.length}`);
 for (const s of saved) console.log(`  ${s}`);
+console.log(`videos: ${videos.length}`);
+for (const s of videos) console.log(`  ${s}`);

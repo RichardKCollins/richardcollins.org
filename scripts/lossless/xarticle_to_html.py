@@ -40,6 +40,11 @@ class Converter:
         self.entities = {str(e["key"]): e["value"] for e in em} if isinstance(em, list) else em
         self.media = {m["media_id"]: m["media_info"] for m in self.art.get("media_entities", [])}
         self.image_src = image_src          # function(media_id, info) -> src used in the page
+        # Added Dec 30, 2026: embedded videos. function(media_id, info) -> dict with
+        # "src" (video file used in the page, or None to show only the poster linked to X),
+        # "poster" (poster image used in the page) and "x_url" (the article on X).
+        self.video_src = None
+        self.keep_captions = False          # see caption note in atomic()
         self.report = Counter()
         self.used_media = []
 
@@ -85,18 +90,63 @@ class Converter:
         parts = []
         for er in b["entity_ranges"]:
             e = self.entities[str(er["key"])]
+            if e["type"] == "DIVIDER":
+                # X draws a divider as a centered "···" between sections (added Dec 30, 2026).
+                self.report["divider"] += 1
+                parts.append('<hr class="x-divider">')
+                continue
             if e["type"] != "MEDIA": raise ValueError(f"atomic block with {e['type']}")
+            caption = e["data"].get("caption") or ""
             for item in e["data"]["media_items"]:
                 mid = item["media_id"]
                 info = self.media.get(mid)
+                if info and info.get("__typename") == "ApiVideo":
+                    parts.append(self.video(mid, info, caption))
+                    continue
                 if not info or info.get("__typename") != "ApiImage":
                     raise ValueError(f"media {mid} missing or not an image: {info}")
                 self.used_media.append(mid)
                 src = self.image_src(mid, info)
                 w, h = info["original_img_width"], info["original_img_height"]
+                cap = self.caption_html(caption)
                 parts.append(f'<figure class="x-media"><a href="{html.escape(src)}"><img src="{html.escape(src)}" '
-                             f'width="{w}" height="{h}" alt="" loading="lazy"></a></figure>')
+                             f'width="{w}" height="{h}" alt="" loading="lazy"></a>{cap}</figure>')
         return "\n".join(parts)
+
+    def caption_html(self, caption):
+        # Captions are kept only when keep_captions is set. The 271 articles rebuilt on
+        # Dec 15, 2026 were converted without their image captions; leaving the default
+        # off keeps re-conversions of those articles byte-identical. The browser path
+        # used by the daily publisher keeps <figcaption> already.
+        if caption and self.keep_captions:
+            self.report["caption"] += 1
+            return f'<figcaption class="x-caption">{html.escape(caption)}</figcaption>'
+        return ""
+
+    def video(self, mid, info, caption):
+        if self.video_src is None:
+            raise ValueError(f"media {mid} is a video (ApiVideo) and no video handler was given")
+        self.used_media.append(mid)
+        self.report["video"] += 1
+        v = self.video_src(mid, info)
+        pv = info.get("preview_image") or {}
+        w, h = pv.get("original_img_width", ""), pv.get("original_img_height", "")
+        size = f' width="{w}" height="{h}"' if w and h else ""
+        poster = v.get("poster")
+        x_url = v.get("x_url")
+        if v.get("src"):
+            poster_attr = f' poster="{html.escape(poster)}"' if poster else ""
+            inner = (f'<video controls playsinline preload="metadata"{poster_attr}{size}>'
+                     f'<source src="{html.escape(v["src"])}" type="video/mp4"></video>')
+            note = (f'<figcaption class="x-video-link"><a href="{html.escape(x_url)}" target="_blank" rel="noopener">'
+                    f'Video on X</a></figcaption>') if x_url else ""
+        else:
+            # No local copy: show the poster image with a clear link to the video on X.
+            img = (f'<img src="{html.escape(poster)}"{size} alt="Video poster" loading="lazy">') if poster else ""
+            inner = (f'<a href="{html.escape(x_url)}" target="_blank" rel="noopener">{img}</a>')
+            note = (f'<figcaption class="x-video-link"><a href="{html.escape(x_url)}" target="_blank" rel="noopener">'
+                    f'Watch this video on X</a></figcaption>')
+        return f'<figure class="x-media x-video">{inner}{self.caption_html(caption)}{note}</figure>'
 
     def convert(self):
         """Return HTML; each top-level block is separated by a blank line so Markdown

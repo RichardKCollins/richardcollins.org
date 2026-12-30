@@ -27,3 +27,13 @@ Starting Dec 19, 2026, plain HTTPS fetches to `https://x.com/RichardKCollin2/art
 ## Change on Dec 20, 2026
 
 The 6:00 AM CT run on Dec 20, 2026 loaded the new article "Why Systemic Problems Persist and How to Fix Them as a Whole" (`2134375139039203361`) in the visible desktop Chrome, but Chrome's Save dialog did not open, so no "Webpage, Complete" file was produced and the article was not published. `capture_rendered_article.mjs` replaces that manual Save step by reading the rendered page directly from the same desktop Chrome.
+
+## Change on Dec 30, 2026: dividers and embedded videos
+
+The last 2 of the 273 older X articles were rebuilt after the converter learned two more things:
+
+- **Dividers.** In X's record a divider is an `atomic` block whose entity type is `DIVIDER`. `xarticle_to_html.py` now writes `<hr class="x-divider">`, shown as a centered "···" like on X (`style.css`). The browser path already kept `<hr>`.
+- **Embedded videos.** A media item whose `__typename` is `ApiVideo` is now written as `<video controls>` with the highest-bitrate MP4 saved under `assets/videos/articles/` and the poster image saved under `assets/images/articles/`, plus a "Video on X" link to the article. `capture_rendered_article.mjs` now saves each `<video>` MP4 (up to 50 MB) and its poster next to the images, and `publish_from_browser_html.py` copies them into the site. If the video file was not saved or is over 50 MB, the poster image is kept with a "Watch this video on X" link.
+- **Unknown content stops.** Unknown block or entity types in X's record still stop the converter. `publish_from_browser_html.py` now also stops, writes nothing, and prints the tag name when the article body contains an element it does not know (for example `<table>` or `<iframe>`), instead of silently dropping it. Wrapper tags such as `div` and `span` are still unwrapped as before.
+- **Options for rebuilding an existing article** with `publish_x_article.py`: set `X_ARTICLE_RECORD_JSON=<saved record>.json` to reuse a saved `ArticleByTweetId` record instead of fetching X; `--out-name <existing file>.md` writes over that existing file instead of refusing because the article is already on site; `--keep-captions` keeps X image captions as `<figcaption>`. Without `--keep-captions` the output is byte-identical to the Dec 15, 2026 conversion, which did not include image captions (38 of the older articles have captions in X's record).
+- Note: `scripts/build_site.py` keeps existing `articles/<slug>/index.html` pages unchanged. After changing an existing article's Markdown, render that page again (for example by moving the old page aside before the build, then checking the previous/next links).
