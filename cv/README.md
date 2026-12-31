@@ -1,6 +1,6 @@
 # ChatGPT archive viewer, December 31, 2026
 
-Version 0.1.1. Download: https://richardcollins.org/cv/
+Version 0.1.2. Download: https://richardcollins.org/cv/
 
 Reads a folder saved by ChatGPT Conversation Archiver 0.1.0, or one saved ChatGPT conversation JSON file. Only `chatgpt-viewer-2026-12-31.py` is needed. MIT license: https://richardcollins.org/cv/LICENSE
 

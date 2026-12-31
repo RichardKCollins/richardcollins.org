@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline viewer for conversations saved by ChatGPT Conversation Archiver.
 
-Version 0.1.1, December 31, 2026. SPDX-License-Identifier: MIT.
+Version 0.1.2, December 31, 2026. SPDX-License-Identifier: MIT.
 Usage:
     python3 chatgpt-viewer-2026-12-31.py ARCHIVE_FOLDER_OR_CONVERSATION_JSON
 
@@ -1220,6 +1220,7 @@ def main():
     ap.add_argument("archive", help="ChatGPT-archive folder, or one saved conversation JSON file")
     ap.add_argument("--port", type=int, default=8765, help="port for this computer only (default 8765)")
     ap.add_argument("--index-only", action="store_true", help="build the reading index without starting the viewer")
+    ap.add_argument("--no-browser", action="store_true", help="do not open the viewer in the browser automatically")
     ap.add_argument("--rebuild", action="store_true", help="build a new reading index even if a previous one is unchanged")
     args = ap.parse_args()
     os.umask(0o077)
@@ -1323,6 +1324,11 @@ def main():
         return 1
     print(report, flush=True)
     if server:
+        if not args.no_browser:
+            import threading
+            import webbrowser
+            threading.Timer(0.5, webbrowser.open, [address]).start()
+            print("The viewer opens in your browser. Keep this terminal open; Ctrl+C stops it.", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
