@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT archive viewer</title>
+<style>
+body{font-family:system-ui,sans-serif;font-size:19px;line-height:1.55;color:#111;background:#fff;max-width:900px;margin:24px auto;padding:0 16px}
+a{color:#003c9d} code{background:#f0f0f0;padding:1px 4px;overflow-wrap:anywhere} pre{border:1px solid #333;padding:12px;white-space:pre-wrap} li{margin:6px 0}
+</style></head><body>
+<p><a href="/cv.py" download="chatgpt-viewer-2026-12-31.py">Download the ChatGPT archive viewer</a><br>SHA-256 <code>d2ce892b0b8ab7d4626d0cad9e0aea90fffc005b9a1033b593ba028ffed6b1d5</code></p>
+<h1>ChatGPT archive viewer, December 31, 2026</h1>
+<p>Version 0.1.1. Download: https://richardcollins.org/cv/</p>
+<p>Reads a folder saved by ChatGPT Conversation Archiver 0.1.0, or one saved ChatGPT conversation JSON file. Only <code>chatgpt-viewer-2026-12-31.py</code> is needed. MIT license: https://richardcollins.org/cv/LICENSE</p>
+<h2>Use</h2>
+<p>Run each command separately:</p>
+<pre><code>cd ~/Downloads
+</code></pre>
+<pre><code>wget -O chatgpt-viewer-2026-12-31.py https://richardcollins.org/cv.py
+</code></pre>
+<pre><code>python3 chatgpt-viewer-2026-12-31.py ~/Downloads/ChatGPT-archive-2026-12-31
+</code></pre>
+<p>Replace the archive folder with the folder the archiver saved, or with the path to one saved conversation JSON file.</p>
+<p>The program prints only the name of a dated report. That report is inside a new <code>ChatGPT-viewer-&lt;date-time&gt;</code> folder next to the archive or conversation file. The same folder contains an <code>open-viewer-&lt;date-time&gt;.html</code> file. Open that HTML file in your browser. Keep the program running while reading, and stop it with Ctrl+C.</p>
+<h2>Methods</h2>
+<ul>
+<li>Python standard library, with SQLite as the reading index. No internet connection or extra packages are needed.</li>
+<li>The existing archive checker's attachment rules are reused.</li>
+<li>Each conversation page shows at most 15 message parts, each at most 5,000 characters. The conversation list and search results show 30 items per page.</li>
+<li>Views: messages between the user and ChatGPT; all messages on a branch, including tools, reasoning and hidden messages; every saved record, including other branches.</li>
+<li>Full-text substring search, local attachments, missing-file notices, and complete original records with metadata.</li>
+<li>The server listens only on this computer, requires a random address, checks the Host header, and does not execute content from conversations.</li>
+<li>Original files are read only. Nothing is uploaded.</li>
+<li>On each start, the viewer checks the saved conversations, manifests, archive index, and attachment names. If these are unchanged, it reuses the previous reading index and writes a new small report. The report names the index being used.</li>
+<li>If the archive changed, the viewer builds a new index and leaves older indexes in place. Add <code>--rebuild</code> to force a new index.</li>
+<li>Older viewer folders can be removed after stopping all viewers. If the folder containing a reused index is removed, the next start rebuilds the index if needed. Viewer indexes contain copies of private conversations and should not be shared.</li>
+</ul>
+<h2>Tests</h2>
+<p>All 24 existing checks passed on December 31, 2026. Tests used two saved copies of one ESP32 conversation (622 and 884 nodes), plus clearly marked synthetic example data for attachments and long messages.</p>
+<p>16 additional checks passed for reusing the index and rebuilding it after changes, using a deleted index, opening a single conversation file, and handling a missing source.</p>
+<p>A separate test used 1,000 synthetic example conversations with 10 messages each. Its index occupied about 26 MB for about 12 MB of conversation files. Building the index and checking reuse took a few seconds on the testing computer: 2.15 seconds to build and 0.26 seconds to reuse. Real conversations can be much larger.</p>
+<h2>Limits</h2>
+<ul>
+<li>Not yet run on an archive produced by a live run of the Chrome extension.</li>
+<li>Message text is displayed as saved. Markdown formatting is not rendered, and interactive widgets are not reproduced.</li>
+<li>Opening a single JSON file shows its messages, but attachments are available only when they were saved in an archive folder.</li>
+<li>When the archive changes, the whole index is rebuilt. Previous indexes remain until removed manually.</li>
+<li>Supports ChatGPT only. Grok, Gemini and Grok Bot remain later work.</li>
+<li>Established viewers considered in the earlier survey include Lyra Exporter (https://github.com/camillanapoles/lyra-exporter). This prototype reads the specific folder layout of ChatGPT Conversation Archiver.</li>
+</ul>
+<p><a href="/ca/">ChatGPT Conversation Archiver</a> | <a href="/ai-conversations/">AI conversation archive project</a> | <a href="SHA256SUMS">SHA256SUMS</a></p>
+</body></html>
