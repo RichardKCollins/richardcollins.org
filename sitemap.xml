@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://richardcollins.org/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/ai-conversations/</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://richardcollins.org/articles/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/35-hours-at-1-g-from-earth-then-halfway-to-the-moon-decelera/</loc>
@@ -573,8 +573,12 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
+    <loc>https://richardcollins.org/articles/grokbot-usage-notice-prepaid-credits/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://richardcollins.org/articles/grokbot/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/hard-problems-need-more-paper/</loc>
@@ -994,7 +998,7 @@
   </url>
   <url>
     <loc>https://richardcollins.org/articles/richard/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/richardkcollin2-with-gpt-51-discussing-internet-foundation-g/</loc>
@@ -1329,6 +1333,10 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
+    <loc>https://richardcollins.org/ca/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://richardcollins.org/conversations/2026-12-21-conversation-with-grokbot-public-shared-ai-conversation-links/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
@@ -1345,12 +1353,16 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
+    <loc>https://richardcollins.org/cv/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://richardcollins.org/drafts/deterministic-layout-for-the-internet/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/improvement-node/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/surveys/bangla-wikipedia/</loc>
