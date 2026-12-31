@@ -58,6 +58,19 @@ An earlier published conversation shows the same pattern. In the record of a Dec
 
 Our own capture tools read the page. The README of the XAE capture extension and its console script, written December 22 and 23, 2026, warns that "Long threads that unload off-screen turns (virtualized lists) can leave turns out. The export cannot see turns the page has removed." A script that reads the page, or a browser save, can only keep what the page holds at that moment.
 
+### 1.4 Update, December 31, 2026, about 3:45 AM CT: the signed-in copy and the share copy differ
+
+1. When the signed-in conversation page loaded, the Network tab of Chrome's developer tools showed no separate request for the conversation, only a 0.6 kB request named "init". The page appears to carry the conversation data itself when it is sent.
+2. Richard pasted a script into the console of his signed-in Chrome. It read /api/auth/session, then fetched /backend-api/conversation/{id} with the session's access token, and saved a 3.0 MB JSON file of the same ESP32 conversation. These are internal, undocumented addresses that OpenAI can change.
+3. The signed-in copy and the share-link copy have different identifiers: the conversation's own identifier and the identifier of the share link.
+4. Both copies have all 116 of Richard's messages and the same 280 thinking notes, and the text of every reply is in both. The share copy holds 37 of those replies twice, once flagged as hidden from view (is_visually_hidden_from_conversation) under a different message identifier.
+5. Only the signed-in copy has 2 branches, from replies that Richard stopped, additional conversation settings, and 2 tool-step titles.
+6. Only the share copy has the 92 web lookups with their results and 17 other tool calls. Plugin outputs are hidden in both: the share copy says "redacted", and the signed-in copy shows empty code.
+7. Both list the same 16 attachments by identifier, and neither contains the files themselves. Downloading files through /backend-api/files/{id}/download has not been tested.
+8. **Conclusion:** a complete record needs both JSON copies plus the attachment files. Each copy keeps things the other drops.
+
+For a test of reading conversation data from a signed-in browser, pionxzh's ChatGPT Exporter (section 4) is an established tool to evaluate first. A separate tool for archiving many conversations at once is also being built.
+
 ## 2. What each platform offers today
 
 The comparison is in section 2.7. All sources were read on December 31, 2026.
@@ -164,7 +177,7 @@ Any tool that reads a service's internal data uses interfaces the company does n
 
 The design keeps every source byte, and makes each later layer checkable against it. It follows Richard's preference, stated December 17, 2026, for self-describing #-header files with delimited rows for manifests and records he works with, while keeping vendor JSON untouched as received.
 
-1. **Raw vendor record, untouched.** The official export, the conversation data, or the share data, stored byte for byte as received, with the date, source, and method of capture. Nothing is rewritten.
+1. **Raw vendor record, untouched.** The official export, the conversation data, and the share data, stored byte for byte as received, with the date, source, and method of capture. Keep every copy, because each can hold things another drops (section 1.4, added December 31, 2026). Nothing is rewritten.
 2. **Manifest with hashes.** A #-header TSV listing every file in the package: path, bytes, SHA-256, source, capture time in UTC and CT, and tool. A BagIt-style checksum manifest can be added for standard tools.
 3. **Attachments by content hash.** Each uploaded or generated file stored once, named by its SHA-256, with its original name, type, size, and the message it belongs to in an attachments table. Files that could not be obtained are listed as missing, with the reason.
 4. **Neutral normalized record.** One row per node or message: conversation, node id, parent id, order, role, kind (message, reasoning summary, tool call, tool result, attachment), time, model, text or reference, and visibility. Branches are kept through parent ids. This layer can later be mapped to OCF, .curt, or another open format if one becomes widely used.
@@ -192,7 +205,7 @@ The mapping is also available as [field-mapping-draft-2026-12-31.tsv](https://ri
 The evidence supports this order, as a hope:
 
 1. **Start with the official export.** It is the supported way to get every conversation's text in one ZIP. When it arrives, check whether uploaded files, screenshots, and generated files are included, and list what is missing.
-2. **Then use a script that reads the conversation data in Richard's signed-in browser** to fetch attachments by their IDs and to keep newer conversations up to date. It should go slowly, one conversation at a time, keep raw data, record failures, and resume where it stopped. ChatGPT Exporter shows that this approach can download uploads and generated files, but it has not been tested by us.
+2. **Then use a script that reads the conversation data in Richard's signed-in browser** to fetch attachments by their IDs and to keep newer conversations up to date. It should go slowly, one conversation at a time, keep raw data, record failures, and resume where it stopped. ChatGPT Exporter shows that this approach can download uploads and generated files, but it has not been tested by us. As of December 31, 2026, about 3:45 AM CT, pionxzh's ChatGPT Exporter is the established tool to evaluate first; keep the share-link copy as well as the signed-in copy (section 1.4).
 3. **Do not rely on browser "Save page as complete"** or on tools that read only the page, for long conversations.
 4. **Do not rely on share links for attachments**, because uploaded files need the login.
 

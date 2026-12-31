@@ -107,6 +107,18 @@
 <p>An earlier published conversation shows the same pattern. In the record of a December 22, 2026 ChatGPT conversation at <a href="https://richardcollins.org/conversations/2026-12-22-conversation-with-chatgpt-gravitational-potential-and-acceleration-exact-solutions/">richardcollins.org/conversations</a>, the share page itself was a small shell with no conversation text, the full record came from the share data, and one uploaded screenshot returned "401 Unauthorized" until Richard supplied it. That record keeps a manifest with SHA-256 hashes and an exceptions list, which is a model for the design in section 6.</p>
 <h3 id="13-reading-the-page-has-the-same-weakness">1.3 Reading the page has the same weakness</h3>
 <p>Our own capture tools read the page. The README of the XAE capture extension and its console script, written December 22 and 23, 2026, warns that "Long threads that unload off-screen turns (virtualized lists) can leave turns out. The export cannot see turns the page has removed." A script that reads the page, or a browser save, can only keep what the page holds at that moment.</p>
+<h3 id="14-update-december-31-2026-about-345-am-ct-the-signed-in-copy-and-the-share-copy-differ">1.4 Update, December 31, 2026, about 3:45 AM CT: the signed-in copy and the share copy differ</h3>
+<ol>
+<li>When the signed-in conversation page loaded, the Network tab of Chrome's developer tools showed no separate request for the conversation, only a 0.6 kB request named "init". The page appears to carry the conversation data itself when it is sent.</li>
+<li>Richard pasted a script into the console of his signed-in Chrome. It read /api/auth/session, then fetched /backend-api/conversation/{id} with the session's access token, and saved a 3.0 MB JSON file of the same ESP32 conversation. These are internal, undocumented addresses that OpenAI can change.</li>
+<li>The signed-in copy and the share-link copy have different identifiers: the conversation's own identifier and the identifier of the share link.</li>
+<li>Both copies have all 116 of Richard's messages and the same 280 thinking notes, and the text of every reply is in both. The share copy holds 37 of those replies twice, once flagged as hidden from view (is_visually_hidden_from_conversation) under a different message identifier.</li>
+<li>Only the signed-in copy has 2 branches, from replies that Richard stopped, additional conversation settings, and 2 tool-step titles.</li>
+<li>Only the share copy has the 92 web lookups with their results and 17 other tool calls. Plugin outputs are hidden in both: the share copy says "redacted", and the signed-in copy shows empty code.</li>
+<li>Both list the same 16 attachments by identifier, and neither contains the files themselves. Downloading files through /backend-api/files/{id}/download has not been tested.</li>
+<li><strong>Conclusion:</strong> a complete record needs both JSON copies plus the attachment files. Each copy keeps things the other drops.</li>
+</ol>
+<p>For a test of reading conversation data from a signed-in browser, pionxzh's ChatGPT Exporter (section 4) is an established tool to evaluate first. A separate tool for archiving many conversations at once is also being built.</p>
 <h2 id="2-what-each-platform-offers-today">2. What each platform offers today</h2>
 <p>The comparison is in section 2.7. All sources were read on December 31, 2026.</p>
 <h3 id="21-chatgpt">2.1 ChatGPT</h3>
@@ -244,7 +256,7 @@
 <h2 id="6-a-proposed-layered-design">6. A proposed layered design</h2>
 <p>The design keeps every source byte, and makes each later layer checkable against it. It follows Richard's preference, stated December 17, 2026, for self-describing #-header files with delimited rows for manifests and records he works with, while keeping vendor JSON untouched as received.</p>
 <ol>
-<li><strong>Raw vendor record, untouched.</strong> The official export, the conversation data, or the share data, stored byte for byte as received, with the date, source, and method of capture. Nothing is rewritten.</li>
+<li><strong>Raw vendor record, untouched.</strong> The official export, the conversation data, and the share data, stored byte for byte as received, with the date, source, and method of capture. Keep every copy, because each can hold things another drops (section 1.4, added December 31, 2026). Nothing is rewritten.</li>
 <li><strong>Manifest with hashes.</strong> A #-header TSV listing every file in the package: path, bytes, SHA-256, source, capture time in UTC and CT, and tool. A BagIt-style checksum manifest can be added for standard tools.</li>
 <li><strong>Attachments by content hash.</strong> Each uploaded or generated file stored once, named by its SHA-256, with its original name, type, size, and the message it belongs to in an attachments table. Files that could not be obtained are listed as missing, with the reason.</li>
 <li><strong>Neutral normalized record.</strong> One row per node or message: conversation, node id, parent id, order, role, kind (message, reasoning summary, tool call, tool result, attachment), time, model, text or reference, and visibility. Branches are kept through parent ids. This layer can later be mapped to OCF, .curt, or another open format if one becomes widely used.</li>
@@ -254,7 +266,7 @@
 <h3 id="61-mapping-fields-from-each-vendor">6.1 Mapping fields from each vendor</h3>
 <p>The mapping below is a starting draft. Fields marked "to check" have not been seen in a real export by us.</p>
 <div class="cmp-wrap">
-<table class="cmp-table"><caption>Table 3. Draft mapping from vendor records to a neutral record.</caption>
+<table class="cmp-table"><caption>Table 3. Draft mapping from vendor records to a neutral record, updated December 31, 2026, about 3:45 AM CT.</caption>
 <thead><tr>
 <th scope="col">#</th>
 <th scope="col">Neutral field</th>
@@ -264,18 +276,20 @@
 <th scope="col">Grok Bot</th>
 <th scope="col">Notes</th>
 </tr></thead><tbody>
-<tr><td>1</td><td>conversation_id</td><td>conversation_id; share also has backing_conversation_id</td><td>to check; community report says no conversation key</td><td>to check</td><td>agent or chat id in local records (community tools)</td><td>Keep vendor ids unchanged</td></tr>
+<tr><td>1</td><td>conversation_id</td><td>conversation_id (different in the signed-in copy and the share copy); share also has backing_conversation_id</td><td>to check; community report says no conversation key</td><td>to check</td><td>agent or chat id in local records (community tools)</td><td>Keep vendor ids unchanged. Updated Dec 31, 2026 (about 3:45 AM CT): the conversation&#x27;s own id differs from its share id; the share keeps the conversation&#x27;s own id in backing_conversation_id. Record both and link them.</td></tr>
 <tr><td>2</td><td>title</td><td>title</td><td>to check; community report says no chat title</td><td>to check</td><td>to check</td><td>Grok on X archive conversations had no titles</td></tr>
-<tr><td>3</td><td>node_id and parent_id</td><td>mapping[id], parent, children</td><td>to check</td><td>to check</td><td>reply_to in one community tool</td><td>Branches kept through parent ids</td></tr>
+<tr><td>3</td><td>node_id and parent_id</td><td>mapping[id], parent, children</td><td>to check</td><td>to check</td><td>reply_to in one community tool</td><td>Branches kept through parent ids. Updated Dec 31, 2026 (about 3:45 AM CT): only the signed-in copy kept 2 branches, from replies that were stopped; the share copy had none.</td></tr>
 <tr><td>4</td><td>current branch</td><td>current_node</td><td>to check</td><td>to check</td><td>to check</td><td>Marks the branch last shown</td></tr>
 <tr><td>5</td><td>role</td><td>message.author.role (user, assistant, tool)</td><td>to check</td><td>sender field in X archive (Article #15 tools)</td><td>role in community tool output</td><td>Map tool to a separate kind</td></tr>
-<tr><td>6</td><td>kind</td><td>content.content_type (text, multimodal_text, thoughts, reasoning_recap)</td><td>to check</td><td>to check</td><td>kind in community tool output</td><td>Hidden nodes kept but marked hidden</td></tr>
+<tr><td>6</td><td>kind</td><td>content.content_type (text, multimodal_text, thoughts, reasoning_recap)</td><td>to check</td><td>to check</td><td>kind in community tool output</td><td>Hidden nodes kept but marked hidden. Updated Dec 31, 2026 (about 3:45 AM CT): the share copy holds 37 replies twice, once flagged metadata.is_visually_hidden_from_conversation under a different id; link such duplicates rather than counting them as new replies.</td></tr>
 <tr><td>7</td><td>time</td><td>message.create_time, update_time (Unix seconds)</td><td>activity time (to check)</td><td>to check</td><td>ts_utc in community tool output</td><td>Store UTC and CT</td></tr>
 <tr><td>8</td><td>model</td><td>metadata.model_slug; default_model_slug</td><td>to check</td><td>to check</td><td>to check</td><td>Model names can change</td></tr>
-<tr><td>9</td><td>text</td><td>content.parts</td><td>title (prompt) and safeHtmlItem (response), per community report</td><td>to check</td><td>text</td><td>Keep exact text</td></tr>
-<tr><td>10</td><td>attachments</td><td>metadata.attachments (id, name, mime_type, size); image_asset_pointer parts</td><td>generated media and uploads mentioned by Google; links to check</td><td>to check</td><td>attachment references in community tool output</td><td>Store by SHA-256; list missing files</td></tr>
+<tr><td>9</td><td>text</td><td>content.parts</td><td>title (prompt) and safeHtmlItem (response), per community report</td><td>to check</td><td>text</td><td>Keep exact text. Updated Dec 31, 2026 (about 3:45 AM CT): the signed-in and share copies held the same 116 user messages, 280 thinking notes, and the text of every reply.</td></tr>
+<tr><td>10</td><td>attachments</td><td>metadata.attachments (id, name, mime_type, size); image_asset_pointer parts</td><td>generated media and uploads mentioned by Google; links to check</td><td>to check</td><td>attachment references in community tool output</td><td>Store by SHA-256; list missing files. Updated Dec 31, 2026 (about 3:45 AM CT): both copies list the same 16 attachments by id; neither contains file bytes. Download through /backend-api/files/{id}/download is untested.</td></tr>
 <tr><td>11</td><td>citations and sources</td><td>metadata.content_references; search_result_groups</td><td>to check</td><td>postIds in X archive (Article #15)</td><td>to check</td><td>Keep URLs exactly</td></tr>
-<tr><td>12</td><td>tool calls and results</td><td>tool role messages and their content</td><td>to check</td><td>to check</td><td>to check</td><td>Share data held 92 web lookups and 44 other tool calls</td></tr>
+<tr><td>12</td><td>tool calls and results</td><td>tool role messages and their content</td><td>to check</td><td>to check</td><td>to check</td><td>Share data held 92 web lookups and 44 other tool calls. Updated Dec 31, 2026 (about 3:45 AM CT): only the share copy has the 92 web lookups with results and 17 other tool calls; only the signed-in copy has 2 tool-step titles. Plugin outputs are hidden in both (share: redacted; signed-in: empty code). Keep both copies.</td></tr>
+<tr><td>13</td><td>conversation settings</td><td>default_model_slug and other conversation settings</td><td>to check</td><td>to check</td><td>to check</td><td>Added Dec 31, 2026 (about 3:45 AM CT): take settings from the signed-in copy, which kept additional conversation settings.</td></tr>
+<tr><td>14</td><td>source copy</td><td>signed-in copy (/backend-api/conversation/{id}) or share copy (/backend-api/share/{id})</td><td>to check</td><td>to check</td><td>to check</td><td>Added Dec 31, 2026 (about 3:45 AM CT): record which copy each node came from. A complete record needs both JSON copies plus the attachment files.</td></tr>
 </tbody></table></div>
 
 <p>The mapping is also available as <a href="https://richardcollins.org/ai-conversations/field-mapping-draft-2026-12-31.tsv">field-mapping-draft-2026-12-31.tsv</a>.</p>
@@ -291,7 +305,7 @@
 <p>The evidence supports this order, as a hope:</p>
 <ol>
 <li><strong>Start with the official export.</strong> It is the supported way to get every conversation's text in one ZIP. When it arrives, check whether uploaded files, screenshots, and generated files are included, and list what is missing.</li>
-<li><strong>Then use a script that reads the conversation data in Richard's signed-in browser</strong> to fetch attachments by their IDs and to keep newer conversations up to date. It should go slowly, one conversation at a time, keep raw data, record failures, and resume where it stopped. ChatGPT Exporter shows that this approach can download uploads and generated files, but it has not been tested by us.</li>
+<li><strong>Then use a script that reads the conversation data in Richard's signed-in browser</strong> to fetch attachments by their IDs and to keep newer conversations up to date. It should go slowly, one conversation at a time, keep raw data, record failures, and resume where it stopped. ChatGPT Exporter shows that this approach can download uploads and generated files, but it has not been tested by us. As of December 31, 2026, about 3:45 AM CT, pionxzh's ChatGPT Exporter is the established tool to evaluate first; keep the share-link copy as well as the signed-in copy (section 1.4).</li>
 <li><strong>Do not rely on browser "Save page as complete"</strong> or on tools that read only the page, for long conversations.</li>
 <li><strong>Do not rely on share links for attachments</strong>, because uploaded files need the login.</li>
 </ol>
