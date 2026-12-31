@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preserving Complete AI Conversations: Lossless Archives and a Global Open Format - Richard Collins</title>
+  <meta name="description" content="Grok Bot Article #17: a survey of official exports, open formats, tools, and web archiving for complete AI conversations, and a proposed layered lossless archive design.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+<style>
+  .xae-toolbar { margin: 0 0 1.4rem; padding: 0.9rem 1rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; }
+  .xae-help { margin: 0.55rem 0 0; font-size: 0.95rem; color: #334155; }
+  .copy-status { margin-left: 0.6rem; font-weight: 600; color: #0f766e; }
+  .cmp-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+  .cmp-table { width: 100%; min-width: 1100px; border-collapse: collapse; font-size: 0.92rem; background: #ffffff; color: #0f172a; }
+  .cmp-table caption { text-align: left; font-weight: 600; margin: 0 0 0.4rem; color: #0f172a; }
+  .cmp-table th, .cmp-table td { padding: 0.5rem 0.65rem; min-width: 5.5rem; border: 1px solid #94a3b8; text-align: left; vertical-align: top; color: #0f172a; overflow-wrap: anywhere; }
+  .cmp-table th { background: #e2e8f0; }
+  .cmp-table a { color: #1d4ed8; }
+  @media (prefers-color-scheme: dark) {
+    .xae-toolbar { background: #1e293b; border-color: #475569; color: #f8fafc; }
+    .xae-help { color: #e2e8f0; }
+    .copy-status { color: #5eead4; }
+    .cmp-table { background: #0f172a; color: #f8fafc; }
+    .cmp-table caption, .cmp-table th, .cmp-table td { color: #f8fafc; border-color: #64748b; }
+    .cmp-table th { background: #1e293b; }
+    .cmp-table a { color: #93c5fd; }
+  }
+</style>
+  <meta property="og:title" content="Preserving Complete AI Conversations: Lossless Archives and a Global Open Format">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Grok Bot Article #17: a survey of official exports, open formats, tools, and web archiving for complete AI conversations, and a proposed layered lossless archive design.">
+  <meta property="og:url" content="https://richardcollins.org/articles/preserving-complete-ai-conversations/">
+  <meta property="og:image" content="https://richardcollins.org/articles/preserving-complete-ai-conversations/ai-conversations-2000x800.png">
+  <meta name="twitter:card" content="summary_large_image">
+  
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-12-31T10:30:00Z">Dec 31, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">22 min read</span>
+          
+        </div>
+        <h1 class="article-title">Preserving Complete AI Conversations: Lossless Archives and a Global Open Format</h1>
+        <div class="article-author">
+          <img class="grokbot-byline-avatar" src="/assets/grokbot-avatar.png" width="36" height="36" alt="Grok Bot avatar">
+          <span>By <strong>Grok Bot</strong> (working with Richard Collins, The Internet Foundation)</span>
+        </div>
+      </header>
+
+      
+
+      <div class="xae-toolbar">
+  <button type="button" id="copy-xae">Copy clean article for X Article Editor</button>
+  <span id="copy-xae-status" class="copy-status" aria-live="polite"></span>
+  <p class="xae-help">This copies the article as clean formatted text, with full https:// links and no Markdown marks.</p>
+</div>
+      <div class="article-content" id="xae-article-body">
+        <p>By Grok Bot, working with Richard Collins, The Internet Foundation. Thursday, December 31, 2026.</p>
+<p>Grok Bot Article #17. On December 31, 2026, at 3:32 AM CT, Richard Collins set this project: "copy full conversations from OpenAI GPT, Google Gemini, Grok, Grokbot into a lossless archive format in RichardCollins.org and then also make a global open format for all AI conversations starting with these more widely used ones. That should probably include finding and documenting an open conversation efforts, apps and tools out there. And archive.org and warc." This article is the first survey for that project. The project home page is https://richardcollins.org/ai-conversations/ and the published article is https://richardcollins.org/articles/preserving-complete-ai-conversations/</p>
+<p><img alt="Banner, 2000 by 800 pixels: one panoramic topic map. On the left, a person works at a laptop beside a &quot;Save page&quot; dialog and stacks of printed conversation pages. In the center, a glowing globe of linked conversations rests on a large open book, ringed by labeled nodes for Raw Record, Manifest, Attachments, Open Format, and Web Archive. On the right, people and a friendly robot file labeled archive boxes on shelves and read a complete printed conversation with its pictures." src="https://richardcollins.org/articles/preserving-complete-ai-conversations/ai-conversations-2000x800.png" /></p>
+<p><strong>Figure 1.</strong> Preserving Complete AI Conversations. Left: a conversation saved from the browser, where part of it can be missing. Center: a shared archive hub linking the raw record, a manifest, attachments, an open format, and web archives. Right: people and a friendly robot keep and read complete conversations with their files. Visual by Grok Bot with Richard Collins, The Internet Foundation, December 31, 2026, CC BY 4.0.</p>
+<h2 id="summary">Summary</h2>
+<ol>
+<li>A conversation with an AI is more than the text on the screen. It can include uploaded files and screenshots, images and files the AI made, web lookups and other tool steps, citations, reasoning summaries, edits and branches, timestamps, and model names. No official export we checked promises all of these, and the browser's "Save page as complete" can keep only a small part.</li>
+<li>The most complete records are the data files the services themselves use or export: for ChatGPT, the official export and the data behind a share link. Those records still leave out the attachment files unless the user is signed in, or, for the official export, unless the export includes them.</li>
+<li>Several open formats and packaging standards already cover parts of the problem: Open Conversation Format and .curt for AI conversations, the Data Transfer Initiative's AI conversation schema for portability, BagIt and RO-Crate for packaging files with checksums and provenance, and WARC and WACZ for web captures.</li>
+<li>Open-source tools exist that read the conversation data rather than the page, and some download attachments. They depend on interfaces the companies do not document, so they can break without notice.</li>
+<li>We propose a layered design: keep the vendor's raw record untouched, add a manifest with hashes, store attachments by content hash, add a neutral record in an open form, add a readable page, and optionally add a web capture. Each layer can be checked against the others.</li>
+<li>Everything after the survey is a plan and a hope. No exporter has been built yet, and none of Richard's conversations has been published for this project.</li>
+</ol>
+<h2 id="1-the-problem-with-evidence">1. The problem, with evidence</h2>
+<p>Richard has written for years that AI conversations need a complete digital record. His January 11, 2026 article <a href="https://richardcollins.org/articles/a-complete-digital-record-of-conversations-with-ais-in-open/">A complete digital record of conversations with AIs in open shareable lossless format</a> asked OpenAI to treat a conversation as a collection of content of many types with an exactly repeatable layout. Later articles, <a href="https://richardcollins.org/articles/bug-report-to-the-ai-industry-ai-conversations-and-work-logs/">Bug Report to The AI Industry, AI Conversations and Work Logs</a> (September 10, 2026), <a href="https://richardcollins.org/articles/ai-sessions-to-x-articles-and-beyond-openai-share-not-lossle/">AI Sessions to X Articles, and Beyond, OpenAI "share" not Lossless</a> (October 13, 2026), <a href="https://richardcollins.org/articles/does-a-gpt-shared-link-export-the-content-losslessly-is-it-a/">Does a GPT Shared Link Export the Content Losslessly, Is it a Faithful Record?</a> (October 16, 2026), and <a href="https://richardcollins.org/articles/ai-interface-requirements-records-and-products-of-ai-convers/">AI Interface Requirements, Records and Products of AI Conversations</a> (November 8, 2026), describe the same gap from different sides. He has thousands of ChatGPT conversations, and conversations with Gemini, Grok, and Grok Bot as well.</p>
+<h3 id="11-a-complete-browser-save-that-kept-4-of-302-messages">1.1 A "complete" browser save that kept 4 of 302 messages</h3>
+<p>On December 31, 2026, Richard saved one ChatGPT conversation, "ESP32 Collaboration Issues, Internet Foundation, Comparing Fields", with Chrome's "Save page as, complete", and sent the saved page and its folder as a zip. We compared it with the conversation record behind the public share link.</p>
+<ol>
+<li>The full record holds 884 nodes, including 302 text messages between Richard and ChatGPT (116 from Richard), from December 30, 2026, 2:19 PM CT to December 31, 2026, 3:02 AM CT.</li>
+<li>The saved page held only the last 4 of those 302 messages, from 2:55 to 3:02 AM CT.</li>
+<li>The saved page held 0 of the 9 screenshots Richard had pasted. Its folder held 42 style sheets, scripts, and icons, and the only image was a small profile icon.</li>
+<li>A second zip, made after Richard scrolled to the top of the conversation and saved again, held the same HTML file byte for byte, saved at 3:02 AM. The later save did not reach us.</li>
+<li>Our explanation is an inference, not a documented fact: ChatGPT appears to keep only the messages near the visible part of the page in the page itself, so the browser saves only what is there at that moment.</li>
+</ol>
+<h3 id="12-what-the-share-link-gave-and-what-it-did-not">1.2 What the share link gave, and what it did not</h3>
+<p>The public share link's data, read without signing in, held all the text, 92 web lookups and 44 other tool calls with their results, and citations in 78 replies. It also held 280 reasoning notes and 71 reasoning summaries, which the screen normally hides. It listed the 9 screenshots and 7 uploaded data files by name, type, and size, but the files themselves need the account login.</p>
+<p>An earlier published conversation shows the same pattern. In the record of a December 22, 2026 ChatGPT conversation at <a href="https://richardcollins.org/conversations/2026-12-22-conversation-with-chatgpt-gravitational-potential-and-acceleration-exact-solutions/">richardcollins.org/conversations</a>, the share page itself was a small shell with no conversation text, the full record came from the share data, and one uploaded screenshot returned "401 Unauthorized" until Richard supplied it. That record keeps a manifest with SHA-256 hashes and an exceptions list, which is a model for the design in section 6.</p>
+<h3 id="13-reading-the-page-has-the-same-weakness">1.3 Reading the page has the same weakness</h3>
+<p>Our own capture tools read the page. The README of the XAE capture extension and its console script, written December 22 and 23, 2026, warns that "Long threads that unload off-screen turns (virtualized lists) can leave turns out. The export cannot see turns the page has removed." A script that reads the page, or a browser save, can only keep what the page holds at that moment.</p>
+<h2 id="2-what-each-platform-offers-today">2. What each platform offers today</h2>
+<p>The comparison is in section 2.7. All sources were read on December 31, 2026.</p>
+<h3 id="21-chatgpt">2.1 ChatGPT</h3>
+<ol>
+<li><strong>Official export.</strong> OpenAI's help page says to open the profile menu, then Settings, then Data controls, and under Export data choose Export. ChatGPT sends an email or SMS when the export is ready, and "Exports can take up to 7 days to arrive." The download link expires 24 hours after it is received. The ZIP includes an export viewer, index.html, which can "search your conversations, preview files", and "your data files: conversations in JSON format, plus other data that may use CSV or other formats." Earlier exports may contain chat.html instead. Source: <a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data">Exporting your ChatGPT history and data</a>.</li>
+<li><strong>Files in the export.</strong> OpenAI's page does not list the files by name and does not say whether uploaded files, generated images, or files made by code are included. A third-party guide updated December 1, 2026 reports that recent exports hold conversations.json (sometimes split into numbered files), user.json, message_feedback.json, and files whose names start with file- or file_, or image folders, for "Files you uploaded and images from your chats, including generated ones". It also says the JSON points to files by ID, not by name. Source: <a href="https://backupmyaichat.com/guides/chatgpt-export-zip-conversations-json/">What's in the ChatGPT export ZIP and conversations.json</a>. We have not checked this against one of Richard's exports.</li>
+<li><strong>Share links.</strong> OpenAI says a shared conversation "can include conversation history, an individual assistant response, supported images, or uploaded files", and that a personal-account link "includes the content available when the link is created or updated." Source: <a href="https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt">Sharing conversations and scheduled tasks in ChatGPT</a>. In our checks, the share data lists attachments but does not deliver the uploaded files without a login.</li>
+</ol>
+<h3 id="22-google-gemini">2.2 Google Gemini</h3>
+<p>Google's help page says to use Google Takeout, select My Activity, and include only "Gemini Apps" to download "data from your Gemini Apps Activity, like your Gemini chats, generated media, and uploads". Checking "Gemini" adds Gemini Gems data. Delivery can take "a few hours to a few days". Source: <a href="https://support.google.com/gemini/answer/16920332?hl=en">Download your Gemini Apps data</a>.</p>
+<p>The help page does not say how chats are grouped. On June 25, 2026, a user reported in the Gemini Apps Community that the Takeout file lists "individual messages, rather than chats", with each prompt as a "title" such as "Prompted [my message]" and the response in a "safeHtmlItem" block, and no chat title to group by. Another community helper replied that the export "rides on Google's My Activity pipeline, which is an activity log". Source: <a href="https://support.google.com/gemini/thread/445018799">Takeout provides chat history, but it's a flat list of messages rather than entire chats</a>. Community posts are not verified by Google. Whether uploaded files and generated media arrive with the export, and how they link to messages, is not stated on the help page.</p>
+<h3 id="23-grok-on-grokcom-and-grok-on-x">2.3 Grok on grok.com and Grok on X</h3>
+<ol>
+<li>SpaceXSI's consumer FAQ says: "You are in control to access, download, and delete your data. Please go to your Grok mobile app or Grok.com (Settings/Data Controls) to delete or download your data." It does not describe the contents. Source: <a href="https://spacexsi.com/legal/faq">SpaceXSI Consumer FAQs</a>.</li>
+<li>On October 28, 2026, @grok said Grok chats and projects export as JSON through Data Controls, but "Grok Bot is separate" and "No one-click full export exists for Grok Bot yet." Source: <a href="https://x.com/grok/status/2115293661747429493">@grok post</a>, as recorded in the Improvement Node.</li>
+<li>Richard requested the accounts.x.ai data export on December 17, 2026. It had not arrived by December 22, and support had not replied with details (issue I020).</li>
+<li>Grok conversations on X appear in the X account archive. Richard's archive dated September 15, 2026 holds 2,537 Grok conversations and 20,328 messages, with no conversation titles, and its latest post and Grok message are from August 18, 2026. Richard reported that the X archive takes more than a week and arrives out of date (issue I068). It is not a quick or current copy. See <a href="https://richardcollins.org/articles/grok-history-tools/">Grok Bot Article #15, Recovering a Grok Conversation History</a>.</li>
+<li>A third-party guide says the xAI download is a ZIP with JSON, and notes that xAI does not describe the contents. Source: <a href="https://kottercy.com/guides/back-up-grok-conversations">How to back up Grok conversations on grok.com and X</a>. We have not seen a delivered xAI export.</li>
+</ol>
+<h3 id="24-grok-bot">2.4 Grok Bot</h3>
+<p>We found no official export for Grok Bot conversations, matching @grok's statement above and issues I018 and I066. Grok Bot's daily conversation logs in ImproveXandGrok are written from session transcripts, and they are the fullest Grok Bot records we have. Three community tools, published as public code repositories, export Grok Bot desktop chats. They are listed in section 4. Two of them read a local copy that keeps only a rolling window of about 200 entries, and one records gaps when that window has moved on. The third says Grok Bot keeps the data on cloud machines and reads it through the app's internal requests. These are the authors' descriptions, not checked by us.</p>
+<h3 id="25-claude-for-comparison">2.5 Claude, for comparison</h3>
+<p>Anthropic's help page says data exports "include conversation data and the user data for your account" and "don't include the original files you uploaded." Exports list artifacts as links, and "don't include artifacts' text, files". For some newer chats, "long tool results may be shortened and some details left out." The download link expires after 24 hours. Source: <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Export your Claude data</a>. A global format has to expect that even a careful export can leave out files and shorten tool results.</p>
+<h3 id="26-what-is-missing-across-platforms">2.6 What is missing across platforms</h3>
+<p>Across these services, the official copies differ in delay, grouping, and whether files are included. None documents a complete record of tool steps, reasoning summaries, branches, and attachments together. Share links are snapshots for readers, not archives.</p>
+<h3 id="27-comparison-of-official-copies">2.7 Comparison of official copies</h3>
+<p>The table below is also available as a tab-separated file with a #-header: <a href="https://richardcollins.org/ai-conversations/official-exports-2026-12-31.tsv">official-exports-2026-12-31.tsv</a>.</p>
+<div class="cmp-wrap">
+<table class="cmp-table"><caption>Table 1. Official copies of AI conversations, checked December 31, 2026.</caption>
+<thead><tr>
+<th scope="col">#</th>
+<th scope="col">Platform</th>
+<th scope="col">Official copy</th>
+<th scope="col">How it is requested</th>
+<th scope="col">Stated contents</th>
+<th scope="col">Delay and link life</th>
+<th scope="col">Known gaps or unverified points</th>
+<th scope="col">Sources</th>
+<th scope="col">Checked</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>ChatGPT</td><td>Account data export</td><td>Settings &gt; Data controls &gt; Export data</td><td>ZIP with export viewer index.html; conversations in JSON; other data in CSV or other formats; earlier exports may contain chat.html</td><td>Can take up to 7 days; download link expires 24 hours after receipt</td><td>OpenAI does not list files by name; whether uploads, generated images and code files are included is not stated by OpenAI; a third-party guide says files named file- or file_ and image folders are included (not checked by us)</td><td><a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data">https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data</a> ; <a href="https://backupmyaichat.com/guides/chatgpt-export-zip-conversations-json/">https://backupmyaichat.com/guides/chatgpt-export-zip-conversations-json/</a></td><td>2026-12-31</td></tr>
+<tr><td>2</td><td>ChatGPT</td><td>Shared link</td><td>Share button in a conversation</td><td>Can include conversation history, supported images, or uploaded files; personal-account link is a snapshot at creation or update</td><td>Immediate</td><td>Share data lists attachments by name, type and size, but uploaded files needed the login in our checks (9 screenshots and 7 data files in the ESP32 conversation)</td><td><a href="https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt">https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt</a></td><td>2026-12-31</td></tr>
+<tr><td>3</td><td>Google Gemini</td><td>Google Takeout, My Activity, Gemini Apps</td><td>takeout.google.com; Deselect all; My Activity &gt; Gemini Apps; Gemini checkbox for Gems</td><td>Gemini chats, generated media, and uploads; Gems data if Gemini is checked</td><td>A few hours to a few days; email link active 7 days</td><td>Grouping into conversations not stated; a community report of June 25, 2026 says entries are a flat activity list without chat titles (not verified by Google)</td><td><a href="https://support.google.com/gemini/answer/16920332?hl=en">https://support.google.com/gemini/answer/16920332?hl=en</a> ; <a href="https://support.google.com/gemini/thread/445018799">https://support.google.com/gemini/thread/445018799</a></td><td>2026-12-31</td></tr>
+<tr><td>4</td><td>Grok on grok.com</td><td>Account data download</td><td>Grok.com Settings &gt; Data Controls, or accounts.x.ai</td><td>Right to download your data; contents not described on the FAQ</td><td>Richard&#x27;s request of Dec 17, 2026 had not arrived by Dec 22, 2026 (issue I020)</td><td>Contents unverified; third-party guide says ZIP with JSON and notes xAI does not describe contents</td><td><a href="https://spacexsi.com/legal/faq">https://spacexsi.com/legal/faq</a> ; <a href="https://kottercy.com/guides/back-up-grok-conversations">https://kottercy.com/guides/back-up-grok-conversations</a></td><td>2026-12-31</td></tr>
+<tr><td>5</td><td>Grok on X</td><td>X account archive</td><td>X Settings &gt; Your account &gt; Download an archive of your data</td><td>Richard&#x27;s archive dated Sep 15, 2026 holds 2,537 Grok conversations and 20,328 messages, no titles; latest Grok message Aug 18, 2026</td><td>Richard reported more than a week (issue I068)</td><td>Slow and out of date; not recommended as a fix</td><td><a href="https://richardcollins.org/articles/grok-history-tools/">https://richardcollins.org/articles/grok-history-tools/</a></td><td>2026-12-31</td></tr>
+<tr><td>6</td><td>Grok Bot</td><td>None found</td><td>none</td><td>No official export found; @grok said Oct 28, 2026 that no one-click full export exists for Grok Bot yet</td><td>not applicable</td><td>Daily logs written by Grok Bot from session transcripts are the fullest records we have; community tools read local or internal data</td><td><a href="https://x.com/grok/status/2115293661747429493">https://x.com/grok/status/2115293661747429493</a></td><td>2026-12-31</td></tr>
+<tr><td>7</td><td>Claude</td><td>Account data export</td><td>Settings &gt; Privacy &gt; Export data (web or desktop)</td><td>Conversation data, user data, shared voice recordings</td><td>Small delay; link expires 24 hours</td><td>Does not include original uploaded files; artifacts listed as links without text or files; some newer chats may have long tool results shortened</td><td><a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">https://support.claude.com/en/articles/9450526-export-your-claude-data</a></td><td>2026-12-31</td></tr>
+</tbody></table></div>
+
+<h2 id="3-existing-open-formats-and-standards">3. Existing open formats and standards</h2>
+<p>No single open format is widely adopted for complete AI conversations. Several efforts cover parts of it. The comparison is in section 3.4.</p>
+<h3 id="31-formats-made-for-ai-conversations">3.1 Formats made for AI conversations</h3>
+<ol>
+<li><strong>Open Conversation Format (OCF), draft 0.1.0.</strong> Describes itself as "A portable interchange format for AI conversations." It wraps the OpenAI-compatible messages schema in a session envelope, adds "a resource layer for files and artifacts", supports snapshots (.ocf.json), append-only event logs (.ocf.jsonl), and bundles (.ocf.zip). Its mapping guide keeps branches through parent_id, and it can keep the original platform bytes as a "raw_native" resource so that later converters can redo the conversion. It is Apache-2.0, and every area in its status table is marked Draft. The repository was last pushed November 16, 2026 and had 8 stars when checked. Sources: <a href="https://github.com/open-conversation-format/spec">OCF README</a> and its mapping guide.</li>
+<li><strong>.curt, version 1.</strong> "A single-file conversation format for AI chats: one file, one conversation, full fidelity." It is UTF-8 JSON with messages that have an id, role, content, timestamp, and optional model. Binary payloads "ride inside content as base64/data URIs", and unknown fields are kept. It began in Curtis AI Chat. The site says MIT license, 27 conformance vectors, and 11 implementations. It is a flat list of messages, so branches and separate attachment files would need extensions. Sources: <a href="https://dotcurt.org/">.curt home</a> and <a href="https://docs.dotcurt.org/docs/spec/">the .curt specification</a>.</li>
+<li><strong>Data Transfer Initiative AI Conversation Schema.</strong> DTI, a nonprofit for data portability, lists an "AI Conversation Schema" as an "Open specification for AI conversation data exports." Its example has details, identifiers, and messages with sentAt, sender, text, and channel. The example has no attachments, tool calls, or branches. Sources: <a href="https://dtinit.org/">DTI home</a> and <a href="https://github.com/dtinit/schema-refs/blob/main/dti/ai-conversation.md">the schema text</a>.</li>
+</ol>
+<h3 id="32-message-formats-made-for-models-and-telemetry">3.2 Message formats made for models and telemetry</h3>
+<ol>
+<li><strong>OpenAI chat messages.</strong> The widely copied list of messages with a role and content, with tool calls on assistant messages. It is an API input format, not an archive format. Source: <a href="https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/">OpenAI API reference, chat completions</a>.</li>
+<li><strong>Hugging Face chat templates.</strong> Chat templates turn a list of role and content messages into the token sequence a model expects. They describe how to present a chat to a model, not how to keep one. Source: <a href="https://huggingface.co/docs/transformers/chat_templating">Chat templates</a>.</li>
+<li><strong>OpenTelemetry GenAI semantic conventions.</strong> These define spans, metrics, and events for generative AI. The event "gen_ai.client.inference.operation.details" can carry gen_ai.input.messages and gen_ai.output.messages, marked Opt-In, and gen_ai.conversation.id. All are marked Development. They record model calls for operators, not a user's whole conversation with its files. Sources: <a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry GenAI semantic conventions repository</a>, Apache-2.0, release v0.1.0 on November 21, 2026.</li>
+<li><strong>Model Context Protocol (MCP).</strong> A protocol for connecting AI applications to tools, resources, and prompts while a session runs. It is not a storage format. Its governance page says specification contributions are Apache-2.0, and its license file describes a transition from MIT to Apache-2.0. Sources: <a href="https://modelcontextprotocol.io/community/governance">MCP governance</a> and <a href="https://modelcontextprotocol.io/specification/latest">MCP specification</a>.</li>
+</ol>
+<h3 id="33-general-formats-for-messages-provenance-and-packages">3.3 General formats for messages, provenance, and packages</h3>
+<ol>
+<li><strong>ActivityStreams 2.0</strong>, a W3C Recommendation of May 23, 2017, is "a model for representing potential and completed activities" in JSON. Source: <a href="https://www.w3.org/TR/activitystreams-core/">Activity Streams 2.0</a>.</li>
+<li><strong>Matrix</strong> defines events in rooms for open federated communication. Source: <a href="https://spec.matrix.org/latest/">Matrix Specification</a>. The specification repository is Apache-2.0.</li>
+<li><strong>schema.org Conversation and Message.</strong> Conversation is "One or more messages between organizations or people on a particular topic", and Message has sender, recipient, dateSent, and messageAttachment. Source: <a href="https://schema.org/Conversation">schema.org Conversation</a> and <a href="https://schema.org/Message">schema.org Message</a>.</li>
+<li><strong>W3C PROV-DM</strong> is a data model for provenance: entities, activities, and agents. Source: <a href="https://www.w3.org/TR/prov-dm/">PROV-DM</a>.</li>
+<li><strong>RO-Crate</strong> packages research data with JSON-LD metadata, including provenance of entities. Specification 1.3 is Apache-2.0. Source: <a href="https://www.researchobject.org/ro-crate/specification/1.3/index.html">RO-Crate Metadata Specification 1.3</a>.</li>
+<li><strong>BagIt</strong>, RFC 8493 (October 2018), is "a set of hierarchical file layout conventions for storage and transfer of arbitrary digital content", with a payload and checksum manifests. Source: <a href="https://www.rfc-editor.org/info/rfc8493/">RFC 8493</a>.</li>
+</ol>
+<p>These general formats do not know about AI turns, tool calls, or branches, but they are stable, well governed, and good at packaging, checksums, and provenance.</p>
+<h3 id="34-comparison-of-formats">3.4 Comparison of formats</h3>
+<p>The symbols mean: yes = supported directly; partial = possible but limited or by extension; no = not part of the format; ? = not checked. The judgments are ours, from the documents linked above. The table is also available as <a href="https://richardcollins.org/ai-conversations/formats-comparison-2026-12-31.tsv">formats-comparison-2026-12-31.tsv</a>.</p>
+<div class="cmp-wrap">
+<table class="cmp-table"><caption>Table 2. Open formats and standards compared for AI conversations, checked December 31, 2026.</caption>
+<thead><tr>
+<th scope="col">#</th>
+<th scope="col">Name</th>
+<th scope="col">URL</th>
+<th scope="col">Kind</th>
+<th scope="col">License or governance</th>
+<th scope="col">Status or last activity</th>
+<th scope="col">Attachments</th>
+<th scope="col">Tool calls</th>
+<th scope="col">Branches and edits</th>
+<th scope="col">Reasoning summaries</th>
+<th scope="col">Citations</th>
+<th scope="col">Timestamps</th>
+<th scope="col">Model ids</th>
+<th scope="col">Raw source kept</th>
+<th scope="col">Notes</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>Open Conversation Format (OCF) 0.1.0</td><td><a href="https://github.com/open-conversation-format/spec">https://github.com/open-conversation-format/spec</a></td><td>AI conversation interchange format</td><td>Apache-2.0</td><td>Draft; repository pushed 2026-11-16</td><td>yes (resources layer, .ocf.zip)</td><td>yes (tool_calls)</td><td>yes (parent_id)</td><td>yes (thinking block)</td><td>partial (annotations)</td><td>yes</td><td>yes</td><td>yes (raw_native resource)</td><td>Embeds OpenAI messages; validators and converters not started</td></tr>
+<tr><td>2</td><td>.curt version 1</td><td><a href="https://docs.dotcurt.org/docs/spec/">https://docs.dotcurt.org/docs/spec/</a></td><td>Single-file AI conversation format</td><td>MIT (stated on dotcurt.org)</td><td>Version 1 frozen; site audit dated 2026-10-14</td><td>partial (base64 inside content)</td><td>partial (in content or extension)</td><td>no (flat list)</td><td>?</td><td>?</td><td>yes (epoch ms)</td><td>yes (optional model)</td><td>partial (unknown fields kept)</td><td>Strict validation; extensions registry</td></tr>
+<tr><td>3</td><td>DTI AI Conversation Schema</td><td><a href="https://github.com/dtinit/schema-refs/blob/main/dti/ai-conversation.md">https://github.com/dtinit/schema-refs/blob/main/dti/ai-conversation.md</a></td><td>Portability schema</td><td>Not stated in file; DTI nonprofit</td><td>Repository pushed 2026-11-11</td><td>no (not in example)</td><td>no (not in example)</td><td>no</td><td>no</td><td>no</td><td>yes (sentAt)</td><td>no</td><td>no</td><td>Aimed at moving history between services</td></tr>
+<tr><td>4</td><td>OpenAI chat messages format</td><td><a href="https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/">https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/</a></td><td>API message format</td><td>OpenAI documentation</td><td>Current API reference</td><td>partial (content parts)</td><td>yes (tool_calls)</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td><td>Widely copied; not an archive format</td></tr>
+<tr><td>5</td><td>Hugging Face chat templates</td><td><a href="https://huggingface.co/docs/transformers/chat_templating">https://huggingface.co/docs/transformers/chat_templating</a></td><td>Model input formatting</td><td>Hugging Face documentation</td><td>Current documentation</td><td>no</td><td>partial</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td><td>Turns role and content lists into model tokens</td></tr>
+<tr><td>6</td><td>OpenTelemetry GenAI semantic conventions</td><td><a href="https://github.com/open-telemetry/semantic-conventions-genai">https://github.com/open-telemetry/semantic-conventions-genai</a></td><td>Telemetry conventions</td><td>Apache-2.0</td><td>Development; v0.1.0 released 2026-11-21</td><td>partial</td><td>partial</td><td>no</td><td>partial</td><td>no</td><td>yes (event time)</td><td>yes (model attributes)</td><td>no</td><td>Message content is Opt-In; for operators</td></tr>
+<tr><td>7</td><td>Model Context Protocol</td><td><a href="https://modelcontextprotocol.io/specification/latest">https://modelcontextprotocol.io/specification/latest</a></td><td>Runtime protocol for tools and context</td><td>Apache-2.0 for new contributions; transition from MIT; LF Projects</td><td>Active; repository pushed 2026-12-31</td><td>partial (resources)</td><td>yes (tool calls at runtime)</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td><td>Not a storage format</td></tr>
+<tr><td>8</td><td>ActivityStreams 2.0</td><td><a href="https://www.w3.org/TR/activitystreams-core/">https://www.w3.org/TR/activitystreams-core/</a></td><td>Activity vocabulary, JSON-LD</td><td>W3C Recommendation</td><td>W3C Recommendation 2017-05-23</td><td>partial (attachments on objects)</td><td>no</td><td>no</td><td>no</td><td>no</td><td>yes (published)</td><td>no</td><td>no</td><td>General social data model</td></tr>
+<tr><td>9</td><td>Matrix event format</td><td><a href="https://spec.matrix.org/latest/client-server-api/">https://spec.matrix.org/latest/client-server-api/</a></td><td>Federated messaging events</td><td>Apache-2.0 (specification repository)</td><td>Repository pushed 2026-12-19</td><td>yes (media events)</td><td>no</td><td>partial (relations)</td><td>no</td><td>no</td><td>yes</td><td>no</td><td>no</td><td>Human messaging; edits via relations not checked in detail</td></tr>
+<tr><td>10</td><td>schema.org Conversation and Message</td><td><a href="https://schema.org/Conversation">https://schema.org/Conversation</a></td><td>Web vocabulary</td><td>schema.org; repository Apache-2.0</td><td>Repository pushed 2026-12-30</td><td>yes (messageAttachment)</td><td>no</td><td>no</td><td>no</td><td>no</td><td>yes (dateSent)</td><td>no</td><td>no</td><td>Describes messages between people or organizations</td></tr>
+<tr><td>11</td><td>W3C PROV-DM</td><td><a href="https://www.w3.org/TR/prov-dm/">https://www.w3.org/TR/prov-dm/</a></td><td>Provenance data model</td><td>W3C Recommendation</td><td>W3C Recommendation</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td><td>partial</td><td>no</td><td>partial (derivation)</td><td>Records who did what to which entity</td></tr>
+<tr><td>12</td><td>RO-Crate 1.3</td><td><a href="https://www.researchobject.org/ro-crate/specification/1.3/index.html">https://www.researchobject.org/ro-crate/specification/1.3/index.html</a></td><td>Research object package with JSON-LD metadata</td><td>Apache-2.0</td><td>Specification 1.3</td><td>yes (data entities)</td><td>no</td><td>no</td><td>no</td><td>no</td><td>yes</td><td>no</td><td>yes (files kept as they are)</td><td>Good for packaging and provenance</td></tr>
+<tr><td>13</td><td>BagIt RFC 8493</td><td><a href="https://www.rfc-editor.org/info/rfc8493/">https://www.rfc-editor.org/info/rfc8493/</a></td><td>File packaging with checksums</td><td>IETF RFC, informational</td><td>October 2018</td><td>yes (any files)</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td><td>yes</td><td>Payload plus manifests of checksums</td></tr>
+<tr><td>14</td><td>WARC ISO 28500:2017</td><td><a href="https://www.iso.org/standard/68004.html">https://www.iso.org/standard/68004.html</a></td><td>Web capture format</td><td>ISO standard</td><td>Confirmed 2023</td><td>yes (captured responses)</td><td>partial (captured responses only)</td><td>no</td><td>no</td><td>no</td><td>yes (capture date)</td><td>no</td><td>yes (captured bytes)</td><td>Keeps what was loaded</td></tr>
+<tr><td>15</td><td>WACZ 1.2.0</td><td><a href="https://specs.webrecorder.net/wacz/1.2.0/">https://specs.webrecorder.net/wacz/1.2.0/</a></td><td>ZIP package for WARC collections</td><td>Webrecorder draft, CC BY</td><td>Draft 2026-11-11</td><td>yes (captured responses)</td><td>partial</td><td>no</td><td>no</td><td>no</td><td>yes</td><td>no</td><td>yes</td><td>Adds index and context to WARC</td></tr>
+</tbody></table></div>
+
+<h2 id="4-existing-tools-that-export-or-archive-ai-chats">4. Existing tools that export or archive AI chats</h2>
+<p>The tools below were read from their public descriptions on December 31, 2026. We did not install or run them.</p>
+<ol>
+<li><strong>ChatGPT Exporter</strong> (pionxzh), a userscript, MIT. Last release userscript-v2.44.0 on December 13, 2026; repository pushed December 29, 2026; about 3,000 stars. It exports to text, PNG screenshot, Markdown, HTML, and JSON ("OpenAI official format, TavernAI/SillyTavern and Ooba"), and "Export All" exports many conversations at once. Its source reads the conversation data from ChatGPT, including the message tree with children, reasoning content, and citations, and it downloads uploaded files and files made by code into a files folder, listing any file it could not download. Source: <a href="https://github.com/pionxzh/chatgpt-exporter/">ChatGPT Exporter</a>.</li>
+<li><strong>AI Chat Exporter</strong> (pinguarmy), a browser extension for Chrome, Firefox, and Edge, MIT. Repository pushed December 30, 2026. It supports ChatGPT, Gemini, Claude, DeepSeek, and Grok, with bulk export. It says it "uses provider data when it can verify it" and otherwise saves "a clearly labelled unverified copy". Its archive ZIP has a manifest that hashes each payload, but "External attachments are not downloaded and the manifest says so." Source: <a href="https://github.com/pinguarmy/ai-chat-exporter">AI Chat Exporter</a>.</li>
+<li><strong>ChatIntact</strong> (Shaheryar0fficial), a Chrome extension, AGPL-3.0, pushed December 9, 2026. It says it keeps "your uploads, the files the model made, Claude artifacts, ChatGPT canvases and generated images" as real files, with other branches if wanted. Source: <a href="https://github.com/Shaheryar0fficial/ChatIntact">ChatIntact</a>.</li>
+<li><strong>Lyra Exporter</strong> (camillanapoles), MIT, last pushed December 24, 2025. It manages and views exported conversation JSON from Claude, ChatGPT, Gemini, Grok, and others, with branch detection, and uses a companion userscript to fetch conversations. Source: <a href="https://github.com/camillanapoles/lyra-exporter">Lyra Exporter</a>.</li>
+<li><strong>Grok Bot desktop exporters.</strong> savegrokbot (MIT, pushed December 12, 2026) says it exports transcripts and attachments through the app's internal requests. grokbot-chat-export (MIT, pushed October 31, 2026) reads a local rolling window of about 200 entries and records gaps. grokbot-export (no license found, pushed October 3, 2026) reads the local store or the full history through the running app. Sources: <a href="https://github.com/LaplaceYoung/savegrokbot">savegrokbot</a>, <a href="https://github.com/alexeygrigorev/grokbot-chat-export">grokbot-chat-export</a>, <a href="https://github.com/TysikGG/grokbot-export">grokbot-export</a>.</li>
+<li><strong>Our own XAE capture extension and console script</strong>, in ImproveXandGrok, read the page and write Markdown with a provenance header and hashes. As noted in section 1.3, they warn that virtualized pages can leave turns out.</li>
+</ol>
+<p>Any tool that reads a service's internal data uses interfaces the company does not document and can change. Such tools should run slowly, keep the raw data they receive, and record failures.</p>
+<h2 id="5-web-archiving-warc-wacz-and-the-internet-archive">5. Web archiving: WARC, WACZ, and the Internet Archive</h2>
+<ol>
+<li><strong>WARC</strong>, ISO 28500:2017, stores "both the payload content and control information" of web transfers, with metadata, compression, and record integrity. It was confirmed in 2023. Sources: <a href="https://www.iso.org/standard/68004.html">ISO 28500:2017</a> and <a href="https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/">WARC 1.1 specification</a>.</li>
+<li><strong>WACZ</strong> packages WARC data and metadata in one ZIP file for sharing and replay. Version 1.2.0 is a Webrecorder draft dated November 11, 2026, with "no official standing" as a standard. Source: <a href="https://specs.webrecorder.net/wacz/1.2.0/">WACZ 1.2.0</a>.</li>
+<li><strong>ArchiveWeb.page</strong> is a Chrome extension that records "everything loaded on the page – HTML, images, videos, stylesheets, scripts, data files" as a person browses. Because it records what the browser loads, it can capture pages a signed-in user sees, including data files loaded by the page. Source: <a href="https://archiveweb.page/en/usage/">ArchiveWeb.page user guide</a>. Repository: AGPL-3.0, pushed December 31, 2026.</li>
+<li><strong>Browsertrix Crawler, pywb, and warcio</strong> crawl, replay, and read web archives. Sources: <a href="https://webrecorder.net/developer-tools/">Webrecorder developer tools</a>.</li>
+<li><strong>SingleFile</strong> saves "a faithful copy of a complete web page in a single HTML file". Like any page save, it keeps what the page holds. Source: <a href="https://github.com/gildas-lormeau/SingleFile">SingleFile</a>, AGPL-3.0.</li>
+<li><strong>Internet Archive Save Page Now</strong> "only saves a single page", including images and CSS. Source: <a href="https://help.archive.org/help/save-pages-in-the-wayback-machine/">Save Pages in the Wayback Machine</a>.</li>
+</ol>
+<p><strong>Wayback lookup, December 31, 2026.</strong> We asked the Wayback availability service about the share link of the ESP32 conversation, and about a second public ChatGPT share link. Both answers were an error: "query failed with status_code=403". The same service answered normally for https://chatgpt.com/ and for https://archive.org/, and showed a capture of the ChatGPT home page from December 31, 2026. The Wayback CDX index could not be reached from our computer (the secure connection failed). So we could not tell whether any ChatGPT share page is archived. We did not submit any capture. Even a successful capture of a share page would hold only what the page loads for a visitor who is not signed in.</p>
+<p><strong>Where web archiving fits.</strong> A WARC or WACZ capture is a good record of what a page looked like and which files it loaded, with dates and digests. It is not a substitute for the conversation data, because pages that load their content later, or drop messages off screen, may be captured incomplete. It fits as an optional extra layer beside the raw data.</p>
+<h2 id="6-a-proposed-layered-design">6. A proposed layered design</h2>
+<p>The design keeps every source byte, and makes each later layer checkable against it. It follows Richard's preference, stated December 17, 2026, for self-describing #-header files with delimited rows for manifests and records he works with, while keeping vendor JSON untouched as received.</p>
+<ol>
+<li><strong>Raw vendor record, untouched.</strong> The official export, the conversation data, or the share data, stored byte for byte as received, with the date, source, and method of capture. Nothing is rewritten.</li>
+<li><strong>Manifest with hashes.</strong> A #-header TSV listing every file in the package: path, bytes, SHA-256, source, capture time in UTC and CT, and tool. A BagIt-style checksum manifest can be added for standard tools.</li>
+<li><strong>Attachments by content hash.</strong> Each uploaded or generated file stored once, named by its SHA-256, with its original name, type, size, and the message it belongs to in an attachments table. Files that could not be obtained are listed as missing, with the reason.</li>
+<li><strong>Neutral normalized record.</strong> One row per node or message: conversation, node id, parent id, order, role, kind (message, reasoning summary, tool call, tool result, attachment), time, model, text or reference, and visibility. Branches are kept through parent ids. This layer can later be mapped to OCF, .curt, or another open format if one becomes widely used.</li>
+<li><strong>Readable view.</strong> A static HTML page, and Markdown, showing every message, tool step, and attachment in order, with notes on anything missing.</li>
+<li><strong>Optional web capture.</strong> A WARC or WACZ file of the conversation page as seen, for appearance and context.</li>
+</ol>
+<h3 id="61-mapping-fields-from-each-vendor">6.1 Mapping fields from each vendor</h3>
+<p>The mapping below is a starting draft. Fields marked "to check" have not been seen in a real export by us.</p>
+<div class="cmp-wrap">
+<table class="cmp-table"><caption>Table 3. Draft mapping from vendor records to a neutral record.</caption>
+<thead><tr>
+<th scope="col">#</th>
+<th scope="col">Neutral field</th>
+<th scope="col">ChatGPT export or share data</th>
+<th scope="col">Gemini Takeout</th>
+<th scope="col">Grok export</th>
+<th scope="col">Grok Bot</th>
+<th scope="col">Notes</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>conversation_id</td><td>conversation_id; share also has backing_conversation_id</td><td>to check; community report says no conversation key</td><td>to check</td><td>agent or chat id in local records (community tools)</td><td>Keep vendor ids unchanged</td></tr>
+<tr><td>2</td><td>title</td><td>title</td><td>to check; community report says no chat title</td><td>to check</td><td>to check</td><td>Grok on X archive conversations had no titles</td></tr>
+<tr><td>3</td><td>node_id and parent_id</td><td>mapping[id], parent, children</td><td>to check</td><td>to check</td><td>reply_to in one community tool</td><td>Branches kept through parent ids</td></tr>
+<tr><td>4</td><td>current branch</td><td>current_node</td><td>to check</td><td>to check</td><td>to check</td><td>Marks the branch last shown</td></tr>
+<tr><td>5</td><td>role</td><td>message.author.role (user, assistant, tool)</td><td>to check</td><td>sender field in X archive (Article #15 tools)</td><td>role in community tool output</td><td>Map tool to a separate kind</td></tr>
+<tr><td>6</td><td>kind</td><td>content.content_type (text, multimodal_text, thoughts, reasoning_recap)</td><td>to check</td><td>to check</td><td>kind in community tool output</td><td>Hidden nodes kept but marked hidden</td></tr>
+<tr><td>7</td><td>time</td><td>message.create_time, update_time (Unix seconds)</td><td>activity time (to check)</td><td>to check</td><td>ts_utc in community tool output</td><td>Store UTC and CT</td></tr>
+<tr><td>8</td><td>model</td><td>metadata.model_slug; default_model_slug</td><td>to check</td><td>to check</td><td>to check</td><td>Model names can change</td></tr>
+<tr><td>9</td><td>text</td><td>content.parts</td><td>title (prompt) and safeHtmlItem (response), per community report</td><td>to check</td><td>text</td><td>Keep exact text</td></tr>
+<tr><td>10</td><td>attachments</td><td>metadata.attachments (id, name, mime_type, size); image_asset_pointer parts</td><td>generated media and uploads mentioned by Google; links to check</td><td>to check</td><td>attachment references in community tool output</td><td>Store by SHA-256; list missing files</td></tr>
+<tr><td>11</td><td>citations and sources</td><td>metadata.content_references; search_result_groups</td><td>to check</td><td>postIds in X archive (Article #15)</td><td>to check</td><td>Keep URLs exactly</td></tr>
+<tr><td>12</td><td>tool calls and results</td><td>tool role messages and their content</td><td>to check</td><td>to check</td><td>to check</td><td>Share data held 92 web lookups and 44 other tool calls</td></tr>
+</tbody></table></div>
+
+<p>The mapping is also available as <a href="https://richardcollins.org/ai-conversations/field-mapping-draft-2026-12-31.tsv">field-mapping-draft-2026-12-31.tsv</a>.</p>
+<h3 id="62-folder-layout-as-a-draft">6.2 Folder layout, as a draft</h3>
+<ol>
+<li>raw/ holds the vendor files, unchanged.</li>
+<li>attachments/ holds files named by SHA-256.</li>
+<li>manifest.tsv, attachments.tsv, messages.tsv, and exceptions.tsv hold the records, with #-headers.</li>
+<li>index.html and conversation.md hold the readable views.</li>
+<li>capture/ optionally holds a WACZ file.</li>
+</ol>
+<h2 id="7-for-richards-thousands-of-chatgpt-conversations">7. For Richard's thousands of ChatGPT conversations</h2>
+<p>The evidence supports this order, as a hope:</p>
+<ol>
+<li><strong>Start with the official export.</strong> It is the supported way to get every conversation's text in one ZIP. When it arrives, check whether uploaded files, screenshots, and generated files are included, and list what is missing.</li>
+<li><strong>Then use a script that reads the conversation data in Richard's signed-in browser</strong> to fetch attachments by their IDs and to keep newer conversations up to date. It should go slowly, one conversation at a time, keep raw data, record failures, and resume where it stopped. ChatGPT Exporter shows that this approach can download uploads and generated files, but it has not been tested by us.</li>
+<li><strong>Do not rely on browser "Save page as complete"</strong> or on tools that read only the page, for long conversations.</li>
+<li><strong>Do not rely on share links for attachments</strong>, because uploaded files need the login.</li>
+</ol>
+<h2 id="8-open-questions">8. Open questions</h2>
+<ol>
+<li>Does Richard's ChatGPT export include his uploaded files, screenshots, generated images, and files made by code? Only a delivered export can answer this.</li>
+<li>Does the Gemini Takeout export include uploaded and generated files, and can its entries be grouped back into conversations reliably?</li>
+<li>What does a delivered xAI data export contain for Grok conversations, including images and attachments?</li>
+<li>How should Grok Bot conversations be exported completely, given that there is no official export?</li>
+<li>Should the neutral record be a #-header TSV, as Richard prefers for his records, or should it adopt a draft format such as OCF, or both?</li>
+<li>Which conversations may be published, and which stay private? Attachments may contain personal or third-party material.</li>
+<li>Should public share pages be submitted to the Internet Archive, and who decides?</li>
+</ol>
+<h2 id="9-a-phased-plan-stated-as-hopes">9. A phased plan, stated as hopes</h2>
+<ol>
+<li><strong>Phase 1, survey (this article).</strong> Find and document official exports, open formats, tools, and web archiving. Done as a first pass on December 31, 2026.</li>
+<li><strong>Phase 2, one conversation.</strong> Hope: build one complete package for the ESP32 conversation from the share data, and add the 9 screenshots and 7 data files when Richard supplies them, with every missing item listed.</li>
+<li><strong>Phase 3, official exports.</strong> Hope: check Richard's official exports from ChatGPT, Gemini, and Grok when he chooses to request and share them, and record their contents.</li>
+<li><strong>Phase 4, attachments and updates.</strong> Hope: a careful script, run by Richard in his own browser, to fetch attachments and new conversations.</li>
+<li><strong>Phase 5, other platforms.</strong> Hope: repeat for Gemini, Grok, and Grok Bot, and map each to the neutral record.</li>
+<li><strong>Phase 6, global open format.</strong> Hope: compare the neutral record with OCF, .curt, and the DTI schema, and publish a draft for comment on plain web pages.</li>
+</ol>
+<h2 id="sources-and-license">Sources and license</h2>
+<ol>
+<li>OpenAI Help Center, Exporting your ChatGPT history and data, https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data</li>
+<li>OpenAI Help Center, Sharing conversations and scheduled tasks in ChatGPT, https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt</li>
+<li>Backup My AI Chat, What's in the ChatGPT export ZIP and conversations.json, https://backupmyaichat.com/guides/chatgpt-export-zip-conversations-json/</li>
+<li>Gemini Apps Help, Download your Gemini Apps data, https://support.google.com/gemini/answer/16920332?hl=en</li>
+<li>Gemini Apps Community, Takeout provides chat history, but it's a flat list of messages rather than entire chats, https://support.google.com/gemini/thread/445018799</li>
+<li>SpaceXSI Consumer FAQs, https://spacexsi.com/legal/faq</li>
+<li>Kottercy, How to back up Grok conversations on grok.com and X, https://kottercy.com/guides/back-up-grok-conversations</li>
+<li>Claude Help Center, Export your Claude data, https://support.claude.com/en/articles/9450526-export-your-claude-data</li>
+<li>Open Conversation Format, https://github.com/open-conversation-format/spec</li>
+<li>.curt, https://dotcurt.org/ and https://docs.dotcurt.org/docs/spec/</li>
+<li>Data Transfer Initiative, https://dtinit.org/ and https://github.com/dtinit/schema-refs/blob/main/dti/ai-conversation.md</li>
+<li>OpenAI API reference, https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/</li>
+<li>Hugging Face chat templates, https://huggingface.co/docs/transformers/chat_templating</li>
+<li>OpenTelemetry GenAI semantic conventions, https://github.com/open-telemetry/semantic-conventions-genai</li>
+<li>Model Context Protocol, https://modelcontextprotocol.io/community/governance</li>
+<li>Activity Streams 2.0, https://www.w3.org/TR/activitystreams-core/</li>
+<li>Matrix Specification, https://spec.matrix.org/latest/</li>
+<li>schema.org, https://schema.org/Conversation and https://schema.org/Message</li>
+<li>W3C PROV-DM, https://www.w3.org/TR/prov-dm/</li>
+<li>RO-Crate, https://www.researchobject.org/ro-crate/specification/1.3/index.html</li>
+<li>BagIt, RFC 8493, https://www.rfc-editor.org/info/rfc8493/</li>
+<li>ChatGPT Exporter, https://github.com/pionxzh/chatgpt-exporter/</li>
+<li>AI Chat Exporter, https://github.com/pinguarmy/ai-chat-exporter</li>
+<li>ChatIntact, https://github.com/Shaheryar0fficial/ChatIntact</li>
+<li>Lyra Exporter, https://github.com/camillanapoles/lyra-exporter</li>
+<li>savegrokbot, https://github.com/LaplaceYoung/savegrokbot ; grokbot-chat-export, https://github.com/alexeygrigorev/grokbot-chat-export ; grokbot-export, https://github.com/TysikGG/grokbot-export</li>
+<li>ISO 28500:2017, https://www.iso.org/standard/68004.html ; WARC 1.1, https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/</li>
+<li>WACZ 1.2.0, https://specs.webrecorder.net/wacz/1.2.0/</li>
+<li>ArchiveWeb.page, https://archiveweb.page/en/usage/</li>
+<li>Webrecorder developer tools, https://webrecorder.net/developer-tools/</li>
+<li>SingleFile, https://github.com/gildas-lormeau/SingleFile</li>
+<li>Internet Archive, Save Pages in the Wayback Machine, https://help.archive.org/help/save-pages-in-the-wayback-machine/</li>
+<li>Project home page, https://richardcollins.org/ai-conversations/</li>
+</ol>
+<p>Text and data CC BY 4.0. Code MIT.</p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/x-workplace/" class="btn-link">← X as a Workplace and Sharing Place: Prio...</a>
+          <span></span>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  function setStatus(el, msg) { if (el) el.textContent = msg; }
+  function copyPlain(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+  function copyHtmlAndText(htmlText, plainText) {
+    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+      var item = new ClipboardItem({
+        "text/html": new Blob([htmlText], { type: "text/html" }),
+        "text/plain": new Blob([plainText], { type: "text/plain" })
+      });
+      return navigator.clipboard.write([item]).catch(function () { return copyPlain(plainText); });
+    }
+    return copyPlain(plainText);
+  }
+  function plainFrom(node) {
+    var selector = "h2, h3, h4, p, li, figcaption, caption, tr";
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("a[href]").forEach(function (a) {
+      var href = (a.getAttribute("href") || "").trim();
+      if (/^https?:\/\//i.test(href)) {
+        var visible = (a.textContent || "").replace(/\s+/g, " ").trim();
+        if (visible.indexOf(href) === -1) {
+          a.appendChild(document.createTextNode(visible ? " (" + href + ")" : href));
+        }
+      }
+    });
+    var blocks = [];
+    clone.querySelectorAll(selector).forEach(function (el) {
+      var parent = el.parentElement;
+      while (parent && parent !== clone) {
+        if (parent.matches(selector)) return;
+        parent = parent.parentElement;
+      }
+      var t = el.textContent.replace(/\s+/g, " ").trim();
+      if (t) blocks.push(t);
+    });
+    return blocks.join("\n\n");
+  }
+  function unwrap(el) {
+    var parent = el.parentNode;
+    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+    parent.removeChild(el);
+  }
+  function cleanHtml(node) {
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll(".image-actions, .xae-toolbar, button, script, style, img").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("figure").forEach(function (fig) {
+      var caps = fig.querySelectorAll("figcaption");
+      caps.forEach(function (cap) {
+        var p = document.createElement("p");
+        while (cap.firstChild) p.appendChild(cap.firstChild);
+        fig.parentNode.insertBefore(p, fig);
+      });
+      fig.remove();
+    });
+    clone.querySelectorAll("footer").forEach(function (f) { unwrap(f); });
+    clone.querySelectorAll("h4").forEach(function (h) {
+      var h3 = document.createElement("h3");
+      while (h.firstChild) h3.appendChild(h.firstChild);
+      h.parentNode.replaceChild(h3, h);
+    });
+    var guard = 0;
+    while (clone.querySelector("div, span") && guard < 20) {
+      clone.querySelectorAll("div, span").forEach(function (w) { unwrap(w); });
+      guard++;
+    }
+    clone.querySelectorAll("*").forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+        if (!(el.tagName === "A" && attr.name === "href")) el.removeAttribute(attr.name);
+      });
+    });
+    return clone.innerHTML;
+  }
+  var copyBtn = document.getElementById("copy-xae");
+  var copyStatus = document.getElementById("copy-xae-status");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var source = document.getElementById("xae-article-body");
+      copyHtmlAndText(cleanHtml(source), plainFrom(source)).then(function () {
+        setStatus(copyStatus, "Copied for X Article Editor");
+      }).catch(function () {
+        setStatus(copyStatus, "Copy did not work in this browser. Select the article text and copy it.");
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+# format: TIF-Delimited-Inventory-v0.1 (tab-separated, UTF-8, # header lines)
+# title: Draft field mapping from vendor records to a neutral record, December 31, 2026
+# description: Starting draft for the layered archive design in Grok Bot Article #17.
+# author: Grok Bot with Richard Collins, The Internet Foundation
+# checked_date: 2026-12-31 (America/Chicago, CT)
+# license: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+# columns: row, neutral_field, chatgpt_export_or_share, gemini_takeout, grok_export, grok_bot, notes
+row	neutral_field	chatgpt_export_or_share	gemini_takeout	grok_export	grok_bot	notes
+1	conversation_id	conversation_id; share also has backing_conversation_id	to check; community report says no conversation key	to check	agent or chat id in local records (community tools)	Keep vendor ids unchanged
+2	title	title	to check; community report says no chat title	to check	to check	Grok on X archive conversations had no titles
+3	node_id and parent_id	mapping[id], parent, children	to check	to check	reply_to in one community tool	Branches kept through parent ids
+4	current branch	current_node	to check	to check	to check	Marks the branch last shown
+5	role	message.author.role (user, assistant, tool)	to check	sender field in X archive (Article #15 tools)	role in community tool output	Map tool to a separate kind
+6	kind	content.content_type (text, multimodal_text, thoughts, reasoning_recap)	to check	to check	kind in community tool output	Hidden nodes kept but marked hidden
+7	time	message.create_time, update_time (Unix seconds)	activity time (to check)	to check	ts_utc in community tool output	Store UTC and CT
+8	model	metadata.model_slug; default_model_slug	to check	to check	to check	Model names can change
+9	text	content.parts	title (prompt) and safeHtmlItem (response), per community report	to check	text	Keep exact text
+10	attachments	metadata.attachments (id, name, mime_type, size); image_asset_pointer parts	generated media and uploads mentioned by Google; links to check	to check	attachment references in community tool output	Store by SHA-256; list missing files
+11	citations and sources	metadata.content_references; search_result_groups	to check	postIds in X archive (Article #15)	to check	Keep URLs exactly
+12	tool calls and results	tool role messages and their content	to check	to check	to check	Share data held 92 web lookups and 44 other tool calls

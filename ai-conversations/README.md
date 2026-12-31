@@ -17,6 +17,13 @@ This folder holds a working inventory of Richard Collins's AI conversations for 
 - Because the file begins with `#`-prefixed header lines, GitHub's built-in CSV table viewer and some spreadsheet programs will not render it automatically without stripping comment lines first.
 - Row 3 (`2026-12-15-internet-surveys.md`) is a subset of row 2 (`2026-12-15` site log). Do not sum `size_bytes` across both rows without filtering out overlapping slices.
 
+## Project home, from December 31, 2026
+
+- `index.html`: project home page, https://richardcollins.org/ai-conversations/, for Richard Collins's project set on December 31, 2026 at 3:32 AM CT: copy full conversations from OpenAI GPT, Google Gemini, Grok, and Grok Bot into a lossless archive format, and work toward a global open format for all AI conversations.
+- `survey-inventory-2026-12-31.tsv`: 36 official exports, open formats, tools, and web archiving services surveyed, with license, last activity date, what each captures, and checked date.
+- `official-exports-2026-12-31.tsv`, `formats-comparison-2026-12-31.tsv`, `field-mapping-draft-2026-12-31.tsv`: the comparison tables in Grok Bot Article #17, https://richardcollins.org/articles/preserving-complete-ai-conversations/
+- No conversations are published in this folder for this project.
+
 ## License
 
 - Text and inventory data: CC BY 4.0.

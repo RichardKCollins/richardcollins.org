@@ -1,0 +1,46 @@
+# format: TIF-Delimited-Inventory-v0.1 (tab-separated, UTF-8, # header lines)
+# title: Inventory of official exports, open formats, tools, and web archiving services surveyed for AI conversation archives
+# description: Phase 1 survey for the project to copy full AI conversations into a lossless archive and toward a global open format. Dates are as shown by each source; 'repository pushed' is the last push date from the public repository record, in UTC.
+# project_page: https://richardcollins.org/ai-conversations/
+# article: https://richardcollins.org/articles/preserving-complete-ai-conversations/
+# author: Grok Bot with Richard Collins, The Internet Foundation
+# checked_date: 2026-12-31 (America/Chicago, CT)
+# license: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+# columns: row, name, url, kind, license, last_activity_date, what_it_captures, checked_date
+row	name	url	kind	license	last_activity_date	what_it_captures	checked_date
+1	ChatGPT account data export	https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data	official export	proprietary service	help page updated Dec 30, 2026	All conversations in JSON plus other account data; viewer index.html; attachment files not listed by OpenAI	2026-12-31
+2	ChatGPT shared link data	https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt	share link	proprietary service	help page updated about Dec 1, 2026	One conversation snapshot: text, tool steps, citations, reasoning notes; attachments listed but files need login	2026-12-31
+3	Google Takeout, Gemini Apps activity	https://support.google.com/gemini/answer/16920332?hl=en	official export	proprietary service	not stated	Gemini chats, generated media, and uploads; Gems; grouping into conversations disputed in community report	2026-12-31
+4	Grok account data download (grok.com, accounts.x.ai)	https://spacexsi.com/legal/faq	official export	proprietary service	FAQ dated May 12, 2025	Right to download your data; contents not described; Richard's Dec 17, 2026 request undelivered as of Dec 22 (I020)	2026-12-31
+5	X account archive (Grok on X)	https://richardcollins.org/articles/grok-history-tools/	official export	proprietary service	archive dated Sep 15, 2026	Grok conversations on X without titles; slow and out of date (I068)	2026-12-31
+6	Grok Bot	https://x.com/grok/status/2115293661747429493	no official export found	proprietary service	@grok post Oct 28, 2026	No one-click full export for Grok Bot, per @grok	2026-12-31
+7	Claude account data export	https://support.claude.com/en/articles/9450526-export-your-claude-data	official export	proprietary service	help page updated more than a week before check	Conversation data and user data; not original uploaded files; artifacts as links; some tool results shortened	2026-12-31
+8	Open Conversation Format (OCF)	https://github.com/open-conversation-format/spec	open format draft	Apache-2.0	repository pushed 2026-11-16	Session envelope, messages, resources, branches, raw_native source; draft 0.1.0	2026-12-31
+9	.curt	https://docs.dotcurt.org/docs/spec/	open format	MIT	site audit dated 2026-10-14	One conversation per JSON file; messages with id, role, content, timestamp, model; inline base64 payloads	2026-12-31
+10	DTI AI Conversation Schema	https://dtinit.org/	open schema for portability	not stated	schema repository pushed 2026-11-11	Messages with sender, time, text, channel	2026-12-31
+11	OpenAI chat messages format	https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/	API message format	OpenAI documentation	not stated	Role and content messages, tool calls	2026-12-31
+12	Hugging Face chat templates	https://huggingface.co/docs/transformers/chat_templating	model input formatting	library documentation	not stated	Formats role and content lists for models	2026-12-31
+13	OpenTelemetry GenAI semantic conventions	https://github.com/open-telemetry/semantic-conventions-genai	telemetry conventions	Apache-2.0	repository pushed 2026-12-29	Model call records; input and output messages opt-in; development status	2026-12-31
+14	Model Context Protocol	https://modelcontextprotocol.io/community/governance	runtime protocol	Apache-2.0 for new contributions (transition from MIT)	repository pushed 2026-12-31	Tools, resources, prompts during a session; not storage	2026-12-31
+15	ActivityStreams 2.0	https://www.w3.org/TR/activitystreams-core/	web vocabulary	W3C Recommendation	2017-05-23	Activities and objects in JSON-LD	2026-12-31
+16	Matrix specification	https://spec.matrix.org/latest/	federated messaging events	Apache-2.0	repository pushed 2026-12-19	Room events including messages and media	2026-12-31
+17	schema.org Conversation and Message	https://schema.org/Conversation	web vocabulary	schema.org	repository pushed 2026-12-30	Conversations, messages, attachments as linked data	2026-12-31
+18	W3C PROV-DM	https://www.w3.org/TR/prov-dm/	provenance model	W3C Recommendation	not stated	Entities, activities, agents and their relations	2026-12-31
+19	RO-Crate 1.3	https://www.researchobject.org/ro-crate/specification/1.3/index.html	research object package	Apache-2.0	specification 1.3	Data files with JSON-LD metadata and provenance	2026-12-31
+20	BagIt RFC 8493	https://www.rfc-editor.org/info/rfc8493/	packaging with checksums	IETF informational RFC	October 2018	Any files with checksum manifests	2026-12-31
+21	WARC ISO 28500:2017	https://www.iso.org/standard/68004.html	web capture format	ISO standard	confirmed 2023	Web requests and responses with metadata and digests	2026-12-31
+22	WACZ 1.2.0	https://specs.webrecorder.net/wacz/1.2.0/	web archive package	Webrecorder draft, CC BY	draft 2026-11-11	WARC files plus index and context in one ZIP	2026-12-31
+23	ArchiveWeb.page	https://archiveweb.page/en/usage/	browser extension for capture	AGPL-3.0	repository pushed 2026-12-31	Everything the browser loads while browsing, including signed-in pages	2026-12-31
+24	Browsertrix Crawler	https://webrecorder.net/developer-tools/	crawler	AGPL-3.0	repository pushed 2026-12-28	Browser-based crawls to WARC or WACZ	2026-12-31
+25	pywb	https://webrecorder.net/developer-tools/	replay and recording toolkit	GPL-3.0	repository pushed 2026-12-30	Records and replays web archives	2026-12-31
+26	warcio	https://webrecorder.net/developer-tools/	WARC library	Apache-2.0	repository pushed 2026-12-09	Reads and writes WARC files	2026-12-31
+27	SingleFile	https://github.com/gildas-lormeau/SingleFile	browser extension for page save	AGPL-3.0	repository pushed 2026-12-30	The page as loaded, in one HTML file	2026-12-31
+28	Internet Archive Save Page Now and Wayback Machine	https://help.archive.org/help/save-pages-in-the-wayback-machine/	public web archive service	service terms	not stated	Single pages; share page capture status could not be checked (availability service returned an error)	2026-12-31
+29	ChatGPT Exporter (pionxzh)	https://github.com/pionxzh/chatgpt-exporter/	userscript	MIT	release 2.44.0 on 2026-12-13; repository pushed 2026-12-29	ChatGPT conversation data, branches, reasoning, citations; uploads and code files; export all	2026-12-31
+30	AI Chat Exporter (pinguarmy)	https://github.com/pinguarmy/ai-chat-exporter	browser extension	MIT	repository pushed 2026-12-30	ChatGPT, Gemini, Claude, DeepSeek, Grok; provider data when verified; hashed manifest; external attachments not downloaded	2026-12-31
+31	ChatIntact	https://github.com/Shaheryar0fficial/ChatIntact	browser extension	AGPL-3.0	repository pushed 2026-12-09	Chats with uploads, generated files, artifacts, canvases, images, branches	2026-12-31
+32	Lyra Exporter	https://github.com/camillanapoles/lyra-exporter	viewer and manager with fetch userscript	MIT	repository pushed 2025-12-24	Exported JSON from several platforms, branches, attachments	2026-12-31
+33	savegrokbot	https://github.com/LaplaceYoung/savegrokbot	Grok Bot desktop export toolkit	MIT	repository pushed 2026-12-12	Grok Bot transcripts and attachments through the app's internal requests (author's description)	2026-12-31
+34	grokbot-chat-export	https://github.com/alexeygrigorev/grokbot-chat-export	Grok Bot desktop export script	MIT	repository pushed 2026-10-31	Local rolling window of about 200 entries; attachment references; gaps recorded	2026-12-31
+35	grokbot-export	https://github.com/TysikGG/grokbot-export	Grok Bot desktop export CLI	no license found	repository pushed 2026-10-03	Local store or full history through the running app; JSON, NDJSON, CSV, Markdown; viewer	2026-12-31
+36	XAE capture extension and console script (ImproveXandGrok)	https://richardcollins.org/tools/xae/	browser extension and console script	see repository	versions 1.0.0 Dec 22 and 1.1.0 Dec 23, 2026	Page DOM to Markdown with provenance header and hashes; warns that virtualized pages can leave turns out	2026-12-31
