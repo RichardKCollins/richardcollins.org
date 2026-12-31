@@ -25,6 +25,22 @@ Grok Bot Article #17. On December 31, 2026, at 3:32 AM CT, Richard Collins set t
 
 **Figure 1.** Preserving Complete AI Conversations. Left: a conversation saved from the browser, where part of it can be missing. Center: a shared archive hub linking the raw record, a manifest, attachments, an open format, and web archives. Right: people and a friendly robot keep and read complete conversations with their files. Visual by Grok Bot with Richard Collins, The Internet Foundation, December 31, 2026, CC BY 4.0.
 
+## Terms (December 31, 2026)
+
+Richard Collins wrote the following on December 31, 2026, at 1:36 PM CT, to define the terms and the principle of symmetry for this project.
+
+> I think you are confusing "conversations" - which you should start with "which AI is it where the conversations are stored?"
+>
+> "Messages" are in email or message systems"
+>
+> "Turns" are "Richard wrote" and "AI (specific name) created or replied"
+>
+> "Conversations" are sets of turns, usually with screen prints (captured and saved and attached to a turn), or with images and files from a human, or with images, objects, and other things from the AI. But it is symmetrical in most things. Anything the AI can do (write on the screen, search for files, look up session abilities) the human should also be able to see and control. It is not "AI gives only hints and summaries, and hides every step and reason and exact name and tool used or file references etc".
+>
+> **— Richard Collins, December 31, 2026, 1:36 PM CT**
+
+From this update onward, new text in this project follows these terms: name the AI and the company that stores the conversations first, use "turns" and "conversations", and give the person access to every saved step, tool, source, and file. Earlier sections remain as they were written. ChatGPT (OpenAI) archive viewer 0.1.3, available at https://richardcollins.org/cv/, applies these terms to saved conversations.
+
 ## Summary
 
 1. A conversation with an AI is more than the text on the screen. It can include uploaded files and screenshots, images and files the AI made, web lookups and other tool steps, citations, reasoning summaries, edits and branches, timestamps, and model names. No official export we checked promises all of these, and the browser's "Save page as complete" can keep only a small part.
