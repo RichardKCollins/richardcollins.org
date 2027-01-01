@@ -23,6 +23,7 @@ This folder holds a working inventory of Richard Collins's AI conversations for 
 - `survey-inventory-2026-12-31.tsv`: 36 official exports, open formats, tools, and web archiving services surveyed, with license, last activity date, what each captures, and checked date.
 - `official-exports-2026-12-31.tsv`, `formats-comparison-2026-12-31.tsv`, `field-mapping-draft-2026-12-31.tsv`: the comparison tables in Grok Bot Article #17, https://richardcollins.org/articles/preserving-complete-ai-conversations/
 - No conversations are published in this folder for this project.
+- `captured-conversations-inventory-2027-01-01.tsv`: inventory of conversations Richard has captured, metadata only, started January 1, 2027. 2 ChatGPT conversations: "Benefits of Closed Systems" and "USB WiFi Adapter Details".
 
 ## License
 
