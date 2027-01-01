@@ -30,6 +30,8 @@
 #   unclassified_YYYY-MM-DD.tsv     objects no rule could classify
 #   inaccessible_YYYY-MM-DD.tsv     files or pages that could not be read
 #   reconciliation_YYYY-MM-DD.tsv   counts checked against indexes and sitemap
+#   changes_log.tsv                 every change of every run, oldest first
+#   changes.xml                     Atom feed of those changes, newest first
 # PREVIOUS is the date of the previous run, or its date and time if both runs
 # were on the same day.
 #
@@ -56,9 +58,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape as xml_escape, quoteattr as xml_attr
 from pathlib import Path
 
-VERSION = "1.0"
+VERSION = "1.1"
 DEFAULT_SITE = "https://richardcollins.org"
 DEFAULT_GITHUB = "RichardKCollins/richardcollins.org"
 USER_AGENT = "richardcollins-catalogue/%s (+https://richardcollins.org/catalogue/)" % VERSION
@@ -78,7 +82,7 @@ RECONCILE_COLUMNS = ["check", "expected", "found", "result", "details"]
 # catalogue's own output (which would otherwise change on every run).
 EXCLUDE_PARTS = {"__pycache__", ".git", "node_modules", ".browser_data"}
 EXCLUDE_PREFIXES = ("improvement-node/assets/", ".github/")  # .github/ is in the repository but not served
-EXCLUDE_CATALOGUE_DATA = re.compile(r"^catalogue/(catalogue_.*\.tsv|latest\.tsv|changes_since_.*\.tsv|unclassified_.*\.tsv|inaccessible_.*\.tsv|reconciliation_.*\.tsv)$")
+EXCLUDE_CATALOGUE_DATA = re.compile(r"^catalogue/(catalogue_.*\.tsv|latest\.tsv|changes_since_.*\.tsv|unclassified_.*\.tsv|inaccessible_.*\.tsv|reconciliation_.*\.tsv|changes_log\.tsv|changes\.xml)$")
 EXCLUDE_NAMES = re.compile(r"(^|/)watch-[^/]*-seen\.txt$|\.pyc$")
 
 PROGRAM_EXT = {".py", ".js", ".mjs"}
@@ -984,6 +988,114 @@ def compare(prev_rows, rows):
     return out, len(changed)
 
 
+# ---------------------------------------------------------------- change log and Atom feed
+
+LOG_COLUMNS = ["run", "run_time", "change", "object_id", "url", "type", "title", "author_byline",
+               "date_published", "last_modified", "fields_changed", "details"]
+FEED_MAX_ENTRIES = 500
+
+
+def object_changes(changes, prev_rows, rows):
+    """One record per changed object, from the field-level change rows."""
+    prev = {r["object_id"]: r for r in (prev_rows or [])}
+    cur = {r["object_id"]: r for r in rows}
+    order, recs = [], {}
+    for c in changes:
+        oid = c["object_id"]
+        if oid not in recs:
+            src = cur.get(oid) or prev.get(oid) or {}
+            recs[oid] = {"change": c["change"], "object_id": oid, "url": c.get("url", ""),
+                         "type": c.get("type", ""), "title": src.get("title", ""),
+                         "author_byline": src.get("author_byline", ""),
+                         "date_published": src.get("date_published", ""),
+                         "last_modified": src.get("last_modified", ""),
+                         "fields_changed": [], "details": []}
+            order.append(oid)
+        if c["change"] == "modified":
+            recs[oid]["fields_changed"].append(c["field"])
+            if c["field"] != "sha256":
+                recs[oid]["details"].append("%s: '%s' -> '%s'" % (c["field"], c["previous_value"][:200], c["current_value"][:200]))
+            else:
+                recs[oid]["details"].append("sha256: %s -> %s" % (c["previous_value"][:12], c["current_value"][:12]))
+    out = []
+    for oid in order:
+        r = recs[oid]
+        r["fields_changed"] = ", ".join(r["fields_changed"])
+        r["details"] = "; ".join(r["details"])
+        out.append(r)
+    return out
+
+
+def read_log(path):
+    if not path.exists():
+        return []
+    return read_tsv(path)[2]
+
+
+def atom_time(t):
+    try:
+        d = dt.datetime.fromisoformat(t)
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=dt.timezone.utc)
+        return d.isoformat()
+    except ValueError:
+        return t
+
+
+def write_feed(path, site, log, updated_iso, catalogue_url):
+    site = site.rstrip("/")
+    lines = ['<?xml version="1.0" encoding="utf-8"?>',
+             '<feed xmlns="http://www.w3.org/2005/Atom">',
+             '  <title>Changes on %s</title>' % xml_escape(site.split("//", 1)[-1]),
+             '  <subtitle>Objects added, changed or removed on the site, as found by the catalogue program</subtitle>',
+             '  <link rel="self" type="application/atom+xml" href=%s/>' % xml_attr(site + "/catalogue/changes.xml"),
+             '  <link rel="alternate" type="text/html" href=%s/>' % xml_attr(site + "/catalogue/"),
+             '  <id>%s</id>' % xml_escape(site + "/catalogue/changes.xml"),
+             '  <updated>%s</updated>' % xml_escape(updated_iso),
+             '  <author><name>richardcollins.org catalogue program</name></author>',
+             '  <generator version="%s">build_catalogue.py</generator>' % VERSION,
+             '  <rights>CC BY 4.0</rights>']
+    entries = list(reversed(log))[:FEED_MAX_ENTRIES]
+    if not entries:
+        entries = [{"run": "none", "run_time": updated_iso, "change": "none", "object_id": "",
+                    "url": catalogue_url, "type": "", "title": "", "author_byline": "", "fields_changed": "", "details": ""}]
+    for e in entries:
+        change = e["change"]
+        if change == "baseline":
+            title = e.get("title") or "Catalogue baseline"
+            summary = e.get("details") or "The change log starts here."
+        elif change == "none":
+            title = "No changes recorded yet"
+            summary = "The catalogue has been built, and no later run has found an added, changed or removed object."
+        else:
+            word = {"added": "Added", "removed": "Removed", "modified": "Changed"}.get(change, change)
+            name = e.get("title") or urllib.parse.unquote(e.get("url", "").rstrip("/").rsplit("/", 1)[-1]) or e["object_id"]
+            title = "%s: %s" % (word, name)
+            summary = "%s object %s (%s)." % (word, e["object_id"], e.get("type") or "type not stated")
+            if e.get("author_byline"):
+                summary += " Byline: %s." % e["author_byline"]
+            if e.get("fields_changed"):
+                summary += " Fields changed: %s." % e["fields_changed"]
+            if e.get("details"):
+                summary += " " + e["details"]
+        eid = "tag:%s,2027:catalogue/%s/%s/%s" % (site.split("//", 1)[-1], e["run"], change, e.get("object_id") or "none")
+        lines.append("  <entry>")
+        lines.append("    <title>%s</title>" % xml_escape(title))
+        lines.append("    <link rel=\"alternate\" href=%s/>" % xml_attr(e.get("url") or catalogue_url))
+        lines.append("    <id>%s</id>" % xml_escape(eid))
+        lines.append("    <updated>%s</updated>" % xml_escape(atom_time(e["run_time"])))
+        if e.get("author_byline"):
+            lines.append("    <author><name>%s</name></author>" % xml_escape(e["author_byline"]))
+        lines.append("    <category term=%s label=%s/>" % (xml_attr(change), xml_attr({"added": "new", "modified": "changed", "removed": "removed"}.get(change, change))))
+        if e.get("type"):
+            lines.append("    <category term=%s scheme=%s/>" % (xml_attr(e["type"]), xml_attr(site + "/catalogue/#type")))
+        lines.append("    <summary>%s</summary>" % xml_escape(summary))
+        lines.append("  </entry>")
+    lines.append("</feed>")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    ET.parse(path)  # raises if the feed is not well-formed XML
+
+
 # ---------------------------------------------------------------- main
 
 def find_repo():
@@ -1087,6 +1199,30 @@ def main():
                         "note: " + ("first run, no previous catalogue to compare" if prev_rows is None
                                     else "compared with the previous latest.tsv; revision and last_modified alone are not counted as changes")],
               CHANGE_COLUMNS, changes)
+    # Change log and Atom feed.
+    log_path = out / "changes_log.tsv"
+    log = read_log(log_path)
+    if not log_path.exists():
+        base_meta = prev_meta if prev_rows is not None else {}
+        log.append({"run": "baseline", "run_time": now.isoformat(timespec="seconds"), "change": "baseline",
+                    "object_id": "rco:catalogue", "url": site.rstrip("/") + "/catalogue/latest.tsv",
+                    "type": "dataset", "title": "Catalogue baseline: %s objects" % (base_meta.get("objects") or len(b.rows)),
+                    "author_byline": "", "date_published": base_meta.get("date", date), "last_modified": "",
+                    "fields_changed": "",
+                    "details": "The change log starts here, from the catalogue of %s. Changes found by later runs follow." % (base_meta.get("made") or "this run")})
+    run_id = date + "-" + now.strftime("%H%M%S")
+    if prev_rows is not None and n_changed:
+        for r in object_changes(changes, prev_rows, b.rows):
+            r["run"] = run_id
+            r["run_time"] = now.isoformat(timespec="seconds")
+            log.append(r)
+    write_tsv(log_path, common + ["changes_logged: %d" % len(log),
+                                  "note: one row per changed object per run, oldest first; the Atom feed changes.xml is made from this log"],
+              LOG_COLUMNS, log)
+    feed_path = out / "changes.xml"
+    write_feed(feed_path, site, log, now.isoformat(timespec="seconds"), site.rstrip("/") + "/catalogue/latest.tsv")
+    say("Atom feed: %d logged changes, feed checked as well-formed XML" % len(log))
+
     write_tsv(out / ("unclassified_%s.tsv" % date),
               common + ["unclassified: %d" % len(b.unclassified),
                         "note: objects that no rule could classify; they are also in the catalogue with type unclassified"],
@@ -1099,7 +1235,7 @@ def main():
               common + ["note: catalogue counts checked against the article indexes, the home page and sitemap.xml"],
               RECONCILE_COLUMNS, recon)
 
-    for name in [cat_path.name, "latest.tsv", changes_name, "unclassified_%s.tsv" % date,
+    for name in [cat_path.name, "latest.tsv", changes_name, "changes_log.tsv", "changes.xml", "unclassified_%s.tsv" % date,
                  "inaccessible_%s.tsv" % date, "reconciliation_%s.tsv" % date]:
         say(str(Path(out.name) / name) if not args.out else str(out / name))
     say("Done: %d objects, %d unclassified, %d inaccessible, %d changed" %

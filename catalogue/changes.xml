@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Changes on richardcollins.org</title>
+  <subtitle>Objects added, changed or removed on the site, as found by the catalogue program</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://richardcollins.org/catalogue/changes.xml"/>
+  <link rel="alternate" type="text/html" href="https://richardcollins.org/catalogue/"/>
+  <id>https://richardcollins.org/catalogue/changes.xml</id>
+  <updated>2027-01-01T09:56:36-06:00</updated>
+  <author><name>richardcollins.org catalogue program</name></author>
+  <generator version="1.1">build_catalogue.py</generator>
+  <rights>CC BY 4.0</rights>
+  <entry>
+    <title>Changed: README.md</title>
+    <link rel="alternate" href="https://richardcollins.org/scripts/catalogue/README.md"/>
+    <id>tag:richardcollins.org,2027:catalogue/2027-01-01-095636/modified/rco:file:scripts/catalogue/README.md</id>
+    <updated>2027-01-01T09:56:36-06:00</updated>
+    <category term="modified" label="changed"/>
+    <category term="other" scheme="https://richardcollins.org/catalogue/#type"/>
+    <summary>Changed object rco:file:scripts/catalogue/README.md (other). Fields changed: sha256. sha256: c510975eb5fa -&gt; 4d21e1a2059d</summary>
+  </entry>
+  <entry>
+    <title>Changed: Richard Collins</title>
+    <link rel="alternate" href="https://richardcollins.org/"/>
+    <id>tag:richardcollins.org,2027:catalogue/2027-01-01-095636/modified/rco:file:index.html</id>
+    <updated>2027-01-01T09:56:36-06:00</updated>
+    <category term="modified" label="changed"/>
+    <category term="index page" scheme="https://richardcollins.org/catalogue/#type"/>
+    <summary>Changed object rco:file:index.html (index page). Fields changed: sha256. sha256: 2497f190ab98 -&gt; 6a1b4685f6b2</summary>
+  </entry>
+  <entry>
+    <title>Changed: Catalogue of richardcollins.org</title>
+    <link rel="alternate" href="https://richardcollins.org/catalogue/"/>
+    <id>tag:richardcollins.org,2027:catalogue/2027-01-01-095636/modified/rco:file:catalogue/index.html</id>
+    <updated>2027-01-01T09:56:36-06:00</updated>
+    <author><name>By Grok Bot, working with Richard Collins, The Internet Foundation</name></author>
+    <category term="modified" label="changed"/>
+    <category term="index page" scheme="https://richardcollins.org/catalogue/#type"/>
+    <summary>Changed object rco:file:catalogue/index.html (index page). Byline: By Grok Bot, working with Richard Collins, The Internet Foundation. Fields changed: sha256. sha256: bf3fa5ca7b94 -&gt; 70399151c7b8</summary>
+  </entry>
+  <entry>
+    <title>Changed: cat.py</title>
+    <link rel="alternate" href="https://richardcollins.org/cat.py"/>
+    <id>tag:richardcollins.org,2027:catalogue/2027-01-01-095636/modified/rco:file:cat.py</id>
+    <updated>2027-01-01T09:56:36-06:00</updated>
+    <category term="modified" label="changed"/>
+    <category term="tool/program" scheme="https://richardcollins.org/catalogue/#type"/>
+    <summary>Changed object rco:file:cat.py (tool/program). Fields changed: sha256. sha256: eb19e456df14 -&gt; 044bfdbeb8dc</summary>
+  </entry>
+  <entry>
+    <title>Changed: build_catalogue.py</title>
+    <link rel="alternate" href="https://richardcollins.org/scripts/catalogue/build_catalogue.py"/>
+    <id>tag:richardcollins.org,2027:catalogue/2027-01-01-095626/modified/rco:file:scripts/catalogue/build_catalogue.py</id>
+    <updated>2027-01-01T09:56:26-06:00</updated>
+    <category term="modified" label="changed"/>
+    <category term="tool/program" scheme="https://richardcollins.org/catalogue/#type"/>
+    <summary>Changed object rco:file:scripts/catalogue/build_catalogue.py (tool/program). Fields changed: sha256. sha256: eb19e456df14 -&gt; 044bfdbeb8dc</summary>
+  </entry>
+  <entry>
+    <title>Catalogue baseline: 1284 objects</title>
+    <link rel="alternate" href="https://richardcollins.org/catalogue/latest.tsv"/>
+    <id>tag:richardcollins.org,2027:catalogue/baseline/baseline/rco:catalogue</id>
+    <updated>2027-01-01T09:56:26-06:00</updated>
+    <category term="baseline" label="baseline"/>
+    <category term="dataset" scheme="https://richardcollins.org/catalogue/#type"/>
+    <summary>The change log starts here, from the catalogue of 2027-01-01 09:54 CST. Changes found by later runs follow.</summary>
+  </entry>
+</feed>

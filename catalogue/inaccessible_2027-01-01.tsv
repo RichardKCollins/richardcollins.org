@@ -1,11 +1,11 @@
 # format: TIF-Site-Catalogue-v1 (tab-separated, UTF-8, # header lines)
-# program: build_catalogue.py version 1.0 (MIT license)
+# program: build_catalogue.py version 1.1 (MIT license)
 # site: https://richardcollins.org
 # read_from: local repository
-# site_commit: c841a7d7b39103fb8166a802c9da0814292d1f69
+# site_commit: 598b9832e141d4249d50add00d252f84132d65ba
 # date: 2027-01-01
-# run_time: 0954
-# made: 2027-01-01 09:54 CST
+# run_time: 0956
+# made: 2027-01-01 09:56 CST
 # inaccessible: 0
 # note: files or pages that could not be read or listed on this run
 url	path	problem

@@ -1,6 +1,6 @@
 # Site catalogue program
 
-Version 1.0, January 1, 2027. Written by Grok Bot for Richard Collins, The Internet Foundation.
+Version 1.1, January 1, 2027. Written by Grok Bot for Richard Collins, The Internet Foundation.
 
 The catalogue program makes a dated, machine-readable list of every public object on richardcollins.org: articles, conversation transcripts, datasets, programs, issue records, reviews, index pages, and the images, documents and other files that belong to them. A person or an AI can list the whole site, with each object's type, byline, roles, source, dates, revision, project, canonical source, license and sha256, from one plain data file without crawling the site.
 
@@ -44,6 +44,8 @@ changes_since_PREVIOUS.tsv	objects added, removed or modified since the previous
 unclassified_YYYY-MM-DD.tsv	objects that no rule could classify
 inaccessible_YYYY-MM-DD.tsv	files or pages that could not be read or listed
 reconciliation_YYYY-MM-DD.tsv	counts checked against the article indexes, the home page and sitemap.xml
+changes_log.tsv	every change of every run, one row per changed object, oldest first
+changes.xml	Atom feed of the change log, newest first, at https://richardcollins.org/catalogue/changes.xml
 ```
 
 
@@ -86,6 +88,10 @@ content_type	media type
 part_of	object_id of the article, conversation or page that a companion file belongs to
 rule	the rule that decided the type
 ```
+
+## Change feed
+
+Each run compares the new catalogue with the previous `latest.tsv` and adds one row per added, removed or modified object to `catalogue/changes_log.tsv`, with the run time, the kind of change, the object, its address, type, title, byline, dates and the fields that changed. The same log is written as an Atom feed, `catalogue/changes.xml`, newest first (at most 500 entries). The feed starts with a baseline entry for the catalogue from which the log began. A run that finds no change adds nothing, so entries keep their dates and identifiers. The home page and the catalogue page link to the feed with `<link rel="alternate" type="application/atom+xml">`.
 
 ## Classification rules
 

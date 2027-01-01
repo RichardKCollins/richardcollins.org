@@ -1,0 +1,16 @@
+# format: TIF-Site-Catalogue-v1 (tab-separated, UTF-8, # header lines)
+# program: build_catalogue.py version 1.1 (MIT license)
+# site: https://richardcollins.org
+# read_from: local repository
+# site_commit: 598b9832e141d4249d50add00d252f84132d65ba
+# date: 2027-01-01
+# run_time: 0956
+# made: 2027-01-01 09:56 CST
+# previous_run: 2027-01-01-0956
+# changed_objects: 4
+# note: compared with the previous latest.tsv; revision and last_modified alone are not counted as changes
+change	object_id	url	type	field	previous_value	current_value
+modified	rco:file:cat.py	https://richardcollins.org/cat.py	tool/program	sha256	eb19e456df14315a6c4762019a3304b3c541988d56778c1623583a708117793b	044bfdbeb8dc7320a0d444f09fcfd6471462b55ebc20e18275e72dc2b1058971
+modified	rco:file:catalogue/index.html	https://richardcollins.org/catalogue/	index page	sha256	bf3fa5ca7b94bfcc55ea941ce11847fa57d6593e08714a1683b181506d20386b	70399151c7b87994a788f58988f8c7f096b5527dae2567a43d1f34453953d6cc
+modified	rco:file:index.html	https://richardcollins.org/	index page	sha256	2497f190ab986ccdb37561898b4bc9006cf15681e93cd9c5e75ea25a5ace6bd8	6a1b4685f6b2f97d63dd4a9ee1ec4f4f4e44cec51cb03fab9bef1b3f57f8225e
+modified	rco:file:scripts/catalogue/README.md	https://richardcollins.org/scripts/catalogue/README.md	other	sha256	c510975eb5fa1edfb5e67748a3c244aad344f30ab259d23041fbcd2efa5608e2	4d21e1a2059d81fe0a52f689d92d8d1c245531dd02e22cfe4456082b47033ec6

@@ -1,0 +1,17 @@
+# format: TIF-Site-Catalogue-v1 (tab-separated, UTF-8, # header lines)
+# program: build_catalogue.py version 1.1 (MIT license)
+# site: https://richardcollins.org
+# read_from: local repository
+# site_commit: 598b9832e141d4249d50add00d252f84132d65ba
+# date: 2027-01-01
+# run_time: 0956
+# made: 2027-01-01 09:56 CST
+# changes_logged: 6
+# note: one row per changed object per run, oldest first; the Atom feed changes.xml is made from this log
+run	run_time	change	object_id	url	type	title	author_byline	date_published	last_modified	fields_changed	details
+baseline	2027-01-01T09:56:26-06:00	baseline	rco:catalogue	https://richardcollins.org/catalogue/latest.tsv	dataset	Catalogue baseline: 1284 objects		2027-01-01			The change log starts here, from the catalogue of 2027-01-01 09:54 CST. Changes found by later runs follow.
+2027-01-01-095626	2027-01-01T09:56:26-06:00	modified	rco:file:scripts/catalogue/build_catalogue.py	https://richardcollins.org/scripts/catalogue/build_catalogue.py	tool/program				2027-01-01T15:54:09Z	sha256	sha256: eb19e456df14 -> 044bfdbeb8dc
+2027-01-01-095636	2027-01-01T09:56:36-06:00	modified	rco:file:cat.py	https://richardcollins.org/cat.py	tool/program				2027-01-01T15:54:09Z	sha256	sha256: eb19e456df14 -> 044bfdbeb8dc
+2027-01-01-095636	2027-01-01T09:56:36-06:00	modified	rco:file:catalogue/index.html	https://richardcollins.org/catalogue/	index page	Catalogue of richardcollins.org	By Grok Bot, working with Richard Collins, The Internet Foundation		2027-01-01T15:54:09Z	sha256	sha256: bf3fa5ca7b94 -> 70399151c7b8
+2027-01-01-095636	2027-01-01T09:56:36-06:00	modified	rco:file:index.html	https://richardcollins.org/	index page	Richard Collins			2027-01-01T15:54:09Z	sha256	sha256: 2497f190ab98 -> 6a1b4685f6b2
+2027-01-01-095636	2027-01-01T09:56:36-06:00	modified	rco:file:scripts/catalogue/README.md	https://richardcollins.org/scripts/catalogue/README.md	other				2027-01-01T15:54:09Z	sha256	sha256: c510975eb5fa -> 4d21e1a2059d

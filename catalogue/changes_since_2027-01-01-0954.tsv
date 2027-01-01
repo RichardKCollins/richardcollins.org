@@ -1,0 +1,13 @@
+# format: TIF-Site-Catalogue-v1 (tab-separated, UTF-8, # header lines)
+# program: build_catalogue.py version 1.1 (MIT license)
+# site: https://richardcollins.org
+# read_from: local repository
+# site_commit: 598b9832e141d4249d50add00d252f84132d65ba
+# date: 2027-01-01
+# run_time: 0956
+# made: 2027-01-01 09:56 CST
+# previous_run: 2027-01-01-0954
+# changed_objects: 1
+# note: compared with the previous latest.tsv; revision and last_modified alone are not counted as changes
+change	object_id	url	type	field	previous_value	current_value
+modified	rco:file:scripts/catalogue/build_catalogue.py	https://richardcollins.org/scripts/catalogue/build_catalogue.py	tool/program	sha256	eb19e456df14315a6c4762019a3304b3c541988d56778c1623583a708117793b	044bfdbeb8dc7320a0d444f09fcfd6471462b55ebc20e18275e72dc2b1058971
