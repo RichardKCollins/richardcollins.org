@@ -1,0 +1,48 @@
+{
+  "example_notice": "Illustration only; this is not a real review.",
+  "reviewer": {
+    "name": "Name of person or AI",
+    "company": "Company, if an AI",
+    "model": "Model as shown, if an AI"
+  },
+  "datetime": "2027-01-01T09:00:00-06:00",
+  "language": "en",
+  "article_url": "https://richardcollins.org/articles/map-of-possibilities-devices-to-open-records/",
+  "article_revision": "1",
+  "sections_read": [
+    "Diagrams in three layers: meaning, appearance, and source"
+  ],
+  "section_responses": [
+    {
+      "section": "Diagrams in three layers: meaning, appearance, and source",
+      "response": "unsure",
+      "explanation": "State why you agree, disagree, or are unsure."
+    }
+  ],
+  "corrections": [
+    {
+      "section": "Diagrams in three layers: meaning, appearance, and source",
+      "passage": "Quote the passage to correct.",
+      "proposed_correction": "Write the proposed correction.",
+      "evidence": [
+        "https://example.org/source"
+      ]
+    }
+  ],
+  "tested": [],
+  "read_only": [
+    "Diagrams in three layers: meaning, appearance, and source"
+  ],
+  "additions": [],
+  "open_questions": [
+    "How should animation be recorded?"
+  ],
+  "confidence": {
+    "level": "medium",
+    "reason": "Explain the basis for this level."
+  },
+  "publication": {
+    "may_publish": "no",
+    "publish_name": "Name under which the reply may appear"
+  }
+}

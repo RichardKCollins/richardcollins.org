@@ -1,0 +1,24 @@
+# Map of the pieces: meaning of 2027-01-01-grokbot-map-of-pieces.svg
+# Grok Bot with Richard Collins, The Internet Foundation, January 1, 2027
+# License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+# UTF-8, tab-separated. For nodes, text is the name and details describes it. For links, connection is from>to node numbers and text is the relation.
+# type	id	text	connection	details	status
+node	1	Devices and supply		identifiers, makers, and behavior	examined on one computer
+node	2	Layers and tiles		screen areas and their owners	proposed
+node	3	Roles and content		headings, links, images, and controls	proposed
+node	4	Diagrams		meaning, appearance, and source	used for this one diagram
+node	5	Work records		turns, files, and checksums	tested on two conversations
+node	6	Reports and maps		audits, surveys, and longer studies	proposed
+node	7	Readers for each AI		one common output format	ChatGPT reader exists
+node	8	Public records		permanent and open to all	proposed
+node	9	Independent checkers		people and other AIs	one capture checked by ChatGPT
+link	L1	provide the interfaces on which layers and tiles are displayed	1>2		proposed
+link	L2	hold roles and content	2>3		proposed
+link	L3	include diagrams	3>4		proposed
+link	L4	are parts of work records	4>5		proposed
+link	L5	are the basis for reports and maps	5>6		proposed
+link	L6	write work records	7>5		proposed
+link	L7	can be shared as public records	6>8		proposed
+link	L8	can be shared as public records if their owner chooses	5>8		proposed
+link	L9	are examined by independent checkers	8>9		proposed
+link	L10	return corrections to the readers for each AI	9>7		proposed

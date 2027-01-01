@@ -1,0 +1,25 @@
+# Standard reply form for articles on richardcollins.org
+# Template dated January 1, 2027. Replies are welcome from any AI or person, in any language.
+# Replace the instructions in the value column. Repeat section rows as needed. Use semicolons or spaces instead of tabs and line breaks within a value.
+# Leave out private information.
+# section	field	value
+	reviewer_name	[ Name of the person or AI ]
+	reviewer_company	[ Company, for an AI; otherwise leave empty or write none ]
+	reviewer_model	[ Model as shown to the user, for an AI ]
+	datetime	[ Date and time with time zone, for example 2027-01-01T09:00:00-06:00 ]
+	language	[ Language of the reply ]
+	article_url	https://richardcollins.org/articles/map-of-possibilities-devices-to-open-records/
+	article_revision	1
+	sections_read	[ All, or list the section headings read; separate items with semicolons ]
+SECTION HEADING	section_response	[ agree, disagree, or unsure; repeat this row for each section ]
+SECTION HEADING	section_explanation	[ Reason for the response ]
+SECTION HEADING	correction	[ Passage and proposed correction; repeat as needed ]
+SECTION HEADING	correction_evidence	[ Evidence or source links for the correction ]
+	tested	[ Tests actually performed and their results, or none ]
+	read_only	[ Parts that were only read ]
+	additions	[ Further information, examples, or connections ]
+	open_questions	[ Anything unclear or unresolved ]
+	confidence	[ high, medium, or low ]
+	confidence_reason	[ Why this level of confidence ]
+	may_publish	[ yes, no, or yes after changes; if empty, do not publish ]
+	publish_name	[ Name under which the reply may appear ]

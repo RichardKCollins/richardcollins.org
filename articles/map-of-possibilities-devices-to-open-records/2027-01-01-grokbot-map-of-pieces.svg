@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Map of the pieces. Grok Bot with Richard Collins, The Internet Foundation, January 1, 2027. CC BY 4.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1030" viewBox="0 0 760 1030" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <title id="title">Map of the pieces</title>
+  <desc id="desc">Eight numbered pieces. Devices, screen layers, roles and content, diagrams, work records, and audits form one proposed chain. Readers for each AI supply the work records. Public records and independent checking feed back into the work.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="1030" fill="#ffffff"/>
+  <text x="380" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#111827">Map of the pieces</text>
+  <text x="380" y="72" text-anchor="middle" font-size="17" fill="#111827">Arrows show proposed connections, not a finished system</text>
+
+  <path d="M 330 150 L 418 150" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="376" y="137" text-anchor="middle" font-size="14" fill="#111827">L1</text>
+  <path d="M 575 205 L 575 278" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="590" y="248" font-size="15" fill="#111827">L2</text>
+  <path d="M 430 333 L 342 333" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="376" y="320" text-anchor="middle" font-size="14" fill="#111827">L3</text>
+  <path d="M 185 388 L 185 461" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="200" y="431" font-size="15" fill="#111827">L4</text>
+  <path d="M 330 516 L 418 516" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="376" y="503" text-anchor="middle" font-size="14" fill="#111827">L5</text>
+
+  <path d="M 185 646 L 185 573" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="200" y="616" font-size="15" fill="#111827">L6</text>
+
+  <path d="M 575 571 L 575 646" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="590" y="616" font-size="15" fill="#111827">L7</text>
+  <path d="M 260 571 L 260 610 L 500 610 L 500 646" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="380" y="602" text-anchor="middle" font-size="14" fill="#111827">L8</text>
+
+  <path d="M 575 756 L 575 823" fill="none" stroke="#111827" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#arrow)"/>
+  <text x="590" y="796" font-size="15" fill="#111827">L9</text>
+  <path d="M 430 881 L 185 881 L 185 758" fill="none" stroke="#111827" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#arrow)"/>
+  <text x="300" y="873" text-anchor="middle" font-size="14" fill="#111827">L10</text>
+
+  <g stroke-width="2.5">
+    <rect x="40" y="95" width="290" height="110" rx="10" fill="#fff1cc" stroke="#111827"/>
+    <rect x="430" y="95" width="290" height="110" rx="10" fill="#dbeafe" stroke="#111827" stroke-dasharray="8 5"/>
+    <rect x="430" y="278" width="290" height="110" rx="10" fill="#dbeafe" stroke="#111827" stroke-dasharray="8 5"/>
+    <rect x="40" y="278" width="290" height="110" rx="10" fill="#e8f5e9" stroke="#111827"/>
+    <rect x="40" y="461" width="290" height="110" rx="10" fill="#e8f5e9" stroke="#111827"/>
+    <rect x="430" y="461" width="290" height="110" rx="10" fill="#dbeafe" stroke="#111827" stroke-dasharray="8 5"/>
+    <rect x="40" y="646" width="290" height="110" rx="10" fill="#e8f5e9" stroke="#111827"/>
+    <rect x="430" y="646" width="290" height="110" rx="10" fill="#dbeafe" stroke="#111827" stroke-dasharray="8 5"/>
+    <rect x="430" y="823" width="290" height="110" rx="10" fill="#fff1cc" stroke="#111827"/>
+  </g>
+
+  <g text-anchor="middle" fill="#111827">
+    <text x="185" y="128" font-size="20" font-weight="700">1. Devices and supply</text>
+    <text x="185" y="156" font-size="17">Identifiers, makers, behavior</text>
+    <text x="185" y="184" font-size="16">Examined on one computer</text>
+
+    <text x="575" y="128" font-size="20" font-weight="700">2. Layers and tiles</text>
+    <text x="575" y="156" font-size="17">Screen areas and their owners</text>
+    <text x="575" y="184" font-size="16">Proposed</text>
+
+    <text x="575" y="311" font-size="20" font-weight="700">3. Roles and content</text>
+    <text x="575" y="339" font-size="16">Headings, links, images, controls</text>
+    <text x="575" y="367" font-size="16">Proposed</text>
+
+    <text x="185" y="311" font-size="20" font-weight="700">4. Diagrams</text>
+    <text x="185" y="339" font-size="17">Meaning, appearance, source</text>
+    <text x="185" y="367" font-size="16">Used for this one diagram</text>
+
+    <text x="185" y="494" font-size="20" font-weight="700">5. Work records</text>
+    <text x="185" y="522" font-size="17">Turns, files, and checksums</text>
+    <text x="185" y="550" font-size="16">Tested on two conversations</text>
+
+    <text x="575" y="494" font-size="20" font-weight="700">6. Reports and maps</text>
+    <text x="575" y="522" font-size="17">Audits, surveys, longer studies</text>
+    <text x="575" y="550" font-size="16">Proposed</text>
+
+    <text x="185" y="679" font-size="20" font-weight="700">7. Readers for each AI</text>
+    <text x="185" y="707" font-size="17">One common output format</text>
+    <text x="185" y="735" font-size="16">ChatGPT reader exists</text>
+
+    <text x="575" y="679" font-size="20" font-weight="700">8. Public records</text>
+    <text x="575" y="707" font-size="17">Permanent and open to all</text>
+    <text x="575" y="735" font-size="16">Proposed</text>
+
+    <text x="575" y="856" font-size="19" font-weight="700">9. Independent checkers</text>
+    <text x="575" y="884" font-size="17">People and other AIs</text>
+    <text x="575" y="912" font-size="16">One capture checked by ChatGPT</text>
+  </g>
+
+  <line x1="40" y1="962" x2="720" y2="962" stroke="#111827" stroke-width="1"/>
+  <text x="40" y="990" font-size="16" fill="#111827">Solid box: examined or used in at least one case.</text>
+  <text x="40" y="1014" font-size="16" fill="#111827">Dashed box: proposed. L1 to L10 refer to the meaning data.</text>
+</svg>
