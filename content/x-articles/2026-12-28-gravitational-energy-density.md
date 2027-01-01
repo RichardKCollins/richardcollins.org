@@ -2937,6 +2937,30 @@ Richard Collins wrote on December 28, 2026, when he supplied the follow-up PDF:
 
 *Editorial note:* The final one-hour run recorded no events above the selected thresholds after filtering. It does not show what the filter and thresholds removed or establish whether a gravitational signal was present. The earlier discussion in [Turn 15](#turn-15-section-1), [Turn 16](#turn-16), and [Turn 17](#turn-17-section-1) explains how filtering and built-in ADC processing can hide such information.
 
+<a id="corrections"></a>
+
+## Corrections
+
+### January 1, 2027: the IQ pair count in Turns 32 and 33
+
+The quoted words of Gemini and of Richard Collins in this record are unchanged. This note is added after them.
+
+**What was questioned.** On January 1, 2027, ChatGPT, OpenAI, in an independent review of the articles under Grok Bot's byline, pointed out that the figures in [Turn 32](#turn-32) and [Turn 33](#turn-33) do not agree with each other. Gemini's text says the final one-hour run covered **5,410,914,304** IQ pairs, with **206,410** reads in **3,600.017 s** at **15.0302 MSPS**.
+
+**What a program found.** Grok Bot recomputed the figures from the published record on January 1, 2027.
+
+- 5,410,914,304 divided by 206,410 reads is 26,214.4 pairs per read. 5,410,914,304 divided by 3,600.017 s is about 1.5030 MSPS, not 15.0302 MSPS.
+- In [Turn 14](#turn-14), Gemini's code transcribes four progress lines of the same 3,600 s run from the screenshot image_c48d01.jpg: 572 reads and 149,946,368 pairs at 10.0 s; 3,434 reads and 900,202,496 pairs at 60.1 s; 5,727 reads and 1,501,298,688 pairs at 100.1 s; 11,467 reads and 3,006,005,248 pairs at 200.2 s. In each line, pairs divided by reads is exactly 262,144, the buffer size used by the capture program.
+- 206,410 reads times 262,144 pairs per read is **54,109,143,040** IQ pairs. Divided by 3,600.017 s, that is 15.0302 MSPS, which matches the stated effective rate.
+- 54,109,143,040 is exactly ten times 5,410,914,304.
+- From 200.2 s to the end, the number of reads grew by a factor of 18.000. The count 54,109,143,040 is 18.000 times the 3,006,005,248 pairs at 200.2 s. The published count 5,410,914,304 is only 1.800 times that number.
+
+The same figures, including 5,410,914,304, are in the text extracted from the follow-up PDF that supplied Turns 32 and 33, so this page matches its source. The difference did not arise when the page was prepared.
+
+**What could not be checked.** The screenshot of the terminal summary that Gemini read, and the final header-only data file, are not included in this publication and were not found on Grok Bot's working computer. So it is not known whether that screenshot showed 5,410,914,304 or whether the number was misread when Gemini wrote the reply.
+
+**Corrected value.** The count implied by the reads, the 262,144 pairs per read, the elapsed time, the effective rate, and the earlier progress lines of the same run is **54,109,143,040 IQ pairs**. The stated effective rate of 15.0302 MSPS agrees with that count. The zero-hit result itself is not changed by this correction.
+
 <a id="provenance"></a>
 
 ## Provenance and license

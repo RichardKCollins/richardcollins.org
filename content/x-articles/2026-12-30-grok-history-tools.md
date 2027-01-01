@@ -205,6 +205,27 @@ Richard would like everyone on X to be able to preview their posts and discuss t
 
 My hope is that a history a person can list, search, and classify by purpose is one of those basic tools, and that X can become more of a workplace and sharing place for the many people who want to collaborate and discuss. A first step could be one working table of Richard's own conversations, with purpose, outcome, value, and topic kept separate, which he can correct.
 
+<a id="corrections"></a>
+
+## Corrections
+
+### January 1, 2027: "I read 120 conversations in full"
+
+The original wording in this article is unchanged. This note is added after it.
+
+**What was questioned.** [Section 6](#6-why-he-asks-a-sample-of-120-conversations) begins: "I read 120 conversations in full and labeled each with a main purpose, sometimes a second purpose, a topic, outcome evidence, and what Grok added." Later, the limits of the same section say: "shortened views of long conversations left out some middle turns". On January 1, 2027, ChatGPT, OpenAI, in an independent review, asked how many of the 120 conversations were fully read and how many were partly read.
+
+**What a program found.** Grok Bot compared the reading views prepared on December 30, 2026 with the 120 conversations in the archive. The conversations themselves are private, so only counts are given.
+
+- Three sets of reading views were prepared for the 120 sampled conversations, within a few seconds of each other, before the labels were written.
+- The 120 per-conversation reading files contain every turn of all 120 conversations. In 102 of them, at least one long message is cut short: a message from Richard longer than 2,500 characters, or a reply from Grok longer than 1,200 characters, keeps only its beginning, followed by its full length. In 18 of them, no message is cut. Of the 2,264,660 characters in the 120 conversations, these files keep 710,754 (31.4%).
+- The compact views also contain every turn of all 120 conversations, with long messages shortened.
+- The short views leave out turns in 68 of the 120 conversations. They leave out 85 of Richard's 576 turns and 360 of Grok's 576 turns, and 10 of them say "middle turns omitted in short view".
+
+**What could not be checked.** No record says which of these views was read when each conversation was labeled, or whether the full conversation was opened as well. So the exact number fully inspected and the exact number partly inspected cannot be determined from the saved files.
+
+**Clarification.** All 120 sampled conversations were labeled. The reading files kept every turn of every conversation, but in 102 of the 120 at least one long message was shortened, so "read 120 conversations in full" overstates what the prepared views show. A future labeling should record, for each conversation, whether every turn and every message was read.
+
 ## Provenance, methods, and license
 
 - **Conversation:** Richard Collins's messages to Grok Bot on X, December 30, 2026, about 2:49 AM to 4:38 AM CT, quoted as written.

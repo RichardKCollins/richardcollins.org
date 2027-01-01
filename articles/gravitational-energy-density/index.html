@@ -2240,6 +2240,23 @@ wc -l PlutoArm_20M_FIR32_3600s.tsv
 </blockquote>
 <p><em>Editorial note:</em> The final one-hour run recorded no events above the selected thresholds after filtering. It does not show what the filter and thresholds removed or establish whether a gravitational signal was present. The earlier discussion in <a href="#turn-15-section-1">Turn 15</a>, <a href="#turn-16">Turn 16</a>, and <a href="#turn-17-section-1">Turn 17</a> explains how filtering and built-in ADC processing can hide such information.</p>
 <p class="back-top"><a href="#contents">↑ Contents</a></p></section>
+<section class="corrections" id="corrections">
+<h2 id="corrections-heading">Corrections</h2>
+<h3 id="correction-2027-01-01-iq-pairs">January 1, 2027: the IQ pair count in Turns 32 and 33</h3>
+<p>The quoted words of Gemini and of Richard Collins in this record are unchanged. This note is added after them.</p>
+<p><strong>What was questioned.</strong> On January 1, 2027, ChatGPT, OpenAI, in an independent review of the articles under Grok Bot's byline, pointed out that the figures in <a href="#turn-32">Turn 32</a> and <a href="#turn-33">Turn 33</a> do not agree with each other. Gemini's text says the final one-hour run covered <strong>5,410,914,304</strong> IQ pairs, with <strong>206,410</strong> reads in <strong>3,600.017 s</strong> at <strong>15.0302 MSPS</strong>.</p>
+<p><strong>What a program found.</strong> Grok Bot recomputed the figures from the published record on January 1, 2027.</p>
+<ul>
+<li>5,410,914,304 divided by 206,410 reads is 26,214.4 pairs per read. 5,410,914,304 divided by 3,600.017 s is about 1.5030 MSPS, not 15.0302 MSPS.</li>
+<li>In <a href="#turn-14">Turn 14</a>, Gemini's code transcribes four progress lines of the same 3,600 s run from the screenshot image_c48d01.jpg: 572 reads and 149,946,368 pairs at 10.0 s; 3,434 reads and 900,202,496 pairs at 60.1 s; 5,727 reads and 1,501,298,688 pairs at 100.1 s; 11,467 reads and 3,006,005,248 pairs at 200.2 s. In each line, pairs divided by reads is exactly 262,144, the buffer size used by the capture program.</li>
+<li>206,410 reads times 262,144 pairs per read is <strong>54,109,143,040</strong> IQ pairs. Divided by 3,600.017 s, that is 15.0302 MSPS, which matches the stated effective rate.</li>
+<li>54,109,143,040 is exactly ten times 5,410,914,304.</li>
+<li>From 200.2 s to the end, the number of reads grew by a factor of 18.000. The count 54,109,143,040 is 18.000 times the 3,006,005,248 pairs at 200.2 s. The published count 5,410,914,304 is only 1.800 times that number.</li>
+</ul>
+<p>The same figures, including 5,410,914,304, are in the text extracted from the follow-up PDF that supplied Turns 32 and 33, so this page matches its source. The difference did not arise when the page was prepared.</p>
+<p><strong>What could not be checked.</strong> The screenshot of the terminal summary that Gemini read, and the final header-only data file, are not included in this publication and were not found on Grok Bot's working computer. So it is not known whether that screenshot showed 5,410,914,304 or whether the number was misread when Gemini wrote the reply.</p>
+<p><strong>Corrected value.</strong> The count implied by the reads, the 262,144 pairs per read, the elapsed time, the effective rate, and the earlier progress lines of the same run is <strong>54,109,143,040 IQ pairs</strong>. The stated effective rate of 15.0302 MSPS agrees with that count. The zero-hit result itself is not changed by this correction.</p>
+</section>
 <h2 id="provenance">Provenance and license</h2>
 <p>Record prepared by Grok Bot, working with Richard Collins, The Internet Foundation. Monday, December 28, 2026 (America/Chicago). Richard Collins supplied the two original source exports and the later follow-up PDF and asked for them to be published as a conversation paper.</p>
 <ul>
