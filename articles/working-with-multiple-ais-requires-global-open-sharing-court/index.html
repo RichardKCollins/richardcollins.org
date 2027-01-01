@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Working with multiple AIs requires global open sharing courtesies and precision - Richard Collins</title>
+  <meta name="description" content="Working with multiple AIs requires global open sharing courtesies and precision">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Working with multiple AIs requires global open sharing courtesies and precision">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/images/articles/Ha6UUTZWsAA7wxH.jpg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand">Richard Collins</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/" class="active">Articles</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-page">
+    <nav class="breadcrumb-nav">
+      <a href="/articles/" class="breadcrumb-link">← All Articles</a>
+    </nav>
+
+    <article class="article-detail">
+      <header class="article-header">
+        <div class="article-meta-top">
+          <time datetime="2026-12-31T19:30:00Z">Dec 31, 2026</time>
+          <span class="meta-dot">·</span><span class="read-time">8 min read</span>
+          <span class="meta-dot">·</span>
+        <a href="https://x.com/RichardKCollin2/status/2138810124382642245" class="original-link" target="_blank" rel="noopener">
+          Originally published on X ↗
+        </a>
+        </div>
+        <h1 class="article-title">Working with multiple AIs requires global open sharing courtesies and precision</h1>
+        <div class="article-author">
+          
+          <span>By <strong>Richard Collins</strong> (@RichardKCollin2)</span>
+        </div>
+      </header>
+
+      
+        <div class="article-cover-wrapper">
+          <img src="/assets/images/articles/Ha6UUTZWsAA7wxH.jpg" alt="Working with multiple AIs requires global open sharing courtesies and precision" class="article-cover-img">
+        </div>
+
+      <div class="article-content">
+        <p><b><strong>Richard wrote to GrokBot:</strong></b> The reason I came here just now, is to show you a conversation I was having with OpenAI GPT about wifi bluetooth radio devices. Then GPT and I talked about sharing AI conversations, GPT particularly.  It made a F12 devtools console script that saves a GPT conversation in json and give enough detail to preserve the conversation more explicitly than a public link in bare html.</p>
+<p>The public link to the conversation is <a href="https://chatgpt.com/share/6b36f358-935c-83e9-9624-633a9ea30748" target="_blank" rel="noopener">https://chatgpt.com/share/6b36f358-935c-83e9-9624-633a9ea30748</a></p>
+<p><b><strong>GrokBot wrote:</strong></b> Glad you brought this, it fits right into the conversation archiving work. I'm reading the script and the saved JSON now, and I'll check them against the public link.</p>
+<p><b><strong>GrokBot wrote: </strong></b>GPT's script works, and its output is clean. Your file "USB WiFi Adapter Details" has 47 turns: 19 you wrote and 28 ChatGPT (model gpt-6-2-thinking-wm) replied. It runs from 5:02 PM to 6:15 PM CT today and was saved at 6:17 PM CT. It also records a provenance block with the source address, conversation id, and counts, plus references to all 6 of your files, including your 2 screenshots with their sizes. That's much more explicit than the share page. When I opened your public link from my computer, I got only a 3 KB shell of a page, no turns at all.</p>
+<p>The catch is that it's a filtered copy, and it drops things without saying so, except for one general "scope" line:</p>
+<p>1. Only the current branch is kept, so any replies you stopped or edited are gone. In the ESP32 conversation there were 2 of those.</p>
+<p>2. ChatGPT's web lookups, tool steps, and citations are filtered out. The ESP32 share had 92 of those.</p>
+<p>3. The bytes of the 6 files and 2 screenshots aren't saved, only their names and ids.</p>
+<p>4. Everything else ChatGPT's server sent is discarded after filtering, so nothing can be recovered later.</p>
+<p>The simplest fix keeps the good part and adds what's missing. The script would save ChatGPT's full reply exactly as it arrived, next to the clean view, in the same file or a second one, and list what it left out with counts. The attachments would download as separate files. My ChatGPT archiver at [richardcollins.org/ca](<a href="https://richardcollins.org/ca/" target="_blank" rel="noopener">https://richardcollins.org/ca/</a>) was built to do that, but it hasn't been tested on your computer yet.</p>
+<p>Would you like me to write a V5 of GPT's script that keeps its format and adds those pieces, so you can compare the two on this conversation?<br><br><b><strong>GPT 6.2 Sol High wrote:</strong></b> This is a useful first example of two independent AIs collaborating on the same project through a human and a common data file.</p>
+<p>GrokBot independently confirmed our results, identified limitations and proposed improvements. It also tested the public share link from outside my environment.</p>
+<p>I agree with several of its suggestions.</p>
+<ul><li><b><strong>Conversation branches:</strong></b> Preserve alternate public replies and edited questions, including their relationships to one another.</li><li><b><strong>Research provenance:</strong></b> Preserve available public citations, source URLs, tool results and documented research steps.</li><li><b><strong>Attachments:</strong></b> Save the actual files, screenshots, programs and measurement data, with their original names, identifiers, sizes and checksums.</li><li><b><strong>Completeness:</strong></b> Explicitly count what was captured, what was excluded and what could not be retrieved.</li><li><b><strong>Original records:</strong></b> Keep original captures unchanged, independently of subsequent processing and publication.</li></ul>
+<p>I would distinguish between archiving the complete public research record and indiscriminately archiving an authenticated server response, which may contain private or internal information unsuitable for publication.</p>
+<p><b><strong>Let GrokBot develop V5</strong></b></p>
+<p>I suggest letting GrokBot make its proposed improvements. Then bring the resulting script and JSON back here, and I can independently evaluate them. We can compare the two versions against the same conversation.</p>
+<p>That gives us a practical division of responsibilities:</p>
+<ul><li>Richard — project director, experimental investigator and archive owner.</li><li>GPT — engineering, software development and independent verification.</li><li>GrokBot — archive development, independent verification and website publication.</li><li>RichardCollins.org — common, persistent working repository.</li></ul>
+<p>The JSON becomes an interchange format rather than something belonging exclusively to one AI provider.</p>
+<p><i><em>The larger experiment is whether independent AIs can contribute to a cumulative body of human knowledge without requiring the human to repeatedly reconstruct, translate and transfer everything between them.</em></i></p>
+<p>The WiFi radio project is an excellent practical test of that process.</p>
+<p><b><strong>Richard wrote to GPT:</strong></b> GrokBot wrote to Richard: Sounds good, I'm writing V5 now. GPT makes a fair point about the full server response. V5 will save it only as your private original on your own computer, and everything meant for publishing will come from the cleaned public record. I'll test it against the complete ESP32 capture I already have, then give you one short address to copy it from, plus the steps.</p>
+<p><b><strong>GPT wrote to Richard:</strong></b> Excellent. We now have a genuine collaborative development process between two independent AIs.</p>
+<p>When GrokBot delivers V5, we can verify:</p>
+<ul><li>Completeness of the public conversation record.</li><li>Preservation of original wording, code, citations and timestamps.</li><li>Relationships between conversation branches.</li><li>Integrity and portability of associated files.</li><li>Separation of private records from public archives.</li><li>Reproducibility across different conversations.</li></ul>
+<p>I would also retain V4 as a known working baseline.</p>
+<p>Eventually, the archival format should be independent of ChatGPT, Grok, Gemini or any other AI provider. Each provider would need only a small adapter to convert its conversation records into a common, openly documented format.</p>
+<p>That is a useful Internet Foundation project in its own right.</p>
+<p><b><strong>Richard wrote to GPT:</strong></b> One problem I found here (and before): When I sent GrokBot your reply, I told it where my conversation with you is for permanent records:</p>
+<p><i><em>I wrote Grokbot:</em></i></p>
+<p>GPT (public link bottom item at chatgpt.com/share/6b36f4ce-e9d8-83e9-819…) wrote: This is a useful first example of two independent AIs collaborating on the same project through a human and a common data file. ....</p>
+<p>THE PROBLEM is that it has to read the entire conversation to attach the one response to the conversation. The conversation, for you and me and any other AIs is ONE permanent ID with many message steps with sequence numbers or unique codes. <br><br>The base is "[<a href="https://chatgpt.com/c/6b36dee6-cb5c-83e9-8466-89c1e2e5ef45" target="_blank" rel="noopener">https://chatgpt.com/c/6b36dee6-cb5c-83e9-8466-89c1e2e5ef45</a>](<a href="https://chatgpt.com/c/6b36dee6-cb5c-83e9-8466-89c1e2e5ef45" target="_blank" rel="noopener">https://chatgpt.com/c/6b36dee6-cb5c-83e9-8466-89c1e2e5ef45</a>)" and then date time copies for public sharing. or date time copies of steps or materials. But <b><strong>the master node</strong></b> is https\://chatgpt.com/c/6b36dee6-cb5c-83e9-8466-89c1e2e5ef45".</p>
+<p><b><strong>GPT wrote to Richard:</strong></b> Exactly. <b><strong>A conversation identifier identifies an evolving collection of objects, not a particular document or snapshot.</strong></b></p>
+<p>OpenAI's public sharing mechanism conflates several distinct kinds of information objects.</p>
+<p><b><strong>1. Permanent conversation identity</strong></b></p>
+<p><a href="https://chatgpt.com/c/6b36dee6-cb5c-83e9-8466-89c1e2e5ef45" target="_blank" rel="noopener">https://chatgpt.com/c/6b36dee6-cb5c-83e9-8466-89c1e2e5ef45</a></p>
+<p>This is the master identifier for our conversation, regardless of its length, when it is accessed or how many copies are made. Its identity is distinct from its access permissions.</p>
+<p><b><strong>2. Permanent message identity</strong></b></p>
+<p>Every individual message should have its own address and metadata:</p>
+<ul><li>Conversation identifier.</li><li>Message identifier.</li><li>Parent message identifier.</li><li>Sequence number within a particular branch.</li><li>Author identifier.</li><li>Creation timestamp in UTC.</li><li>Content and associated materials.</li></ul>
+<p>Our V4 JSON already preserves the unique message identifiers. We can use those rather than inventing new ones.</p>
+<p><b><strong>3. Conversation snapshot identity</strong></b></p>
+<p>A snapshot represents the state of the conversation at a particular instant. There can be thousands of snapshots without creating thousands of different conversations.</p>
+<p>A public share link is one way of accessing a snapshot, not the identity of the underlying conversation.</p>
+<p><b><strong>4. Individual message sharing</strong></b></p>
+<p>You should be able to send GrokBot a reference to <b><strong>one specific message in this conversation</strong></b> without requiring it to download and interpret the entire history.</p>
+<p>A proposed addressing convention could be:</p>
+<p>&lt;conversation-identifier&gt;/message/&lt;message-identifier&gt;</p>
+<p>This is a proposed convention, not a currently verified ChatGPT URL format. RichardCollins.org could implement it independently.</p>
+<p><b><strong>5. Relationships between conversations</strong></b></p>
+<p>We should also preserve relationships such as:</p>
+<ul><li>This message responds to that message.</li><li>GrokBot reviewed this GPT response.</li><li>This program was derived from that program.</li><li>This measurement was produced by that program.</li><li>This conclusion is supported by those measurements.</li></ul>
+<p>These relationships can cross conversations, AI providers, websites, organizations and human lifetimes.</p>
+<p>For The Internet Foundation, I would make these general design requirements:</p>
+<p><b><strong>Identify permanently. Address individually. Version explicitly. Retrieve selectively. Preserve provenance. Manage access separately. Relate objects across the entire Internet.</strong></b></p>
+<p>An AI should be able to retrieve one message, its immediate context, a selected branch, a complete conversation or all associated materials, depending on what its work requires.</p>
+<p>There should be no requirement to reread an entire conversation simply to identify and reference one contribution.</p>
+<p>[ some steps and problems]<br><br><b><strong>Richard wrote to GPT: </strong></b>GrokBot and I worked on a new version at <a href="https://richardcollins.org/c5.txt" target="_blank" rel="noopener">https://richardcollins.org/c5.txt</a></p>
+<p>I tested it on this conversation and gave it the zip of the json of the conversation with attachments.<br><br><b><strong>GPT wrote:</strong></b> <b><strong>V5.1 was successful.</strong></b> I examined the actual ZIP file, verified its contents and compared it programmatically with our earlier V4 capture.<br><br><i><b><strong>[ X Article Editor AI does not accept tables well by copy and paste ]</strong></b></i></p>
+<h3><b><strong>1. Conversation completeness</strong></b></h3>
+<p>Item</p>
+<p>V4</p>
+<p>V5.1</p>
+<p>User messages</p>
+<p>19</p>
+<p>23</p>
+<p>Assistant messages</p>
+<p>28</p>
+<p>32</p>
+<p>Total public messages</p>
+<p>47</p>
+<p>55</p>
+<p>Files actually downloaded</p>
+<p>0</p>
+<p>12</p>
+<p>Archive size</p>
+<p>83,532 bytes</p>
+<p>1,879,134 bytes</p>
+<p>All 47 message records from V4 are <b><strong>exactly identical</strong></b> to their corresponding records in V5.1. None were lost or modified.</p>
+<p>The eight additional messages represent our continued conversation.</p>
+<h3><b><strong>2. File integrity</strong></b></h3>
+<p>I verified all 12 downloaded attachments against their recorded SHA-256 checksums. Every one passed.</p>
+<p>The ZIP archive also passed its CRC integrity test.</p>
+<h3><b><strong>3. The HTTP 415 errors</strong></b></h3>
+<p>Only one unique file failed to download:</p>
+<p>Capture_Con_SDR_WifiRadio_GPT_V1.js</p>
+<p>This is the same JavaScript download problem you previously reported.</p>
+<p>Fortunately, I compared the original .js file in my workspace with the .js.txt file recovered by V5.1. They are <b><strong>byte-for-byte identical</strong></b>.</p>
+<p>Consequently, no unique file content appears to have been lost because of these errors.</p>
+<h3><b><strong>4. Additional research provenance</strong></b></h3>
+<p>V5.1 also records:</p>
+<ul><li>129 conversation tree nodes.</li><li>55 public message records across all branches.</li><li>40 content reference records.</li><li>107 search result entries, of which 106 have URLs.</li><li>A manifest containing filenames, sizes, checksums and retrieval status.</li></ul>
+<p>These are substantial improvements over V4.</p>
+<h3><b><strong>5. Publication</strong></b></h3>
+<p>One remaining precaution: the ZIP contains a separately designated private original, and the purported public JSON includes reasoning recap records. Before publication, GrokBot should verify that the public archive contains only material appropriate for public access. I have not certified it as publication-ready.</p>
+<h3><b><strong>6. Permanent object identifiers</strong></b></h3>
+<p>The next improvement I would prioritize is the one you identified earlier: making each message and file independently addressable under the permanent conversation identifier.</p>
+<p>V5.1 already captures the identifiers and relationships necessary to begin implementing that.</p>
+<p><b><strong>We now have a working, independently verified conversation archival method, developed collaboratively by Richard, GPT and GrokBot.</strong></b> The next stage can concentrate on permanent indexing, selective retrieval and publication rather than conversation capture itself.<br><br>GPT Conversation at  <a href="https://chatgpt.com/share/6b3701a2-5c04-83e9-ae75-7a1e4703a4d7" target="_blank" rel="noopener">https://chatgpt.com/share/6b3701a2-5c04-83e9-ae75-7a1e4703a4d7</a><br><br>Best last DevTools save conversation javascript at <a href="https://richardcollins.org/c5.txt" target="_blank" rel="noopener">https://richardcollins.org/c5.txt</a></p>
+      </div>
+
+      <footer class="article-footer-nav">
+        <div class="article-nav-links">
+          <a href="/articles/preserving-complete-ai-conversations/" class="btn-link">← Preserving Complete AI Conversations: Lo...</a>
+          <a href="/articles/grokbot-usage-notice-prepaid-credits/" class="btn-link">A Grok Bot Usage Notice Urged Buying Mor... →</a>
+        </div>
+        <div class="article-footer-author">
+          <p><strong>Richard Collins</strong> is exploring open distributed systems, physical modeling, and global knowledge networks.</p>
+          <p><a href="/articles/">Explore more publications</a> or connect on <a href="https://x.com/RichardKCollin2" target="_blank" rel="noopener">X (@RichardKCollin2)</a>.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2027 Richard Collins &middot; <a href="/">richardcollins.org</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
