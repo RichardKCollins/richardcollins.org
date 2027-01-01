@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X monthly report program</title>
+<meta name="description" content="A free Python program that writes a monthly report for any X account.">
+<link rel="canonical" href="https://richardcollins.org/tools/x-monthly-report/">
+<style>
+body{font-family:system-ui,sans-serif;font-size:19px;line-height:1.55;color:#111;background:#fff;max-width:900px;margin:24px auto;padding:0 16px}
+a{color:#003c9d}code{background:#f0f0f0;padding:1px 4px;overflow-wrap:anywhere}
+pre{border:1px solid #333;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{padding:0;background:none}
+li{margin:6px 0}blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid #333;background:#f5f5f5}
+</style></head><body><main>
+<h1>X monthly report</h1>
+<p>This program writes a monthly report for any X account whose public posts your X API access can read. It is one Python file and needs Python 3.9 or later. It needs no additional Python packages.</p>
+<p>The program fetches the posts, counts them, and writes the report using fixed sentences. An AI may review the finished report afterward.</p>
+<ul>
+<li>Short download address: <a href="https://richardcollins.org/xm.py">https://richardcollins.org/xm.py</a></li>
+<li>Instructions for sharing: <a href="https://richardcollins.org/tools/x-monthly-report/">https://richardcollins.org/tools/x-monthly-report/</a></li>
+<li>Shared files: <a href="https://github.com/RichardKCollins/ImproveXandGrok/tree/main/tools/x-monthly-report">https://github.com/RichardKCollins/ImproveXandGrok/tree/main/tools/x-monthly-report</a></li>
+</ul>
+<h2>1. Provide your X API token</h2>
+<p>Get an X API v2 bearer token from your own account at <a href="https://developer.x.com/">https://developer.x.com/</a>. X determines which accounts you can read and may charge for API requests.</p>
+<p>On Linux or macOS, paste these lines into a terminal. Enter the token when asked; the terminal will not display it.</p>
+<pre><code>read -r -s -p &quot;Enter your X API bearer token: &quot; X_BEARER_TOKEN &amp;&amp;
+echo &amp;&amp;
+export X_BEARER_TOKEN</code></pre>
+<p>Press Enter after the token, even though nothing appears. The token remains available in that terminal until you close it. Do not put the token in a public post or in a conversation with an AI.</p>
+<h2>2. Download and run</h2>
+<p>Replace <code>&lt;handle&gt;</code>, including the angle brackets, with the X account name. Replace <code>2026-12</code> with the month you want. Then paste the whole block as one action.</p>
+<pre><code>mkdir -p ~/Downloads/x-monthly-report &amp;&amp;
+cd ~/Downloads/x-monthly-report &amp;&amp;
+wget https://richardcollins.org/xm.py &amp;&amp;
+python3 xm.py &lt;handle&gt; 2026-12</code></pre>
+<p>If you already have <code>x_monthly_report.py</code>, run <code>python3 x_monthly_report.py &lt;handle&gt; 2026-12</code> in the folder where you want the results. If you downloaded <code>xm.py</code> before, use <code>wget -O xm.py https://richardcollins.org/xm.py</code> to replace that copy.</p>
+<p>The program prints what it is doing, the names of the files it writes, and finally a line such as <code>Done: 142 items, 6 pages</code>.</p>
+<p>To open the report automatically in your web browser, add <code>--open</code> at the end of the <code>python3</code> command. This also writes an HTML viewing copy with the same name.</p>
+<h2>Files written</h2>
+<p>Files go into the folder where you run the program. For @RichardKCollin2 and December 2026, made on January 1, 2027:</p>
+<ul>
+<li><code>X_RichardKCollin2_monthly_2026-12_made_2027-01-01_raw.json</code>: the responses received from X, saved so the report can be rebuilt. Rebuilding from an existing saved file does not write another raw file.</li>
+<li><code>X_RichardKCollin2_monthly_2026-12_made_2027-01-01.tsv</code>: one row per item, with 15 columns. Lines starting with <code>#</code> explain the table.</li>
+<li><code>X_RichardKCollin2_monthly_2026-12_made_2027-01-01.md</code>: the narrative report, which can be opened as text.</li>
+</ul>
+<p>Running again on the same day keeps earlier files and adds <code>_2</code>, <code>_3</code>, and so on before the file extension.</p>
+<p>Keep the monthly tables in the same folder. The program automatically compares the current month with the previous month&#x27;s table for the same account, if one is present.</p>
+<p>The report gives counts of articles, original posts, and replies; totals and medians; the items with the most views and links to them; a list of articles; changes from the previous month; the source of the data; and limitations. It gives no advice about increasing views.</p>
+<h2>Options</h2>
+<ul>
+<li><code>--raw FILE</code> rebuilds the report from a saved JSON file without contacting X. No X token is needed.</li>
+<li><code>--site https://richardcollins.org</code> checks that website for each article&#x27;s X status number, using its sitemap and pages. It distinguishes a page whose title matches the article from another page that merely mentions it.</li>
+<li><code>--site-limit 2000</code> sets the maximum number of website pages to check. The default is 2000. If the limit is reached, the report says so.</li>
+<li><code>--issues FILE</code> adds a section listing articles that record issues, according to a table you provide.</li>
+<li><code>--previous FILE</code> names the previous month&#x27;s table instead of searching the current folder.</li>
+<li><code>--timezone UTC</code> changes the time zone. The default is <code>America/Chicago</code>, or the time zone stored in a saved file. Use a name such as <code>Europe/London</code> or <code>America/New_York</code>. The columns <code>created_at_ct</code> and <code>snapshot_at_ct</code> keep their original names for compatibility; the notes at the top of the table state the actual time zone.</li>
+<li><code>--open</code> opens the finished report in your web browser.</li>
+<li><code>--help</code> lists the options.</li>
+</ul>
+<p>Example with the website check:</p>
+<pre><code>cd ~/Downloads/x-monthly-report &amp;&amp;
+python3 xm.py RichardKCollin2 2026-12 --site https://richardcollins.org --open</code></pre>
+<p>Example rebuilding without contacting X:</p>
+<pre><code>cd ~/Downloads/x-monthly-report &amp;&amp;
+python3 xm.py RichardKCollin2 2026-12 --raw X_RichardKCollin2_monthly_2026-12_made_2027-01-01_raw.json --open</code></pre>
+<h2>Optional issue mapping</h2>
+<p>Create a tab-separated file in the working folder, for example <code>2027-01-01-issues.tsv</code>. The first two required columns are <code>issue_id</code> and <code>status_id</code>. <code>status_id</code> is the number after <code>/status/</code> in an X post address. Lines beginning with <code>#</code> are notes.</p>
+<pre><code># Articles that record issues
+issue_id&lt;TAB&gt;status_id&lt;TAB&gt;description&lt;TAB&gt;status
+I001&lt;TAB&gt;2138810124382642245&lt;TAB&gt;Sharing records between AIs&lt;TAB&gt;open</code></pre>
+<p>Replace each <code>&lt;TAB&gt;</code> with an actual tab character. The <code>description</code> and <code>status</code> columns are optional. Use several rows, or separate status numbers with semicolons, to link one issue to several articles. Without <code>--issues</code>, the report has no issue section.</p>
+<h2>Ask an AI to run it</h2>
+<p>You can ask Grok Bot or another AI that can run programs:</p>
+<blockquote>Download <a href="https://richardcollins.org/xm.py">https://richardcollins.org/xm.py</a> and run it for the X account @ExampleUser and the month 2026-12. Give me the report file unchanged. The program must do the fetching, counting, and writing. Review the report only after it is finished.</blockquote>
+<p>The AI needs access to an X API bearer token through the environment variable <code>X_BEARER_TOKEN</code>, stored securely by that service. Never paste a token into a public X post. To share this resource on X, share <a href="https://richardcollins.org/tools/x-monthly-report/">https://richardcollins.org/tools/x-monthly-report/</a>.</p>
+<h2>Example from December 2026</h2>
+<p>The example in <code>examples/2026-12/</code> is for @RichardKCollin2. It was rebuilt from data read on January 1, 2027: 142 items across 6 pages, consisting of 38 articles, 3 original posts, and 101 replies. It contains public metrics only. The issue mapping used for this example is in the same folder.</p>
+<h2>Tests</h2>
+<pre><code>cd ~/Downloads/x-monthly-report &amp;&amp;
+python3 -B test_x_monthly_report.py</code></pre>
+<p>Run the tests beside <code>x_monthly_report.py</code>. The tests use simulated data and do not contact X. One test also checks the December 2026 example when that example is present.</p>
+<h2>Limits and privacy</h2>
+<p>X view counts include the account owner&#x27;s own views and repeated views. Link clicks and profile clicks are private, and those two columns are blank. Reposts are excluded. X generally makes only an account&#x27;s most recent 3,200 posts available through this timeline.</p>
+<p>The program does not save the X token, and it sends the token only to X. It does not upload reports. The saved raw data preserve the responses from X. The table and report shorten full device addresses to the three-byte maker prefix. Check any file before publishing it.</p>
+<p>Testing: the program was tested with simulated X responses and by rebuilding the saved December 2026 data. A direct fetch from X with a bearer token was not tested before this release because no X API bearer token was available.</p>
+<h2>Licenses</h2>
+<p>The program and tests are available under the MIT License; see <code>LICENSE</code>. The instructions and this project&#x27;s descriptive text are available under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. The example report and table cite or reproduce public X posts; those original posts remain subject to their authors&#x27; rights and X&#x27;s terms.</p>
+<h2>Downloads and example files</h2>
+<ul>
+<li><a href="https://richardcollins.org/xm.py">Download xm.py</a></li>
+<li><a href="test_x_monthly_report.py">Download the tests</a></li>
+<li><a href="examples/2026-12/2027-01-01-richardkcollin2-issues.tsv">2027-01-01-richardkcollin2-issues.tsv</a></li><li><a href="examples/2026-12/X_RichardKCollin2_monthly_2026-12_made_2027-01-01.md">X_RichardKCollin2_monthly_2026-12_made_2027-01-01.md</a></li><li><a href="examples/2026-12/X_RichardKCollin2_monthly_2026-12_made_2027-01-01.html">Read the December 2026 example in your browser</a></li><li><a href="examples/2026-12/X_RichardKCollin2_monthly_2026-12_made_2027-01-01.tsv">X_RichardKCollin2_monthly_2026-12_made_2027-01-01.tsv</a></li>
+</ul>
+<p>SHA-256 of the program: <code>ceda8843b1b34451f07b56a65588209287029189d59fb987f2941190b2ad4e79</code></p>
+<p>Program and tests: <a href="LICENSE">MIT License</a>. Instructions: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, Grok Bot for The Internet Foundation, January 1, 2027.</p>
+
+</main></body></html>
