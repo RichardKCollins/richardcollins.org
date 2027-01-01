@@ -1,18 +1,32 @@
 // Capture the fully rendered HTML of an X Article from the visible desktop Chrome
-// via its local DevTools port (127.0.0.1:9223), then download its images locally
+// via the local DevTools port discovered by find_browser.mjs, then download its images locally
 // so scripts/lossless/publish_from_browser_html.py can read it like a
 // "Webpage, Complete" save. Node 24+ (built-in WebSocket), no npm packages.
 //
 // Usage: node capture_rendered_article.mjs <status_id> <out_dir>
 import fs from "node:fs";
 import path from "node:path";
+import { findBrowser } from "./find_browser.mjs";
 
 const [statusId, outDir] = process.argv.slice(2);
 if (!statusId || !outDir) { console.error("usage: node capture_rendered_article.mjs <status_id> <out_dir>"); process.exit(2); }
 const url = `https://x.com/RichardKCollin2/article/${statusId}`;
-const PORT = 9223;
+let browser;
+try {
+  browser = await findBrowser();
+} catch (e) {
+  console.error(`Error: ${e.message}`);
+  process.exit(1);
+}
+const PORT = browser.port;
+console.error(`Using ${browser.browser} on display :${browser.display ?? "unknown"}, local port ${PORT}.`);
 
-const created = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: "PUT" })).json();
+const tabResponse = await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: "PUT" });
+if (!tabResponse.ok) {
+  console.error(`Error: could not open a new capture tab (HTTP ${tabResponse.status}). Nothing captured.`);
+  process.exit(1);
+}
+const created = await tabResponse.json();
 const ws = new WebSocket(created.webSocketDebuggerUrl);
 await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
 let nextId = 1; const pending = new Map();
@@ -35,13 +49,38 @@ if (!ready) {
   await fetch(`http://127.0.0.1:${PORT}/json/close/${created.id}`);
   process.exit(1);
 }
+console.error("Article rendered. Scrolling to load all images and blocks...");
 // Scroll through the body so lazy-loaded images and blocks are rendered.
 await evalJs(`(async () => { for (let y = 0; y < document.body.scrollHeight; y += 800) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 250)); } window.scrollTo(0, 0); })()`);
 await new Promise((r) => setTimeout(r, 2000));
 
-let html = await evalJs("document.documentElement.outerHTML");
+const capture = await evalJs(`(() => {
+  const title = document.querySelector('[data-article-part="title"]');
+  const body = document.querySelector('[data-article-part="body"]');
+  const parts = [...document.querySelectorAll('[data-article-part="cover"], [data-article-part="body"]')];
+  const images = parts.flatMap((part) => [...part.querySelectorAll("img")].map((img) => img.getAttribute("src") || ""));
+  return { url: location.href, title: title ? title.textContent.trim() : "", body: body ? body.textContent.trim() : "",
+           hasBody: !!body, images: images.filter((src) => !src.includes("profile_images")),
+           html: document.documentElement.outerHTML };
+})()`);
 await fetch(`http://127.0.0.1:${PORT}/json/close/${created.id}`);
 ws.close();
+
+// Refuse to save a viewer page, an empty page, or a different article.
+let problem = "";
+if (!capture || typeof capture.html !== "string") problem = "the rendered page could not be read";
+else {
+  let pageUrl = null;
+  try { pageUrl = new URL(capture.url); } catch {}
+  if (!pageUrl || pageUrl.protocol !== "https:" || !["x.com", "www.x.com", "twitter.com"].includes(pageUrl.hostname) ||
+      !(pageUrl.pathname.split("/").includes(statusId) || /^\/i\/article\/\d+\/?$/.test(pageUrl.pathname))) problem = "the captured page is not the requested X article";
+  else if (!capture.title || !capture.hasBody || (!capture.body && capture.images.length === 0)) problem = "the captured page has no article title or body";
+}
+if (problem) {
+  console.error(`Error: ${problem}. Nothing captured.`);
+  process.exit(1);
+}
+let html = capture.html;
 
 fs.mkdirSync(outDir, { recursive: true });
 const filesDir = path.join(outDir, `${statusId}_files`);
@@ -54,6 +93,7 @@ for (const m of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
   if (/pbs\.twimg\.com\/media\//.test(s)) srcs.add(s);
 }
 const saved = [];
+console.error(`Downloading ${srcs.size} image(s) at original resolution...`);
 for (const s of srcs) {
   const u = new URL(s);
   const base = path.basename(u.pathname);
@@ -117,11 +157,24 @@ for (const vm of [...html.matchAll(/<video\b[^>]*>/g)]) {
 const blobVideos = [...html.matchAll(/<video\b[^>]*\ssrc="blob:/g)].length;
 if (blobVideos) console.error(`Note: ${blobVideos} video(s) use blob: sources; the publisher keeps the poster with a link to X if the poster was saved, otherwise it stops.`);
 
+// Every article image must be present locally before the capture is reported as saved.
+for (const src of capture.images) {
+  const local = src.startsWith("https://") || src.startsWith("http://")
+    ? `./${statusId}_files/${path.basename(new URL(src).pathname)}`
+    : src;
+  const localFile = local.startsWith(`./${statusId}_files/`) ? path.join(outDir, local.slice(2)) : "";
+  if (!localFile || !fs.existsSync(localFile) || !html.includes(`src="${local}"`)) {
+    console.error(`Error: an article image was not saved locally (${src || "image without src"}). Capture stopped.`);
+    process.exit(1);
+  }
+}
+
 const outHtml = path.join(outDir, `${statusId}.html`);
 fs.writeFileSync(outHtml, "<!DOCTYPE html>\n" + html, "utf8");
 console.log(`OK captured ${url}`);
 console.log(`html: ${outHtml} (${fs.statSync(outHtml).size} bytes)`);
 console.log(`images: ${saved.length}`);
 for (const s of saved) console.log(`  ${s}`);
+console.log(`finished: captured 1 article, ${saved.length} image(s)`);
 console.log(`videos: ${videos.length}`);
 for (const s of videos) console.log(`  ${s}`);
