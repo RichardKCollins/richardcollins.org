@@ -1,12 +1,13 @@
 # AI conversations inventory: conversations Richard Collins has captured
 # project: AI Conversation Archive Project, https://richardcollins.org/ai-conversations/
-# updated: January 1, 2027, 1:17 AM CT, by Grok Bot
+# updated: January 1, 2027, 12:05 PM CT, by Grok Bot
 # license: CC BY 4.0
 # scope: metadata only. No conversation content and no private originals are published here.
 # terms: name the AI and the company that stores the conversations first; turns are "Richard wrote" and "<AI> replied".
-# conversations: 2
+# conversations: 3
 # earlier inventory: ai-conversations-inventory.csv (started December 17, 2026, 6 Grok Bot logs)
 #
 # n	ai_and_company	title	conversation_id	public_share_links	captured	capture_tool	turns	richard_wrote	ai_replied	nodes_total	nodes_accounted	excluded	files	searches	branches	notes
 1	ChatGPT by OpenAI	Benefits of Closed Systems	6b374eae-a11c-83e9-aae2-e1c6c1493897	https://chatgpt.com/share/6b375184-97bc-83e9-b752-c9cba89ea9ef	January 1, 2027, 1:12 AM CT	capture script V5.1	8	4	4	20	20	12 (11 reasoning records, 1 empty root)	none	none	none	A browser "save page" copy Richard also made kept only 2 of the 4 turns on each side: about 10,400 characters of text in a 1.2 MB HTML file, against about 22,300 characters in the capture.
 2	ChatGPT by OpenAI	USB WiFi Adapter Details	6b36dee6-cb5c-83e9-8466-89c1e2e5ef45	https://chatgpt.com/share/6b36f358-935c-83e9-9624-633a9ea30748 https://chatgpt.com/share/6b36f4ce-e9d8-83e9-819a-2bfcc02d5826	December 31, 2026, 7:11 PM CT	capture script V5.1	55	23	32	129	129	74 (58 reasoning thoughts, 15 reasoning recaps, 1 empty root)	13 referenced, 12 saved, 1 failed (HTTP 415)	not recorded here	not recorded here	ChatGPT (OpenAI GPT) independently verified the checksums and that V4's 47 records are identical to the matching records in this capture.
+3	ChatGPT by OpenAI	Schedule Gravimetry Research Watch (Richard calls it the conversation about GravityNotes.org)	6b37de48-cd48-83e9-8ee5-b061be38b069	none given yet	January 1, 2027, 11:57 AM CT	capture script V5.2	41	15	26	115	115	74 (47 reasoning thoughts, 13 reasoning recaps, 9 tool calls or results, 3 sent to tool, 1 visually hidden, 1 empty root)	6 referenced, 6 saved, 0 failed (2 images; GravityNotes_Measurements_V1 and GravityNotes_DiscoveryIndex_V1, each as TSV and SQLite)	380 search result entries, 368 with a web address	1 (no side branches)	Capture zip 2,320,387 bytes uncompressed, 9 entries; zip sha256 42bf11e08e9bdee31ecba2aa19906f25d8b7db9f933930c6872a2e9f351a76ff. Counts are from the capture's own record, computed by program.
