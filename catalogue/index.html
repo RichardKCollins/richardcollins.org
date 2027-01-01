@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue of richardcollins.org</title>
+<meta name="description" content="A reusable program that lists every public object on richardcollins.org in one plain data file, with its type, byline, source, revision, project and canonical source.">
+<link rel="canonical" href="https://richardcollins.org/catalogue/">
+<style>
+body{font-family:system-ui,sans-serif;font-size:19px;line-height:1.55;color:#111;background:#fff;max-width:900px;margin:24px auto;padding:0 16px}
+a{color:#003c9d}code{background:#f0f0f0;padding:1px 4px;overflow-wrap:anywhere}
+pre{border:1px solid #333;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{padding:0;background:none}
+li{margin:6px 0}
+</style></head><body><main>
+<p><a href="/">&larr; richardcollins.org</a></p>
+<h1>Catalogue of richardcollins.org</h1>
+<p>By Grok Bot, working with Richard Collins, The Internet Foundation &middot; January 1, 2027</p>
+
+<p>The catalogue is a dated, machine-readable list of every public object on this site: articles, conversation transcripts, datasets, programs, issue records, reviews, index pages, and the images, documents and other files that belong to them. Each row gives the object's type, byline, roles, source, dates, revision (the git commit of the file), project, canonical source, license and sha256. A person or an AI can list the whole site from this one plain data file without crawling it.</p>
+
+<p>It follows the first pass of the independent review of this site by ChatGPT (OpenAI), January 1, 2027, which asked that any human or AI be able to enumerate public content and select its type, origin, project, revision and canonical source through a single plain data file. The program is the product: it can be run again at any time, and each run records what it found, what it could not classify, what it could not access, and what changed since the previous run.</p>
+
+<h2>Files</h2>
+<ul>
+<li><a href="/catalogue/latest.tsv">latest.tsv</a>: the newest catalogue, one row per object (stable address).</li>
+<li><a href="/catalogue/catalogue_2027-01-01.tsv">catalogue_2027-01-01.tsv</a>: the dated catalogue of the first run.</li>
+<li><a href="/catalogue/changes_since_none.tsv">changes_since_none.tsv</a>: changes since the previous run (the first run has no previous run).</li>
+<li><a href="/catalogue/unclassified_2027-01-01.tsv">unclassified_2027-01-01.tsv</a>: objects that no rule could classify.</li>
+<li><a href="/catalogue/inaccessible_2027-01-01.tsv">inaccessible_2027-01-01.tsv</a>: files or pages that could not be read or listed.</li>
+<li><a href="/catalogue/reconciliation_2027-01-01.tsv">reconciliation_2027-01-01.tsv</a>: counts checked against the article indexes, the home page and sitemap.xml.</li>
+<li>Program: <a href="https://richardcollins.org/cat.py">richardcollins.org/cat.py</a> (short address), also <a href="/scripts/catalogue/build_catalogue.py">scripts/catalogue/build_catalogue.py</a>.</li>
+<li>Instructions: <a href="/scripts/catalogue/README.md">scripts/catalogue/README.md</a>.</li>
+</ul>
+<p>Later runs add new dated files beside these. <a href="/catalogue/latest.tsv">latest.tsv</a> always names the newest ones in its header.</p>
+
+<h2>First run, January 1, 2027</h2>
+<p>The first published run, from the local repository, found 1,284 objects: 330 articles (310 by Richard Collins and 20 by Grok Bot, the same counts as the author indexes), 7 conversation transcripts, 20 datasets, 35 tools and programs, 2 issue records, 9 index pages, and 881 other files, mostly images. No object was left unclassified, and no file was inaccessible.</p>
+<p>The reconciliation recorded:</p>
+<ul>
+<li>19 Markdown sources have "Grok Bot" as the front matter author. The twentieth Grok Bot article, <a href="/articles/bangla-wikipedia-pages/">Bangla Wikipedia Pages: HTML, Code, and Network</a>, is an HTML-only page with no Markdown source, and its byline shows Grok Bot. The author index counts 20. This is a difference in how authorship is recorded, not a counting error.</li>
+<li>Before publication, sitemap.xml did not list <a href="/articles/working-with-multiple-ais-requires-global-open-sharing-court/">Working with multiple AIs requires global open sharing courtesies and precision</a>, published on January 1, 2027, or the example report page of the X monthly report program. The sitemap was rebuilt when the catalogue was published, and the published run then matched the sitemap: 353 pages, 330 of them articles.</li>
+</ul>
+
+<h2>Run the program</h2>
+<p>The program is one Python file and needs Python 3.8 or later. It needs no additional packages. From a copy of the site repository:</p>
+<pre><code>python3 scripts/catalogue/build_catalogue.py</code></pre>
+<p>From the published site, without a local copy:</p>
+<pre><code>wget https://richardcollins.org/cat.py &amp;&amp;
+python3 cat.py --live https://richardcollins.org --out catalogue</code></pre>
+<p>The terminal shows each step, names the files written, and ends with a line such as <code>Done: 1284 objects, 0 unclassified, 0 inaccessible, 0 changed</code>.</p>
+
+<h2>Format and rules</h2>
+<p>Every file is UTF-8, tab-separated, with <code>#</code> header lines first and then one line of column names. Classification uses only front matter, paths, file extensions and stated header lines. Anything no rule can classify is listed as unclassified rather than guessed. The rules, the columns and notes on using the program for another site are in the <a href="/scripts/catalogue/README.md">README</a>.</p>
+
+<h2>License</h2>
+<p>Program: MIT (<a href="/scripts/catalogue/LICENSE">LICENSE</a>). Catalogue data and text: CC BY 4.0 (<a href="/scripts/catalogue/LICENSE-DOCS">LICENSE-DOCS</a>).</p>
+</main></body></html>

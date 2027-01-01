@@ -1,0 +1,12 @@
+# format: TIF-Site-Catalogue-v1 (tab-separated, UTF-8, # header lines)
+# program: build_catalogue.py version 1.0 (MIT license)
+# site: https://richardcollins.org
+# read_from: local repository
+# site_commit: c841a7d7b39103fb8166a802c9da0814292d1f69
+# date: 2027-01-01
+# run_time: 0954
+# made: 2027-01-01 09:54 CST
+# previous_run: none
+# changed_objects: 0
+# note: first run, no previous catalogue to compare
+change	object_id	url	type	field	previous_value	current_value

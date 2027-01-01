@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://richardcollins.org/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/ai-conversations/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/35-hours-at-1-g-from-earth-then-halfway-to-the-moon-decelera/</loc>
@@ -542,7 +542,7 @@
   </url>
   <url>
     <loc>https://richardcollins.org/articles/gravitational-energy-density/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/gravitational-imaging-modeling-without-a-big-bang-part-i/</loc>
@@ -562,7 +562,7 @@
   </url>
   <url>
     <loc>https://richardcollins.org/articles/grok-history-tools/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/grokbot-charter/</loc>
@@ -574,11 +574,11 @@
   </url>
   <url>
     <loc>https://richardcollins.org/articles/grokbot-usage-notice-prepaid-credits/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/grokbot/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/hard-problems-need-more-paper/</loc>
@@ -771,6 +771,10 @@
   <url>
     <loc>https://richardcollins.org/articles/manhwa-manhua-manga-civilization-upgrades-international-deve/</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://richardcollins.org/articles/map-of-possibilities-devices-to-open-records/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/mathematics-on-the-internet-yang-mills-example-x-article-edi/</loc>
@@ -998,7 +1002,7 @@
   </url>
   <url>
     <loc>https://richardcollins.org/articles/richard/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/articles/richardkcollin2-with-gpt-51-discussing-internet-foundation-g/</loc>
@@ -1313,6 +1317,10 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
+    <loc>https://richardcollins.org/articles/working-with-multiple-ais-requires-global-open-sharing-court/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
     <loc>https://richardcollins.org/articles/world-today-operational-control-channels/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
@@ -1335,6 +1343,10 @@
   <url>
     <loc>https://richardcollins.org/ca/</loc>
     <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://richardcollins.org/catalogue/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/conversations/2026-12-21-conversation-with-grokbot-public-shared-ai-conversation-links/</loc>
@@ -1362,7 +1374,7 @@
   </url>
   <url>
     <loc>https://richardcollins.org/improvement-node/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/surveys/bangla-wikipedia/</loc>
@@ -1375,6 +1387,14 @@
   <url>
     <loc>https://richardcollins.org/threads/2026-12-29-sharing/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://richardcollins.org/tools/x-monthly-report/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://richardcollins.org/tools/x-monthly-report/examples/2026-12/X_RichardKCollin2_monthly_2026-12_made_2027-01-01.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://richardcollins.org/tools/xae/</loc>
@@ -1391,13 +1411,5 @@
   <url>
     <loc>https://richardcollins.org/work/</loc>
     <lastmod>2026-12-24</lastmod>
-  </url>
-  <url>
-    <loc>https://richardcollins.org/articles/map-of-possibilities-devices-to-open-records/</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://richardcollins.org/tools/x-monthly-report/</loc>
-    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

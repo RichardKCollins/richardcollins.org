@@ -1,0 +1,20 @@
+# format: TIF-Site-Catalogue-v1 (tab-separated, UTF-8, # header lines)
+# program: build_catalogue.py version 1.0 (MIT license)
+# site: https://richardcollins.org
+# read_from: local repository
+# site_commit: c841a7d7b39103fb8166a802c9da0814292d1f69
+# date: 2027-01-01
+# run_time: 0954
+# made: 2027-01-01 09:54 CST
+# note: catalogue counts checked against the article indexes, the home page and sitemap.xml
+check	expected	found	result	details
+articles in catalogue = Markdown sources + HTML-only pages	330	330	match	329 Markdown sources in content/x-articles, 1 HTML-only article pages
+all articles index article count	330	330	match	articles/index.html shows author counts [310, 20] and links 330 article pages
+Richard author index article count	310	310	match	articles/richard/index.html shows author counts [310] and links 310 article pages
+Grok Bot author index article count	20	20	match	articles/grokbot/index.html shows author counts [20] and links 20 article pages
+home page article count	330	330	match	index.html shows author counts [310, 20] and links 12 article pages
+articles by Richard Collins (catalogue, by front matter and page byline)		310	count	
+articles by Grok Bot (catalogue, by front matter and page byline)		20	count	
+Grok Bot articles by front matter author only	20	19	DIFFERS	Grok Bot articles counted by the author index rule (front matter author or source, or a Grok Bot byline on the page, including HTML-only pages) compared with front matter author 'Grok Bot' alone
+sitemap article pages = catalogue articles	330	330	match	
+sitemap pages = HTML pages in the site	353	353	match	; sitemap lists 353 pages, 330 of them articles
